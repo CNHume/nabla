@@ -49,11 +49,10 @@ a volunteer translator.
 
 ### Tier 0 — Immediate (author, near-zero effort)
 
-- `en_GB` — spelling-only; done in-repo to prove the workflow end-to-end.
+- `en_GB` — spelling-only; proves the workflow end-to-end.
 
 ### Tier 1 — First wave (largest communities with local-language documentation)
 
-- `zh_CN` (Simplified Chinese) — China's sequencing ecosystem (BGI and peers).
 - `ja` (Japanese) — DDBJ, KEGG, and a deep Japanese genomics tradition.
 - `ko` (Korean) — KOBIC and a strong Korean genomics community.
 - `de` (German) — European bioinformatics hubs.
@@ -63,15 +62,17 @@ a volunteer translator.
 
 ### Tier 2 — Second wave
 
-- `ru` (Russian), `it` (Italian), `nl` (Dutch), `zh_TW` (Traditional Chinese),
-  `fa` (Persian).
+- `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese), `ru` (Russian),
+  `it` (Italian), `nl` (Dutch), `fa` (Persian).
 
 ### Tier 3 — Regional / growing
 
 - `hi` (Hindi), `ar` (Arabic), `tr` (Turkish), `id` (Indonesian), `th` (Thai),
   `vi` (Vietnamese).
 
-### Tier 4 — Smaller, opportunistic
+### Postponed
+
+Deferred for now; revisit once the higher tiers have translators:
 
 - `uk` (Ukrainian), `cs` (Czech), `el` (Greek).
 
@@ -95,8 +96,8 @@ English.
 
 | Locale | Tier | Status |
 |--------|------|--------|
-| `en_GB` | 0 | not started |
-| `zh_CN` | 1 | not started |
+| `en_GB` | 0 | complete |
+| `zh_CN` | 2 | not started |
 | `zh_TW` | 2 | not started |
 | `ja` | 1 | not started |
 | `ko` | 1 | not started |
@@ -114,9 +115,9 @@ English.
 | `id` | 3 | not started |
 | `th` | 3 | not started |
 | `vi` | 3 | not started |
-| `uk` | 4 | not started |
-| `cs` | 4 | not started |
-| `el` | 4 | not started |
+| `uk` | — | postponed |
+| `cs` | — | postponed |
+| `el` | — | postponed |
 
 ## Rendering notes
 

@@ -1,0 +1,333 @@
+.\" Manual page for the nabla command
+.\"*******************************************************************
+.\"
+.\" This file was generated with po4a. Translate the source file.
+.\"
+.\"*******************************************************************
+.TH NABLA 1 "November 2026" "nabla 1.3" "User Commands"
+.SH NAME
+nabla \- find the longest common subsequence of two files
+.SH SYNOPSIS
+\fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
+.SH DESCRIPTION
+\fBnabla\fP computes the Longest Common Subsequence (LCS) of \fIfile1\fP and
+\fIfile2\fP.  By default, it prints their differences as an edit script; with
+\fB\-C\fP it prints the common (matching) records instead, and with \fB\-l\fP it
+prints only the LCS length.
+.PP
+Each difference is introduced by a header line:
+.RS
+.nf
+\fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
+        (records present only in \fIfile1\fP)
+\fB>>>>>\fP n \fIfile2\fP [\fIbegin\fP:\fIend\fP] \fB>>>>>\fP
+        (records present only in \fIfile2\fP)
+.fi
+.RE
+where \fIn\fP is the one\-based difference number and \fI[begin:end]\fP the
+half\-open range of records involved.  A final line reports the LCS length,
+and when compiled with duration reporting enabled, a timing line such as
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP follows.
+.PP
+The two files are compared at one of three granularities:
+.TP 
+\fBrecord\fP
+each input line is one record (the default);
+.TP 
+\fBtext\fP
+(\fB\-T\fP)  the whole file is one sequence of Unicode code points, so
+multi\-byte characters are never split;
+.TP 
+\fBword\fP
+(\fB\-w\fP)  each whitespace\-separated word is one record.
+.PP
+The \fB\-A\fP option specifies one of four LCS algorithms, or automatic
+dispatch, as follows:
+.TP 
+\fBa\fP
+Automatic (the default): heuristic dispatch that selects the algorithm from
+the input's edit distance, match count, and alphabet size.
+.TP 
+\fBd\fP
+Myers (1986): the O(ND) minimal edit\-script algorithm (\fBN\fP the sum of the
+two input lengths, \fID\fP the edit distance); fastest on near\-identical input.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (1977): a threshold array over the match lists, O((r+n) log
+n) time.
+.TP 
+\fBs\fP
+RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion,
+O(ns) space.
+.TP 
+\fBt\fP
+RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space.
+.PP
+Automatic dispatch selects Myers when the edit distance is small,
+Hunt\-Szymanski when the matches are sparse, RickTime when its match
+recording fits in memory, and RickSpace otherwise.
+.SH VARIANTS
+.TP 
+\fBnabla\fP
+The default 32\-bit position variant.  It handles inputs of up to 4GB, which
+includes the human genome (\[ti]3.1 billion), and stores each position in 4
+bytes for maximal cache locality.
+.TP 
+\fBnabla64\fP
+The 64\-bit position variant.  Use it when the length of one or both inputs
+exceeds nabla's 32\-bit (4GB) limit.
+.PP
+Both variants accept the same options and produce identical results for
+inputs that fit the 32\-bit range.  Building from source, the default \fBmake \-C cli\fP produces \fBnabla\fP, and \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP produces \fBnabla64\fP.
+.SH OPTIONS
+.TP 
+\fB\-a\fP
+Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes
+and suffixes)  common to the inputs, runs the LCS algorithm on what remains
+in between, then restores the affixes to reconstruct the result.  The \fB\-a\fP
+switch can be used to infer the performance benefit of Affix Trimming.
+.TP 
+\fB\-A\fP\fI a|d|m|s|t\fP
+Specify the LCS algorithm: \fBa\fP Automatic (the default), \fBd\fP Myers (1986),
+\fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), or \fBt\fP RickTime (1995).
+Accepts \fB\-Ad\fP or \fB\-A d\fP.
+.TP 
+\fB\-b\fP
+Ignore whitespace: Collapse each run of whitespace to a single space before
+comparing, and expand the reported spans back to their original positions.
+.TP 
+\fB\-C\fP
+Print the correspondence (the common, matching records) instead of the
+differences.
+.TP 
+\fB\-F\fP
+Treat the input files as FASTA and strip header lines; implies \fB\-T\fP.  Only
+one FASTA record of each file is used (either the first, or the record
+selected by the \fIrecord_id\fP specified via \fB\-q\fP for the query file, or via
+\fB\-r\fP for the reference file).  Any other FASTA records will be ignored.
+When no \fIrecord_id\fP is given for a file, each ignored record of that file
+is reported with a warning.
+.TP 
+\fB\-G\fP
+Emit the (gapped) CIGAR alignment string; file1 is the reference and file2
+the query.  Incompatible with \fB\-C\fP, \fB\-u\fP, and \fB\-y\fP.
+.TP 
+\fB\-h\fP
+Print a usage synopsis and exit.
+.TP 
+\fB\-H\fP
+Print host information (name, locale, processor, and memory) and exit.
+.TP 
+\fB\-i\fP
+Perform a case\-insensitive comparison.
+.TP 
+\fB\-j\fP\fI join\fP
+Coalesce nearby differences that lie within \fIjoin\fP records of each other.
+In unified \fB\-u\fP mode it also merges intervals within that distance.
+.TP 
+\fB\-l\fP
+Report only the LCS length.  Skip reconstruction and formatting of the
+differences.
+.TP 
+\fB\-p\fP\fI prefix\fP
+Print \fIprefix\fP lines of context before each difference.
+.TP 
+\fB\-P\fP
+Draw a progress bar to standard error while the LCS is computed.  The bar is
+shown only when standard error is a terminal.
+.TP 
+\fB\-q\fP\fI record_id\fP
+Select which FASTA record of \fIfile2\fP (the query) is used; implies \fB\-F\fP.  A
+\fIrecord_id\fP names a FASTA record, as described below; without \fB\-q\fP, the
+first record of file2 will be used by default.
+.TP 
+\fB\-Q\fP
+Treat \fIfile1\fP and \fIfile2\fP as literal strings rather than filenames;
+implies \fB\-T\fP.  Incompatible with \fB\-F\fP, \fB\-q\fP, and \fB\-r\fP.
+.TP 
+\fB\-r\fP\fI record_id\fP
+Select which FASTA record of \fIfile1\fP (the reference) is used; implies
+\fB\-F\fP.  A \fIrecord_id\fP names a FASTA record, as described below; without
+\fB\-r\fP, the first record of file1 will be used by default.
+.PP
+A FASTA \fIrecord_id\fP identifies a record in one of two ways: If it is a
+numeric string, it is interpreted as a 1\-based record index.  Otherwise it
+will be interpreted as a record name.
+.PP
+Record names may be preceded by an equal sign \fB(=)\fP to indicate that the
+subsequent string is to be interpreted as a record name, even if it may
+appear to be a numeric string.  So a record whose name is all digits is
+written \fB\-q\fP =42 or \fB\-r\fP =42\fB,\fP distinct from the 42nd record, \fB\-q\fP 42
+or \fB\-r\fP 42\fB.\fP
+.PP
+A valid record name must be an exact, case\-sensitive match on the
+identifier, the first whitespace\-delimited token of the '>' definition
+line (defline).  A \fIrecord_id\fP that matches no record is an error.  Under
+\fB\-v\fP, the filename, name, and description of those records actually
+processed are listed to standard error.
+.TP 
+\fB\-s\fP\fI suffix\fP
+Print \fIsuffix\fP lines of context after each difference.
+.TP 
+\fB\-t\fP\fI tabsize\fP
+Set the tab size used to expand tab characters in the parallel \fB\-y\fP output
+(default 8).
+.TP 
+\fB\-T\fP
+Compare the whole file as a sequence of Unicode code points (the text path)
+rather than line\-by\-line records.
+.TP 
+\fB\-u\fP
+Emit a GNU unified diff patch of the two files (the Edit format) instead of
+the default differences view.  Context lines come from \fB\-p\fP (prefix) and
+\fB\-s\fP (suffix), defaulting to 3 for whichever is not given explicitly.
+\fB\-u\fP is incompatible with \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP, and
+\fB\-y\fP.  \fB\-w\fP with \fB\-u\fP is not yet implemented.
+.TP 
+\fB\-v\fP
+Enable verbose output: Print the LCS length, the start and finish wall\-clock
+times, and a timing summary; by default, only the differences are shown.
+With \fB\-F\fP, the name and description of processed FASTA records are
+reported.
+.TP 
+\fB\-V\fP
+Print the version and exit.
+.TP 
+\fB\-w\fP
+Split each line into whitespace\-separated words and compare word by word
+(record mode).
+.TP 
+\fB\-W\fP\fI width\fP
+Set the per\-side content width used by the parallel \fB\-y\fP format (default
+80, minimum 7).  Content is truncated to this width, so the total output
+line is 1 + 2 x width characters.
+.TP 
+\fB\-y\fP
+Emit side\-by\-side (parallel) output, in a manner similar to \fBdiff\fP(1).
+.PP
+The \fB\-h\fP, \fB\-H\fP, and \fB\-V\fP switches are early\-exit switches: They each
+print their report, then terminate without processing input files.
+.PP
+A double hyphen \fB\-\-\fP ends command line options.  Remaining arguments are
+assumed to be operands, so a file whose name begins with a hyphen can follow
+double hyphen.
+.SH ALGORITHM
+The \fB\-A\fP option chooses among four algorithms, each fastest in its own
+regime.  Three independent properties of the input decide which regime
+applies:
+.TP 
+Edit distance
+\fID\fP: insertions plus deletions of the minimal edit script.
+.TP 
+Match count
+\fIr\fP: the number of matched position pairs; low for sparse matches, high for
+small alphabets.
+.TP 
+Alphabet size
+\fIs\fP: number of distinct symbols, which sizes the Rick table builds.
+.PP
+The algorithms and their regimes:
+.TP 
+\fBd\fP
+Myers (edit distance): fastest on near\-identical input (small \fID\fP).  The
+O(ND) minimal edit\-script algorithm (\fBN\fP the sum of the two input
+lengths).  Its reconstruction history grows with the square of \fID\fP, so it
+is bounded by a memory\-based budget.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (matches): fastest when the matches are sparse (low \fIr\fP,
+large alphabet), the regime its threshold array is built for.
+.TP 
+\fBs\fP
+RickSpace (space): the linear\-memory fallback; O(ns) space via Hirschberg
+recursion, so it never exhausts memory and completes when no other algorithm
+does.
+.TP 
+\fBt\fP
+RickTime (time): fastest when the matches are dense (high \fIr\fP), when its
+dominant\-match recording fits in memory.
+.PP
+Automatic dispatch ( \fB\-Aa\fP, the default) estimates \fID\fP and \fIr\fP from the
+symbol counts and selects in order:
+.RS
+.IP 1. 4
+Myers when the edit distance lower bound is at most 2000;
+.IP 2. 4
+Hunt\-Szymanski when the match count is at most 100 times the shorter input
+length (sparse matches);
+.IP 3. 4
+RickTime when its recording budget covers the shorter input;
+.IP 4. 4
+RickSpace otherwise.
+.RE
+.PP
+\fB\-v\fP reports which algorithm is selected by automatic dispatch, and
+explains the reason for this selection.
+.PP
+Note: Each algorithm is preceded by an Affix Trimming pass which strips
+common prefixes and suffixes.  The benefit scales with the affix fraction
+for every algorithm: the trim shrinks the input length for Myers, the match
+count for Hunt\-Szymanski, and the occurrence tables for the Rick engines.
+The \fB\-a\fP option bypasses Affix Trimming.
+.SH "EXIT STATUS"
+.TP 
+\fB0\fP
+Success (including \fB\-h\fP, \fB\-V\fP, and \fB\-H\fP).
+.TP 
+\fB1\fP
+Error: a command\-line parse failure, a missing file, or an algorithm
+failure.
+.SH ENVIRONMENT
+The locale (in particular \fBLANG\fP, \fBLC_ALL\fP, and \fBLC_NUMERIC\fP)  controls
+the thousands separator used in the reported counts and the locale name
+shown by \fB\-H\fP.  On a system whose locale defines digit grouping, counts are
+printed with comma separators (for example \fBLCS Length = 4,591,960\fP);
+otherwise they are printed ungrouped.
+.SH EXAMPLES
+.TP 
+Compare two files line by line and show the differences:
+.nf
+.RS
+nabla old.txt new.txt
+.RE
+.fi
+.TP 
+Compare side by side (parallel output) with 40\-character sides and 2\-space tab stops:
+.nf
+.RS
+nabla \-yp \-W 40 \-t 2 old.txt new.txt
+.RE
+.fi
+.TP 
+Compare as text (code points), case\-insensitively, showing only the length:
+.nf
+.RS
+nabla \-i \-l \-T a.fa b.fa
+.RE
+.fi
+.TP 
+Compare a FASTA genome with one of its recorded variants (record named "100"),
+using the linear\-space algorithm and showing the matches:
+.nf
+.RS
+nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Compare two records of the variants file, the "100" reference vs the "1000" query:
+.nf
+.RS
+nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Compare two literal strings rather than files:
+.nf
+.RS
+nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.SH "SEE ALSO"
+\fBdiff\fP(1), \fBcmp\fP(1)
+.PP
+The LCS algorithms and their performance bounds are described in \fILCS Algorithms.md\fP and \fILCS Performance.md\fP in the project documentation.
