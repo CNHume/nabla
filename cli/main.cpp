@@ -45,11 +45,15 @@ using metrics::ProgressBar;
 using metrics::Statistics;
 
 namespace {
-  // Select a UTF-8 locale when the platform provides one, degrading to the
-  // environment locale and finally to the always-valid "C" locale.  Each
-  // std::locale(name) construction can throw std::runtime_error when the
-  // requested locale is unavailable (e.g. ".UTF-8" in a minimal container, or
-  // an LC_ALL/LANG such as C.UTF-8 on glibc < 2.35), so guard every step.
+  //
+  // Select a UTF-8 locale if the platform supports it.  Fall back to the
+  // environment locale, or to the classic "C" locale.
+  //
+  // A std::locale(name) declaration can throw std::runtime_error when the
+  // requested locale is unavailable.  For exxample: ".UTF-8" in a minimal
+  // container, or LC_ALL/LANG=C.UTF-8 when glibc < 2.35.  So each attempt
+  // is guarded.
+  //
   std::locale selectLocale() {
     try {
       return std::locale(".UTF-8");
@@ -68,12 +72,14 @@ namespace {
 }  // namespace
 
 //
-// command line application
+// command line application entry point
 //
 int main(int argc, char* argv[]) {
   auto errorLevel = EXIT_FAILURE;
-  // Force the global runtime and standard streams to use UTF-8 when the
-  // platform provides it, with graceful fallback (see selectLocale()).
+  //
+  // Use UTF-8 for the global runtime, and for the standard
+  // streams if the platform supports it.  See selectLocale().
+  //
   std::locale::global(selectLocale());
   std::cout.imbue(std::locale());
   std::cerr.imbue(std::locale());
