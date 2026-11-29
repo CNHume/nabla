@@ -1,0 +1,360 @@
+.\" Manual page for the nabla command
+.\"*******************************************************************
+.\"
+.\" This file was generated with po4a. Translate the source file.
+.\"
+.\"*******************************************************************
+.TH NABLA 1 "November 2026" "nabla 1.3" "Dienstprogramme für Benutzer"
+.SH NAME
+nabla \- findet die längste gemeinsame Teilsequenz zweier Dateien
+.SH ÜBERSICHT
+\fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
+.SH BESCHREIBUNG
+\fBnabla\fP berechnet die längste gemeinsame Teilsequenz (LCS) von \fIfile1\fP und
+\fIfile2\fP.  Standardmäßig gibt es ihre Unterschiede als Editier\-Skript aus;
+mit \fB\-C\fP gibt es stattdessen die gemeinsamen (übereinstimmenden) Datensätze
+aus, und mit \fB\-l\fP gibt es nur die LCS\-Länge aus.
+.PP
+Jede Differenz wird durch eine Kopfzeile eingeleitet:
+.RS
+.nf
+\fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
+        (Datensätze, die nur in \fIfile1\fP vorkommen)
+\fB>>>>>\fP n \fIfile2\fP [\fIbegin\fP:\fIend\fP] \fB>>>>>\fP
+        (Datensätze, die nur in \fIfile2\fP vorkommen)
+.fi
+.RE
+wobei \fIn\fP die einsbasierte Nummer der Differenz und \fI[begin:end]\fP der
+halboffene Bereich der betroffenen Datensätze ist.  Eine letzte Zeile meldet
+die LCS\-Länge, und wenn das Programm mit aktivierter
+Laufzeit\-Berichterstattung kompiliert wurde, folgt eine Zeitzeile wie
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP.
+.PP
+Die beiden Dateien werden auf einer von drei Granularitäten verglichen:
+.TP 
+\fBrecord\fP
+jede Eingabezeile ist ein Datensatz (die Voreinstellung);
+.TP 
+\fBtext\fP
+(\fB\-T\fP)  die ganze Datei ist eine Folge von Unicode\-Codepoints, sodass
+Mehrbyte\-Zeichen nie geteilt werden;
+.TP 
+\fBword\fP
+(\fB\-w\fP)  jedes durch Leerraum getrennte Wort ist ein Datensatz.
+.PP
+Die Option \fB\-A\fP legt einen von vier LCS\-Algorithmen oder die automatische
+Auswahl fest, wie folgt:
+.TP 
+\fBa\fP
+Automatisch (die Voreinstellung): heuristische Auswahl, die den Algorithmus
+anhand der Editierdistanz, der Trefferzahl und der Alphabetgröße der Eingabe
+bestimmt.
+.TP 
+\fBd\fP
+Myers (1986): der O(ND)\-Algorithmus für das minimale Editier\-Skript (\fBN\fP
+die Summe der beiden Eingabelängen, \fID\fP die Editierdistanz); am schnellsten
+bei nahezu identischer Eingabe.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (1977): ein Schwellenwert\-Array über den Trefferlisten,
+O((r+n) log n) Zeit.
+.TP 
+\fBs\fP
+RickSpace (Rick 2000): Vorwärts\-/Rückwärts\-Konturen plus
+Hirschberg\-Rekursion, O(ns) Speicher.
+.TP 
+\fBt\fP
+RickTime (Rick 1995): ein einzelner Diagonallauf, O(ns + d) Speicher.
+.PP
+Die automatische Auswahl wählt Myers, wenn die Editierdistanz klein ist,
+Hunt\-Szymanski, wenn die Treffer spärlich sind, RickTime, wenn seine
+Trefferaufzeichnung in den Speicher passt, und andernfalls RickSpace.
+.SH VARIANTEN
+.TP 
+\fBnabla\fP
+Die 32\-Bit\-Positionsvariante (Voreinstellung).  Sie verarbeitet Eingaben von
+bis zu 4 GB, was das menschliche Genom (\[ti]3,1 Milliarden) einschließt,
+und speichert jede Position in 4 Bytes für maximale Cache\-Lokalität.
+.TP 
+\fBnabla64\fP
+Die 64\-Bit\-Positionsvariante.  Verwenden Sie sie, wenn die Länge einer oder
+beider Eingaben das 32\-Bit\-Limit (4 GB) von nabla überschreitet.
+.PP
+Beide Varianten akzeptieren dieselben Optionen und liefern für Eingaben, die
+in den 32\-Bit\-Bereich passen, identische Ergebnisse.  Beim Bauen aus dem
+Quellcode erzeugt das standardmäßige \fBmake \-C cli\fP \fBnabla\fP, und \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP erzeugt \fBnabla64\fP.
+.SH OPTIONEN
+.TP 
+\fB\-a\fP
+Affix\-Kürzung überspringen.  Standardmäßig entfernt nabla zunächst die den
+Eingaben gemeinsamen Affixe (die Präfixe und Suffixe), führt den
+LCS\-Algorithmus auf dem dazwischen Verbleibenden aus und stellt die Affixe
+anschließend wieder her, um das Ergebnis zu rekonstruieren.  Der Schalter
+\fB\-a\fP kann verwendet werden, um den Leistungsgewinn der Affix\-Kürzung
+abzuschätzen.
+.TP 
+\fB\-A\fP\fI a|d|m|s|t\fP
+Legt den LCS\-Algorithmus fest: \fBa\fP Automatisch (die Voreinstellung), \fBd\fP
+Myers (1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) oder \fBt\fP
+RickTime (1995).  Akzeptiert \fB\-Ad\fP oder \fB\-A d\fP.
+.TP 
+\fB\-b\fP
+Leerraum ignorieren: Jede Folge von Leerraum wird vor dem Vergleich zu einem
+einzelnen Leerzeichen zusammengefasst, und die gemeldeten Bereiche werden
+wieder auf ihre ursprünglichen Positionen ausgedehnt.
+.TP 
+\fB\-C\fP
+Gibt die Übereinstimmung (die gemeinsamen, übereinstimmenden Datensätze)
+anstelle der Unterschiede aus.
+.TP 
+\fB\-F\fP
+Behandelt die Eingabedateien als FASTA und entfernt Kopfzeilen; impliziert
+\fB\-T\fP.  Es wird nur ein FASTA\-Datensatz jeder Datei verwendet (entweder der
+erste oder der durch den \fIrecord_id\fP ausgewählte Datensatz, der über \fB\-q\fP
+für die Abfragedatei bzw. über \fB\-r\fP für die Referenzdatei angegeben wird).
+Alle anderen FASTA\-Datensätze werden ignoriert.  Wenn für eine Datei kein
+\fIrecord_id\fP angegeben ist, wird jeder ignorierte Datensatz dieser Datei mit
+einer Warnung gemeldet.
+.TP 
+\fB\-G\fP
+Gibt die (lückenhafte) CIGAR\-Alignment\-Zeichenkette aus; file1 ist die
+Referenz und file2 die Abfrage.  Nicht kompatibel mit \fB\-C\fP, \fB\-u\fP und
+\fB\-y\fP.
+.TP 
+\fB\-h\fP
+Gibt eine Kurzübersicht zur Verwendung aus und beendet das Programm.
+.TP 
+\fB\-H\fP
+Gibt Informationen zum Rechner (Name, Locale, Prozessor und Speicher) aus
+und beendet das Programm.
+.TP 
+\fB\-i\fP
+Führt einen Vergleich ohne Beachtung der Groß\-/Kleinschreibung durch.
+.TP 
+\fB\-j\fP\fI join\fP
+Fasst nahe beieinanderliegende Unterschiede zusammen, die innerhalb von
+\fIjoin\fP Datensätzen voneinander liegen.  Im vereinheitlichten \fB\-u\fP\-Modus
+werden auch Intervalle innerhalb dieser Distanz zusammengeführt.
+.TP 
+\fB\-l\fP
+Meldet nur die LCS\-Länge.  Überspringt die Rekonstruktion und Formatierung
+der Unterschiede.
+.TP 
+\fB\-p\fP\fI prefix\fP
+Gibt \fIprefix\fP Kontextzeilen vor jedem Unterschied aus.
+.TP 
+\fB\-P\fP
+Zeichnet einen Fortschrittsbalken auf die Standardfehlerausgabe, während der
+LCS berechnet wird.  Der Balken wird nur angezeigt, wenn die
+Standardfehlerausgabe ein Terminal ist.
+.TP 
+\fB\-q\fP\fI record_id\fP
+Wählt aus, welcher FASTA\-Datensatz von \fIfile2\fP (der Abfrage) verwendet
+wird; impliziert \fB\-F\fP.  Ein \fIrecord_id\fP benennt einen FASTA\-Datensatz, wie
+unten beschrieben; ohne \fB\-q\fP wird standardmäßig der erste Datensatz von
+file2 verwendet.
+.TP 
+\fB\-Q\fP
+Behandelt \fIfile1\fP und \fIfile2\fP als literale Zeichenketten statt als
+Dateinamen; impliziert \fB\-T\fP.  Nicht kompatibel mit \fB\-F\fP, \fB\-q\fP und \fB\-r\fP.
+.TP 
+\fB\-r\fP\fI record_id\fP
+Wählt aus, welcher FASTA\-Datensatz von \fIfile1\fP (der Referenz) verwendet
+wird; impliziert \fB\-F\fP.  Ein \fIrecord_id\fP benennt einen FASTA\-Datensatz, wie
+unten beschrieben; ohne \fB\-r\fP wird standardmäßig der erste Datensatz von
+file1 verwendet.
+.PP
+Ein FASTA\-\fIrecord_id\fP identifiziert einen Datensatz auf eine von zwei
+Arten: Ist er eine numerische Zeichenkette, wird er als 1\-basierter
+Datensatzindex interpretiert.  Andernfalls wird er als Datensatzname
+interpretiert.
+.PP
+Datensatznamen kann ein Gleichheitszeichen \fB(=)\fP vorangestellt werden, um
+anzuzeigen, dass die folgende Zeichenkette als Datensatzname zu
+interpretieren ist, auch wenn sie wie eine numerische Zeichenkette aussehen
+könnte.  Ein Datensatz, dessen Name nur aus Ziffern besteht, wird also als
+\fB\-q\fP =42 oder \fB\-r\fP =42\fB,\fP geschrieben, im Unterschied zum 42. Datensatz,
+\fB\-q\fP 42 oder \fB\-r\fP 42\fB.\fP
+.PP
+Ein gültiger Datensatzname muss eine exakte Übereinstimmung unter Beachtung
+der Groß\-/Kleinschreibung mit dem Bezeichner sein, dem ersten durch Leerraum
+getrennten Token der Definitionszeile (defline) mit '>'.  Ein
+\fIrecord_id\fP, der zu keinem Datensatz passt, ist ein Fehler.  Unter \fB\-v\fP
+werden Dateiname, Name und Beschreibung der tatsächlich verarbeiteten
+Datensätze auf die Standardfehlerausgabe ausgegeben.
+.TP 
+\fB\-s\fP\fI suffix\fP
+Gibt \fIsuffix\fP Kontextzeilen nach jedem Unterschied aus.
+.TP 
+\fB\-t\fP\fI tabsize\fP
+Legt die Tabulatorgröße fest, die zum Expandieren von Tabulatorzeichen in
+der parallelen \fB\-y\fP\-Ausgabe verwendet wird (Voreinstellung 8).
+.TP 
+\fB\-T\fP
+Vergleicht die ganze Datei als Folge von Unicode\-Codepoints (der Textpfad)
+statt als zeilenweise Datensätze.
+.TP 
+\fB\-u\fP
+Gibt einen GNU\-Unified\-Diff\-Patch der beiden Dateien aus (das Edit\-Format)
+statt der standardmäßigen Unterschiedsansicht.  Kontextzeilen stammen aus
+\fB\-p\fP (Präfix) und \fB\-s\fP (Suffix), wobei für nicht explizit angegebene
+jeweils 3 verwendet wird.  \fB\-u\fP ist nicht kompatibel mit \fB\-C\fP, \fB\-F\fP,
+\fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP und \fB\-y\fP.  \fB\-w\fP zusammen mit \fB\-u\fP ist noch
+nicht implementiert.
+.TP 
+\fB\-v\fP
+Aktiviert ausführliche Ausgabe: Gibt die LCS\-Länge, die Start\- und Endzeit
+(Wanduhr) sowie eine Zeitübersicht aus; standardmäßig werden nur die
+Unterschiede angezeigt.  Mit \fB\-F\fP werden Name und Beschreibung der
+verarbeiteten FASTA\-Datensätze gemeldet.
+.TP 
+\fB\-V\fP
+Gibt die Version aus und beendet das Programm.
+.TP 
+\fB\-w\fP
+Teilt jede Zeile in durch Leerraum getrennte Wörter auf und vergleicht Wort
+für Wort (Datensatzmodus).
+.TP 
+\fB\-W\fP\fI width\fP
+Legt die Inhaltsbreite pro Seite fest, die vom parallelen \fB\-y\fP\-Format
+verwendet wird (Voreinstellung 80, Minimum 7).  Der Inhalt wird auf diese
+Breite abgeschnitten, sodass die Ausgabezeile insgesamt 1 + 2 x Breite
+Zeichen lang ist.
+.TP 
+\fB\-y\fP
+Gibt nebeneinanderliegende (parallele) Ausgabe aus, ähnlich wie \fBdiff\fP(1).
+.PP
+Die Schalter \fB\-h\fP, \fB\-H\fP und \fB\-V\fP sind Schalter für vorzeitiges Beenden:
+Sie geben jeweils ihren Bericht aus und beenden das Programm dann, ohne
+Eingabedateien zu verarbeiten.
+.PP
+Ein doppelter Bindestrich \fB\-\-\fP beendet die Kommandozeilenoptionen.  Die
+verbleibenden Argumente werden als Operanden betrachtet, sodass eine Datei,
+deren Name mit einem Bindestrich beginnt, auf den doppelten Bindestrich
+folgen kann.
+.SH ALGORITHMUS
+Die Option \fB\-A\fP wählt zwischen vier Algorithmen, von denen jeder in seinem
+eigenen Bereich am schnellsten ist.  Drei unabhängige Eigenschaften der
+Eingabe bestimmen, welcher Bereich zutrifft:
+.TP 
+Editierdistanz
+\fID\fP: Einfügungen plus Löschungen des minimalen Editier\-Skripts.
+.TP 
+Trefferzahl
+\fIr\fP: die Anzahl der übereinstimmenden Positionspaare; niedrig bei
+spärlichen Treffern, hoch bei kleinen Alphabeten.
+.TP 
+Alphabetgröße
+\fIs\fP: Anzahl der verschiedenen Symbole, welche die Größe der Rick\-Tabellen
+bestimmt.
+.PP
+Die Algorithmen und ihre Bereiche:
+.TP 
+\fBd\fP
+Myers (Editierdistanz): am schnellsten bei nahezu identischer Eingabe
+(kleines \fID\fP).  Der O(ND)\-Algorithmus für das minimale Editier\-Skript (\fBN\fP
+die Summe der beiden Eingabelängen).  Sein Rekonstruktionsverlauf wächst mit
+dem Quadrat von \fID\fP und wird daher durch ein speicherbasiertes Budget
+begrenzt.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (Treffer): am schnellsten, wenn die Treffer spärlich sind
+(niedriges \fIr\fP, großes Alphabet), also in dem Bereich, für den sein
+Schwellenwert\-Array gebaut ist.
+.TP 
+\fBs\fP
+RickSpace (Speicher): die Ausweichlösung mit linearem Speicher; O(ns)
+Speicher über Hirschberg\-Rekursion, sodass er nie den Speicher erschöpft und
+auch dann fertig wird, wenn kein anderer Algorithmus es tut.
+.TP 
+\fBt\fP
+RickTime (Zeit): am schnellsten, wenn die Treffer dicht sind (hohes \fIr\fP),
+also wenn seine Aufzeichnung dominanter Treffer in den Speicher passt.
+.PP
+Die automatische Auswahl ( \fB\-Aa\fP, die Voreinstellung) schätzt \fID\fP und \fIr\fP
+aus den Symbolhäufigkeiten und wählt in dieser Reihenfolge:
+.RS
+.IP 1. 4
+Myers, wenn die Untergrenze der Editierdistanz höchstens 2000 beträgt;
+.IP 2. 4
+Hunt\-Szymanski, wenn die Trefferzahl höchstens das 100\-Fache der kürzeren
+Eingabelänge beträgt (spärliche Treffer);
+.IP 3. 4
+RickTime, wenn sein Aufzeichnungsbudget die kürzere Eingabe abdeckt;
+.IP 4. 4
+andernfalls RickSpace.
+.RE
+.PP
+\fB\-v\fP meldet, welcher Algorithmus von der automatischen Auswahl gewählt
+wurde, und erläutert den Grund für diese Auswahl.
+.PP
+Hinweis: Jedem Algorithmus geht ein Affix\-Kürzungs\-Durchlauf voraus, der
+gemeinsame Präfixe und Suffixe entfernt.  Der Nutzen skaliert für jeden
+Algorithmus mit dem Affixanteil: Die Kürzung verringert die Eingabelänge bei
+Myers, die Trefferzahl bei Hunt\-Szymanski und die Vorkommenstabellen bei den
+Rick\-Maschinen.  Die Option \fB\-a\fP umgeht die Affix\-Kürzung.
+.SH EXIT\-STATUS
+.TP 
+\fB0\fP
+Erfolg (einschließlich \fB\-h\fP, \fB\-V\fP und \fB\-H\fP).
+.TP 
+\fB1\fP
+Fehler: ein Fehler beim Parsen der Kommandozeile, eine fehlende Datei oder
+ein Algorithmusfehler.
+.SH UMGEBUNG
+Die Locale (insbesondere \fBLANG\fP, \fBLC_ALL\fP und \fBLC_NUMERIC\fP) steuert das
+Tausendertrennzeichen, das in den gemeldeten Zählwerten verwendet wird,
+sowie den von \fB\-H\fP angezeigten Locale\-Namen.  Auf einem System, dessen
+Locale eine Zifferngruppierung definiert, werden Zählwerte mit Komma als
+Trennzeichen ausgegeben (zum Beispiel \fBLCS Length = 4,591,960\fP);
+andernfalls werden sie ohne Gruppierung ausgegeben.
+.SH BEISPIELE
+.TP 
+Vergleicht zwei Dateien Zeile für Zeile und zeigt die Unterschiede an:
+.nf
+.RS
+nabla old.txt new.txt
+.RE
+.fi
+.TP 
+Vergleicht nebeneinander (parallele Ausgabe) mit 40 Zeichen breiten Seiten und 2 Leerzeichen breiten Tabulatorstopps:
+.nf
+.RS
+nabla \-yp \-W 40 \-t 2 old.txt new.txt
+.RE
+.fi
+.TP 
+Vergleicht als Text (Codepoints), ohne Beachtung der Groß\-/Kleinschreibung, und zeigt nur die Länge an:
+.nf
+.RS
+nabla \-i \-l \-T a.fa b.fa
+.RE
+.fi
+.TP 
+Vergleicht ein FASTA\-Genom mit einer seiner aufgezeichneten Varianten (Datensatz mit dem Namen "100"),
+unter Verwendung des Linear\-Speicher\-Algorithmus und mit Anzeige der
+Treffer:
+.nf
+.RS
+nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Vergleicht zwei Datensätze der Variantendatei, die Referenz "100" gegen die Abfrage "1000":
+.nf
+.RS
+nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Vergleicht zwei literale Zeichenketten statt Dateien:
+.nf
+.RS
+nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.SH "SIEHE AUCH"
+\fBdiff\fP(1), \fBcmp\fP(1)
+.PP
+Die LCS\-Algorithmen und ihre Leistungsgrenzen sind in \fILCS Algorithms.md\fP
+und \fILCS Performance.md\fP in der Projektdokumentation beschrieben.

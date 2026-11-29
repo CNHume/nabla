@@ -36,10 +36,8 @@ so the total is 22 `.po` files.
 | `th` | Thai | |
 | `vi` | Vietnamese | |
 
-Two corrections to the source list: the ISO 639-1 code for Turkish is `tr`
-(not `tu`), and Chinese is represented as `zh_CN` (simplified) and `zh_TW`
-(traditional).  po4a accepts region codes, so these work with the existing
-`[po_directory]` configuration.
+Chinese is represented as `zh_CN` (simplified) and `zh_TW` (traditional).
+po4a accepts region codes, so these work with the existing `[po_directory]` configuration.
 
 ## Priority tiers
 
@@ -101,9 +99,9 @@ English.
 | `zh_TW` | 2 | not started |
 | `ja` | 1 | not started |
 | `ko` | 1 | not started |
-| `de` | 1 | not started |
-| `fr` | 1 | not started |
-| `es` | 1 | not started |
+| `de` | 1 | draft |
+| `fr` | 1 | draft |
+| `es` | 1 | draft |
 | `pt` | 1 | not started |
 | `it` | 2 | not started |
 | `nl` | 2 | not started |
@@ -118,6 +116,9 @@ English.
 | `uk` | — | postponed |
 | `cs` | — | postponed |
 | `el` | — | postponed |
+
+The `de`, `fr`, and `es` translations are machine-assisted drafts pending
+native-speaker review.
 
 ## Rendering notes
 
