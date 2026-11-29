@@ -6,17 +6,23 @@
 # PDF and HTML, so those artifacts preserve the hand-tuned roff style.
 # SOURCE_DATE_EPOCH pins the PDF/HTML timestamps for byte-reproducible builds.
 #
-#   make pot               update po/nabla.pot only
-#   make new-po LANG=de    start a translation: po/de.po from po/nabla.pot
-#   make translate         update po/nabla.pot, every po/*.po, and <lang>/nabla.1
+#   make pot               update po/nabla.pot only              [po4a]
+#   make new-po LANG=de    start a translation: po/de.po         [po4a]
+#   make translate         update po/nabla.pot, every po/*.po,
+#                          and <lang>/nabla.1                    [po4a]
 #   make pdf               render nabla.pdf  (groff -Tpdf  -man)
 #   make html              render nabla.html (groff -Thtml -man)
-#   make all               translate + pdf + html
+#   make all               pdf + html (groff only)
 #   make check             regenerate and fail if a committed artifact drifts
+#                                                                 [po4a]
 #   make clean             remove generated artifacts (keep nabla.1, po4a.cfg, po/)
 #
-# Requires po4a (Debian/Ubuntu: sudo apt install po4a), gettext (msginit), and
-# groff.  A translation is registered simply by adding po/<lang>.po.
+# Rendering the English page needs only groff; po4a is required solely by the
+# translation targets (pot, new-po, translate) and by check.  When po4a is not
+# installed, those targets fail with an install hint instead of "command not
+# found".  Requires groff, and po4a (Debian/Ubuntu: sudo apt install po4a) plus
+# gettext (msginit) for the translation targets.  A translation is registered
+# simply by adding po/<lang>.po.
 
 PO4A    ?= po4a
 MSGINIT ?= msginit
@@ -28,6 +34,10 @@ PO     := $(sort $(wildcard po/*.po))
 LANGS  := $(PO:po/%.po=%)
 TRANS  := $(addsuffix /nabla.1,$(LANGS))
 
+# Detect whether po4a is available so the translation targets can report a
+# clear error rather than a bare "command not found".
+PO4A_BIN := $(shell command -v $(PO4A) 2>/dev/null)
+
 # Pin generated PDF/HTML timestamps to the last commit touching nabla.1, so
 # regeneration is byte-identical (reproducible-builds convention).  Edit and
 # commit nabla.1 first, then `make pdf html` and commit the regenerated files.
@@ -36,7 +46,16 @@ export SOURCE_DATE_EPOCH
 
 .PHONY: all pot new-po translate pdf html check clean
 
-all: translate pdf html
+all: pdf html
+
+ifeq ($(PO4A_BIN),)
+
+pot new-po translate:
+	@echo "error: po4a is not installed, which is required for translations." >&2
+	@echo "Install it first:  sudo apt install po4a" >&2
+	@exit 1
+
+else
 
 pot:
 	$(PO4A) --no-translations $(CFG)
@@ -46,6 +65,8 @@ new-po: pot
 
 translate:
 	$(PO4A) $(CFG)
+
+endif
 
 pdf: nabla.pdf
 nabla.pdf: $(SOURCE)
@@ -58,8 +79,7 @@ nabla.html: $(SOURCE)
 # Byte-check only the deterministic artifacts.  The .pot and .po files carry
 # wall-clock POT-Creation-Date / PO-Revision-Date headers, so they are
 # intentionally excluded (po4a refreshes them leniently).
-check:
-	$(MAKE) all
+check: translate pdf html
 	@test -z "$$(git status --porcelain -- $(SOURCE) nabla.pdf nabla.html $(TRANS))"
 
 clean:

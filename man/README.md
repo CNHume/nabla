@@ -18,16 +18,17 @@ po/<lang>.po   translations (one per language, committed)
 
 ## Workflow
 
-Prerequisites: `po4a` (`sudo apt install po4a` on Debian/Ubuntu), gettext
-(`msginit`), and `groff`.
+Rendering the English page (`pdf`, `html`, `all`) needs only `groff`.  `po4a`
+is required solely by the translation targets (`pot`, `new-po`, `translate`)
+and `check`; when it is missing, those targets fail with an install hint.
 
-- `make pot` — refresh `po/nabla.pot` after editing `nabla.1`.
-- `make new-po LANG=de` — start a new translation (creates `po/de.po`).
+- `make pot` — refresh `po/nabla.pot` after editing `nabla.1`. *(po4a)*
+- `make new-po LANG=de` — start a new translation (creates `po/de.po`). *(po4a)*
 - `make translate` — update the `.pot` and every `po/*.po`, then regenerate each
-  `<lang>/nabla.1`.
+  `<lang>/nabla.1`. *(po4a)*
 - `make pdf` / `make html` — render the English page.
-- `make all` — translate + pdf + html.
-- `make check` — regenerate and fail if a committed artifact drifts (CI guard).
+- `make all` — pdf + html.
+- `make check` — regenerate and fail if a committed artifact drifts (CI guard). *(po4a)*
 - `make clean` — remove generated artifacts (keeps `nabla.1`, `po4a.cfg`, `po/`).
 
 A translation is only written out once it is at least 80% translated (po4a's
