@@ -97,12 +97,12 @@ English.
 | `en_GB` | 0 | complete |
 | `zh_CN` | 2 | not started |
 | `zh_TW` | 2 | not started |
-| `ja` | 1 | not started |
-| `ko` | 1 | not started |
+| `ja` | 1 | draft |
+| `ko` | 1 | draft |
 | `de` | 1 | draft |
 | `fr` | 1 | draft |
 | `es` | 1 | draft |
-| `pt` | 1 | not started |
+| `pt` | 1 | draft |
 | `it` | 2 | not started |
 | `nl` | 2 | not started |
 | `ru` | 2 | not started |
@@ -117,7 +117,7 @@ English.
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
-The `de`, `fr`, and `es` translations are machine-assisted drafts pending
+The Tier 1 translations (`de`, `fr`, `es`, `ja`, `ko`, `pt`) are machine-assisted drafts pending
 native-speaker review.
 
 ## Rendering notes
