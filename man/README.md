@@ -2,7 +2,8 @@
 
 `nabla.1` is a hand-authored roff page and the single source of truth for the
 manual.  The localization flow adds translations and derived renderings on top
-of it, without ever modifying the source.
+of it, without ever modifying the source.  The target locales and their
+priority are tracked in `TRANSLATIONS.md`.
 
 ## Layout
 
