@@ -17,6 +17,10 @@ Intermediate/
 build/
 build-*/
 
+# Local tool installs (po4a unpacked under .build/) used to generate the manual
+# page in environments without apt/sudo.
+.build/
+
 # OS and editor cruft
 .DS_Store
 Thumbs.db

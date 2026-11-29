@@ -6,6 +6,7 @@
 #   make nabla      build the default 32-bit variant only
 #   make nabla64    build the 64-bit variant only
 #   make test       build and run the test suite in both widths
+#   make man        render the manual page (PDF/HTML) and its translations
 #   make clean      remove the build directories
 #
 # The real build logic lives in cli/Makefile and Test/Makefile.  The 64-bit
@@ -13,7 +14,7 @@
 # objects must not collide with the 32-bit ones), then copied into cli/build/
 # alongside nabla.
 
-.PHONY: all nabla nabla64 test clean
+.PHONY: all nabla nabla64 test man clean
 
 all: nabla nabla64
 
@@ -28,6 +29,9 @@ nabla64:
 test:
 	$(MAKE) -C Test test
 	$(MAKE) -C Test LENGTH_SIZE=64 BUILD_DIR=build64 test
+
+man:
+	$(MAKE) -C man
 
 clean:
 	$(MAKE) -C cli clean

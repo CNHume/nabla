@@ -1,0 +1,840 @@
+<!-- Creator     : groff version 1.23.0 -->
+<!-- CreationDate: Sun Nov 22 02:57:03 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=US-ASCII">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>NABLA</title>
+
+</head>
+<body>
+
+<h1 align="center">NABLA</h1>
+
+<a href="#NAME">NAME</a><br>
+<a href="#SYNOPSIS">SYNOPSIS</a><br>
+<a href="#DESCRIPTION">DESCRIPTION</a><br>
+<a href="#VARIANTS">VARIANTS</a><br>
+<a href="#OPTIONS">OPTIONS</a><br>
+<a href="#ALGORITHM">ALGORITHM</a><br>
+<a href="#EXIT STATUS">EXIT STATUS</a><br>
+<a href="#ENVIRONMENT">ENVIRONMENT</a><br>
+<a href="#EXAMPLES">EXAMPLES</a><br>
+<a href="#SEE ALSO">SEE ALSO</a><br>
+
+<hr>
+
+
+<h2>NAME
+<a name="NAME"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em">nabla - find the
+longest common subsequence of two files</p>
+
+<h2>SYNOPSIS
+<a name="SYNOPSIS"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em"><b>nabla</b>
+[<i>options</i>] [--] <i>file1 file2</i></p>
+
+<h2>DESCRIPTION
+<a name="DESCRIPTION"></a>
+</h2>
+
+
+
+<p style="margin-left:9%; margin-top: 1em"><i><b>nabla</b></i>
+computes the Longest Common Subsequence (LCS) of
+<i>file1</i> and <i>file2</i>. By default, it prints their
+differences as an edit script; with <b>-C</b> it prints the
+common (matching) records instead, and with <b>-l</b> it
+prints only the LCS length.</p>
+
+<p style="margin-left:9%; margin-top: 1em">Each difference
+is introduced by a header line:</p>
+
+<p style="margin-left:18%;"><b>&lt;&lt;&lt;&lt;&lt;</b> n
+<i>file1</i> [<i>begin</i>:<i>end</i>]
+<b>&lt;&lt;&lt;&lt;&lt;</b> <br>
+(records present only in <i>file1</i>) <b><br>
+&gt;&gt;&gt;&gt;&gt;</b> n <i>file2</i>
+[<i>begin</i>:<i>end</i>] <b>&gt;&gt;&gt;&gt;&gt;</b> <br>
+(records present only in <i>file2</i>)</p>
+
+<p style="margin-left:9%;">where <i>n</i> is the one-based
+difference number and <i>[begin:end]</i> the half-open range
+of records involved. A final line reports the LCS length,
+and when compiled with duration reporting enabled, a timing
+line such as <i>RickSpace: 28 operations in 9 &micro;s
+@3.111 MHz</i> follows.</p>
+
+<p style="margin-left:9%; margin-top: 1em">The two files
+are compared at one of three granularities:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="8%">
+
+
+<p><b>record</b></p></td>
+<td width="1%"></td>
+<td width="82%">
+
+
+<p>each input line is one record (the default);</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="8%">
+
+
+<p><b>text</b></p></td>
+<td width="1%"></td>
+<td width="82%">
+
+
+<p>(<b>-T</b>) the whole file is one sequence of Unicode
+code points, so multi-byte characters are never split;</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="8%">
+
+
+<p><b>word</b></p></td>
+<td width="1%"></td>
+<td width="82%">
+
+
+<p>(<b>-w</b>) each whitespace-separated word is one
+record.</p> </td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">The <b>-A</b>
+option specifies one of four LCS algorithms, or automatic
+dispatch, as follows:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em"><b>a</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em">Automatic (the default):
+heuristic dispatch that selects the algorithm from the
+input&rsquo;s edit distance, match count, and alphabet
+size.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>d</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>Myers (1986): the O(ND) minimal edit-script algorithm
+(<b>N</b> the sum of the two input lengths, <i>D</i> the
+edit distance); fastest on near-identical input.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>m</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>Hunt-Szymanski (1977): a threshold array over the match
+lists, O((r+n) log n) time.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>s</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>RickSpace (Rick 2000): forward/backward contours plus
+Hirschberg recursion, O(ns) space.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>t</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>RickTime (Rick 1995): a single diagonal sweep, O(ns + d)
+space.</p> </td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">Automatic
+dispatch selects Myers when the edit distance is small,
+Hunt-Szymanski when the matches are sparse, RickTime when
+its match recording fits in memory, and RickSpace
+otherwise.</p>
+
+<h2>VARIANTS
+<a name="VARIANTS"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="6%">
+
+
+<p style="margin-top: 1em"><b>nabla</b></p></td>
+<td width="3%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em">The default 32-bit position
+variant. It handles inputs of up to 4GB, which includes the
+human genome (~3.1 billion), and stores each position in 4
+bytes for maximal cache locality.</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>nabla64</b></p>
+
+<p style="margin-left:18%;">The 64-bit position variant.
+Use it when the length of one or both inputs exceeds
+nabla&rsquo;s 32-bit (4GB) limit.</p>
+
+<p style="margin-left:9%; margin-top: 1em">Both variants
+accept the same options and produce identical results for
+inputs that fit the 32-bit range. Building from source, the
+default <b>make -C cli</b> produces <b>nabla</b>, and
+<b>make -C cli LENGTH_SIZE=64 BUILD_DIR=build64</b> produces
+<b>nabla64</b>.</p>
+
+<h2>OPTIONS
+<a name="OPTIONS"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-a</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em">Skip Affix Trimming. By default,
+nabla first strips affixes (the prefixes and suffixes)
+common to the inputs, runs the LCS algorithm on what remains
+in between, then restores the affixes to reconstruct the
+result. The <b>-a</b> switch can be used to infer the
+performance benefit of Affix Trimming.</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-A</b> <i>a|d|m|s|t</i></p>
+
+<p style="margin-left:18%;">Specify the LCS algorithm:
+<b>a</b> Automatic (the default), <b>d</b> Myers (1986),
+<b>m</b> Hunt-Szymanski (1977), <b>s</b> RickSpace (2000),
+or <b>t</b> RickTime (1995). Accepts <b>-Ad</b> or <b>-A
+d</b>.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-b</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Ignore whitespace: Collapse each run of whitespace to a
+single space before comparing, and expand the reported spans
+back to their original positions.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-C</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Print the correspondence (the common, matching records)
+instead of the differences.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-F</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Treat the input files as FASTA and strip header lines;
+implies <b>-T</b>. Only one FASTA record of each file is
+used (either the first, or the record selected by the
+<i>record_id</i> specified via <b>-q</b> for the query file,
+or via <b>-r</b> for the reference file). Any other FASTA
+records will be ignored. When no <i>record_id</i> is given
+for a file, each ignored record of that file is reported
+with a warning.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-G</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Emit the (gapped) CIGAR alignment string; file1 is the
+reference and file2 the query. Incompatible with <b>-C</b>,
+<b>-u</b>, and <b>-y</b>.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-h</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Print a usage synopsis and exit.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-H</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Print host information (name, locale, processor, and
+memory) and exit.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-i</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Perform a case-insensitive comparison.</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-j</b> <i>join</i></p>
+
+<p style="margin-left:18%;">Coalesce nearby differences
+that lie within <i>join</i> records of each other. In
+unified <b>-u</b> mode it also merges intervals within that
+distance.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-l</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Report only the LCS length. Skip reconstruction and
+formatting of the differences.</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-p</b> <i>prefix</i></p>
+
+<p style="margin-left:18%;">Print <i>prefix</i> lines of
+context before each difference.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-P</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Draw a progress bar to standard error while the LCS is
+computed. The bar is shown only when standard error is a
+terminal.</p> </td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-q</b> <i>record_id</i></p>
+
+<p style="margin-left:18%;">Select which FASTA record of
+<i>file2</i> (the query) is used; implies <b>-F</b>. A
+<i>record_id</i> names a FASTA record, as described below;
+without <b>-q</b>, the first record of file2 will be used by
+default.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-Q</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Treat <i>file1</i> and <i>file2</i> as literal strings
+rather than filenames; implies <b>-T</b>. Incompatible with
+<b>-F</b>, <b>-q</b>, and <b>-r</b>.</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-r</b> <i>record_id</i></p>
+
+<p style="margin-left:18%;">Select which FASTA record of
+<i>file1</i> (the reference) is used; implies <b>-F</b>. A
+<i>record_id</i> names a FASTA record, as described below;
+without <b>-r</b>, the first record of file1 will be used by
+default.</p>
+
+<p style="margin-left:9%; margin-top: 1em">A FASTA
+<i>record_id</i> identifies a record in one of two ways: If
+it is a numeric string, it is interpreted as a 1-based
+record index. Otherwise it will be interpreted as a record
+name.</p>
+
+<p style="margin-left:9%; margin-top: 1em">Record names may
+be preceded by an equal sign <b>(=)</b> to indicate that the
+subsequent string is to be interpreted as a record name,
+even if it may appear to be a numeric string. So a record
+whose name is all digits is written <b>-q</b> =42 or
+<b>-r</b> =42<b>,</b> distinct from the 42nd record,
+<b>-q</b> 42 or <b>-r</b> 42<b>.</b></p>
+
+<p style="margin-left:9%; margin-top: 1em">A valid record
+name must be an exact, case-sensitive match on the
+identifier, the first whitespace-delimited token of the
+&rsquo;&gt;&rsquo; definition line (defline). A
+<i>record_id</i> that matches no record is an error. Under
+<b>-v</b>, the filename, name, and description of those
+records actually processed are listed to standard error.
+<b><br>
+-s</b> <i>suffix</i></p>
+
+<p style="margin-left:18%;">Print <i>suffix</i> lines of
+context after each difference.</p>
+
+<p style="margin-left:9%;"><b>-t</b> <i>tabsize</i></p>
+
+<p style="margin-left:18%;">Set the tab size used to expand
+tab characters in the parallel <b>-y</b> output (default
+8).</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-T</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Compare the whole file as a sequence of Unicode code
+points (the text path) rather than line-by-line records.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-u</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Emit a GNU unified diff patch of the two files (the Edit
+format) instead of the default differences view. Context
+lines come from <b>-p</b> (prefix) and <b>-s</b> (suffix),
+defaulting to 3 for whichever is not given explicitly.
+<b>-u</b> is incompatible with <b>-C</b>, <b>-F</b>,
+<b>-G</b>, <b>-l</b>, <b>-Q</b>, <b>-T</b>, and <b>-y</b>.
+<b>-w</b> with <b>-u</b> is not yet implemented.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-v</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Enable verbose output: Print the LCS length, the start
+and finish wall-clock times, and a timing summary; by
+default, only the differences are shown. With <b>-F</b>, the
+name and description of processed FASTA records are
+reported.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-V</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Print the version and exit.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-w</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Split each line into whitespace-separated words and
+compare word by word (record mode).</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-W</b> <i>width</i></p>
+
+<p style="margin-left:18%;">Set the per-side content width
+used by the parallel <b>-y</b> format (default 80, minimum
+7). Content is truncated to this width, so the total output
+line is 1 + 2 x width characters.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-y</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Emit side-by-side (parallel) output, in a manner similar
+to <b>diff</b>(1).</p></td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">The <b>-h</b>,
+<b>-H</b>, and <b>-V</b> switches are early-exit switches:
+They each print their report, then terminate without
+processing input files.</p>
+
+<p style="margin-left:9%; margin-top: 1em">A double hyphen
+<b>--</b> ends command line options. Remaining arguments are
+assumed to be operands, so a file whose name begins with a
+hyphen can follow double hyphen.</p>
+
+<h2>ALGORITHM
+<a name="ALGORITHM"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em">The <b>-A</b>
+option chooses among four algorithms, each fastest in its
+own regime. Three independent properties of the input decide
+which regime applies: <br>
+Edit distance</p>
+
+<p style="margin-left:18%;"><i>D</i>: insertions plus
+deletions of the minimal edit script.</p>
+
+<p style="margin-left:9%;">Match count</p>
+
+<p style="margin-left:18%;"><i>r</i>: the number of matched
+position pairs; low for sparse matches, high for small
+alphabets.</p>
+
+<p style="margin-left:9%;">Alphabet size</p>
+
+<p style="margin-left:18%;"><i>s</i>: number of distinct
+symbols, which sizes the Rick table builds.</p>
+
+<p style="margin-left:9%; margin-top: 1em">The algorithms
+and their regimes:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>d</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>Myers (edit distance): fastest on near-identical input
+(small <i>D</i>). The O(ND) minimal edit-script algorithm
+(<b>N</b> the sum of the two input lengths). Its
+reconstruction history grows with the square of <i>D</i>, so
+it is bounded by a memory-based budget.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>m</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>Hunt-Szymanski (matches): fastest when the matches are
+sparse (low <i>r</i>, large alphabet), the regime its
+threshold array is built for.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>s</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>RickSpace (space): the linear-memory fallback; O(ns)
+space via Hirschberg recursion, so it never exhausts memory
+and completes when no other algorithm does.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>t</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>RickTime (time): fastest when the matches are dense
+(high <i>r</i>), when its dominant-match recording fits in
+memory.</p> </td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">Automatic
+dispatch ( <b>-Aa</b>, the default) estimates <i>D</i> and
+<i>r</i> from the symbol counts and selects in order:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="18%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em">1.</p></td>
+<td width="2%"></td>
+<td width="77%">
+
+
+<p style="margin-top: 1em">Myers when the edit distance
+lower bound is at most 2000;</p></td></tr>
+<tr valign="top" align="left">
+<td width="18%"></td>
+<td width="3%">
+
+
+<p>2.</p></td>
+<td width="2%"></td>
+<td width="77%">
+
+
+<p>Hunt-Szymanski when the match count is at most 100 times
+the shorter input length (sparse matches);</p></td></tr>
+<tr valign="top" align="left">
+<td width="18%"></td>
+<td width="3%">
+
+
+<p>3.</p></td>
+<td width="2%"></td>
+<td width="77%">
+
+
+<p>RickTime when its recording budget covers the shorter
+input;</p> </td></tr>
+<tr valign="top" align="left">
+<td width="18%"></td>
+<td width="3%">
+
+
+<p>4.</p></td>
+<td width="2%"></td>
+<td width="77%">
+
+
+<p>RickSpace otherwise.</p></td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em"><b>-v</b>
+reports which algorithm is selected by automatic dispatch,
+and explains the reason for this selection.</p>
+
+<p style="margin-left:9%; margin-top: 1em">Note: Each
+algorithm is preceded by an Affix Trimming pass which strips
+common prefixes and suffixes. The benefit scales with the
+affix fraction for every algorithm: the trim shrinks the
+input length for Myers, the match count for Hunt-Szymanski,
+and the occurrence tables for the Rick engines. The
+<b>-a</b> option bypasses Affix Trimming.</p>
+
+<h2>EXIT STATUS
+<a name="EXIT STATUS"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em"><b>0</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p style="margin-top: 1em">Success (including <b>-h</b>,
+<b>-V</b>, and <b>-H</b>).</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="1%">
+
+
+<p><b>1</b></p></td>
+<td width="8%"></td>
+<td width="82%">
+
+
+<p>Error: a command-line parse failure, a missing file, or
+an algorithm failure.</p></td></tr>
+</table>
+
+<h2>ENVIRONMENT
+<a name="ENVIRONMENT"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em">The locale (in
+particular <b>LANG</b>, <b>LC_ALL</b>, and
+<b>LC_NUMERIC</b>) controls the thousands separator used in
+the reported counts and the locale name shown by <b>-H</b>.
+On a system whose locale defines digit grouping, counts are
+printed with comma separators (for example <b>LCS Length =
+4,591,960</b>); otherwise they are printed ungrouped.</p>
+
+<h2>EXAMPLES
+<a name="EXAMPLES"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em">Compare two
+files line by line and show the differences:</p>
+
+<p style="margin-left:18%;">nabla old.txt new.txt</p>
+
+<p style="margin-left:9%;">Compare side by side (parallel
+output) with 40-character sides and <br>
+2-space tab stops:</p>
+
+<p style="margin-left:18%;">nabla -yp -W 40 -t 2 old.txt
+new.txt</p>
+
+<p style="margin-left:9%;">Compare as text (code points),
+case-insensitively, showing only the <br>
+length:</p>
+
+<p style="margin-left:18%;">nabla -i -l -T a.fa b.fa</p>
+
+<p style="margin-left:9%;">Compare a FASTA genome with one
+of its recorded variants (record named <br>
+&quot;100&quot;),</p>
+
+<p style="margin-left:18%;">using the linear-space
+algorithm and showing the matches: <br>
+nabla -As -C -F -q =100 ecoli_mg1655.seq
+ecoli_mg1655_variants.fna</p>
+
+<p style="margin-left:9%;">Compare two records of the
+variants file, the &quot;100&quot; reference vs the <br>
+&quot;1000&quot; query:</p>
+
+<p style="margin-left:18%;">nabla -As -C -F -r =100 -q
+=1000 ecoli_mg1655_variants.fna
+ecoli_mg1655_variants.fna</p>
+
+<p style="margin-left:9%;">Compare two literal strings
+rather than files:</p>
+
+<p style="margin-left:18%;">nabla -Q &quot;the quick sly
+fox jumped&quot; &quot;over the lazy brown dog&quot;</p>
+
+<h2>SEE ALSO
+<a name="SEE ALSO"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em"><b>diff</b>(1),
+<b>cmp</b>(1)</p>
+
+<p style="margin-left:9%; margin-top: 1em">The LCS
+algorithms and their performance bounds are described in
+<i>LCS Algorithms.md</i> and <i>LCS Performance.md</i> in
+the project documentation.</p>
+<hr>
+</body>
+</html>

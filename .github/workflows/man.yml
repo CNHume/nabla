@@ -1,0 +1,20 @@
+name: man
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    name: Manual page drift check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so `git log -- nabla.1` can derive SOURCE_DATE_EPOCH
+          # and the regenerated PDF/HTML are byte-reproducible.
+          fetch-depth: 0
+      - name: Install po4a and groff
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y po4a groff gettext
+      - name: Regenerate and verify manual page artifacts
+        run: make -C man check
