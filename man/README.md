@@ -28,6 +28,7 @@ and `check`; when it is missing, those targets fail with an install hint.
 - `make translate` — update the `.pot` and every `po/*.po`, then regenerate each
   `<lang>/nabla.1`. *(po4a)*
 - `make pdf` / `make html` — render the English page.
+- `make view [LANG=de]` — render a page to the terminal (groff; no locale needed).
 - `make all` — pdf + html.
 - `make check` — regenerate and fail if a committed artifact drifts (CI guard). *(po4a)*
 - `make clean` — remove generated artifacts (keeps `nabla.1`, `po4a.cfg`, `po/`).

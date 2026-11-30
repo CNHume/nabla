@@ -12,6 +12,7 @@
 #                          and <lang>/nabla.1                    [po4a]
 #   make pdf               render nabla.pdf  (groff -Tpdf  -man)
 #   make html              render nabla.html (groff -Thtml -man)
+#   make view [LANG=de]    render a page to the terminal (groff -Tutf8 | pager)
 #   make all               pdf + html (groff only)
 #   make check             regenerate and fail if a committed artifact drifts
 #                                                                 [po4a]
@@ -27,6 +28,7 @@
 PO4A    ?= po4a
 MSGINIT ?= msginit
 GROFF   ?= groff
+PAGER   ?= less -R
 
 CFG    := po4a.cfg
 SOURCE := nabla.1
@@ -44,7 +46,7 @@ PO4A_BIN := $(shell command -v $(PO4A) 2>/dev/null)
 SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct -- $(SOURCE) 2>/dev/null || printf 0)
 export SOURCE_DATE_EPOCH
 
-.PHONY: all pot new-po translate pdf html check clean
+.PHONY: all pot new-po translate pdf html view check clean
 
 all: pdf html
 
@@ -75,6 +77,18 @@ nabla.pdf: $(SOURCE)
 html: nabla.html
 nabla.html: $(SOURCE)
 	$(GROFF) -Thtml -man $(SOURCE) > $@
+
+# Render a page to the terminal.  `LANG` must be passed on the command line
+# (e.g. `make view LANG=de`); the shell's exported LANG is ignored, so a bare
+# `make view` shows the English source.
+view:
+	@if [ "$(origin LANG)" = "command line" ] && [ "$(LANG)" != "en" ]; then \
+		page="$(LANG)/nabla.1"; \
+	else \
+		page="$(SOURCE)"; \
+	fi; \
+	if [ ! -f "$$page" ]; then echo "view: no such page: $$page" >&2; exit 1; fi; \
+	$(GROFF) -man -Tutf8 "$$page" | $(PAGER)
 
 # Byte-check only the deterministic artifacts.  The .pot and .po files carry
 # wall-clock POT-Creation-Date / PO-Revision-Date headers, so they are
