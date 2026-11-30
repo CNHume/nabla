@@ -80,7 +80,8 @@ nabla.html: $(SOURCE)
 
 # Render a page to the terminal.  `LANG` must be passed on the command line
 # (e.g. `make view LANG=de`); the shell's exported LANG is ignored, so a bare
-# `make view` shows the English source.
+# `make view` shows the English source.  The pager runs under C.UTF-8 so that
+# non-ASCII text renders correctly even when the shell locale is not UTF-8.
 view:
 	@if [ "$(origin LANG)" = "command line" ] && [ "$(LANG)" != "en" ]; then \
 		page="$(LANG)/nabla.1"; \
@@ -88,7 +89,7 @@ view:
 		page="$(SOURCE)"; \
 	fi; \
 	if [ ! -f "$$page" ]; then echo "view: no such page: $$page" >&2; exit 1; fi; \
-	$(GROFF) -K utf8 -man -Tutf8 "$$page" | $(PAGER)
+	$(GROFF) -K utf8 -man -Tutf8 "$$page" | LC_ALL=C.UTF-8 $(PAGER)
 
 # Byte-check only the deterministic artifacts.  The .pot and .po files carry
 # wall-clock POT-Creation-Date / PO-Revision-Date headers, so they are
