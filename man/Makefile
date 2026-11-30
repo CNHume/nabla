@@ -12,7 +12,7 @@
 #                          and <lang>/nabla.1                    [po4a]
 #   make pdf               render nabla.pdf  (groff -Tpdf  -man)
 #   make html              render nabla.html (groff -Thtml -man)
-#   make view [LANG=de]    render a page to the terminal (groff -Tutf8 | pager)
+#   make view [LANG=de]    render a page to the terminal (groff -K utf8 -Tutf8 | pager)
 #   make all               pdf + html (groff only)
 #   make check             regenerate and fail if a committed artifact drifts
 #                                                                 [po4a]
@@ -88,7 +88,7 @@ view:
 		page="$(SOURCE)"; \
 	fi; \
 	if [ ! -f "$$page" ]; then echo "view: no such page: $$page" >&2; exit 1; fi; \
-	$(GROFF) -man -Tutf8 "$$page" | $(PAGER)
+	$(GROFF) -K utf8 -man -Tutf8 "$$page" | $(PAGER)
 
 # Byte-check only the deterministic artifacts.  The .pot and .po files carry
 # wall-clock POT-Creation-Date / PO-Revision-Date headers, so they are
