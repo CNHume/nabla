@@ -95,8 +95,8 @@ English.
 | Locale | Tier | Status |
 |--------|------|--------|
 | `en_GB` | 0 | complete |
-| `zh_CN` | 2 | not started |
-| `zh_TW` | 2 | not started |
+| `zh_CN` | 2 | draft |
+| `zh_TW` | 2 | draft |
 | `ja` | 1 | draft |
 | `ko` | 1 | draft |
 | `de` | 1 | draft |
@@ -117,7 +117,7 @@ English.
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
-The Tier 1 translations (`de`, `fr`, `es`, `ja`, `ko`, `pt`) are machine-assisted drafts pending
+The drafted translations (`de`, `fr`, `es`, `ja`, `ko`, `pt`, `zh_CN`, `zh_TW`) are machine-assisted drafts pending
 native-speaker review.
 
 ## Rendering notes
