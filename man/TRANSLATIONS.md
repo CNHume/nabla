@@ -103,10 +103,10 @@ English.
 | `fr` | 1 | draft |
 | `es` | 1 | draft |
 | `pt` | 1 | draft |
-| `it` | 2 | not started |
-| `nl` | 2 | not started |
-| `ru` | 2 | not started |
-| `fa` | 2 | not started |
+| `it` | 2 | draft |
+| `nl` | 2 | draft |
+| `ru` | 2 | draft |
+| `fa` | 2 | draft |
 | `hi` | 3 | not started |
 | `ar` | 3 | not started |
 | `tr` | 3 | not started |
@@ -117,7 +117,7 @@ English.
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
-The drafted translations (`de`, `fr`, `es`, `ja`, `ko`, `pt`, `zh_CN`, `zh_TW`) are machine-assisted drafts pending
+Except for `en_GB`, all translations are machine-assisted drafts pending
 native-speaker review.
 
 ## Rendering notes
