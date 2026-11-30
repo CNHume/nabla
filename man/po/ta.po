@@ -1,0 +1,937 @@
+# Tamil translations for nabla package
+# Copyright (C) 2026 Christopher N. Hume
+# This file is distributed under the same license as the nabla package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: nabla 1.3.3\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-11-29 11:06-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. type: TH
+#: nabla.1:2
+#, no-wrap
+msgid "NABLA"
+msgstr "NABLA"
+
+#. type: TH
+#: nabla.1:2
+#, no-wrap
+msgid "November 2026"
+msgstr "நவம்பர் 2026"
+
+#. type: TH
+#: nabla.1:2
+#, no-wrap
+msgid "nabla 1.3"
+msgstr "nabla 1.3"
+
+#. type: TH
+#: nabla.1:2
+#, no-wrap
+msgid "User Commands"
+msgstr "பயனர் கட்டளைகள்"
+
+#. type: SH
+#: nabla.1:3
+#, no-wrap
+msgid "NAME"
+msgstr "பெயர்"
+
+#. type: Plain text
+#: nabla.1:5
+msgid "nabla - find the longest common subsequence of two files"
+msgstr "nabla - இரண்டு கோப்புகளின் நீண்ட பொது உட்தொடரைக் கண்டறியும்"
+
+#. type: SH
+#: nabla.1:5
+#, no-wrap
+msgid "SYNOPSIS"
+msgstr "சுருக்கம்"
+
+#. type: Plain text
+#: nabla.1:9
+msgid "B<nabla> [I<options>] [--] I<file1 file2>"
+msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
+
+#. type: SH
+#: nabla.1:9
+#, no-wrap
+msgid "DESCRIPTION"
+msgstr "விளக்கம்"
+
+#. type: Plain text
+#: nabla.1:20
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as an edit script; with "
+"B<-C> it prints the common (matching) records instead, and with B<-l> it "
+"prints only the LCS length."
+msgstr "B<nabla> I<file1> மற்றும் I<file2> ஆகியவற்றின் நீண்ட பொது உட்தொடரை (LCS) கணக்கிடுகிறது.  முன்னிருப்பாக, அது அவற்றின் வேறுபாடுகளை ஒரு திருத்தும் ஸ்கிரிப்டாக அச்சிடுகிறது; B<-C> உடன் அது பொதுவான (பொருந்தும்) பதிவுகளை அச்சிடுகிறது, B<-l> உடன் அது LCS நீளத்தை மட்டும் அச்சிடுகிறது."
+
+#. type: Plain text
+#: nabla.1:22
+msgid "Each difference is introduced by a header line:"
+msgstr "ஒவ்வொரு வேறுபாடும் ஒரு தலைப்பு வரியால் அறிமுகப்படுத்தப்படுகிறது:"
+
+#. type: Plain text
+#: nabla.1:28
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (I<file1> இல் மட்டும் உள்ள பதிவுகள்)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (I<file2> இல் மட்டும் உள்ள பதிவுகள்)\n"
+
+#. type: Plain text
+#: nabla.1:39
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the half-"
+"open range of records involved.  A final line reports the LCS length, and "
+"when compiled with duration reporting enabled, a timing line such as "
+"I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz> follows."
+msgstr "இங்கு I<n> என்பது ஒன்றை அடிப்படையாகக் கொண்ட வேறுபாட்டு எண், I<[begin:end]> என்பது சம்பந்தப்பட்ட பதிவுகளின் அரை-திறந்த வீச்சு.  இறுதி வரி LCS நீளத்தைத் தெரிவிக்கிறது; மேலும் கால அளவு அறிக்கையிடல் இயக்கப்பட்ட நிலையில் தொகுக்கப்பட்டிருந்தால், I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz> போன்ற ஒரு நேர வரி தொடர்கிறது."
+
+#. type: Plain text
+#: nabla.1:41
+msgid "The two files are compared at one of three granularities:"
+msgstr "இரண்டு கோப்புகளும் மூன்று நுணுக்க நிலைகளில் ஒன்றில் ஒப்பிடப்படுகின்றன:"
+
+#. type: TP
+#: nabla.1:41
+#, no-wrap
+msgid "B<record>"
+msgstr "B<record>"
+
+#. type: Plain text
+#: nabla.1:44
+msgid "each input line is one record (the default);"
+msgstr "ஒவ்வொரு உள்ளீட்டு வரியும் ஒரு பதிவாகும் (முன்னிருப்பு);"
+
+#. type: TP
+#: nabla.1:44
+#, no-wrap
+msgid "B<text>"
+msgstr "B<text>"
+
+#. type: Plain text
+#: nabla.1:49
+msgid ""
+"(B<-T>)  the whole file is one sequence of Unicode code points, so multi-"
+"byte characters are never split;"
+msgstr "(B<-T>)  முழுக் கோப்பும் யூனிகோடு குறியீட்டு புள்ளிகளின் ஒரு தொடராகும், எனவே பல-பைட் எழுத்துகள் ஒருபோதும் பிரிக்கப்படுவதில்லை;"
+
+#. type: TP
+#: nabla.1:49
+#, no-wrap
+msgid "B<word>"
+msgstr "B<word>"
+
+#. type: Plain text
+#: nabla.1:53
+msgid "(B<-w>)  each whitespace-separated word is one record."
+msgstr "(B<-w>)  வெள்ளை இடத்தால் பிரிக்கப்பட்ட ஒவ்வொரு சொல்லும் ஒரு பதிவாகும்."
+
+#. type: Plain text
+#: nabla.1:57
+msgid ""
+"The B<-A> option specifies one of four LCS algorithms, or automatic "
+"dispatch, as follows:"
+msgstr "B<-A> விருப்பம் நான்கு LCS வழிமுறைகளில் ஒன்றை அல்லது தானியங்கு அனுப்பலைப் பின்வருமாறு குறிப்பிடுகிறது:"
+
+#. type: TP
+#: nabla.1:57
+#, no-wrap
+msgid "B<a>"
+msgstr "B<a>"
+
+#. type: Plain text
+#: nabla.1:61
+msgid ""
+"Automatic (the default): heuristic dispatch that selects the algorithm from "
+"the input's edit distance, match count, and alphabet size."
+msgstr "தானியங்கு (முன்னிருப்பு): உள்ளீட்டின் திருத்தும் தூரம், பொருத்த எண்ணிக்கை மற்றும் எழுத்துத் தொகுப்பு அளவு ஆகியவற்றிலிருந்து வழிமுறையைத் தேர்ந்தெடுக்கும் தோராய (heuristic) அனுப்பல்."
+
+#. type: TP
+#: nabla.1:61 nabla.1:341
+#, no-wrap
+msgid "B<d>"
+msgstr "B<d>"
+
+#. type: Plain text
+#: nabla.1:68
+msgid ""
+"Myers (1986): the O(ND) minimal edit-script algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr "Myers (1986): O(ND) குறைந்தபட்ச திருத்தும்-ஸ்கிரிப்ட் வழிமுறை (B<N> இரண்டு உள்ளீட்டு நீளங்களின் கூட்டுத்தொகை, I<D> திருத்தும் தூரம்); கிட்டத்தட்ட ஒத்த உள்ளீட்டில் வேகமானது."
+
+#. type: TP
+#: nabla.1:68 nabla.1:351
+#, no-wrap
+msgid "B<m>"
+msgstr "B<m>"
+
+#. type: Plain text
+#: nabla.1:72
+msgid ""
+"Hunt-Szymanski (1977): a threshold array over the match lists, O((r+n) log "
+"n) time."
+msgstr "Hunt-Szymanski (1977): பொருத்தப் பட்டியல்களின் மீதான ஒரு வாசல் வரிசை, O((r+n) log n) நேரம்."
+
+#. type: TP
+#: nabla.1:72 nabla.1:356
+#, no-wrap
+msgid "B<s>"
+msgstr "B<s>"
+
+#. type: Plain text
+#: nabla.1:76
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion, "
+"O(ns) space."
+msgstr "RickSpace (Rick 2000): முன்னோக்கு/பின்னோக்கு எல்லைக்கோடுகள் மற்றும் Hirschberg மறுசுழற்சி, O(ns) இடம்."
+
+#. type: TP
+#: nabla.1:76 nabla.1:361
+#, no-wrap
+msgid "B<t>"
+msgstr "B<t>"
+
+#. type: Plain text
+#: nabla.1:79
+msgid "RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space."
+msgstr "RickTime (Rick 1995): ஒற்றை மூலைவிட்ட வருடல், O(ns + d) இடம்."
+
+#. type: Plain text
+#: nabla.1:83
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"fits in memory, and RickSpace otherwise."
+msgstr "தானியங்கு அனுப்பல்: திருத்தும் தூரம் சிறியதாக இருந்தால் Myers, பொருத்தங்கள் அரிதாக இருந்தால் Hunt-Szymanski, அதன் பொருத்தப் பதிவு நினைவகத்தில் பொருந்தினால் RickTime, இல்லையெனில் RickSpace ஆகியவற்றைத் தேர்ந்தெடுக்கிறது."
+
+#. type: SH
+#: nabla.1:83
+#, no-wrap
+msgid "VARIANTS"
+msgstr "வகைகள்"
+
+#. type: TP
+#: nabla.1:84
+#, no-wrap
+msgid "B<nabla>"
+msgstr "B<nabla>"
+
+#. type: Plain text
+#: nabla.1:89
+msgid ""
+"The default 32-bit position variant.  It handles inputs of up to 4GB, which "
+"includes the human genome (\\[ti]3.1 billion), and stores each position in 4 "
+"bytes for maximal cache locality."
+msgstr "முன்னிருப்பான 32-பிட் நிலை வகை.  இது 4GB வரையிலான உள்ளீடுகளைக் கையாள்கிறது — இதில் மனித மரபணுத் தொகுதியும் (\\[ti]3.1 பில்லியன்) அடங்கும் — மேலும் அதிகபட்ச கேச் அருகாமைக்காக ஒவ்வொரு நிலையையும் 4 பைட்டுகளில் சேமிக்கிறது."
+
+#. type: TP
+#: nabla.1:89
+#, no-wrap
+msgid "B<nabla64>"
+msgstr "B<nabla64>"
+
+#. type: Plain text
+#: nabla.1:93
+msgid ""
+"The 64-bit position variant.  Use it when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr "64-பிட் நிலை வகை.  ஒன்று அல்லது இரண்டு உள்ளீடுகளின் நீளம் nabla வின் 32-பிட் (4GB) வரம்பை மீறும் போது இதைப் பயன்படுத்தவும்."
+
+#. type: Plain text
+#: nabla.1:103
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr "இரு வகைகளும் ஒரே விருப்பங்களை ஏற்று, 32-பிட் வீச்சில் பொருந்தும் உள்ளீடுகளுக்கு ஒரே மாதிரியான முடிவுகளைத் தருகின்றன.  மூலத்திலிருந்து கட்டமைக்கும்போது, முன்னிருப்பான B<make -C cli> B<nabla> வையும், B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> B<nabla64> ஐயும் உருவாக்குகிறது."
+
+#. type: SH
+#: nabla.1:103
+#, no-wrap
+msgid "OPTIONS"
+msgstr "விருப்பங்கள்"
+
+#. type: TP
+#: nabla.1:104
+#, no-wrap
+msgid "B<-a>"
+msgstr "B<-a>"
+
+#. type: Plain text
+#: nabla.1:111
+msgid ""
+"Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes "
+"and suffixes)  common to the inputs, runs the LCS algorithm on what remains "
+"in between, then restores the affixes to reconstruct the result.  The B<-a> "
+"switch can be used to infer the performance benefit of Affix Trimming."
+msgstr "ஒட்டு நீக்குதலைத் தவிர்க்கவும்.  முன்னிருப்பாக, nabla முதலில் உள்ளீடுகளுக்குப் பொதுவான ஒட்டுகளை (முன்னொட்டுகள் மற்றும் பின்னொட்டுகள்) அகற்றி, இடையில் எஞ்சியிருப்பதன் மீது LCS வழிமுறையை இயக்கி, பின்னர் முடிவை மறுகட்டமைக்க ஒட்டுகளை மீட்டெடுக்கிறது.  B<-a> மாற்றி, ஒட்டு நீக்குதலின் செயல்திறன் பயனை அறியப் பயன்படுத்தப்படலாம்."
+
+#. type: TP
+#: nabla.1:111
+#, no-wrap
+msgid "B<-A>I< a|d|m|s|t>"
+msgstr "B<-A>I< a|d|m|s|t>"
+
+#. type: Plain text
+#: nabla.1:127
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Accepts B<-Ad> or B<-A d>."
+msgstr "LCS வழிமுறையைக் குறிப்பிடவும்: B<a> தானியங்கு (முன்னிருப்பு), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), அல்லது B<t> RickTime (1995).  B<-Ad> அல்லது B<-A d> என்பதை ஏற்கிறது."
+
+#. type: TP
+#: nabla.1:127
+#, no-wrap
+msgid "B<-b>"
+msgstr "B<-b>"
+
+#. type: Plain text
+#: nabla.1:131
+msgid ""
+"Ignore whitespace: Collapse each run of whitespace to a single space before "
+"comparing, and expand the reported spans back to their original positions."
+msgstr "வெள்ளை இடத்தைப் புறக்கணிக்கவும்: ஒப்பிடுவதற்கு முன் வெள்ளை இடத்தின் ஒவ்வொரு தொடர்ச்சியையும் ஒற்றை இடைவெளியாகச் சுருக்கி, அறிவிக்கப்பட்ட வீச்சுகளை அவற்றின் மூல நிலைகளுக்கு மீண்டும் விரிவாக்கவும்."
+
+#. type: TP
+#: nabla.1:131
+#, no-wrap
+msgid "B<-C>"
+msgstr "B<-C>"
+
+#. type: Plain text
+#: nabla.1:135
+msgid ""
+"Print the correspondence (the common, matching records) instead of the "
+"differences."
+msgstr "வேறுபாடுகளுக்குப் பதிலாக ஒத்திசைவை (பொதுவான, பொருந்தும் பதிவுகளை) அச்சிடவும்."
+
+#. type: TP
+#: nabla.1:135
+#, no-wrap
+msgid "B<-F>"
+msgstr "B<-F>"
+
+#. type: Plain text
+#: nabla.1:150
+msgid ""
+"Treat the input files as FASTA and strip header lines; implies B<-T>.  Only "
+"one FASTA record of each file is used (either the first, or the record "
+"selected by the I<record_id> specified via B<-q> for the query file, or via "
+"B<-r> for the reference file).  Any other FASTA records will be ignored.  "
+"When no I<record_id> is given for a file, each ignored record of that file "
+"is reported with a warning."
+msgstr "உள்ளீட்டுக் கோப்புகளை FASTA ஆகக் கருதி தலைப்பு வரிகளை அகற்றவும்; இது B<-T> ஐ உள்ளடக்குகிறது.  ஒவ்வொரு கோப்பின் ஒரே ஒரு FASTA பதிவு மட்டுமே பயன்படுத்தப்படுகிறது (முதல் பதிவு, அல்லது வினவல் கோப்பிற்கு B<-q> மூலமாகவோ, குறிப்புக் கோப்பிற்கு B<-r> மூலமாகவோ குறிப்பிடப்படும் I<record_id> ஆல் தேர்ந்தெடுக்கப்பட்ட பதிவு).  வேறு எந்த FASTA பதிவுகளும் புறக்கணிக்கப்படும்.  ஒரு கோப்பிற்கு I<record_id> கொடுக்கப்படாதபோது, அக்கோப்பின் புறக்கணிக்கப்பட்ட ஒவ்வொரு பதிவும் எச்சரிக்கையுடன் அறிவிக்கப்படும்."
+
+#. type: TP
+#: nabla.1:150
+#, no-wrap
+msgid "B<-G>"
+msgstr "B<-G>"
+
+#. type: Plain text
+#: nabla.1:158
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the reference and file2 "
+"the query.  Incompatible with B<-C>, B<-u>, and B<-y>."
+msgstr "(இடைவெளியுடன் கூடிய) CIGAR சீரமைப்பு சரத்தை வெளியிடவும்; file1 குறிப்பு, file2 வினவல் ஆகும்.  B<-C>, B<-u>, மற்றும் B<-y> உடன் இணங்காது."
+
+#. type: TP
+#: nabla.1:158
+#, no-wrap
+msgid "B<-h>"
+msgstr "B<-h>"
+
+#. type: Plain text
+#: nabla.1:161
+msgid "Print a usage synopsis and exit."
+msgstr "பயன்பாட்டுச் சுருக்கத்தை அச்சிட்டு வெளியேறவும்."
+
+#. type: TP
+#: nabla.1:161
+#, no-wrap
+msgid "B<-H>"
+msgstr "B<-H>"
+
+#. type: Plain text
+#: nabla.1:164
+msgid "Print host information (name, locale, processor, and memory) and exit."
+msgstr "புரவலன் தகவலை (பெயர், மொழிச்சூழல், செயலி மற்றும் நினைவகம்) அச்சிட்டு வெளியேறவும்."
+
+#. type: TP
+#: nabla.1:164
+#, no-wrap
+msgid "B<-i>"
+msgstr "B<-i>"
+
+#. type: Plain text
+#: nabla.1:167
+msgid "Perform a case-insensitive comparison."
+msgstr "எழுத்து வடிவ வேறுபாடு இன்றி ஒப்பீட்டைச் செய்யவும்."
+
+#. type: TP
+#: nabla.1:167
+#, no-wrap
+msgid "B<-j>I< join>"
+msgstr "B<-j>I< join>"
+
+#. type: Plain text
+#: nabla.1:174
+msgid ""
+"Coalesce nearby differences that lie within I<join> records of each other.  "
+"In unified B<-u> mode it also merges intervals within that distance."
+msgstr "ஒன்றுக்கொன்று I<join> பதிவுகளுக்குள் உள்ள அருகிலுள்ள வேறுபாடுகளை ஒன்றிணைக்கவும்.  ஒருங்கிணைந்த B<-u> பயன்முறையில் அந்தத் தூரத்திற்குள் உள்ள இடைவெளிகளையும் இணைக்கிறது."
+
+#. type: TP
+#: nabla.1:174
+#, no-wrap
+msgid "B<-l>"
+msgstr "B<-l>"
+
+#. type: Plain text
+#: nabla.1:177
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
+msgstr "LCS நீளத்தை மட்டும் தெரிவிக்கவும்.  வேறுபாடுகளின் மறுகட்டமைப்பையும் வடிவமைப்பையும் தவிர்க்கவும்."
+
+#. type: TP
+#: nabla.1:177
+#, no-wrap
+msgid "B<-p>I< prefix>"
+msgstr "B<-p>I< prefix>"
+
+#. type: Plain text
+#: nabla.1:182
+msgid "Print I<prefix> lines of context before each difference."
+msgstr "ஒவ்வொரு வேறுபாட்டிற்கு முன் I<prefix> சூழல் வரிகளை அச்சிடவும்."
+
+#. type: TP
+#: nabla.1:182
+#, no-wrap
+msgid "B<-P>"
+msgstr "B<-P>"
+
+#. type: Plain text
+#: nabla.1:186
+msgid ""
+"Draw a progress bar to standard error while the LCS is computed.  The bar is "
+"shown only when standard error is a terminal."
+msgstr "LCS கணக்கிடப்படும்போது நிலையான பிழை வெளியீட்டிற்கு முன்னேற்றப் பட்டையை வரையவும்.  நிலையான பிழை ஒரு முனையமாக இருந்தால் மட்டுமே பட்டை காட்டப்படும்."
+
+#. type: TP
+#: nabla.1:186
+#, no-wrap
+msgid "B<-q>I< record_id>"
+msgstr "B<-q>I< record_id>"
+
+#. type: Plain text
+#: nabla.1:197
+msgid ""
+"Select which FASTA record of I<file2> (the query) is used; implies B<-F>.  A "
+"I<record_id> names a FASTA record, as described below; without B<-q>, the "
+"first record of file2 will be used by default."
+msgstr "I<file2> (வினவல்) இன் எந்த FASTA பதிவு பயன்படுத்தப்படும் என்பதைத் தேர்ந்தெடுக்கவும்; இது B<-F> ஐ உள்ளடக்குகிறது.  I<record_id> ஒரு FASTA பதிவைப் பெயரிடுகிறது, கீழே விவரிக்கப்பட்டுள்ளது போல; B<-q> இல்லாமல், file2 இன் முதல் பதிவு முன்னிருப்பாகப் பயன்படுத்தப்படும்."
+
+#. type: TP
+#: nabla.1:197
+#, no-wrap
+msgid "B<-Q>"
+msgstr "B<-Q>"
+
+#. type: Plain text
+#: nabla.1:210
+msgid ""
+"Treat I<file1> and I<file2> as literal strings rather than filenames; "
+"implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
+msgstr "I<file1> மற்றும் I<file2> ஐ கோப்புப் பெயர்களாக அல்லாமல் நேரடி சரங்களாகக் கருதவும்; இது B<-T> ஐ உள்ளடக்குகிறது.  B<-F>, B<-q>, மற்றும் B<-r> உடன் இணங்காது."
+
+#. type: TP
+#: nabla.1:210
+#, no-wrap
+msgid "B<-r>I< record_id>"
+msgstr "B<-r>I< record_id>"
+
+#. type: Plain text
+#: nabla.1:221
+msgid ""
+"Select which FASTA record of I<file1> (the reference) is used; implies B<-"
+"F>.  A I<record_id> names a FASTA record, as described below; without B<-r>, "
+"the first record of file1 will be used by default."
+msgstr "I<file1> (குறிப்பு) இன் எந்த FASTA பதிவு பயன்படுத்தப்படும் என்பதைத் தேர்ந்தெடுக்கவும்; இது B<-F> ஐ உள்ளடக்குகிறது.  I<record_id> ஒரு FASTA பதிவைப் பெயரிடுகிறது, கீழே விவரிக்கப்பட்டுள்ளது போல; B<-r> இல்லாமல், file1 இன் முதல் பதிவு முன்னிருப்பாகப் பயன்படுத்தப்படும்."
+
+#. type: Plain text
+#: nabla.1:227
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr "ஒரு FASTA I<record_id> ஒரு பதிவை இரண்டு வழிகளில் ஒன்றில் அடையாளப்படுத்துகிறது: அது ஒரு எண் சரமாக இருந்தால், அது 1-ஐ அடிப்படையாகக் கொண்ட பதிவுக் குறியீடாகப் பொருள்கொள்ளப்படும்.  இல்லையெனில் அது ஒரு பதிவுப் பெயராகப் பொருள்கொள்ளப்படும்."
+
+#. type: Plain text
+#: nabla.1:240
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr "பதிவுப் பெயர்களுக்கு முன் ஒரு சமக்குறி B<(=)> இருக்கலாம்; அது, தொடரும் சரம் ஒரு எண் சரமாகத் தோன்றினாலும், அதை ஒரு பதிவுப் பெயராகப் பொருள்கொள்ள வேண்டும் என்பதைக் குறிக்கிறது.  எனவே பெயர் முழுவதும் இலக்கங்களாக உள்ள பதிவு B<-q> =42 அல்லது B<-r> =42B<,> என எழுதப்படுகிறது, 42-ஆவது பதிவான B<-q> 42 அல்லது B<-r> 42B<.> இலிருந்து வேறுபட்டது."
+
+#. type: Plain text
+#: nabla.1:249
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr "செல்லுபடியான பதிவுப் பெயர், அடையாளங்காட்டியுடன் சரியான, எழுத்து வடிவத்தை மதிக்கும் பொருத்தமாக இருக்க வேண்டும்; அடையாளங்காட்டி என்பது 'E<gt>' வரையறை வரியின் (defline) முதல் வெள்ளை-இடத்தால் பிரிக்கப்பட்ட டோக்கன் ஆகும்.  எந்தப் பதிவுடனும் பொருந்தாத I<record_id> ஒரு பிழையாகும்.  B<-v> இன் கீழ், உண்மையில் செயலாக்கப்பட்ட பதிவுகளின் கோப்புப் பெயர், பெயர் மற்றும் விளக்கம் நிலையான பிழைக்கு பட்டியலிடப்படும்."
+
+#. type: TP
+#: nabla.1:249
+#, no-wrap
+msgid "B<-s>I< suffix>"
+msgstr "B<-s>I< suffix>"
+
+#. type: Plain text
+#: nabla.1:254
+msgid "Print I<suffix> lines of context after each difference."
+msgstr "ஒவ்வொரு வேறுபாட்டிற்குப் பிறகு I<suffix> சூழல் வரிகளை அச்சிடவும்."
+
+#. type: TP
+#: nabla.1:254
+#, no-wrap
+msgid "B<-t>I< tabsize>"
+msgstr "B<-t>I< tabsize>"
+
+#. type: Plain text
+#: nabla.1:259
+msgid ""
+"Set the tab size used to expand tab characters in the parallel B<-y> output "
+"(default 8)."
+msgstr "இணையான B<-y> வெளியீட்டில் தாவல் எழுத்துகளை விரிவாக்கப் பயன்படும் தாவல் அளவை அமைக்கவும் (முன்னிருப்பு 8)."
+
+#. type: TP
+#: nabla.1:259
+#, no-wrap
+msgid "B<-T>"
+msgstr "B<-T>"
+
+#. type: Plain text
+#: nabla.1:263
+msgid ""
+"Compare the whole file as a sequence of Unicode code points (the text path)  "
+"rather than line-by-line records."
+msgstr "வரி-வரியாக உள்ள பதிவுகளுக்குப் பதிலாக, முழுக் கோப்பையும் யூனிகோடு குறியீட்டு புள்ளிகளின் தொடராக (உரைப் பாதை) ஒப்பிடவும்."
+
+#. type: TP
+#: nabla.1:263
+#, no-wrap
+msgid "B<-u>"
+msgstr "B<-u>"
+
+#. type: Plain text
+#: nabla.1:285
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  B<-u> "
+"is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  "
+"B<-w> with B<-u> is not yet implemented."
+msgstr "முன்னிருப்பான வேறுபாட்டுக் காட்சிக்குப் பதிலாக, இரு கோப்புகளின் GNU ஒருங்கிணைந்த diff இணைப்பை (Edit வடிவம்) வெளியிடவும்.  சூழல் வரிகள் B<-p> (முன்னொட்டு) மற்றும் B<-s> (பின்னொட்டு) இலிருந்து வருகின்றன; வெளிப்படையாகக் கொடுக்கப்படாதவற்றிற்கு முன்னிருப்பு 3 ஆகும்.  B<-u> ஆனது B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, மற்றும் B<-y> உடன் இணங்காது.  B<-u> உடன் B<-w> இன்னும் செயல்படுத்தப்படவில்லை."
+
+#. type: TP
+#: nabla.1:285
+#, no-wrap
+msgid "B<-v>"
+msgstr "B<-v>"
+
+#. type: Plain text
+#: nabla.1:291
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr "விரிவான வெளியீட்டை இயக்கவும்: LCS நீளம், தொடக்க மற்றும் முடிவு சுவர்-கடிகார நேரங்கள், மற்றும் ஒரு நேரச் சுருக்கத்தை அச்சிடவும்; முன்னிருப்பாக வேறுபாடுகள் மட்டுமே காட்டப்படும்.  B<-F> உடன், செயலாக்கப்பட்ட FASTA பதிவுகளின் பெயரும் விளக்கமும் அறிவிக்கப்படும்."
+
+#. type: TP
+#: nabla.1:291
+#, no-wrap
+msgid "B<-V>"
+msgstr "B<-V>"
+
+#. type: Plain text
+#: nabla.1:294
+msgid "Print the version and exit."
+msgstr "பதிப்பை அச்சிட்டு வெளியேறவும்."
+
+#. type: TP
+#: nabla.1:294
+#, no-wrap
+msgid "B<-w>"
+msgstr "B<-w>"
+
+#. type: Plain text
+#: nabla.1:298
+msgid ""
+"Split each line into whitespace-separated words and compare word by word "
+"(record mode)."
+msgstr "ஒவ்வொரு வரியையும் வெள்ளை-இடத்தால் பிரிக்கப்பட்ட சொற்களாகப் பிரித்து, சொல் சொல்லாக ஒப்பிடவும் (பதிவுப் பயன்முறை)."
+
+#. type: TP
+#: nabla.1:298
+#, no-wrap
+msgid "B<-W>I< width>"
+msgstr "B<-W>I< width>"
+
+#. type: Plain text
+#: nabla.1:304
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr "இணையான B<-y> வடிவம் பயன்படுத்தும் ஒவ்வொரு பக்க உள்ளடக்க அகலத்தையும் அமைக்கவும் (முன்னிருப்பு 80, குறைந்தபட்சம் 7).  உள்ளடக்கம் இந்த அகலத்திற்குத் துண்டிக்கப்படும், எனவே மொத்த வெளியீட்டு வரி 1 + 2 x அகலம் எழுத்துகள் ஆகும்."
+
+#. type: TP
+#: nabla.1:304
+#, no-wrap
+msgid "B<-y>"
+msgstr "B<-y>"
+
+#. type: Plain text
+#: nabla.1:308
+msgid "Emit side-by-side (parallel) output, in a manner similar to B<diff>(1)."
+msgstr "B<diff>(1) போன்ற முறையில் அருகருகே (இணையான) வெளியீட்டை வெளியிடவும்."
+
+#. type: Plain text
+#: nabla.1:316
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr "B<-h>, B<-H>, மற்றும் B<-V> மாற்றிகள் முன்கூட்டியே வெளியேறும் மாற்றிகள்: ஒவ்வொன்றும் அதன் அறிக்கையை அச்சிட்ட பிறகு, உள்ளீட்டுக் கோப்புகளைச் செயலாக்காமல் முடிவடைகிறது."
+
+#. type: Plain text
+#: nabla.1:321
+msgid ""
+"A double hyphen B<--> ends command line options.  Remaining arguments are "
+"assumed to be operands, so a file whose name begins with a hyphen can follow "
+"double hyphen."
+msgstr "ஒரு இரட்டை ஹைபன் B<--> கட்டளை வரி விருப்பங்களை முடிக்கிறது.  எஞ்சிய வாதங்கள் செயல்படுபொருட்களாகக் கருதப்படும், எனவே பெயர் ஹைபனில் தொடங்கும் கோப்பு இரட்டை ஹைபனைத் தொடர்ந்து வரலாம்."
+
+#. type: SH
+#: nabla.1:321
+#, no-wrap
+msgid "ALGORITHM"
+msgstr "வழிமுறை"
+
+#. type: Plain text
+#: nabla.1:326
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr "B<-A> விருப்பம் நான்கு வழிமுறைகளில் தேர்வு செய்கிறது; ஒவ்வொன்றும் அதன் சொந்த சூழ்நிலையில் வேகமானது.  உள்ளீட்டின் மூன்று சார்பற்ற பண்புகள் எந்த சூழ்நிலை பொருந்தும் என்பதைத் தீர்மானிக்கின்றன:"
+
+#. type: TP
+#: nabla.1:326
+#, no-wrap
+msgid "Edit distance"
+msgstr "திருத்தும் தூரம்"
+
+#. type: Plain text
+#: nabla.1:330
+msgid "I<D>: insertions plus deletions of the minimal edit script."
+msgstr "I<D>: குறைந்தபட்ச திருத்தும் ஸ்கிரிப்டின் சேர்க்கைகள் கூட்டல் நீக்கல்கள்."
+
+#. type: TP
+#: nabla.1:330
+#, no-wrap
+msgid "Match count"
+msgstr "பொருத்த எண்ணிக்கை"
+
+#. type: Plain text
+#: nabla.1:335
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
+msgstr "I<r>: பொருந்திய நிலை இணைகளின் எண்ணிக்கை; அரிதான பொருத்தங்களுக்குக் குறைவு, சிறிய எழுத்துத் தொகுப்புகளுக்கு அதிகம்."
+
+#. type: TP
+#: nabla.1:335
+#, no-wrap
+msgid "Alphabet size"
+msgstr "எழுத்துத் தொகுப்பு அளவு"
+
+#. type: Plain text
+#: nabla.1:339
+msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
+msgstr "I<s>: தனித்துவமான குறியீடுகளின் எண்ணிக்கை; Rick அட்டவணை உருவாக்கும் அளவை இது தீர்மானிக்கிறது."
+
+#. type: Plain text
+#: nabla.1:341
+msgid "The algorithms and their regimes:"
+msgstr "வழிமுறைகளும் அவற்றின் சூழ்நிலைகளும்:"
+
+#. type: Plain text
+#: nabla.1:351
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-script algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr "Myers (திருத்தும் தூரம்): கிட்டத்தட்ட ஒத்த உள்ளீட்டில் (சிறிய I<D>) வேகமானது.  O(ND) குறைந்தபட்ச திருத்தும்-ஸ்கிரிப்ட் வழிமுறை (B<N> இரண்டு உள்ளீட்டு நீளங்களின் கூட்டுத்தொகை).  அதன் மறுகட்டமைப்பு வரலாறு I<D> இன் வர்க்கத்துடன் வளர்கிறது, எனவே அது நினைவக அடிப்படையிலான பட்ஜெட்டால் வரம்பிடப்படுகிறது."
+
+#. type: Plain text
+#: nabla.1:356
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr "Hunt-Szymanski (பொருத்தங்கள்): பொருத்தங்கள் அரிதாக இருக்கும்போது (குறைந்த I<r>, பெரிய எழுத்துத் தொகுப்பு) வேகமானது; அதன் வாசல் வரிசை கட்டமைக்கப்படும் சூழ்நிலை இதுவே."
+
+#. type: Plain text
+#: nabla.1:361
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr "RickSpace (இடம்): நேரியல்-நினைவக மாற்று வழி; Hirschberg மறுசுழற்சி மூலம் O(ns) இடம், எனவே அது நினைவகத்தை ஒருபோதும் தீர்த்துவிடாது, வேறு எந்த வழிமுறையும் முடிக்காதபோது முடிக்கிறது."
+
+#. type: Plain text
+#: nabla.1:366
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr "RickTime (நேரம்): பொருத்தங்கள் அடர்த்தியாக இருக்கும்போது (உயர்ந்த I<r>), அதன் முதன்மை-பொருத்தப் பதிவு நினைவகத்தில் பொருந்தும்போது வேகமானது."
+
+#. type: Plain text
+#: nabla.1:374
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr "தானியங்கு அனுப்பல் ( B<-Aa>, முன்னிருப்பு) குறியீட்டு எண்ணிக்கைகளிலிருந்து I<D> மற்றும் I<r> ஐ மதிப்பிட்டு, வரிசையாகத் தேர்ந்தெடுக்கிறது:"
+
+#. type: IP
+#: nabla.1:375
+#, no-wrap
+msgid "1."
+msgstr "1."
+
+#. type: Plain text
+#: nabla.1:377
+msgid "Myers when the edit distance lower bound is at most 2000;"
+msgstr "திருத்தும் தூரக் கீழ் வரம்பு அதிகபட்சம் 2000 ஆக இருக்கும்போது Myers;"
+
+#. type: IP
+#: nabla.1:377
+#, no-wrap
+msgid "2."
+msgstr "2."
+
+#. type: Plain text
+#: nabla.1:380
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr "பொருத்த எண்ணிக்கை, குறுகிய உள்ளீட்டு நீளத்தின் 100 மடங்கிற்கு அதிகபட்சமாக இருக்கும்போது (அரிதான பொருத்தங்கள்) Hunt-Szymanski;"
+
+#. type: IP
+#: nabla.1:380
+#, no-wrap
+msgid "3."
+msgstr "3."
+
+#. type: Plain text
+#: nabla.1:382
+msgid "RickTime when its recording budget covers the shorter input;"
+msgstr "அதன் பதிவு பட்ஜெட் குறுகிய உள்ளீட்டை உள்ளடக்கும்போது RickTime;"
+
+#. type: IP
+#: nabla.1:382
+#, no-wrap
+msgid "4."
+msgstr "4."
+
+#. type: Plain text
+#: nabla.1:384
+msgid "RickSpace otherwise."
+msgstr "இல்லையெனில் RickSpace."
+
+#. type: Plain text
+#: nabla.1:389
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
+msgstr "தானியங்கு அனுப்பலால் எந்த வழிமுறை தேர்ந்தெடுக்கப்படுகிறது என்பதை B<-v> அறிவித்து, இந்தத் தேர்வுக்கான காரணத்தை விளக்குகிறது."
+
+#. type: Plain text
+#: nabla.1:397
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-a> option bypasses Affix Trimming."
+msgstr "குறிப்பு: ஒவ்வொரு வழிமுறைக்கும் முன் பொதுவான முன்னொட்டுகளையும் பின்னொட்டுகளையும் அகற்றும் ஒரு ஒட்டு நீக்குதல் கட்டம் நடைபெறுகிறது.  ஒவ்வொரு வழிமுறைக்கும் பயன் ஒட்டுப் பின்னத்துடன் அளவிடுகிறது: Myers க்கு உள்ளீட்டு நீளத்தையும், Hunt-Szymanski க்கு பொருத்த எண்ணிக்கையையும், Rick இயந்திரங்களுக்கு நிகழ்வு அட்டவணைகளையும் இந்த நீக்குதல் சுருக்குகிறது.  B<-a> விருப்பம் ஒட்டு நீக்குதலைத் தவிர்க்கிறது."
+
+#. type: SH
+#: nabla.1:397
+#, no-wrap
+msgid "EXIT STATUS"
+msgstr "வெளியேறும் நிலை"
+
+#. type: TP
+#: nabla.1:398
+#, no-wrap
+msgid "B<0>"
+msgstr "B<0>"
+
+#. type: Plain text
+#: nabla.1:405
+msgid "Success (including B<-h>, B<-V>, and B<-H>)."
+msgstr "வெற்றி (B<-h>, B<-V>, மற்றும் B<-H> உட்பட)."
+
+#. type: TP
+#: nabla.1:405
+#, no-wrap
+msgid "B<1>"
+msgstr "B<1>"
+
+#. type: Plain text
+#: nabla.1:408
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgstr "பிழை: கட்டளை-வரி பாகுபடுத்தல் தோல்வி, கோப்பு காணப்படாமை, அல்லது வழிமுறைத் தோல்வி."
+
+#. type: SH
+#: nabla.1:408
+#, no-wrap
+msgid "ENVIRONMENT"
+msgstr "சூழல்"
+
+#. type: Plain text
+#: nabla.1:421
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr "மொழிச்சூழல் (குறிப்பாக B<LANG>, B<LC_ALL>, மற்றும் B<LC_NUMERIC>)  அறிவிக்கப்படும் எண்ணிக்கைகளில் பயன்படும் ஆயிரம் பிரிப்பானையும், B<-H> காட்டும் மொழிச்சூழல் பெயரையும் கட்டுப்படுத்துகிறது.  இலக்கக் குழுவாக்கத்தை வரையறுக்கும் மொழிச்சூழலைக் கொண்ட அமைப்பில், எண்ணிக்கைகள் காற்புள்ளி பிரிப்பான்களுடன் அச்சிடப்படும் (எடுத்துக்காட்டாக B<LCS Length = 4,591,960>); இல்லையெனில் அவை குழுவாக்கமின்றி அச்சிடப்படும்."
+
+#. type: SH
+#: nabla.1:421
+#, no-wrap
+msgid "EXAMPLES"
+msgstr "எடுத்துக்காட்டுகள்"
+
+#. type: TP
+#: nabla.1:422
+#, no-wrap
+msgid "Compare two files line by line and show the differences:"
+msgstr "இரண்டு கோப்புகளை வரி வரியாக ஒப்பிட்டு வேறுபாடுகளைக் காட்டவும்:"
+
+#. type: Plain text
+#: nabla.1:427
+#, no-wrap
+msgid "nabla old.txt new.txt\n"
+msgstr "nabla old.txt new.txt\n"
+
+#. type: TP
+#: nabla.1:429
+#, no-wrap
+msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
+msgstr "40-எழுத்து பக்கங்களுடனும் 2-இடைவெளி தாவல் நிறுத்தங்களுடனும் அருகருகே (இணையான வெளியீடு) ஒப்பிடவும்:"
+
+#. type: Plain text
+#: nabla.1:434
+#, no-wrap
+msgid "nabla -yp -W 40 -t 2 old.txt new.txt\n"
+msgstr "nabla -yp -W 40 -t 2 old.txt new.txt\n"
+
+#. type: TP
+#: nabla.1:436
+#, no-wrap
+msgid "Compare as text (code points), case-insensitively, showing only the length:"
+msgstr "உரையாக (குறியீட்டு புள்ளிகள்), எழுத்து வடிவ வேறுபாடு இன்றி, நீளத்தை மட்டும் காட்டி ஒப்பிடவும்:"
+
+#. type: Plain text
+#: nabla.1:441
+#, no-wrap
+msgid "nabla -i -l -T a.fa b.fa\n"
+msgstr "nabla -i -l -T a.fa b.fa\n"
+
+#. type: TP
+#: nabla.1:443
+#, no-wrap
+msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
+msgstr "ஒரு FASTA மரபணுத் தொகுதியை அதன் பதிவு செய்யப்பட்ட வகைகளில் ஒன்றுடன் ஒப்பிடவும் (பெயர் \"100\" பதிவு),"
+
+#. type: Plain text
+#: nabla.1:446
+msgid "using the linear-space algorithm and showing the matches:"
+msgstr "நேரியல்-இட வழிமுறையைப் பயன்படுத்தி, பொருத்தங்களைக் காட்டி:"
+
+#. type: Plain text
+#: nabla.1:449
+#, no-wrap
+msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+
+#. type: TP
+#: nabla.1:451
+#, no-wrap
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgstr "வகைகள் கோப்பின் இரு பதிவுகளை ஒப்பிடவும், \"100\" குறிப்பு எதிர் \"1000\" வினவல்:"
+
+#. type: Plain text
+#: nabla.1:456
+#, no-wrap
+msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+
+#. type: TP
+#: nabla.1:458
+#, no-wrap
+msgid "Compare two literal strings rather than files:"
+msgstr "கோப்புகளுக்குப் பதிலாக இரு நேரடி சரங்களை ஒப்பிடவும்:"
+
+#. type: Plain text
+#: nabla.1:463
+#, no-wrap
+msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
+msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
+
+#. type: SH
+#: nabla.1:465
+#, no-wrap
+msgid "SEE ALSO"
+msgstr "மேலும் காண்க"
+
+#. type: Plain text
+#: nabla.1:468
+msgid "B<diff>(1), B<cmp>(1)"
+msgstr "B<diff>(1), B<cmp>(1)"
+
+#. type: Plain text
+#: nabla.1:473
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr "LCS வழிமுறைகளும் அவற்றின் செயல்திறன் வரம்புகளும் திட்ட ஆவணத்தில் உள்ள I<LCS Algorithms.md> மற்றும் I<LCS Performance.md> இல் விவரிக்கப்பட்டுள்ளன."

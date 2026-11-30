@@ -8,8 +8,8 @@ Canonical English is the source and needs no `.po` file.
 
 ## Target locales
 
-The following 21 named locales are in scope; Chinese splits into two scripts,
-so the total is 22 `.po` files.
+The following locales are in scope; Chinese splits into two scripts, for 26
+`.po` files total.
 
 | Code | Language | Notes |
 |------|----------|-------|
@@ -24,11 +24,15 @@ so the total is 22 `.po` files.
 | `pt` | Portuguese | Brazil + Portugal |
 | `it` | Italian | |
 | `nl` | Dutch | |
+| `pl` | Polish | |
 | `ru` | Russian | Cyrillic |
 | `el` | Greek | |
 | `fa` | Persian | right-to-left |
 | `ar` | Arabic | right-to-left |
+| `ur` | Urdu | right-to-left |
 | `hi` | Hindi | Devanagari |
+| `bn` | Bengali | |
+| `ta` | Tamil | |
 | `cs` | Czech | |
 | `tr` | Turkish | |
 | `uk` | Ukrainian | Cyrillic |
@@ -68,11 +72,18 @@ a volunteer translator.
 - `hi` (Hindi), `ar` (Arabic), `tr` (Turkish), `id` (Indonesian), `th` (Thai),
   `vi` (Vietnamese).
 
+### Tier 4 — Supplemental
+
+Identified after the initial roadmap: large non-English-speaking populations
+with real or emergent science and technology communities.
+
+- `bn` (Bengali), `ur` (Urdu), `pl` (Polish), `ta` (Tamil), `uk` (Ukrainian).
+
 ### Postponed
 
 Deferred for now; revisit once the higher tiers have translators:
 
-- `uk` (Ukrainian), `cs` (Czech), `el` (Greek).
+- `cs` (Czech), `el` (Greek).
 
 East Asian languages rank highest because those communities document and use
 tools in the local language at scale.  Languages where research is
@@ -113,7 +124,11 @@ English.
 | `id` | 3 | draft |
 | `th` | 3 | draft |
 | `vi` | 3 | draft |
-| `uk` | — | postponed |
+| `pl` | 4 | draft |
+| `bn` | 4 | draft |
+| `ta` | 4 | draft |
+| `ur` | 4 | draft |
+| `uk` | 4 | draft |
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
@@ -122,8 +137,9 @@ native-speaker review.
 
 ## Rendering notes
 
-The English PDF/HTML are rendered with groff.  Latin, Cyrillic (`ru`, `uk`),
-and Greek (`el`) scripts render in the PDF without extra setup.  CJK (`zh_CN`,
-`zh_TW`, `ja`, `ko`), Devanagari (`hi`), Thai (`th`), and the right-to-left
-Arabic scripts (`ar`, `fa`) may require additional groff font configuration for
-the PDF; the roff source and the HTML rendering are unaffected.
+The English PDF/HTML are rendered with groff.  Latin (including `pl`), Cyrillic
+(`ru`, `uk`), and Greek (`el`) scripts render in the PDF without extra setup.
+CJK (`zh_CN`, `zh_TW`, `ja`, `ko`), Devanagari (`hi`), Bengali (`bn`), Tamil
+(`ta`), Thai (`th`), and the right-to-left Arabic scripts (`ar`, `fa`, `ur`)
+may require additional groff font configuration for the PDF; the roff source
+and the HTML rendering are unaffected.
