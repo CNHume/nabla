@@ -107,12 +107,12 @@ English.
 | `nl` | 2 | draft |
 | `ru` | 2 | draft |
 | `fa` | 2 | draft |
-| `hi` | 3 | not started |
-| `ar` | 3 | not started |
-| `tr` | 3 | not started |
-| `id` | 3 | not started |
-| `th` | 3 | not started |
-| `vi` | 3 | not started |
+| `hi` | 3 | draft |
+| `ar` | 3 | draft |
+| `tr` | 3 | draft |
+| `id` | 3 | draft |
+| `th` | 3 | draft |
+| `vi` | 3 | draft |
 | `uk` | — | postponed |
 | `cs` | — | postponed |
 | `el` | — | postponed |

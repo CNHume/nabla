@@ -1,0 +1,335 @@
+.\" Manual page for the nabla command
+.\"*******************************************************************
+.\"
+.\" This file was generated with po4a. Translate the source file.
+.\"
+.\"*******************************************************************
+.TH NABLA 1 "tháng 11 năm 2026" "nabla 1.3" "Lệnh của người dùng"
+.SH TÊN
+nabla \- tìm dãy con chung dài nhất của hai tệp
+.SH "CÚ PHÁP"
+\fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
+.SH "MÔ TẢ"
+\fBnabla\fP tính dãy con chung dài nhất (LCS) của \fIfile1\fP và \fIfile2\fP.  Theo
+mặc định, nó in các khác biệt của chúng dưới dạng tập lệnh chỉnh sửa; với
+\fB\-C\fP nó in các bản ghi chung (trùng khớp) thay vào đó, và với \fB\-l\fP nó chỉ
+in độ dài LCS.
+.PP
+Mỗi khác biệt được bắt đầu bằng một dòng tiêu đề:
+.RS
+.nf
+\fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
+        (các bản ghi chỉ có trong \fIfile1\fP)
+\fB>>>>>\fP n \fIfile2\fP [\fIbegin\fP:\fIend\fP] \fB>>>>>\fP
+        (các bản ghi chỉ có trong \fIfile2\fP)
+.fi
+.RE
+trong đó \fIn\fP là số thứ tự khác biệt tính từ 1 và \fI[begin:end]\fP là khoảng
+nửa mở của các bản ghi liên quan.  Một dòng cuối cùng báo cáo độ dài LCS, và
+khi được biên dịch với chức năng báo cáo thời lượng, một dòng định thời như
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP sẽ theo sau.
+.PP
+Hai tệp được so sánh ở một trong ba mức độ chi tiết:
+.TP 
+\fBrecord\fP
+mỗi dòng đầu vào là một bản ghi (mặc định);
+.TP 
+\fBtext\fP
+(\fB\-T\fP)  toàn bộ tệp là một chuỗi các điểm mã Unicode, vì vậy các ký tự
+nhiều byte không bao giờ bị tách ra;
+.TP 
+\fBword\fP
+(\fB\-w\fP)  mỗi từ được phân tách bởi khoảng trắng là một bản ghi.
+.PP
+Tùy chọn \fB\-A\fP chỉ định một trong bốn thuật toán LCS, hoặc điều phối tự
+động, như sau:
+.TP 
+\fBa\fP
+Tự động (mặc định): điều phối heuristic chọn thuật toán dựa trên khoảng cách
+chỉnh sửa, số lượng khớp và kích thước bảng chữ cái của đầu vào.
+.TP 
+\fBd\fP
+Myers (1986): thuật toán tập lệnh chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng độ
+dài của hai đầu vào, \fID\fP là khoảng cách chỉnh sửa); nhanh nhất trên đầu vào
+gần như giống hệt.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (1977): một mảng ngưỡng trên các danh sách khớp, thời gian
+O((r+n) log n).
+.TP 
+\fBs\fP
+RickSpace (Rick 2000): các đường bao tiến/lùi cộng với đệ quy Hirschberg,
+không gian O(ns).
+.TP 
+\fBt\fP
+RickTime (Rick 1995): một lần quét đường chéo duy nhất, không gian O(ns +
+d).
+.PP
+Điều phối tự động chọn Myers khi khoảng cách chỉnh sửa nhỏ, Hunt\-Szymanski
+khi các khớp thưa thớt, RickTime khi việc ghi khớp của nó vừa trong bộ nhớ,
+và RickSpace trong các trường hợp còn lại.
+.SH "BIẾN THỂ"
+.TP 
+\fBnabla\fP
+Biến thể vị trí 32\-bit mặc định.  Nó xử lý các đầu vào lên tới 4GB, bao gồm
+cả bộ gen người (\[ti]3,1 tỷ), và lưu mỗi vị trí trong 4 byte để tối đa hóa
+tính cục bộ bộ nhớ đệm.
+.TP 
+\fBnabla64\fP
+Biến thể vị trí 64\-bit.  Hãy dùng nó khi độ dài của một hoặc cả hai đầu vào
+vượt quá giới hạn 32\-bit (4GB) của nabla.
+.PP
+Cả hai biến thể chấp nhận cùng các tùy chọn và cho kết quả giống hệt nhau
+đối với các đầu vào nằm trong phạm vi 32\-bit.  Khi biên dịch từ mã nguồn,
+lệnh mặc định \fBmake \-C cli\fP tạo ra \fBnabla\fP, và \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP tạo ra \fBnabla64\fP.
+.SH "TÙY CHỌN"
+.TP 
+\fB\-a\fP
+Bỏ qua việc Cắt tỉa phụ tố.  Theo mặc định, trước tiên nabla loại bỏ các phụ
+tố (tiền tố và hậu tố) chung của các đầu vào, chạy thuật toán LCS trên phần
+còn lại ở giữa, rồi khôi phục các phụ tố để tái tạo kết quả.  Công tắc \fB\-a\fP
+có thể được dùng để suy ra lợi ích hiệu năng của việc Cắt tỉa phụ tố.
+.TP 
+\fB\-A\fP\fI a|d|m|s|t\fP
+Chỉ định thuật toán LCS: \fBa\fP Tự động (mặc định), \fBd\fP Myers (1986), \fBm\fP
+Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), hoặc \fBt\fP RickTime (1995).
+Chấp nhận \fB\-Ad\fP hoặc \fB\-A d\fP.
+.TP 
+\fB\-b\fP
+Bỏ qua khoảng trắng: Thu gọn mỗi chuỗi khoảng trắng liên tiếp thành một dấu
+cách trước khi so sánh, và mở rộng các khoảng được báo cáo trở lại vị trí
+ban đầu của chúng.
+.TP 
+\fB\-C\fP
+In phần tương ứng (các bản ghi chung, trùng khớp) thay vì các khác biệt.
+.TP 
+\fB\-F\fP
+Xử lý các tệp đầu vào như FASTA và loại bỏ các dòng tiêu đề; ngụ ý \fB\-T\fP.
+Chỉ một bản ghi FASTA của mỗi tệp được sử dụng (hoặc là bản ghi đầu tiên,
+hoặc bản ghi được chọn bởi \fIrecord_id\fP chỉ định qua \fB\-q\fP cho tệp truy vấn,
+hoặc qua \fB\-r\fP cho tệp tham chiếu).  Mọi bản ghi FASTA khác sẽ bị bỏ qua.
+Khi không có \fIrecord_id\fP nào được đưa ra cho một tệp, mỗi bản ghi bị bỏ qua
+của tệp đó được báo cáo kèm theo cảnh báo.
+.TP 
+\fB\-G\fP
+Xuất chuỗi căn chỉnh CIGAR (có khoảng trống); file1 là tham chiếu và file2
+là truy vấn.  Không tương thích với \fB\-C\fP, \fB\-u\fP, và \fB\-y\fP.
+.TP 
+\fB\-h\fP
+In phần tóm tắt cách dùng và thoát.
+.TP 
+\fB\-H\fP
+In thông tin máy chủ (tên, ngôn ngữ địa phương, bộ xử lý và bộ nhớ) và
+thoát.
+.TP 
+\fB\-i\fP
+Thực hiện so sánh không phân biệt hoa thường.
+.TP 
+\fB\-j\fP\fI join\fP
+Gộp các khác biệt gần nhau nằm trong phạm vi \fIjoin\fP bản ghi của nhau.
+Trong chế độ hợp nhất \fB\-u\fP, nó cũng gộp các khoảng trong khoảng cách đó.
+.TP 
+\fB\-l\fP
+Chỉ báo cáo độ dài LCS.  Bỏ qua việc tái tạo và định dạng các khác biệt.
+.TP 
+\fB\-p\fP\fI prefix\fP
+In \fIprefix\fP dòng ngữ cảnh trước mỗi khác biệt.
+.TP 
+\fB\-P\fP
+Vẽ một thanh tiến trình ra lỗi chuẩn trong khi LCS đang được tính.  Thanh
+này chỉ được hiển thị khi lỗi chuẩn là một thiết bị đầu cuối.
+.TP 
+\fB\-q\fP\fI record_id\fP
+Chọn bản ghi FASTA nào của \fIfile2\fP (truy vấn) được sử dụng; ngụ ý \fB\-F\fP.
+Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên dưới; nếu
+không có \fB\-q\fP, bản ghi đầu tiên của file2 sẽ được dùng theo mặc định.
+.TP 
+\fB\-Q\fP
+Xử lý \fIfile1\fP và \fIfile2\fP như các chuỗi ký tự theo nghĩa đen thay vì tên
+tệp; ngụ ý \fB\-T\fP.  Không tương thích với \fB\-F\fP, \fB\-q\fP, và \fB\-r\fP.
+.TP 
+\fB\-r\fP\fI record_id\fP
+Chọn bản ghi FASTA nào của \fIfile1\fP (tham chiếu) được sử dụng; ngụ ý \fB\-F\fP.
+Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên dưới; nếu
+không có \fB\-r\fP, bản ghi đầu tiên của file1 sẽ được dùng theo mặc định.
+.PP
+Một \fIrecord_id\fP FASTA xác định một bản ghi theo một trong hai cách: Nếu nó
+là một chuỗi số, nó được hiểu là chỉ mục bản ghi tính từ 1.  Nếu không, nó
+sẽ được hiểu là tên bản ghi.
+.PP
+Tên bản ghi có thể được đặt trước bằng dấu bằng \fB(=)\fP để chỉ ra rằng chuỗi
+theo sau phải được hiểu là tên bản ghi, ngay cả khi nó có vẻ là một chuỗi
+số.  Vì vậy, một bản ghi có tên toàn chữ số được viết là \fB\-q\fP =42 hoặc
+\fB\-r\fP =42\fB,\fP khác với bản ghi thứ 42, \fB\-q\fP 42 hoặc \fB\-r\fP 42\fB.\fP
+.PP
+Một tên bản ghi hợp lệ phải khớp chính xác, phân biệt hoa thường với mã định
+danh, là token đầu tiên được phân tách bởi khoảng trắng của dòng định nghĩa
+\&'>' (defline).  Một \fIrecord_id\fP không khớp với bản ghi nào là một lỗi.
+Với \fB\-v\fP, tên tệp, tên và mô tả của các bản ghi thực sự được xử lý sẽ được
+liệt kê ra lỗi chuẩn.
+.TP 
+\fB\-s\fP\fI suffix\fP
+In \fIsuffix\fP dòng ngữ cảnh sau mỗi khác biệt.
+.TP 
+\fB\-t\fP\fI tabsize\fP
+Đặt kích thước tab dùng để mở rộng các ký tự tab trong đầu ra song song
+\fB\-y\fP (mặc định 8).
+.TP 
+\fB\-T\fP
+So sánh toàn bộ tệp như một chuỗi các điểm mã Unicode (đường dẫn văn bản)
+thay vì các bản ghi theo từng dòng.
+.TP 
+\fB\-u\fP
+Xuất một bản vá diff hợp nhất kiểu GNU của hai tệp (định dạng Edit) thay vì
+chế độ xem khác biệt mặc định.  Các dòng ngữ cảnh đến từ \fB\-p\fP (tiền tố) và
+\fB\-s\fP (hậu tố), mặc định là 3 cho cái nào không được chỉ định rõ.  \fB\-u\fP
+không tương thích với \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP, và \fB\-y\fP.
+\fB\-w\fP đi kèm \fB\-u\fP chưa được triển khai.
+.TP 
+\fB\-v\fP
+Bật đầu ra chi tiết: In độ dài LCS, thời gian đồng hồ thực lúc bắt đầu và
+kết thúc, và một bản tóm tắt định thời; theo mặc định, chỉ các khác biệt
+được hiển thị.  Với \fB\-F\fP, tên và mô tả của các bản ghi FASTA đã xử lý được
+báo cáo.
+.TP 
+\fB\-V\fP
+In phiên bản và thoát.
+.TP 
+\fB\-w\fP
+Tách mỗi dòng thành các từ được phân tách bởi khoảng trắng và so sánh từng
+từ một (chế độ bản ghi).
+.TP 
+\fB\-W\fP\fI width\fP
+Đặt độ rộng nội dung mỗi bên được dùng bởi định dạng song song \fB\-y\fP (mặc
+định 80, tối thiểu 7).  Nội dung bị cắt bớt theo độ rộng này, vì vậy tổng
+dòng đầu ra dài 1 + 2 x width ký tự.
+.TP 
+\fB\-y\fP
+Xuất đầu ra cạnh nhau (song song), theo cách tương tự \fBdiff\fP(1).
+.PP
+Các công tắc \fB\-h\fP, \fB\-H\fP, và \fB\-V\fP là các công tắc thoát sớm: Mỗi cái in
+báo cáo của nó, rồi kết thúc mà không xử lý các tệp đầu vào.
+.PP
+Dấu gạch nối kép \fB\-\-\fP kết thúc các tùy chọn dòng lệnh.  Các đối số còn lại
+được coi là toán hạng, vì vậy một tệp có tên bắt đầu bằng dấu gạch nối có
+thể theo sau dấu gạch nối kép.
+.SH "THUẬT TOÁN"
+Tùy chọn \fB\-A\fP chọn giữa bốn thuật toán, mỗi cái nhanh nhất trong chế độ
+riêng của nó.  Ba thuộc tính độc lập của đầu vào quyết định chế độ nào được
+áp dụng:
+.TP 
+Khoảng cách chỉnh sửa
+\fID\fP: số phép chèn cộng số phép xóa của tập lệnh chỉnh sửa tối thiểu.
+.TP 
+Số lượng khớp
+\fIr\fP: số cặp vị trí khớp nhau; thấp đối với các khớp thưa thớt, cao đối với
+bảng chữ cái nhỏ.
+.TP 
+Kích thước bảng chữ cái
+\fIs\fP: số lượng ký hiệu phân biệt, yếu tố quyết định kích thước của các bảng
+mà Rick xây dựng.
+.PP
+Các thuật toán và chế độ của chúng:
+.TP 
+\fBd\fP
+Myers (khoảng cách chỉnh sửa): nhanh nhất trên đầu vào gần như giống hệt
+(\fID\fP nhỏ).  Thuật toán tập lệnh chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng độ
+dài hai đầu vào).  Lịch sử tái tạo của nó tăng theo bình phương của \fID\fP, vì
+vậy nó bị giới hạn bởi một ngân sách dựa trên bộ nhớ.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (các khớp): nhanh nhất khi các khớp thưa thớt (\fIr\fP thấp,
+bảng chữ cái lớn), chế độ mà mảng ngưỡng của nó được xây dựng cho.
+.TP 
+\fBs\fP
+RickSpace (không gian): phương án dự phòng bộ nhớ tuyến tính; không gian
+O(ns) qua đệ quy Hirschberg, vì vậy nó không bao giờ cạn bộ nhớ và hoàn
+thành khi không thuật toán nào khác làm được.
+.TP 
+\fBt\fP
+RickTime (thời gian): nhanh nhất khi các khớp dày đặc (\fIr\fP cao), khi việc
+ghi khớp chiếm ưu thế của nó vừa trong bộ nhớ.
+.PP
+Điều phối tự động ( \fB\-Aa\fP, mặc định) ước lượng \fID\fP và \fIr\fP từ số lượng ký
+hiệu và chọn theo thứ tự:
+.RS
+.IP 1. 4
+Myers khi cận dưới của khoảng cách chỉnh sửa không quá 2000;
+.IP 2. 4
+Hunt\-Szymanski khi số lượng khớp tối đa bằng 100 lần độ dài đầu vào ngắn hơn
+(các khớp thưa thớt);
+.IP 3. 4
+RickTime khi ngân sách ghi của nó bao phủ đầu vào ngắn hơn;
+.IP 4. 4
+RickSpace trong các trường hợp còn lại.
+.RE
+.PP
+\fB\-v\fP báo cáo thuật toán nào được chọn bởi điều phối tự động, và giải thích
+lý do cho lựa chọn này.
+.PP
+Lưu ý: Mỗi thuật toán được đặt trước bởi một lượt Cắt tỉa phụ tố loại bỏ các
+tiền tố và hậu tố chung.  Lợi ích tăng theo tỷ lệ phụ tố đối với mọi thuật
+toán: việc cắt tỉa thu nhỏ độ dài đầu vào đối với Myers, số lượng khớp đối
+với Hunt\-Szymanski, và các bảng xuất hiện đối với các động cơ Rick.  Tùy
+chọn \fB\-a\fP bỏ qua việc Cắt tỉa phụ tố.
+.SH "TRẠNG THÁI THOÁT"
+.TP 
+\fB0\fP
+Thành công (bao gồm \fB\-h\fP, \fB\-V\fP, và \fB\-H\fP).
+.TP 
+\fB1\fP
+Lỗi: phân tích dòng lệnh thất bại, thiếu tệp, hoặc thuật toán thất bại.
+.SH "MÔI TRƯỜNG"
+Ngôn ngữ địa phương (đặc biệt là \fBLANG\fP, \fBLC_ALL\fP, và \fBLC_NUMERIC\fP) điều
+khiển dấu phân tách hàng nghìn được dùng trong các số đếm được báo cáo và
+tên ngôn ngữ địa phương được hiển thị bởi \fB\-H\fP.  Trên hệ thống mà ngôn ngữ
+địa phương định nghĩa việc nhóm chữ số, các số đếm được in với dấu phẩy phân
+tách (ví dụ \fBLCS Length = 4,591,960\fP); nếu không, chúng được in không nhóm.
+.SH "VÍ DỤ"
+.TP 
+So sánh hai tệp theo từng dòng và hiển thị các khác biệt:
+.nf
+.RS
+nabla old.txt new.txt
+.RE
+.fi
+.TP 
+So sánh cạnh nhau (đầu ra song song) với các bên 40 ký tự và điểm dừng tab 2 khoảng trắng:
+.nf
+.RS
+nabla \-yp \-W 40 \-t 2 old.txt new.txt
+.RE
+.fi
+.TP 
+So sánh dưới dạng văn bản (điểm mã), không phân biệt hoa thường, chỉ hiển thị độ dài:
+.nf
+.RS
+nabla \-i \-l \-T a.fa b.fa
+.RE
+.fi
+.TP 
+So sánh một bộ gen FASTA với một trong các biến thể đã ghi của nó (bản ghi tên "100"),
+dùng thuật toán không gian tuyến tính và hiển thị các khớp:
+.nf
+.RS
+nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+So sánh hai bản ghi của tệp biến thể, tham chiếu "100" so với truy vấn "1000":
+.nf
+.RS
+nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+So sánh hai chuỗi ký tự theo nghĩa đen thay vì các tệp:
+.nf
+.RS
+nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.SH "XEM THÊM"
+\fBdiff\fP(1), \fBcmp\fP(1)
+.PP
+Các thuật toán LCS và giới hạn hiệu năng của chúng được mô tả trong \fILCS Algorithms.md\fP và \fILCS Performance.md\fP trong tài liệu của dự án.
