@@ -13,34 +13,34 @@ The following locales are in scope; Chinese splits into two scripts, for 28
 
 | Code | Language | Notes |
 |------|----------|-------|
+| `am` | Amharic | |
+| `ar` | Arabic | right-to-left |
+| `bn` | Bengali | |
+| `cs` | Czech | |
+| `de` | German | |
+| `el` | Greek | |
 | `en_GB` | English (British) | spelling-only variant of the source |
-| `zh_CN` | Chinese (Simplified) | mainland |
-| `zh_TW` | Chinese (Traditional) | Taiwan / Hong Kong |
+| `es` | Spanish | |
+| `fa` | Persian | right-to-left |
+| `fr` | French | |
+| `hi` | Hindi | Devanagari |
+| `id` | Indonesian | |
+| `it` | Italian | |
 | `ja` | Japanese | |
 | `ko` | Korean | |
-| `de` | German | |
-| `fr` | French | |
-| `es` | Spanish | |
-| `pt` | Portuguese | Brazil + Portugal |
-| `it` | Italian | |
 | `nl` | Dutch | |
 | `pl` | Polish | |
-| `ru` | Russian | Cyrillic |
+| `pt` | Portuguese | Brazil + Portugal |
 | `ro` | Romanian | |
-| `el` | Greek | |
-| `fa` | Persian | right-to-left |
-| `ar` | Arabic | right-to-left |
-| `am` | Amharic | |
-| `ur` | Urdu | right-to-left |
-| `hi` | Hindi | Devanagari |
-| `bn` | Bengali | |
+| `ru` | Russian | Cyrillic |
 | `ta` | Tamil | |
-| `cs` | Czech | |
+| `th` | Thai | |
 | `tr` | Turkish | |
 | `uk` | Ukrainian | Cyrillic |
-| `id` | Indonesian | |
-| `th` | Thai | |
+| `ur` | Urdu | right-to-left |
 | `vi` | Vietnamese | |
+| `zh_CN` | Chinese (Simplified) | mainland |
+| `zh_TW` | Chinese (Traditional) | Taiwan / Hong Kong |
 
 Chinese is represented as `zh_CN` (simplified) and `zh_TW` (traditional).
 po4a accepts region codes, so these work with the existing `[po_directory]` configuration.
@@ -57,36 +57,49 @@ a volunteer translator.
 
 ### Tier 1 — First wave (largest communities with local-language documentation)
 
-- `ja` (Japanese) — DDBJ, KEGG, and a deep Japanese genomics tradition.
-- `ko` (Korean) — KOBIC and a strong Korean genomics community.
-- `de` (German) — European bioinformatics hubs.
-- `fr` (French) — Institut Pasteur, INRAE, and Francophone research.
-- `es` (Spanish) — Spain and Latin America.
-- `pt` (Portuguese) — Brazil (Fiocruz, LNCC) in particular.
+- `fr` (French) — Institut Pasteur, INRAE, and Francophone research
+- `de` (German) — European bioinformatics hubs
+- `es` (Spanish) — Spain and Latin America
+- `pt` (Portuguese) — Brazil (Fiocruz, LNCC) in particular
+- `ja` (Japanese) — DDBJ, KEGG, and a deep Japanese genomics tradition
+- `ko` (Korean) — KOBIC and a strong Korean genomics community
 
 ### Tier 2 — Second wave
 
-- `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese), `ru` (Russian),
-  `it` (Italian), `nl` (Dutch), `fa` (Persian).
+- `nl` (Dutch)
+- `it` (Italian)
+- `fa` (Persian)
+- `ru` (Russian)
+- `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese)
 
 ### Tier 3 — Regional / growing
 
-- `hi` (Hindi), `ar` (Arabic), `tr` (Turkish), `id` (Indonesian), `th` (Thai),
-  `vi` (Vietnamese).
+- `ar` (Arabic)
+- `hi` (Hindi)
+- `id` (Indonesian)
+- `th` (Thai)
+- `tr` (Turkish)
+- `vi` (Vietnamese)
 
 ### Tier 4 — Supplemental
 
 Identified after the initial roadmap: large non-English-speaking populations
 with real or emergent science and technology communities.
 
-- `bn` (Bengali), `ur` (Urdu), `pl` (Polish), `ta` (Tamil), `uk` (Ukrainian),
-  `am` (Amharic), `ro` (Romanian).
+- `am` (Amharic)
+- `bn` (Bengali)
+- `pl` (Polish)
+- `ro` (Romanian)
+- `ta` (Tamil)
+- `uk` (Ukrainian)
+- `ur` (Urdu)
 
 ### Postponed
 
 Deferred for now; revisit once the higher tiers have translators:
 
-- `cs` (Czech), `el` (Greek).
+- `cs` (Czech)
+- `el` (Greek)
 
 East Asian languages rank highest because those communities document and use
 tools in the local language at scale.  Languages where research is
@@ -109,31 +122,31 @@ English.
 | Locale | Tier | Status |
 |--------|------|--------|
 | `en_GB` | 0 | complete |
-| `zh_CN` | 2 | draft |
-| `zh_TW` | 2 | draft |
-| `ja` | 1 | draft |
-| `ko` | 1 | draft |
-| `de` | 1 | draft |
 | `fr` | 1 | draft |
+| `de` | 1 | draft |
 | `es` | 1 | draft |
 | `pt` | 1 | draft |
+| `ja` | 1 | draft |
+| `ko` | 1 | draft |
 | `it` | 2 | draft |
 | `nl` | 2 | draft |
 | `ru` | 2 | draft |
 | `fa` | 2 | draft |
-| `hi` | 3 | draft |
+| `zh_CN` | 2 | draft |
+| `zh_TW` | 2 | draft |
 | `ar` | 3 | draft |
-| `tr` | 3 | draft |
+| `hi` | 3 | draft |
 | `id` | 3 | draft |
 | `th` | 3 | draft |
+| `tr` | 3 | draft |
 | `vi` | 3 | draft |
-| `pl` | 4 | draft |
-| `bn` | 4 | draft |
-| `ta` | 4 | draft |
-| `ur` | 4 | draft |
-| `uk` | 4 | draft |
 | `am` | 4 | draft |
+| `bn` | 4 | draft |
+| `pl` | 4 | draft |
 | `ro` | 4 | draft |
+| `ta` | 4 | draft |
+| `uk` | 4 | draft |
+| `ur` | 4 | draft |
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
