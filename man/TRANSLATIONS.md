@@ -8,7 +8,7 @@ Canonical English is the source and needs no `.po` file.
 
 ## Target locales
 
-The following locales are in scope; Chinese splits into two scripts, for 26
+The following locales are in scope; Chinese splits into two scripts, for 28
 `.po` files total.
 
 | Code | Language | Notes |
@@ -26,9 +26,11 @@ The following locales are in scope; Chinese splits into two scripts, for 26
 | `nl` | Dutch | |
 | `pl` | Polish | |
 | `ru` | Russian | Cyrillic |
+| `ro` | Romanian | |
 | `el` | Greek | |
 | `fa` | Persian | right-to-left |
 | `ar` | Arabic | right-to-left |
+| `am` | Amharic | |
 | `ur` | Urdu | right-to-left |
 | `hi` | Hindi | Devanagari |
 | `bn` | Bengali | |
@@ -77,7 +79,8 @@ a volunteer translator.
 Identified after the initial roadmap: large non-English-speaking populations
 with real or emergent science and technology communities.
 
-- `bn` (Bengali), `ur` (Urdu), `pl` (Polish), `ta` (Tamil), `uk` (Ukrainian).
+- `bn` (Bengali), `ur` (Urdu), `pl` (Polish), `ta` (Tamil), `uk` (Ukrainian),
+  `am` (Amharic), `ro` (Romanian).
 
 ### Postponed
 
@@ -129,6 +132,8 @@ English.
 | `ta` | 4 | draft |
 | `ur` | 4 | draft |
 | `uk` | 4 | draft |
+| `am` | 4 | draft |
+| `ro` | 4 | draft |
 | `cs` | — | postponed |
 | `el` | — | postponed |
 
