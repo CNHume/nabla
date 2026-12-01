@@ -29,6 +29,8 @@ conda install -c bioconda nabla
 ```
 
 Installs both `nabla` and `nabla64` from the [bioconda](https://bioconda.github.io/) channel.
+The localized man pages will be installed by bioconda once
+[PR #72040](https://github.com/bioconda/bioconda-recipes/pull/72040) is merged.
 
 ## Build
 
@@ -58,7 +60,8 @@ nabla -t2 -W40 -y old.txt new.txt      # side-by-side parallel output
 nabla -As -C -F a.fa b.fa              # FASTA genomes, linear space, matches
 ```
 
-Run `nabla -h` for a usage synopsis, or read `man/nabla.1`.
+Run `nabla -h` for a usage synopsis, or read `man/nabla.1` — which is also
+localized into 24 languages (see `man/README.md`).
 Algorithm and performance details are presented in `Doc/`.
 
 ## Cite
