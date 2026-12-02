@@ -41,7 +41,8 @@ namespace {
 #if defined(_WIN32)
     MEMORYSTATUSEX mem{};
     mem.dwLength = sizeof(mem);
-    return GlobalMemoryStatusEx(&mem) ? mem.ullTotalPhys : 0;
+    return GlobalMemoryStatusEx(&mem) ?
+      mem.ullTotalPhys : 0;
 #elif defined(__linux__)
     auto pages = sysconf(_SC_PHYS_PAGES);
     auto pageSize = sysconf(_SC_PAGESIZE);
@@ -60,7 +61,8 @@ namespace {
 #if defined(_WIN32)
     char buffer[256] = {};
     DWORD size = sizeof(buffer);
-    return GetComputerNameA(buffer, &size) ? buffer : std::string{};
+    return GetComputerNameA(buffer, &size) ?
+      buffer : std::string{};
 #elif defined(__linux__)
     char buffer[256];
     if (gethostname(buffer, sizeof(buffer)) != 0)
@@ -152,7 +154,8 @@ uint64_t Host::AvailableBytes() {
 #if defined(_WIN32)
   MEMORYSTATUSEX mem{};
   mem.dwLength = sizeof(mem);
-  return GlobalMemoryStatusEx(&mem) ? mem.ullAvailPhys : 0;
+  return GlobalMemoryStatusEx(&mem) ?
+    mem.ullAvailPhys : 0;
 #elif defined(_SC_AVPHYS_PAGES)
   auto pages = sysconf(_SC_AVPHYS_PAGES);
   auto pageSize = sysconf(_SC_PAGESIZE);

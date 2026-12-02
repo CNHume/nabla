@@ -79,7 +79,8 @@ namespace lcs::algorithms {
     Index pushNode(
       vector<MatchNode>& nodes, const vector<Index>& links,
       const ptrdiff_t& rank, Index row, Index column) {
-      auto prefix = rank > 0 ? links[(size_t)(rank - 1)] : NoIndex;
+      auto prefix = rank > 0 ?
+        links[(size_t)(rank - 1)] : NoIndex;
       nodes.push_back({ row, column, prefix });
       return (Index)(nodes.size() - 1);
     }

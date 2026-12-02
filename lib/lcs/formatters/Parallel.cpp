@@ -145,7 +145,8 @@ namespace lcs::formatters {
       // empty side gets no bar.  '+' marks the bar's junction with the divider.
       auto bar1 = side1.lines.size() > 0 && i == side1.lines.size();
       auto bar2 = side2.lines.size() > 0 && i == side2.lines.size();
-      auto center = (bar1 || bar2) ? horizontalCenter : contentCenter;
+      auto center = (bar1 || bar2) ?
+        horizontalCenter : contentCenter;
       auto line1 = i < side1.lines.size() ?
         ExpandTabs(side1.lines[i], tabsize_) :
         bar1 ? string(leftWidth(), horizontal) : string{};
@@ -163,7 +164,8 @@ namespace lcs::formatters {
 
   std::string Parallel::Heading(
     const SideSpan& side, uint32_t width) const {
-    auto fill = side.begin < side.end ? horizontal : horizontalEmpty;
+    auto fill = side.begin < side.end ?
+      horizontal : horizontalEmpty;
     auto range = side.begin < side.end ?
       format("[{}:{}]", side.begin, side.end) :
       format("[{}]", side.begin);

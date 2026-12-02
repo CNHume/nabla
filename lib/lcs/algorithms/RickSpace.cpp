@@ -252,7 +252,8 @@ namespace lcs::algorithms {
         for (int64_t columnIndex = 0; columnIndex <= occ.columns; columnIndex++) {
           while (listIndex < list.size() && (int64_t)list[listIndex] < columnIndex)
             listIndex++;
-          nextTable[(size_t)columnIndex] = listIndex < list.size() ? list[listIndex] : (Index)occ.columns;
+          nextTable[(size_t)columnIndex] = listIndex < list.size() ?
+            list[listIndex] : (Index)occ.columns;
         }
 
         // prev[id][j] = last list element <= j.
@@ -285,7 +286,8 @@ namespace lcs::algorithms {
       occ.prev1.assign(symbols, vector<Index>((size_t)occ.rows, NoIndex));
       for (int64_t rowIndex = 0; rowIndex < occ.rows; rowIndex++) {
         for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.prev1[symbolId][(size_t)rowIndex] = rowIndex > 0 ? occ.prev1[symbolId][(size_t)rowIndex - 1] : NoIndex;
+          occ.prev1[symbolId][(size_t)rowIndex] = rowIndex > 0 ?
+          occ.prev1[symbolId][(size_t)rowIndex - 1] : NoIndex;
         auto rowSymbol = occ.rowId[(size_t)rowIndex];
         if (rowSymbol != NoIndex)
           occ.prev1[(size_t)rowSymbol][(size_t)rowIndex] = (Index)rowIndex;
@@ -408,7 +410,8 @@ namespace lcs::algorithms {
       size_t& prefix, size_t& suffix) {
       auto rowCount = row1 - row0;
       auto columnCount = column1 - column0;
-      auto bound = rowCount < columnCount ? rowCount : columnCount;
+      auto bound = rowCount < columnCount ?
+        rowCount : columnCount;
       prefix = 0;
       while (prefix < bound && occ.rowId[row0 + prefix] == occ.colId[column0 + prefix])
         prefix++;
@@ -523,7 +526,8 @@ namespace lcs::algorithms {
             // Lemma 5: only extend from forward matches still "uncovered" by the
             // backward contours (those with a BC match strictly below-right).
             auto sources = CutForward(fcPrev, bc);
-            fc = NextForward(sources.empty() ? fcPrev : sources,
+            fc = NextForward(
+              sources.empty() ? fcPrev : sources,
               occ, row0, row1, column0, column1);
           }
           if (fc.empty())
@@ -538,7 +542,8 @@ namespace lcs::algorithms {
           else {
             // Symmetric cut for the backward direction.
             auto sources = CutBackward(bcPrev, fc);
-            bc = NextBackward(sources.empty() ? bcPrev : sources,
+            bc = NextBackward(
+              sources.empty() ? bcPrev : sources,
               occ, row0, row1, column0, column1);
           }
         }
@@ -671,8 +676,10 @@ namespace lcs::algorithms {
       // of the column (column sweep); begin at the first diagonal that can yield a
       // match instead of walking the whole idle prefix.
       //
-      auto startRowDiagonal = contour.empty() ? (size_t)0 : (size_t)contour[0].row - row0 + 1;
-      auto startColumnDiagonal = contour.empty() ? (size_t)0 : (size_t)contour.back().column - column0 + 1;
+      auto startRowDiagonal = contour.empty() ?
+        (size_t)0 : (size_t)contour[0].row - row0 + 1;
+      auto startColumnDiagonal = contour.empty() ?
+        (size_t)0 : (size_t)contour.back().column - column0 + 1;
       auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
       auto startRow = row0 + startDiagonal;
       auto startColumn = column0 + startDiagonal;
@@ -794,8 +801,10 @@ namespace lcs::algorithms {
       // Mirror of the forward idle-prefix skip: begin at the first diagonal that
       // can yield a match in either sweep.
       //
-      auto startRowDiagonal = contour.empty() ? (size_t)0 : row1 - (size_t)contour.back().row;
-      auto startColumnDiagonal = contour.empty() ? (size_t)0 : column1 - (size_t)contour[0].column;
+      auto startRowDiagonal = contour.empty() ?
+        (size_t)0 : row1 - (size_t)contour.back().row;
+      auto startColumnDiagonal = contour.empty() ?
+        (size_t)0 : column1 - (size_t)contour[0].column;
       auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
       auto startRow = row1 - 1 - startDiagonal;
       auto startColumn = column1 - 1 - startDiagonal;

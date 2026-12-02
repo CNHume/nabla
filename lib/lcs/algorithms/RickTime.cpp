@@ -288,13 +288,13 @@ namespace lcs::algorithms {
       auto colSymbol = t.id2[(size_t)l];
       if (rowThresh[(size_t)low] == (Index)l) {
         // Class C_low is complete: resume from its topmost row.
-        i = colSymbol == NoIndex ? m :
-          (int64_t)t.next1[(size_t)colSymbol][(size_t)(colThresh[(size_t)low] + 1)];
+        i = colSymbol == NoIndex ?
+          m : (int64_t)t.next1[(size_t)colSymbol][(size_t)(colThresh[(size_t)low] + 1)];
         low++;
       }
       else {
-        i = colSymbol == NoIndex ? m :
-          (int64_t)t.next1[(size_t)colSymbol][(size_t)(l + 1)];
+        i = colSymbol == NoIndex ?
+          m : (int64_t)t.next1[(size_t)colSymbol][(size_t)(l + 1)];
       }
       k = low;
       while (i != m) {
