@@ -1,14 +1,14 @@
 # Translation roadmap
 
 The nabla manual page (`nabla.1`) is localized with po4a; see `README.md` for
-the tooling and workflow.  This file records the target locales, their
-priority, and the status of each translation.
+the tooling and workflow.  This file records the target locales, their region,
+and the status of each translation.
 
 Canonical English is the source and needs no `.po` file.
 
 ## Target locales
 
-The following locales are in scope; Chinese splits into two scripts, for 28
+The following locales are in scope; Chinese splits into two scripts, for 29
 `.po` files total.
 
 | Code | Language | Notes |
@@ -28,6 +28,7 @@ The following locales are in scope; Chinese splits into two scripts, for 28
 | `it` | Italian | |
 | `ja` | Japanese | |
 | `ko` | Korean | |
+| `mr` | Marathi | Devanagari |
 | `nl` | Dutch | |
 | `pl` | Polish | |
 | `pt` | Portuguese | Brazil + Portugal |
@@ -45,67 +46,17 @@ The following locales are in scope; Chinese splits into two scripts, for 28
 Chinese is represented as `zh_CN` (simplified) and `zh_TW` (traditional).
 po4a accepts region codes, so these work with the existing `[po_directory]` configuration.
 
-## Priority tiers
+## Regional categories
 
-Priority reflects the size and local-language documentation culture of each
-language's bioinformatics community, plus the practical likelihood of finding
-a volunteer translator.
+Locales are grouped by broad region rather than by priority.
 
-### Tier 0 — Immediate (author, near-zero effort)
-
-- `en_GB` — spelling-only; proves the workflow end-to-end.
-
-### Tier 1 — First wave (largest communities with local-language documentation)
-
-- `fr` (French) — Institut Pasteur, INRAE, and Francophone research
-- `de` (German) — European bioinformatics hubs
-- `es` (Spanish) — Spain and Latin America
-- `pt` (Portuguese) — Brazil (Fiocruz, LNCC) in particular
-- `ja` (Japanese) — DDBJ, KEGG, and a deep Japanese genomics tradition
-- `ko` (Korean) — KOBIC and a strong Korean genomics community
-
-### Tier 2 — Second wave
-
-- `nl` (Dutch)
-- `it` (Italian)
-- `fa` (Persian)
-- `ru` (Russian)
-- `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese)
-
-### Tier 3 — Regional / growing
-
-- `ar` (Arabic)
-- `hi` (Hindi)
-- `id` (Indonesian)
-- `th` (Thai)
-- `tr` (Turkish)
-- `vi` (Vietnamese)
-
-### Tier 4 — Supplemental
-
-Identified after the initial roadmap: large non-English-speaking populations
-with real or emergent science and technology communities.
-
-- `am` (Amharic)
-- `bn` (Bengali)
-- `pl` (Polish)
-- `ro` (Romanian)
-- `ta` (Tamil)
-- `uk` (Ukrainian)
-- `ur` (Urdu)
-
-### Postponed
-
-Deferred for now; revisit once the higher tiers have translators:
-
-- `cs` (Czech)
-- `el` (Greek)
-
-East Asian languages rank highest because those communities document and use
-tools in the local language at scale.  Languages where research is
-overwhelmingly conducted in English (e.g. India, the Netherlands) rank below
-their population would suggest, because the target users already work in
-English.
+- **English:** `en` (source), `en_GB` (British spelling)
+- **East Asia:** `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese), `ja` (Japanese), `ko` (Korean)
+- **South Asia:** `hi` (Hindi), `bn` (Bengali), `ta` (Tamil), `mr` (Marathi), `ur` (Urdu)
+- **West & Central Europe:** `de` (German), `fr` (French), `es` (Spanish), `pt` (Portuguese), `it` (Italian), `nl` (Dutch), `pl` (Polish), `cs` (Czech)
+- **East & Southeast Europe:** `ru` (Russian), `uk` (Ukrainian), `ro` (Romanian), `el` (Greek)
+- **Middle East & North Africa:** `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
+- **Southeast Asia & Africa:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese), `am` (Amharic)
 
 ## How a translation happens
 
@@ -119,45 +70,46 @@ English.
 
 ## Status
 
-| Locale | Tier | Status |
-|--------|------|--------|
-| `en_GB` | 0 | complete |
-| `fr` | 1 | draft |
-| `de` | 1 | draft |
-| `es` | 1 | draft |
-| `pt` | 1 | draft |
-| `ja` | 1 | draft |
-| `ko` | 1 | draft |
-| `it` | 2 | draft |
-| `nl` | 2 | draft |
-| `ru` | 2 | draft |
-| `fa` | 2 | draft |
-| `zh_CN` | 2 | draft |
-| `zh_TW` | 2 | draft |
-| `ar` | 3 | draft |
-| `hi` | 3 | draft |
-| `id` | 3 | draft |
-| `th` | 3 | draft |
-| `tr` | 3 | draft |
-| `vi` | 3 | draft |
-| `am` | 4 | draft |
-| `bn` | 4 | draft |
-| `pl` | 4 | draft |
-| `ro` | 4 | draft |
-| `ta` | 4 | draft |
-| `uk` | 4 | draft |
-| `ur` | 4 | draft |
-| `cs` | — | postponed |
-| `el` | — | postponed |
+| Locale | Region | Status |
+|--------|--------|--------|
+| `am` | Southeast Asia & Africa | draft |
+| `ar` | Middle East & North Africa | draft |
+| `bn` | South Asia | draft |
+| `cs` | West & Central Europe | draft |
+| `de` | West & Central Europe | draft |
+| `el` | East & Southeast Europe | draft |
+| `en_GB` | English | complete |
+| `es` | West & Central Europe | draft |
+| `fa` | Middle East & North Africa | draft |
+| `fr` | West & Central Europe | draft |
+| `hi` | South Asia | draft |
+| `id` | Southeast Asia & Africa | draft |
+| `it` | West & Central Europe | draft |
+| `ja` | East Asia | draft |
+| `ko` | East Asia | draft |
+| `mr` | South Asia | draft |
+| `nl` | West & Central Europe | draft |
+| `pl` | West & Central Europe | draft |
+| `pt` | West & Central Europe | draft |
+| `ro` | East & Southeast Europe | draft |
+| `ru` | East & Southeast Europe | draft |
+| `ta` | South Asia | draft |
+| `th` | Southeast Asia & Africa | draft |
+| `tr` | Middle East & North Africa | draft |
+| `uk` | East & Southeast Europe | draft |
+| `ur` | South Asia | draft |
+| `vi` | Southeast Asia & Africa | draft |
+| `zh_CN` | East Asia | draft |
+| `zh_TW` | East Asia | draft |
 
 Except for `en_GB`, all translations are machine-assisted drafts pending
 native-speaker review.
 
 ## Rendering notes
 
-The English PDF/HTML are rendered with groff.  Latin (including `pl`), Cyrillic
-(`ru`, `uk`), and Greek (`el`) scripts render in the PDF without extra setup.
-CJK (`zh_CN`, `zh_TW`, `ja`, `ko`), Devanagari (`hi`), Bengali (`bn`), Tamil
-(`ta`), Thai (`th`), and the right-to-left Arabic scripts (`ar`, `fa`, `ur`)
-may require additional groff font configuration for the PDF; the roff source
-and the HTML rendering are unaffected.
+The English PDF/HTML are rendered with groff.  Latin (including `pl`, `cs`,
+`ro`), Cyrillic (`ru`, `uk`), and Greek (`el`) scripts render in the PDF
+without extra setup.  CJK (`zh_CN`, `zh_TW`, `ja`, `ko`), Devanagari (`hi`,
+`mr`), Bengali (`bn`), Tamil (`ta`), Thai (`th`), and the right-to-left Arabic
+scripts (`ar`, `fa`, `ur`) may require additional groff font configuration for
+the PDF; the roff source and the HTML rendering are unaffected.

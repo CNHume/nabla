@@ -3,30 +3,30 @@
 `nabla.1` is a hand-authored roff page and the single source of truth for the
 manual.  The localization flow adds translations and derived renderings on top
 of it, without ever modifying the source.  The target locales and their
-priority are tracked in `TRANSLATIONS.md`.
+region are tracked in `TRANSLATIONS.md`.
 
 ## Supported locales
 
-The manual is available in English plus 24 translations.  All are
+The manual is available in English plus 29 translations.  All are
 machine-assisted drafts pending native-speaker review, except `en_GB`.
 
 - **English:** `en` (source), `en_GB` (British spelling)
-- **Tier 1:** `de` German, `fr` French, `es` Spanish, `ja` Japanese, `ko` Korean, `pt` Portuguese
-- **Tier 2:** `zh_CN` Simplified Chinese, `zh_TW` Traditional Chinese, `ru` Russian, `it` Italian, `nl` Dutch, `fa` Persian
-- **Tier 3:** `hi` Hindi, `ar` Arabic, `tr` Turkish, `id` Indonesian, `th` Thai, `vi` Vietnamese
-- **Tier 4:** `bn` Bengali, `ur` Urdu, `pl` Polish, `ta` Tamil, `uk` Ukrainian
+- **East Asia:** `zh_CN` Simplified Chinese, `zh_TW` Traditional Chinese, `ja` Japanese, `ko` Korean
+- **South Asia:** `hi` Hindi, `bn` Bengali, `ta` Tamil, `mr` Marathi, `ur` Urdu
+- **West & Central Europe:** `de` German, `fr` French, `es` Spanish, `pt` Portuguese, `it` Italian, `nl` Dutch, `pl` Polish, `cs` Czech
+- **East & Southeast Europe:** `ru` Russian, `uk` Ukrainian, `ro` Romanian, `el` Greek
+- **Middle East & North Africa:** `ar` Arabic, `fa` Persian, `tr` Turkish
+- **Southeast Asia & Africa:** `id` Indonesian, `th` Thai, `vi` Vietnamese, `am` Amharic
 
 View any page with `make -C man view LANG=<code>`.
 
 ## Installation via bioconda
 
-The English and localized man pages ship in the repository.  Installing them
-through `conda install -c bioconda nabla` awaits the merge of
-[bioconda PR #72040](https://github.com/bioconda/bioconda-recipes/pull/72040),
-which adds the man-page install step (English plus all translations) to the
-recipe.  Once merged, that step carries forward to future releases, so the
-localized pages will be installed automatically from the first version that
-ships them.
+The English and localized man pages ship in the repository.  The bioconda
+recipe installs them ([PR #72040](https://github.com/bioconda/bioconda-recipes/pull/72040), merged); the
+English page is installed by the current package, and the localized pages will
+be installed via `conda install -c bioconda nabla` from the first release whose
+tarball ships them.
 
 ## Layout
 

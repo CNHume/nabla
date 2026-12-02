@@ -1,0 +1,335 @@
+.\" Manual page for the nabla command
+.\"*******************************************************************
+.\"
+.\" This file was generated with po4a. Translate the source file.
+.\"
+.\"*******************************************************************
+.TH NABLA 1 "listopad 2026" "nabla 1.3" "Příkazy uživatele"
+.SH NÁZEV
+nabla \- najde nejdelší společnou podposloupnost dvou souborů
+.SH SOUHRN
+\fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
+.SH POPIS
+\fBnabla\fP vypočítá nejdelší společnou podposloupnost (LCS) souborů \fIfile1\fP a
+\fIfile2\fP.  Ve výchozím nastavení vypisuje jejich rozdíly jako editační
+skript; s přepínačem \fB\-C\fP místo toho vypisuje společné (shodující se)
+záznamy a s přepínačem \fB\-l\fP vypisuje pouze délku LCS.
+.PP
+Každý rozdíl je uvozen řádkem záhlaví:
+.RS
+.nf
+\fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
+        (záznamy přítomné pouze v \fIfile1\fP)
+\fB>>>>>\fP n \fIfile2\fP [\fIbegin\fP:\fIend\fP] \fB>>>>>\fP
+        (záznamy přítomné pouze v \fIfile2\fP)
+.fi
+.RE
+kde \fIn\fP je číslo rozdílu číslované od jedničky a \fI[begin:end]\fP je
+polouzavřený rozsah zúčastněných záznamů.  Poslední řádek uvádí délku LCS, a
+je\-li program zkompilován s povoleným hlášením doby trvání, následuje časový
+řádek jako \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP.
+.PP
+Oba soubory se porovnávají na jedné ze tří úrovní granularity:
+.TP 
+\fBrecord\fP
+každý vstupní řádek je jeden záznam (výchozí);
+.TP 
+\fBtext\fP
+(\fB\-T\fP)  celý soubor je jedna posloupnost kódových bodů Unicode, takže
+vícebajtové znaky nejsou nikdy rozděleny;
+.TP 
+\fBword\fP
+(\fB\-w\fP)  každé slovo oddělené bílými znaky je jeden záznam.
+.PP
+Přepínač \fB\-A\fP určuje jeden ze čtyř algoritmů LCS, případně automatickou
+volbu, a to následovně:
+.TP 
+\fBa\fP
+Automaticky (výchozí): heuristická volba, která vybírá algoritmus podle
+editační vzdálenosti vstupu, počtu shod a velikosti abecedy.
+.TP 
+\fBd\fP
+Myers (1986): algoritmus minimálního editačního skriptu O(ND) (\fBN\fP je
+součet délek obou vstupů, \fID\fP je editační vzdálenost); nejrychlejší pro
+téměř shodný vstup.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (1977): prahové pole nad seznamy shod, čas O((r+n) log n).
+.TP 
+\fBs\fP
+RickSpace (Rick 2000): dopředné/zpětné kontury plus Hirschbergova rekurze,
+prostor O(ns).
+.TP 
+\fBt\fP
+RickTime (Rick 1995): jediný diagonální průchod, prostor O(ns + d).
+.PP
+Automatická volba zvolí Myers, je\-li editační vzdálenost malá,
+Hunt\-Szymanski, jsou\-li shody řídké, RickTime, když se jeho záznam shod
+vejde do paměti, a jinak RickSpace.
+.SH VARIANTY
+.TP 
+\fBnabla\fP
+Výchozí varianta s 32bitovými pozicemi.  Zvládá vstupy do velikosti 4 GB,
+což zahrnuje lidský genom (\[ti]3,1 miliardy), a ukládá každou pozici do 4
+bajtů kvůli maximální lokalitě cache.
+.TP 
+\fBnabla64\fP
+Varianta s 64bitovými pozicemi.  Použijte ji, když délka jednoho nebo obou
+vstupů překročí 32bitový limit (4 GB) nástroje nabla.
+.PP
+Obě varianty přijímají stejné přepínače a pro vstupy, které se vejdou do
+32bitového rozsahu, dávají shodné výsledky.  Při sestavení ze zdrojových
+kódů výchozí \fBmake \-C cli\fP vytvoří \fBnabla\fP a \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP vytvoří \fBnabla64\fP.
+.SH PŘEPÍNAČE
+.TP 
+\fB\-a\fP
+Přeskočit ořezávání afixů (Affix Trimming).  Ve výchozím nastavení nabla
+nejprve odstraní afixy (předpony a přípony)  společné oběma vstupům, spustí
+algoritmus LCS na tom, co zůstane mezi nimi, a poté afixy obnoví, aby
+rekonstruoval výsledek.  Přepínač \fB\-a\fP lze použít ke zjištění výkonnostního
+přínosu ořezávání afixů.
+.TP 
+\fB\-A\fP\fI a|d|m|s|t\fP
+Určuje algoritmus LCS: \fBa\fP Automatic (výchozí), \fBd\fP Myers (1986), \fBm\fP
+Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) nebo \fBt\fP RickTime (1995).
+Přijímá \fB\-Ad\fP nebo \fB\-A d\fP.
+.TP 
+\fB\-b\fP
+Ignorovat bílé znaky: Před porovnáním sbalí každý běh bílých znaků do jediné
+mezery a hlášené rozsahy rozšíří zpět na jejich původní pozice.
+.TP 
+\fB\-C\fP
+Místo rozdílů vypíše korespondenci (společné, shodující se záznamy).
+.TP 
+\fB\-F\fP
+Zpracovat vstupní soubory jako FASTA a odstranit řádky záhlaví; implikuje
+\fB\-T\fP.  Z každého souboru se použije pouze jeden záznam FASTA (buď první,
+nebo záznam vybraný pomocí \fIrecord_id\fP zadaného přes \fB\-q\fP pro soubor
+dotazu, nebo přes \fB\-r\fP pro referenční soubor).  Všechny ostatní záznamy
+FASTA budou ignorovány.  Pokud pro soubor není zadáno žádné \fIrecord_id\fP, je
+každý ignorovaný záznam daného souboru ohlášen s varováním.
+.TP 
+\fB\-G\fP
+Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je referencí a
+file2 dotazem.  Nekompatibilní s \fB\-C\fP, \fB\-u\fP a \fB\-y\fP.
+.TP 
+\fB\-h\fP
+Vypíše souhrn použití a skončí.
+.TP 
+\fB\-H\fP
+Vypíše informace o hostiteli (jméno, locale, procesor a paměť) a skončí.
+.TP 
+\fB\-i\fP
+Provede porovnání bez rozlišení velikosti písmen.
+.TP 
+\fB\-j\fP\fI join\fP
+Sloučí blízké rozdíly, které jsou od sebe vzdáleny nejvýše \fIjoin\fP záznamů.
+Ve sjednoceném režimu \fB\-u\fP rovněž sloučí intervaly v rámci této
+vzdálenosti.
+.TP 
+\fB\-l\fP
+Oznámí pouze délku LCS.  Přeskočí rekonstrukci a formátování rozdílů.
+.TP 
+\fB\-p\fP\fI prefix\fP
+Vypíše \fIprefix\fP řádků kontextu před každým rozdílem.
+.TP 
+\fB\-P\fP
+Během výpočtu LCS vykreslí na standardní chybový výstup ukazatel průběhu.
+Ukazatel se zobrazí pouze tehdy, je\-li standardní chybový výstup terminálem.
+.TP 
+\fB\-q\fP\fI record_id\fP
+Vybere, který záznam FASTA souboru \fIfile2\fP (dotazu) se použije; implikuje
+\fB\-F\fP.  \fIrecord_id\fP pojmenovává záznam FASTA, jak je popsáno níže; bez
+\fB\-q\fP se ve výchozím nastavení použije první záznam souboru file2.
+.TP 
+\fB\-Q\fP
+Považovat \fIfile1\fP a \fIfile2\fP za literální řetězce, nikoli za názvy souborů;
+implikuje \fB\-T\fP.  Nekompatibilní s \fB\-F\fP, \fB\-q\fP a \fB\-r\fP.
+.TP 
+\fB\-r\fP\fI record_id\fP
+Vybere, který záznam FASTA souboru \fIfile1\fP (reference) se použije;
+implikuje \fB\-F\fP.  \fIrecord_id\fP pojmenovává záznam FASTA, jak je popsáno
+níže; bez \fB\-r\fP se ve výchozím nastavení použije první záznam souboru file1.
+.PP
+\fIrecord_id\fP FASTA identifikuje záznam jedním ze dvou způsobů: Jedná\-li se o
+číselný řetězec, je interpretován jako index záznamu číslovaný od jedničky.
+Jinak je interpretován jako název záznamu.
+.PP
+Názvům záznamů může předcházet rovnítko \fB(=)\fP, které signalizuje, že
+následující řetězec má být interpretován jako název záznamu, i když by se
+mohl jevit jako číselný řetězec.  Záznam, jehož název tvoří pouze číslice,
+se tedy zapisuje \fB\-q\fP =42 nebo \fB\-r\fP =42\fB,\fP na rozdíl od 42. záznamu,
+\fB\-q\fP 42 nebo \fB\-r\fP 42\fB.\fP
+.PP
+Platný název záznamu musí být přesnou shodou rozlišující velikost písmen na
+identifikátoru, tj. prvním tokenu odděleném bílými znaky definičního řádku
+\&'>' (defline).  \fIrecord_id\fP, které neodpovídá žádnému záznamu, je
+chybou.  S přepínačem \fB\-v\fP se na standardní chybový výstup vypíší název
+souboru, název a popis skutečně zpracovaných záznamů.
+.TP 
+\fB\-s\fP\fI suffix\fP
+Vypíše \fIsuffix\fP řádků kontextu za každým rozdílem.
+.TP 
+\fB\-t\fP\fI tabsize\fP
+Nastaví velikost tabelátoru použitou k rozvinutí znaků tabelátoru v
+paralelním výstupu \fB\-y\fP (výchozí 8).
+.TP 
+\fB\-T\fP
+Porovná celý soubor jako posloupnost kódových bodů Unicode (textová cesta)
+nikoli jako záznamy řádek po řádku.
+.TP 
+\fB\-u\fP
+Místo výchozího zobrazení rozdílů vytvoří záplatu (patch) ve formátu GNU
+unified diff (formát Edit).  Kontextové řádky pocházejí z \fB\-p\fP (předpona) a
+\fB\-s\fP (přípona), přičemž ten, který není zadán výslovně, má výchozí hodnotu
+3.  \fB\-u\fP je nekompatibilní s \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP a
+\fB\-y\fP.  Kombinace \fB\-w\fP s \fB\-u\fP dosud není implementována.
+.TP 
+\fB\-v\fP
+Povolí podrobný výstup: Vypíše délku LCS, časy zahájení a ukončení podle
+nástěnných hodin a časový souhrn; ve výchozím nastavení se zobrazují pouze
+rozdíly.  S \fB\-F\fP se navíc ohlásí název a popis zpracovaných záznamů FASTA.
+.TP 
+\fB\-V\fP
+Vypíše verzi a skončí.
+.TP 
+\fB\-w\fP
+Rozdělí každý řádek na slova oddělená bílými znaky a porovnává slovo po
+slově (režim záznamů).
+.TP 
+\fB\-W\fP\fI width\fP
+Nastaví šířku obsahu na každé straně používanou paralelním formátem \fB\-y\fP
+(výchozí 80, minimum 7).  Obsah je na tuto šířku oříznut, takže celkový
+výstupní řádek má 1 + 2 × šířka znaků.
+.TP 
+\fB\-y\fP
+Vytvoří výstup vedle sebe (paralelní), podobným způsobem jako \fBdiff\fP(1).
+.PP
+Přepínače \fB\-h\fP, \fB\-H\fP a \fB\-V\fP jsou přepínače s předčasným ukončením: Každý
+z nich vypíše svůj výstup a poté skončí bez zpracování vstupních souborů.
+.PP
+Dvojitá pomlčka \fB\-\-\fP ukončuje přepínače příkazového řádku.  Zbývající
+argumenty se považují za operandy, takže za dvojitou pomlčkou může
+následovat soubor, jehož název začíná pomlčkou.
+.SH ALGORITMUS
+Přepínač \fB\-A\fP vybírá mezi čtyřmi algoritmy, z nichž každý je nejrychlejší
+ve svém vlastním režimu.  O tom, který režim se uplatní, rozhodují tři
+nezávislé vlastnosti vstupu:
+.TP 
+Editační vzdálenost
+\fID\fP: vložení plus odstranění minimálního editačního skriptu.
+.TP 
+Počet shod
+\fIr\fP: počet shodných dvojic pozic; nízký pro řídké shody, vysoký pro malé
+abecedy.
+.TP 
+Velikost abecedy
+\fIs\fP: počet různých symbolů; určuje velikost tabulky, kterou algoritmus Rick
+sestavuje.
+.PP
+Algoritmy a jejich režimy:
+.TP 
+\fBd\fP
+Myers (editační vzdálenost): nejrychlejší pro téměř shodný vstup (malé
+\fID\fP).  Algoritmus minimálního editačního skriptu O(ND) (\fBN\fP je součet
+délek obou vstupů).  Jeho historie rekonstrukce roste s druhou mocninou
+\fID\fP, takže je omezena paměťovým rozpočtem.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (shody): nejrychlejší, když jsou shody řídké (nízké \fIr\fP,
+velká abeceda), což je režim, pro který je jeho prahové pole stavěno.
+.TP 
+\fBs\fP
+RickSpace (prostor): záložní řešení s lineární pamětí; prostor O(ns)
+prostřednictvím Hirschbergovy rekurze, takže nikdy nevyčerpá paměť a dokončí
+výpočet i tam, kde žádný jiný algoritmus nedokončí.
+.TP 
+\fBt\fP
+RickTime (čas): nejrychlejší, když jsou shody husté (vysoké \fIr\fP) a když se
+jeho záznam dominantních shod vejde do paměti.
+.PP
+Automatická volba ( \fB\-Aa\fP, výchozí) odhadne \fID\fP a \fIr\fP z počtů symbolů a
+vybírá v tomto pořadí:
+.RS
+.IP 1. 4
+Myers, je\-li dolní mez editační vzdálenosti nejvýše 2000;
+.IP 2. 4
+Hunt\-Szymanski, je\-li počet shod nejvýše 100násobkem délky kratšího vstupu
+(řídké shody);
+.IP 3. 4
+RickTime, když jeho záznamový rozpočet pokryje kratší vstup;
+.IP 4. 4
+jinak RickSpace.
+.RE
+.PP
+\fB\-v\fP ohlásí, který algoritmus automatická volba zvolila, a vysvětlí důvod
+této volby.
+.PP
+Poznámka: Každému algoritmu předchází průchod ořezáváním afixů (Affix
+Trimming), který odstraní společné předpony a přípony.  Přínos roste s
+podílem afixů pro každý algoritmus: ořez zmenší délku vstupu pro Myers,
+počet shod pro Hunt\-Szymanski a tabulky výskytů pro enginy Rick.  Přepínač
+\fB\-a\fP ořezávání afixů obejde.
+.SH "NÁVRATOVÝ KÓD"
+.TP 
+\fB0\fP
+Úspěch (včetně \fB\-h\fP, \fB\-V\fP a \fB\-H\fP).
+.TP 
+\fB1\fP
+Chyba: selhání analýzy příkazového řádku, chybějící soubor nebo selhání
+algoritmu.
+.SH PROSTŘEDÍ
+Locale (zejména \fBLANG\fP, \fBLC_ALL\fP a \fBLC_NUMERIC\fP)  řídí oddělovač tisíců
+použitý v hlášených počtech a název locale zobrazovaný přepínačem \fB\-H\fP.  Na
+systému, jehož locale definuje seskupování číslic, se počty vypisují s
+oddělovači čárek (například \fBLCS Length = 4,591,960\fP); jinak se vypisují
+bez seskupení.
+.SH PŘÍKLADY
+.TP 
+Porovná dva soubory řádek po řádku a zobrazí rozdíly:
+.nf
+.RS
+nabla old.txt new.txt
+.RE
+.fi
+.TP 
+Porovná vedle sebe (paralelní výstup) se stranami o 40 znacích a tabelátory o 2 mezerách:
+.nf
+.RS
+nabla \-yp \-W 40 \-t 2 old.txt new.txt
+.RE
+.fi
+.TP 
+Porovná jako text (kódové body) bez rozlišení velikosti písmen a zobrazí pouze délku:
+.nf
+.RS
+nabla \-i \-l \-T a.fa b.fa
+.RE
+.fi
+.TP 
+Porovná genom FASTA s jednou z jeho zaznamenaných variant (záznam pojmenovaný "100"),
+za použití algoritmu s lineární pamětí a se zobrazením shod:
+.nf
+.RS
+nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Porovná dva záznamy souboru variant, referenci "100" proti dotazu "1000":
+.nf
+.RS
+nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+.RE
+.fi
+.TP 
+Porovná dva literální řetězce namísto souborů:
+.nf
+.RS
+nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.SH "VIZ TAKÉ"
+\fBdiff\fP(1), \fBcmp\fP(1)
+.PP
+Algoritmy LCS a jejich výkonnostní meze jsou popsány v \fILCS Algorithms.md\fP
+a \fILCS Performance.md\fP v projektové dokumentaci.
