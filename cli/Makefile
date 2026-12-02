@@ -38,6 +38,23 @@ BUILD_ID ?= $(shell git rev-parse --short HEAD 2>/dev/null || true)
 CPPFLAGS += -DBUILD_ID='"$(BUILD_ID)"'
 
 BUILD_DIR ?= build
+
+# Rebuild Version.o whenever BUILD_ID changes: record it in a stamp file that
+# Version.o depends on, so make notices a changed -D flag (it cannot otherwise).
+BUILD_ID_STAMP := $(BUILD_DIR)/.build-id
+
+$(BUILD_ID_STAMP): FORCE
+	@mkdir -p $(BUILD_DIR)
+	@printf '%s' '$(BUILD_ID)' | cmp -s - $@ 2>/dev/null || printf '%s' '$(BUILD_ID)' > $@
+
+.PHONY: FORCE
+FORCE:
+
+$(BUILD_DIR)/Version.o: $(BUILD_ID_STAMP)
+
+# Keep `all` (not the stamp rule above) as the default goal.
+.DEFAULT_GOAL := all
+
 SOURCES := $(wildcard *.cpp)
 OBJECTS := $(patsubst %.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
 LIB_SOURCES := $(wildcard ../lib/*.cpp ../lib/*/*.cpp ../lib/*/*/*.cpp)
