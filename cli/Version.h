@@ -19,6 +19,12 @@
 
 #include <string>
 
+// BUILD_ID is normally injected at compile time (-DBUILD_ID=...).  Fall back
+// to "unknown" when it is not provided (e.g. builds outside the Makefile).
+#ifndef BUILD_ID
+#define BUILD_ID "unknown"
+#endif
+
 //
 // Version renders the program's GNU-style version banner.
 //
@@ -37,6 +43,7 @@ namespace cli {
     static constexpr const char* buildFlavor = "";
 #endif
     static constexpr const char* programVersion = "1.3.3";
+    static constexpr const char* buildId = BUILD_ID;
     static constexpr const char* copyrightYears = "2017-2026";
     static constexpr const char* author = "Christopher N. Hume";
   };

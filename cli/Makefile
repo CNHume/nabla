@@ -32,6 +32,11 @@ ifeq ($(LENGTH_SIZE),64)
 CPPFLAGS += -DLENGTH_SIZE_64
 endif
 
+# Build identifier (git short hash when available, else "unknown").  Passed to
+# the compiler so `-V` can report it.  Override with: make BUILD_ID=...
+BUILD_ID ?= $(shell git rev-parse --short HEAD 2>/dev/null || printf unknown)
+CPPFLAGS += -DBUILD_ID='"$(BUILD_ID)"'
+
 BUILD_DIR ?= build
 SOURCES := $(wildcard *.cpp)
 OBJECTS := $(patsubst %.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
