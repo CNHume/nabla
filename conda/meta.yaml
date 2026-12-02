@@ -10,7 +10,7 @@ source:
   sha256: 9b50ea6f14faba73eac6955a813dd2d26b22bc613217c57748b7ab3d62d4cdff
 
 build:
-  number: 0
+  number: 1
   run_exports:
     - {{ pin_subpackage('nabla', max_pin="x") }}
 

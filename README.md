@@ -24,9 +24,7 @@ so it works on nucleotide/protein sequences, in addition to text or records.
 
 ## Install
 
-[Miniforge](https://github.com/conda-forge/miniforge) is the simplest way to
-get `conda` (Miniconda also works).  After installing it, configure the
-channels once:
+[Miniforge](https://github.com/conda-forge/miniforge) is the simple, direct way to get `conda`.  (Miniconda also works.)  Configure the channels, after installing it:
 
 ```
 conda config --add channels conda-forge

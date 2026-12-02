@@ -19,12 +19,14 @@ mkdir -p "${PREFIX}/bin"
 
 # Default 32-bit positional variant.  BUILD_DIR is set explicitly because
 # rattler-build injects its own BUILD_DIR into the environment, which would
-# otherwise override the Makefile's "build" default.
-make -C cli BUILD_DIR=build -j "${CPU_COUNT}"
+# otherwise override the Makefile's "build" default.  BUILD_ID supplies the
+# conda version and build number to -V, since the source tarball has no git
+# history for the Makefile's git-short-hash fallback.
+make -C cli BUILD_DIR=build BUILD_ID="${PKG_VERSION}-${PKG_BUILDNUM}" -j "${CPU_COUNT}"
 cp cli/build/nabla "${PREFIX}/bin/nabla"
 
 # 64-bit positional variant for inputs beyond 2^32 positions.
-make -C cli LENGTH_SIZE=64 BUILD_DIR=build64 -j "${CPU_COUNT}"
+make -C cli LENGTH_SIZE=64 BUILD_DIR=build64 BUILD_ID="${PKG_VERSION}-${PKG_BUILDNUM}" -j "${CPU_COUNT}"
 cp cli/build64/nabla64 "${PREFIX}/bin/nabla64"
 
 # Install the manual page and any translations.
