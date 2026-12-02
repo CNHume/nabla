@@ -19,10 +19,11 @@
 
 #include <string>
 
-// BUILD_ID is normally injected at compile time (-DBUILD_ID=...).  Fall back
-// to "unknown" when it is not provided (e.g. builds outside the Makefile).
+// BUILD_ID is normally injected at compile time (-DBUILD_ID=...).  It is empty
+// when not provided (e.g. builds outside the Makefile), in which case -V omits
+// the build identifier entirely.
 #ifndef BUILD_ID
-#define BUILD_ID "unknown"
+#define BUILD_ID ""
 #endif
 
 //
