@@ -107,7 +107,7 @@ native-speaker review.
 
 ## Rendering notes
 
-The English PDF/HTML are rendered with groff.  Latin (including `pl`, `cs`,
+The English PDF/HTML are rendered with groff.  Latin (including `cs`, `pl`,
 `ro`), Cyrillic (`ru`, `uk`), and Greek (`el`) scripts render in the PDF
 without extra setup.  CJK (`zh_CN`, `zh_TW`, `ja`, `ko`), Devanagari (`hi`,
 `mr`), Bengali (`bn`), Tamil (`ta`), Thai (`th`), and the right-to-left Arabic
