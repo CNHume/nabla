@@ -34,8 +34,13 @@ endif
 
 # Build identifier (git short hash when available; empty otherwise).  Passed to
 # the compiler so `-V` can report it.  Override with: make BUILD_ID=...
+# The inner quotes make the value a C string literal; the outer single quotes
+# carry them through the shell.  When empty, the flag is omitted so Version.h's
+# fallback (empty) applies.
 BUILD_ID ?= $(shell git rev-parse --short HEAD 2>/dev/null || true)
+ifneq ($(BUILD_ID),)
 CPPFLAGS += -DBUILD_ID='"$(BUILD_ID)"'
+endif
 
 BUILD_DIR ?= build
 
