@@ -24,13 +24,29 @@ so it works on nucleotide/protein sequences, in addition to text or records.
 
 ## Install
 
+[Miniforge](https://github.com/conda-forge/miniforge) is the simplest way to
+get `conda` (Miniconda also works).  After installing it, configure the
+channels once:
+
+```
+conda config --add channels conda-forge
+conda config --add channels bioconda
+conda config --set channel_priority strict
+```
+
+Then install:
+
 ```
 conda install -c bioconda nabla
 ```
 
-Installs both `nabla` and `nabla64` from the [bioconda](https://bioconda.github.io/) channel.
-The localized man pages will be installed from the first release whose tarball
-ships them.
+This installs both `nabla` and `nabla64`.  The localized man pages are installed
+from the first release whose tarball ships them.
+
+> **Platform:** bioconda builds only for Linux (`linux-64`) and macOS
+> (`osx-64`/`osx-arm64`).  On Windows, install conda inside
+> [WSL2](https://learn.microsoft.com/windows/wsl/install) and run the commands
+> above there.
 
 ## Build
 
