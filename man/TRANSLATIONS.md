@@ -53,10 +53,10 @@ Locales are grouped by broad region rather than by priority.
 - **English:** `en` (source), `en_GB` (British spelling)
 - **East Asia:** `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese), `ja` (Japanese), `ko` (Korean)
 - **South Asia:** `hi` (Hindi), `bn` (Bengali), `ta` (Tamil), `mr` (Marathi), `ur` (Urdu)
-- **West & Central Europe:** `de` (German), `fr` (French), `es` (Spanish), `pt` (Portuguese), `it` (Italian), `nl` (Dutch), `pl` (Polish), `cs` (Czech)
-- **East & Southeast Europe:** `ru` (Russian), `uk` (Ukrainian), `ro` (Romanian), `el` (Greek)
-- **Middle East & North Africa:** `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
-- **Southeast Asia & Africa:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese), `am` (Amharic)
+- **West Europe:** `de` (German), `fr` (French), `es` (Spanish), `pt` (Portuguese), `it` (Italian), `nl` (Dutch), `pl` (Polish), `cs` (Czech)
+- **East Europe:** `el` (Greek), `ro` (Romanian), `ru` (Russian), `uk` (Ukrainian)
+- **Middle East & Africa:** `am` (Amharic), `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
+- **Southeast Asia:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese)
 
 ## How a translation happens
 
@@ -72,33 +72,33 @@ Locales are grouped by broad region rather than by priority.
 
 | Locale | Region | Status |
 |--------|--------|--------|
-| `am` | Southeast Asia & Africa | draft |
-| `ar` | Middle East & North Africa | draft |
+| `am` | Middle East & Africa | draft |
+| `ar` | Middle East & Africa | draft |
 | `bn` | South Asia | draft |
-| `cs` | West & Central Europe | draft |
-| `de` | West & Central Europe | draft |
-| `el` | East & Southeast Europe | draft |
+| `cs` | West Europe | draft |
+| `de` | West Europe | draft |
+| `el` | East Europe | draft |
 | `en_GB` | English | complete |
-| `es` | West & Central Europe | draft |
-| `fa` | Middle East & North Africa | draft |
-| `fr` | West & Central Europe | draft |
+| `es` | West Europe | draft |
+| `fa` | Middle East & Africa | draft |
+| `fr` | West Europe | draft |
 | `hi` | South Asia | draft |
-| `id` | Southeast Asia & Africa | draft |
-| `it` | West & Central Europe | draft |
+| `id` | Southeast Asia | draft |
+| `it` | West Europe | draft |
 | `ja` | East Asia | draft |
 | `ko` | East Asia | draft |
 | `mr` | South Asia | draft |
-| `nl` | West & Central Europe | draft |
-| `pl` | West & Central Europe | draft |
-| `pt` | West & Central Europe | draft |
-| `ro` | East & Southeast Europe | draft |
-| `ru` | East & Southeast Europe | draft |
+| `nl` | West Europe | draft |
+| `pl` | West Europe | draft |
+| `pt` | West Europe | draft |
+| `ro` | East Europe | draft |
+| `ru` | East Europe | draft |
 | `ta` | South Asia | draft |
-| `th` | Southeast Asia & Africa | draft |
-| `tr` | Middle East & North Africa | draft |
-| `uk` | East & Southeast Europe | draft |
+| `th` | Southeast Asia | draft |
+| `tr` | Middle East & Africa | draft |
+| `uk` | East Europe | draft |
 | `ur` | South Asia | draft |
-| `vi` | Southeast Asia & Africa | draft |
+| `vi` | Southeast Asia | draft |
 | `zh_CN` | East Asia | draft |
 | `zh_TW` | East Asia | draft |
 

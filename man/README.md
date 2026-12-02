@@ -13,10 +13,10 @@ machine-assisted drafts pending native-speaker review, except `en_GB`.
 - **English:** `en` (source), `en_GB` (British spelling)
 - **East Asia:** `zh_CN` Simplified Chinese, `zh_TW` Traditional Chinese, `ja` Japanese, `ko` Korean
 - **South Asia:** `hi` Hindi, `bn` Bengali, `ta` Tamil, `mr` Marathi, `ur` Urdu
-- **West & Central Europe:** `de` German, `fr` French, `es` Spanish, `pt` Portuguese, `it` Italian, `nl` Dutch, `pl` Polish, `cs` Czech
-- **East & Southeast Europe:** `ru` Russian, `uk` Ukrainian, `ro` Romanian, `el` Greek
-- **Middle East & North Africa:** `ar` Arabic, `fa` Persian, `tr` Turkish
-- **Southeast Asia & Africa:** `id` Indonesian, `th` Thai, `vi` Vietnamese, `am` Amharic
+- **West Europe:** `de` German, `fr` French, `es` Spanish, `pt` Portuguese, `it` Italian, `nl` Dutch, `pl` Polish, `cs` Czech
+- **East Europe:** `el` Greek, `ro` Romanian, `ru` Russian, `uk` Ukrainian
+- **Middle East & Africa:** `am` Amharic, `ar` Arabic, `fa` Persian, `tr` Turkish
+- **Southeast Asia:** `id` Indonesian, `th` Thai, `vi` Vietnamese
 
 View any page with `make -C man view LANG=<code>`.
 
