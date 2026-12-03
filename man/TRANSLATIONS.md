@@ -51,9 +51,9 @@ po4a accepts region codes, so these work with the existing `[po_directory]` conf
 Locales are grouped by broad region rather than by priority.
 
 - **English:** `en` (source), `en_GB` (British spelling)
-- **East Asia:** `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese), `ja` (Japanese), `ko` (Korean)
-- **South Asia:** `hi` (Hindi), `bn` (Bengali), `ta` (Tamil), `mr` (Marathi), `ur` (Urdu)
-- **West Europe:** `cs` (Czech), `de` (German), `fr` (French), `es` (Spanish), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
+- **East Asia:** `ja` (Japanese), `ko` (Korean), `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese)
+- **South Asia:** `bn` (Bengali), `hi` (Hindi), `mr` (Marathi), `ta` (Tamil), `ur` (Urdu)
+- **West Europe:** `cs` (Czech), `de` (German), `es` (Spanish), `fr` (French), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
 - **East Europe:** `el` (Greek), `ro` (Romanian), `ru` (Russian), `uk` (Ukrainian)
 - **Middle East & Africa:** `am` (Amharic), `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
 - **Southeast Asia:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese)
