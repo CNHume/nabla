@@ -85,6 +85,8 @@ namespace {
       return "RickSpace";
     case Algorithm::RickTime:
       return "RickTime";
+    case Algorithm::None:
+      return "None";
     }
     return "?";
   }

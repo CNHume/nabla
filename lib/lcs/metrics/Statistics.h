@@ -51,6 +51,8 @@ namespace lcs::metrics {
     // The salient work count for the algorithm that produced these statistics.
     std::uint64_t Operations() const {
       switch (algorithm) {
+      case Algorithm::None:
+        return 0;
       case Algorithm::EditDistance:
         return edits;
       case Algorithm::RickSpace:
@@ -75,6 +77,8 @@ namespace lcs::metrics {
         return "RickSpace";
       case Algorithm::RickTime:
         return "RickTime";
+      case Algorithm::None:
+        return "None";
       default:
         return "Unknown";
       }
@@ -87,6 +91,8 @@ namespace lcs::metrics {
 
     // Format the elapsed time as a duration report.
     std::string DurationReport() const {
+      if (algorithm == Algorithm::None)
+        return "";
       return Duration::ToString(
         AlgorithmName(), (long)Operations(), (std::int64_t)elapsedMicroseconds);
     }

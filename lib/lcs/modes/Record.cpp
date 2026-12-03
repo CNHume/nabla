@@ -95,8 +95,8 @@ namespace lcs::modes {
     bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
-    // -a (affix) passes the common affixes through to the core algorithm;
-    // otherwise the Affix Trimming first pass strips them first.
+    // -a (affix) passes common affixes to the compare algorithm;
+    // otherwise common affixes are trimmed first.
     //
     auto compare = isaffix ?
       &Record::Compare : &Record::TrimAndCompare;
@@ -124,8 +124,8 @@ namespace lcs::modes {
     bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
-    // -a (affix) passes the common affixes through to the core algorithm;
-    // otherwise the Affix Trimming first pass strips them first.
+    // -a (affix) passes common affixes to the compare algorithm;
+    // otherwise common affixes are trimmed first.
     //
     auto compare = isaffix ?
       &Record::Compare : &Record::TrimAndCompare;
@@ -191,8 +191,8 @@ namespace lcs::modes {
           reason = format("{} matches are sparse", matches);
         }
         else if (intervals == nullptr) {
-          // Length-only: RickTime's find phase is fastest; the switch falls back
-          // to RickSpace when its recording would overflow memory.
+          // Length-only: RickTime's find phase is fastest; the switch falls
+          // back to RickSpace when its recording would overflow memory.
           algorithm = Algorithm::RickTime;
           reason = format(
             "{} matches are dense.  Trying RickTime (LCS Length).", matches);
@@ -304,11 +304,12 @@ namespace lcs::modes {
     bool ignorecase, bool ignorespace, bool isverbose) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix, run Compare()
-    // on the remaining middle, then restore the affixes to the result.  The
-    // affixes are forced LCS members, so the length grows by prefix + suffix
-    // and the middle match runs shift right by prefix.
+    // on what remains in-between, then restore the affixes to the result.
     //
-    // Equal() compares records under the same case/space normalization that
+    // Common Affixes are forced LCS members, so the length grows by
+    // prefix + suffix and middle match runs shift right by prefix.
+    //
+    // Equal() compares records under the same case/space normalization
     // the algorithms use.
     //
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
@@ -327,8 +328,8 @@ namespace lcs::modes {
     }
 
     //
-    // The core algorithm compares the middle only.  Copy the middle when the
-    // trim shortened the input; otherwise compare the records in place.
+    // The compare algorithm only receives the trimmed middle.  Copy the middle
+    // when the trim shortens the input; otherwise compare the records in place.
     //
     RECORDS m1, m2;
     if (prefix > 0 || suffix > 0) {
@@ -337,6 +338,22 @@ namespace lcs::modes {
     }
     const RECORDS& a1 = prefix > 0 || suffix > 0 ? m1 : r1;
     const RECORDS& a2 = prefix > 0 || suffix > 0 ? m2 : r2;
+
+    //
+    // Degenerate case: Either an empty input, or affix trimming resulted in an empty
+    // middle.  So the LCS is just the affixes alone and the compare can be skipped.
+    //
+    if (a1.empty() || a2.empty()) {
+      if (statistics)
+        statistics->algorithm = Algorithm::None;
+      if (isverbose)
+        cerr << "One of the inputs was either empty, or trimmed in its entirety: "
+          "Skipping compare.\n";
+      Length length = prefix + suffix;
+      if (deltas != nullptr)
+        Delta::Restore(*deltas, prefix, suffix, r1.size(), r2.size());
+      return length;
+    }
 
     auto length = Compare(
       deltas, statistics, progress,

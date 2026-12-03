@@ -48,6 +48,7 @@ namespace lcs {
     Matches,            // Hunt-Szymanski, threshold array over match lists
     RickSpace,          // Rick 2000, contours + Hirschberg, linear space
     RickTime,           // Rick 1995, diagonal sweep, min{pm, p(n-p)} time
+    None,               // no core algorithm ran (input empty or fully trimmed)
   };
 
   typedef std::deque<std::shared_ptr<Pair>> PAIRS;
