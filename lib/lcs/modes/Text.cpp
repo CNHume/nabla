@@ -341,8 +341,9 @@ namespace lcs::modes {
     const u32string& s1, const u32string& s2, Algorithm algorithm,
     bool ignorecase, bool ignorespace, bool isverbose) {
     //
-    // Affix Trimming: strip the maximal common prefix and suffix, run Compare()
-    // on what remains in-between, then restore the affixes to the result.
+    // Affix Trimming: strip the maximal common prefix and suffix,
+    // run Compare() on what remains in-between, then restore the
+    // affixes to the result.
     //
     // Common Affixes are forced LCS members, so the length grows by
     // prefix + suffix and middle match runs shift right by prefix.
@@ -378,8 +379,8 @@ namespace lcs::modes {
     const u32string& a2 = prefix > 0 || suffix > 0 ? m2 : s2;
 
     //
-    // Degenerate case: Either an empty input, or affix trimming resulted in an empty
-    // middle.  So the LCS is just the affixes alone and the compare can be skipped.
+    // If an empty input, or affix trimming results in an empty middle,
+    // the LCS consists of the affixes; and the compare can be skipped.
     //
     if (a1.empty() || a2.empty()) {
       if (statistics)

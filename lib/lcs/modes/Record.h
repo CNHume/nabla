@@ -39,11 +39,21 @@ namespace lcs::modes {
       bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
       bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
+    //
+    // Difference() returns the difference intervals; matches (optional) is the
+    // match output needed by the Edit formatter.  merge=false expands each
+    // difference by context (the default view); merge=true merges differences
+    // within the combined context and join distance (the unified -u view).
+    //
     static Length Difference(
-      std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
+      std::shared_ptr<Delta>* differences,
+      metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
       bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
-      bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+      bool isaffix = false,
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
+      std::shared_ptr<Delta>* matches = nullptr,
+      bool merge = false);
 
     static Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,

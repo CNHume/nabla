@@ -23,9 +23,6 @@
 
 using namespace std;
 using namespace lcs;
-using metrics::Progress;
-using metrics::Statistics;
-using modes::Record;
 
 namespace lcs::formatters {
 
@@ -69,9 +66,9 @@ namespace lcs::formatters {
       //
       return format("{},{}", begin, count);
     }       
-    auto line = begin + 1;                // start line is 1-based
+    auto line = begin + 1;              // start line is 1-based
     return count == 1 ?
-      format("{}", line) :                // A count of 1 is omitted
+      format("{}", line) :              // A count of 1 is omitted
       format("{},{}", line, count);
   }
 
@@ -93,7 +90,8 @@ namespace lcs::formatters {
     uint32_t prefix, uint32_t suffix) {
     EDIT_INTERVALS intervals;
     auto mp = matches;
-    for (auto c = differences; c != nullptr; c = dynamic_pointer_cast<Delta>(c->next)) {
+    for (auto c = differences; c != nullptr;
+         c = dynamic_pointer_cast<Delta>(c->next)) {
       auto cBegin1 = c->begin1, cBegin2 = c->begin2;
       auto cEnd1 = c->end1, cEnd2 = c->end2;
 
@@ -108,66 +106,45 @@ namespace lcs::formatters {
       }
       if (lead != nullptr) {
         auto n = min((Index)prefix, lead->end1 - lead->begin1);
-        if (n > 0)
-          interval.push_back(MakeRun(EditKind::Match,
-            lead->end1 - n, lead->end2 - n, lead->end1, lead->end2));
+        if (n > 0) {
+          auto matchRun = MakeRun(
+            EditKind::Match, lead->end1 - n, lead->end2 - n, lead->end1, lead->end2);
+          interval.push_back(matchRun);
+        }
       }
 
       // Body: split the interval at each enclosed match,
       // emitting Change/Match runs.
       auto b1 = cBegin1, b2 = cBegin2;
       while (mp != nullptr && mp->begin1 < cEnd1) {
-        interval.push_back(MakeRun(EditKind::Change,
-          b1, b2, mp->begin1, mp->begin2));
-        interval.push_back(MakeRun(EditKind::Match,
-          mp->begin1, mp->begin2, mp->end1, mp->end2));
+        auto changeRun = MakeRun(
+          EditKind::Change, b1, b2, mp->begin1, mp->begin2);
+        interval.push_back(changeRun);
+        auto matchRun = MakeRun(
+          EditKind::Match, mp->begin1, mp->begin2, mp->end1, mp->end2);
+        interval.push_back(matchRun);
         b1 = mp->end1;
         b2 = mp->end2;
         mp = dynamic_pointer_cast<Delta>(mp->next);
       }
-      interval.push_back(MakeRun(EditKind::Change, b1, b2, cEnd1, cEnd2));
+
+      auto changeRun = MakeRun(EditKind::Change, b1, b2, cEnd1, cEnd2);
+      interval.push_back(changeRun);
 
       // Suffix context: the head of the match starting where the interval ends.
       if (mp != nullptr && mp->begin1 == cEnd1) {
         auto n = min((Index)suffix, mp->end1 - mp->begin1);
-        if (n > 0)
-          interval.push_back(MakeRun(EditKind::Match,
-            mp->begin1, mp->begin2, mp->begin1 + n, mp->begin2 + n));
+        if (n > 0) {
+          auto matchRun = MakeRun(
+            EditKind::Match, mp->begin1, mp->begin2, mp->begin1 + n, mp->begin2 + n);
+          interval.push_back(matchRun);
+        }
       }
 
       intervals.push_back(interval);
     }
 
     return intervals;
-  }
-
-  //
-  // Difference() computes the Edit Intervals: compare to find the matches,
-  // complement to get the differences, coalesce (join then context overlap),
-  // and split into EDIT_INTERVALS.
-  //
-  Length Edit::Difference(
-    EDIT_INTERVALS* intervals, Statistics* statistics,
-    Progress* progress,
-    const Record::RECORDS& r1, const Record::RECORDS& r2,
-    Algorithm algorithm, bool ignorecase, bool ignorespace,
-    bool isjoin, bool isverbose, bool isaffix, uint32_t join, uint32_t prefix, uint32_t suffix) {
-    shared_ptr<Delta> matches;
-    //
-    // -a (affix) passes the common affixes through to the core algorithm;
-    // otherwise the Affix Trimming first pass strips them first.
-    //
-    auto compare = isaffix ?
-      &Record::Compare : &Record::TrimAndCompare;
-    auto length = compare(
-      &matches, statistics, progress, r1, r2, algorithm, ignorecase, ignorespace, isverbose);
-    if (intervals == nullptr)
-      return length;
-    auto differences = Delta::Complement(matches, r1.size(), r2.size());
-    auto joined = isjoin ? Delta::Coalesce(differences, join) : differences;
-    auto changes = Delta::Coalesce(joined, prefix + suffix);
-    *intervals = BuildIntervals(matches, changes, prefix, suffix);
-    return length;
   }
 
 } // namespace lcs::formatters

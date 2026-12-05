@@ -119,31 +119,51 @@ namespace lcs::modes {
   }
 
   Length Record::Difference(
-    shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
+    shared_ptr<Delta>* differences,
+    Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
     bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix) {
+    uint32_t join, uint32_t prefix, uint32_t suffix,
+    shared_ptr<Delta>* matches, bool merge) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
     //
     auto compare = isaffix ?
       &Record::Compare : &Record::TrimAndCompare;
-    if (intervals == nullptr)
+    if (differences == nullptr)
       return compare(
         nullptr, statistics, progress,
         r1, r2, algorithm,
         ignorecase, ignorespace, isverbose);
 
+    shared_ptr<Delta> localMatches;
     auto length = compare(
-      intervals, statistics, progress,
+      &localMatches, statistics, progress,
       r1, r2, algorithm,
       ignorecase, ignorespace, isverbose);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
-    auto deltas = Delta::Complement(*intervals, size1, size2);
-    Delta::Context(deltas, size1, size2, prefix, suffix);
-    *intervals = isjoin ? Delta::Coalesce(deltas, join) : deltas;
+    auto deltas = Delta::Complement(localMatches, size1, size2);
+    if (merge) {
+      //
+      // Unified -u: merge differences whose context (prefix + suffix) would
+      // overlap, plus the join distance, so the @@ hunks stay non-overlapping.
+      //
+      auto distance = prefix + suffix + (isjoin ? join : 0);
+      deltas = Delta::Coalesce(deltas, distance);
+    }
+    else {
+      //
+      // Default view: expand each difference by context,
+      // then optionally coalesce nearby differences.
+      //
+      Delta::Context(deltas, size1, size2, prefix, suffix);
+      deltas = isjoin ? Delta::Coalesce(deltas, join) : deltas;
+    }
+    *differences = deltas;
+    if (matches != nullptr)
+      *matches = localMatches;
     return length;
   }
 
@@ -237,15 +257,15 @@ namespace lcs::modes {
     case Algorithm::RickSpace:
     case Algorithm::RickTime: {
       //
-      // The Rick variants assume m <= n, so swap for them; Hunt-Szymanski is
-      // symmetric.  Match() consumes the (possibly swapped) inputs, so the swap
-      // must precede the shared match-list build.
+      // The Rick variants assume m <= n, so swap for them; Hunt-Szymanski
+      // is symmetric.  Match() consumes the (possibly swapped) inputs, so
+      // the swap must precede the shared match-list build.
       //
       isswapped = algorithm != Algorithm::Matches && r2.size() < r1.size();
       const auto& shorter = isswapped ? r2 : r1;
       const auto& longer = isswapped ? r1 : r2;
       STRING_TO_INDEXES_MAP columnsMatchedByString;
-      MATCHES columnsMatchedByRow;  // holds references into columnsMatchedByString
+      MATCHES columnsMatchedByRow;      // holds references into columnsMatchedByString
       auto count = Match(
         columnsMatchedByRow, columnsMatchedByString,
         shorter, longer, ignorecase, ignorespace);
@@ -303,8 +323,9 @@ namespace lcs::modes {
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
     bool ignorecase, bool ignorespace, bool isverbose) {
     //
-    // Affix Trimming: strip the maximal common prefix and suffix, run Compare()
-    // on what remains in-between, then restore the affixes to the result.
+    // Affix Trimming: strip the maximal common prefix and suffix,
+    // run Compare() on what remains in-between, then restore the
+    // affixes to the result.
     //
     // Common Affixes are forced LCS members, so the length grows by
     // prefix + suffix and middle match runs shift right by prefix.
@@ -340,8 +361,8 @@ namespace lcs::modes {
     const RECORDS& a2 = prefix > 0 || suffix > 0 ? m2 : r2;
 
     //
-    // Degenerate case: Either an empty input, or affix trimming resulted in an empty
-    // middle.  So the LCS is just the affixes alone and the compare can be skipped.
+    // If an empty input, or affix trimming results in an empty middle,
+    // the LCS consists of the affixes; and the compare can be skipped.
     //
     if (a1.empty() || a2.empty()) {
       if (statistics)

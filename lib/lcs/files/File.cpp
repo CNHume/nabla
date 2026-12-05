@@ -129,6 +129,7 @@ Length File::Difference(
     statistics->label2 = label2;
   }
   if (options.istext) {
+    // Text mode
     auto format = Formatter::Make(
       options.format, options.width, options.tabsize);
     u32string s1, s2;
@@ -173,22 +174,31 @@ Length File::Difference(
         *format, *intervals, s1, s2, label1, label2);
   }
   else {
+    // Record mode
     auto r1 = Record::Read(options.filename1, options.isword);
     auto r2 = Record::Read(options.filename2, options.isword);
     if (options.format == Format::Edit) {
       auto format = Formatter::Make(
         options.format, options.width, options.tabsize);
-      EDIT_INTERVALS editIntervals;
-      length = Edit::Difference(
-        intervals != nullptr ? &editIntervals : nullptr,
-        statistics, progress, r1, r2,
+      shared_ptr<Delta> differences;
+      shared_ptr<Delta> matches;
+      auto pintervals = intervals != nullptr ? &differences : nullptr;
+      auto pmatches = intervals != nullptr ? &matches : nullptr;
+      const bool merge = true;           // unified view
+      length = Record::Difference(
+        pintervals, statistics, progress, r1, r2,
         options.algorithm, options.ignorecase, options.ignorespace,
         options.isjoin, options.isverbose, options.isaffix,
-        options.join, options.prefix, options.suffix);
-      // Identical files do not show any intervals
-      if (!editIntervals.empty())
-        RecordDriver::Show(
-          *format, editIntervals, r1, r2, label1, label2);
+        options.join, options.prefix, options.suffix,
+        pmatches, merge);
+      if (intervals != nullptr) {
+        auto editIntervals = Edit::BuildIntervals(
+          matches, differences, options.prefix, options.suffix);
+        // Identical files do not show any intervals
+        if (!editIntervals.empty())
+          RecordDriver::Show(
+            *format, editIntervals, r1, r2, label1, label2);
+      }
     }
     else {
       auto format = Formatter::Make(

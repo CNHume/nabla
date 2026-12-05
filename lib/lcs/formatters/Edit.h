@@ -59,18 +59,6 @@ namespace lcs::formatters {
       const std::shared_ptr<Delta>& differences,
       std::uint32_t prefix, std::uint32_t suffix);
 
-    //
-    // Difference() mirrors modes::Record::Difference(): compare, complement,
-    // coalesce, and build the Edit Intervals.
-    //
-    static Length Difference(
-      EDIT_INTERVALS* intervals, metrics::Statistics* statistics,
-      metrics::Progress* progress,
-      const modes::Record::RECORDS& r1, const modes::Record::RECORDS& r2,
-      Algorithm algorithm, bool ignorecase, bool ignorespace,
-      bool isjoin, bool isverbose, bool isaffix = false,
-      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
-
   private:
     static std::string Range(Index begin, Index end);
     // A Delta run tagged Match (context) or Change.
