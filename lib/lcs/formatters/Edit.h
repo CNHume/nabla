@@ -18,7 +18,6 @@
 #pragma once
 
 #include "lcs/formatters/Formatter.h"
-#include "lcs/modes/Record.h"
 
 #include <cstdint>                      // for uint32_t
 #include <memory>                       // for shared_ptr
