@@ -168,9 +168,7 @@ Perform a case-insensitive comparison.
 .BI -j " join"
 Coalesce nearby differences that lie within
 .I join
-records of each other.  In unified
-.B -u
-mode it also merges intervals within that distance.
+records of each other.
 .TP
 .B -l
 Report only the LCS length.  Skip reconstruction and formatting of the differences.
@@ -267,7 +265,14 @@ the default differences view.  Context lines come from
 .B -p
 (prefix) and
 .B -s
-(suffix), defaulting to 3 for whichever is not given explicitly.
+(suffix), defaulting to 3 for whichever is not given explicitly.  Differences
+within
+.IR prefix + suffix
+records of each other are merged into a single hunk;
+.B -j
+extends this distance by its
+.I join
+value.
 .B -u
 is incompatible with
 .BR -C ,
