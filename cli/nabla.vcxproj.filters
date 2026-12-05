@@ -31,19 +31,22 @@
     <Filter Include="files">
       <UniqueIdentifier>{C1A6F7B8-2C3D-4E4F-B0A6-2D3E4F5A6B7C}</UniqueIdentifier>
     </Filter>
+    <Filter Include="cli">
+      <UniqueIdentifier>{D2B7A8C9-3D4E-4F5A-B1B7-3E4F5A6B7C8D}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Command.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>cli</Filter>
     </ClCompile>
     <ClCompile Include="main.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>cli</Filter>
     </ClCompile>
     <ClCompile Include="..\lib\lcs\metrics\ProgressBar.cpp">
       <Filter>metrics</Filter>
     </ClCompile>
     <ClCompile Include="Version.cpp">
-      <Filter>Source Files</Filter>
+      <Filter>cli</Filter>
     </ClCompile>
     <ClCompile Include="..\lib\lcs\Delta.cpp">
       <Filter>lcs</Filter>
@@ -117,13 +120,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Command.h">
-      <Filter>Header Files</Filter>
+      <Filter>cli</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\metrics\ProgressBar.h">
       <Filter>metrics</Filter>
     </ClInclude>
     <ClInclude Include="Version.h">
-      <Filter>Header Files</Filter>
+      <Filter>cli</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\Delta.h">
       <Filter>lcs</Filter>
@@ -213,7 +216,7 @@
       <Filter>lcs</Filter>
     </ClInclude>
     <ClInclude Include="SuspectDash.h">
-      <Filter>Header Files</Filter>
+      <Filter>cli</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\metrics\Progress.h">
       <Filter>metrics</Filter>
@@ -223,7 +226,11 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="LICENSES\COPYING.txt" />
-    <Text Include="LICENSES\COPYING_LESSER.txt" />
+    <Text Include="LICENSES\COPYING.txt">
+      <Filter>cli</Filter>
+    </Text>
+    <Text Include="LICENSES\COPYING_LESSER.txt">
+      <Filter>cli</Filter>
+    </Text>
   </ItemGroup>
 </Project>
