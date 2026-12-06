@@ -32,7 +32,7 @@ prefix and suffix reduce `m`, `n`, and `p` equally), so the Myers probe reaches
 the same verdict.  What shrinks is the work, in proportion to the affix
 fraction: `m + n` for Myers' `O(ND)` sweep, `r` for Hunt-Szymanski's
 `O((r + n) log n)`, and `n` for the Rick `O(ns)` tables.  Disable the first
-pass with `-a` (the affix option).
+pass with `-X`.
 
 ## The dispatch
 

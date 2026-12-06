@@ -70,7 +70,7 @@ which produces `cli/build64/nabla64`.  The 32-bit default handles up to 4,294,96
 
 ```
 nabla old.txt new.txt                  # line-by-line sequential output
-nabla -t2 -W40 -y old.txt new.txt      # side-by-side parallel output
+nabla -t2 -Y40 -y old.txt new.txt      # side-by-side parallel output
 nabla -As -C -F a.fa b.fa              # FASTA genomes, linear space, matches
 ```
 

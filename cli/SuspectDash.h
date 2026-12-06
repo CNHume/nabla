@@ -34,10 +34,10 @@ namespace cli {
   inline std::string SuspectDashMessage(const char* token) {
     // UTF-8 encodings of the dash-like characters we recognize.
     constexpr std::string_view dashes[] = {
-      "\xE2\x80\x90",     // U+2010 HYPHEN
-      "\xE2\x80\x93",     // U+2013 EN DASH
-      "\xE2\x80\x94",     // U+2014 EM DASH
-      "\xE2\x88\x92",     // U+2212 MINUS SIGN
+      "\xE2\x80\x90",   // U+2010 Hyphen
+      "\xE2\x80\x93",   // U+2013 EN Dash
+      "\xE2\x80\x94",   // U+2014 EM Dash
+      "\xE2\x88\x92",   // U+2212 Minus Sign
     };
     const std::string_view view(token);
     auto suspect = false;

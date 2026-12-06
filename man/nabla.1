@@ -1,7 +1,7 @@
 .\" Manual page for the nabla command
-.TH NABLA 1 "November 2026" "nabla 1.4" "User Commands"
+.TH NABLA 1 "December 2026" "nabla 1.4" "User Commands"
 .SH NAME
-nabla \- find the longest common subsequence of two files
+nabla \- find the Longest Common Subsequence of two files
 .SH SYNOPSIS
 .B nabla
 [\fIoptions\fR] [--]
@@ -12,13 +12,14 @@ computes the Longest Common Subsequence (LCS) of
 .I file1
 and
 .IR file2 .
-By default, it prints their differences as an edit script; with
+By default, it prints their differences as a sequence of edits.  Given the
 .B -C
-it prints the common (matching) records instead, and with
+option it prints the sequence of common (matching) records.  Only the length, i.e.,
+the number of matching pairs contained in the LCS, is printed if the
 .B -l
-it prints only the LCS length.
+option is specified.
 .PP
-Each difference is introduced by a header line:
+In the default, sequential output format, differences are preceded by header lines, as follows:
 .RS
 .nf
 \fB<<<<<\fR n \fIfile1\fR [\fIbegin\fR:\fIend\fR] \fB<<<<<\fR
@@ -31,64 +32,67 @@ where
 .I n
 is the one-based difference number and
 .I [begin:end]
-the half-open range of records involved.  A final line reports the LCS
-length, and when compiled with duration reporting enabled, a timing line
-such as
+the semi-open range of records involved.
+If the
+.B -v
+option is specified, additional performance metrics are reported, such as:
+.RS
+.nf
 \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fR
-follows.
+.fi
+.RE
 .PP
-The two files are compared at one of three granularities:
+The two input files are read, and compared in one of three processing modes:
 .TP
 .B record
-each input line is one record (the default);
+(the default) input files are processed as a sequence of records;
 .TP
 .B text
 .RB ( -T )
-the whole file is one sequence of Unicode code points, so multi-byte
-characters are never split;
+the whole file is processed as a sequence of Unicode code points;
 .TP
 .B word
 .RB ( -w )
-each whitespace-separated word is one record.
+Each whitespace-delimited word is processed as a single record.
 .PP
 The
 .BR -A
-option specifies one of four LCS algorithms, or automatic dispatch, as follows:
+option selects automatic dispatch, or one of four LCS algorithms, as follows:
 .TP
 .B a
-Automatic (the default): heuristic dispatch that selects the algorithm from
-the input's edit distance, match count, and alphabet size.
+Automatic (the default): A heuristic which selects the most efficient comparison algorithm
+based on the edit distance, match count, and alphabet size of the two inputs.
 .TP
 .B d
-Myers (1986): the O(ND) minimal edit-script algorithm
+Myers (1986): the O(ND) minimal edit-distance algorithm
 .RB ( N
 the sum of the two input lengths,
 .I D
 the edit distance); fastest on near-identical input.
 .TP
 .B m
-Hunt-Szymanski (1977): a threshold array over the match
-lists, O((r+n) log n) time.
+Hunt-Szymanski (1977): update of candidate LCS thresholds over match
+lists in O((r+n) log n) time, where r is the number of matches.
 .TP
 .B s
-RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion,
+RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in
 O(ns) space.
 .TP
 .B t
-RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space.
+RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space.
 .PP
 Automatic dispatch selects Myers when the edit distance is small,
 Hunt-Szymanski when the matches are sparse, RickTime when its match
-recording fits in memory, and RickSpace otherwise.
+recording will fit in available memory, and RickSpace otherwise.
 .SH VARIANTS
 .TP
 .B nabla
-The default 32-bit position variant.  It handles inputs of up to 4GB, which
-includes the human genome (\[ti]3.1 billion), and stores each position in 4 bytes
-for maximal cache locality.
+The default 32-bit position variant handles inputs up to 4GB in length, which
+includes the human genome (\[ti]3.1 billion), storing each position in 4 bytes
+for maximum cache locality.
 .TP
 .B nabla64
-The 64-bit position variant.  Use it when the length of one or both inputs
+A 64-bit position variant to be used when the length of one or both inputs
 exceeds nabla's 32-bit (4GB) limit.
 .PP
 Both variants accept the same options and produce identical results for inputs
@@ -102,12 +106,19 @@ produces
 .BR nabla64 .
 .SH OPTIONS
 .TP
-.B -a
-Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes and suffixes)
-common to the inputs, runs the LCS algorithm on what remains in between, then restores
-the affixes to reconstruct the result.  The
-.B -a
-switch can be used to infer the performance benefit of Affix Trimming.
+.BI -a " affix"
+Set the context before and after each difference to
+.I affix
+lines, shorthand for specifying both
+.B -p
+and
+.B -s
+with the same value.  With
+.BR -u ,
+this reproduces the
+.B -U
+option of
+.BR diff (1).
 .TP
 .BI -A " a|d|m|s|t"
 Specify the LCS algorithm:
@@ -120,21 +131,21 @@ Hunt-Szymanski (1977),
 .B s
 RickSpace (2000), or
 .B t
-RickTime (1995).  Accepts
+RickTime (1995).  Either
 .B -Ad
 or
-.BR "-A d" .
+.BR "-A d"
+can be specified.
 .TP
 .B -b
-Ignore whitespace: Collapse each run of whitespace to a single space before
-comparing, and expand the reported spans back to their original positions.
+Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.
+Restore spans to their original positions for reporting afterwards.
 .TP
 .B -C
-Print the correspondence (the common, matching records) instead of the
-differences.
+Print the (the common, matching record) correspondence instead of differences.
 .TP
 .B -F
-Treat the input files as FASTA and strip header lines; implies
+Interpret the input files as FASTA, parsing FASTA headers if present.  Implies
 .BR -T .
 Only one FASTA record of each file is used (either the first, or the record
 selected by the
@@ -149,26 +160,29 @@ is given for a file, each ignored record of that file is reported with a
 warning.
 .TP
 .B -G
-Emit the (gapped) CIGAR alignment string; file1 is the reference and
-file2 the query.  Incompatible with
+Emit the (gapped) CIGAR alignment string; file1 is the
+.IR reference
+and file2 is the
+.IR query.
+Incompatible with
 .BR -C ,
 .BR -u ,
-and
+or
 .BR -y .
 .TP
 .B -h
-Print a usage synopsis and exit.
+Print a usage synopsis; and exit.
 .TP
 .B -H
-Print host information (name, locale, processor, and memory) and exit.
+Print host information: hostname, locale, processor, and memory; and exit.
 .TP
 .B -i
-Perform a case-insensitive comparison.
+Ignore case when comparing elements of the input sequences.
 .TP
 .BI -j " join"
 Coalesce nearby differences that lie within
 .I join
-records of each other.
+elements of each other.
 .TP
 .B -l
 Report only the LCS length.  Skip reconstruction and formatting of the differences.
@@ -176,29 +190,33 @@ Report only the LCS length.  Skip reconstruction and formatting of the differenc
 .BI -p " prefix"
 Print
 .I prefix
-lines of context before each difference.
+lines of context before each difference.  See
+.BR -a
+to set both prefix and suffix at once.
 .TP
 .B -P
-Draw a progress bar to standard error while the LCS is computed.  The bar is
-shown only when standard error is a terminal.
+Draw a bar to standard error to monitor progress while the LCS is being computed.
+The progress bar is shown only when standard error is a terminal.
 .TP
 .BI -q " record_id"
-Select which FASTA record of
+Select a specific FASTA record of
 .I file2
-(the query) is used; implies
+to be used as the
+.IR query ;
+implies
 .BR -F .
 A
 .I record_id
-names a FASTA record, as described below; without
-.BR -q ,
-the first record of file2 will be used by default.
+names a FASTA record, as detailed below.  If the
+.BR -q
+option is not specified, the first record of file2 will be used by default.
 .TP
 .B -Q
-Treat
+Treats the
 .I file1
 and
 .I file2
-as literal strings rather than filenames; implies
+command line arguments as literal strings rather than as filenames; implies
 .BR -T .
 Incompatible with
 .BR -F ,
@@ -207,15 +225,17 @@ and
 .BR -r .
 .TP
 .BI -r " record_id"
-Select which FASTA record of
+Select a specific FASTA record of
 .I file1
-(the reference) is used; implies
+to be used as the
+.IR reference ;
+implies
 .BR -F .
 A
 .I record_id
-names a FASTA record, as described below; without
-.BR -r ,
-the first record of file1 will be used by default.
+names a FASTA record, as detailed below.  If the
+.BR -r
+option is not specified, the first record of file1 will be used by default.
 .PP
 A FASTA
 .I record_id
@@ -248,15 +268,17 @@ listed to standard error.
 .BI -s " suffix"
 Print
 .I suffix
-lines of context after each difference.
+lines of context after each difference.  See
+.BR -a
+to set both prefix and suffix at once.
 .TP
 .BI -t " tabsize"
-Set the tab size used to expand tab characters in the parallel
+Set the (default 8) tab size used to expand tab characters in the parallel
 .BR -y
-output (default 8).
+output.
 .TP
 .B -T
-Compare the whole file as a sequence of Unicode code points (the text path)
+Compare the whole file in text mode, as a sequence of Unicode code points
 rather than line-by-line records.
 .TP
 .B -u
@@ -283,10 +305,8 @@ is incompatible with
 .BR -T ,
 and
 .BR -y .
-.BR -w
-with
 .B -u
-is not yet implemented.
+does not support word mode.
 .TP
 .B -v
 Enable verbose output: Print the LCS length, the start and finish wall-clock
@@ -295,21 +315,28 @@ times, and a timing summary; by default, only the differences are shown.  With
 the name and description of processed FASTA records are reported.
 .TP
 .B -V
-Print the version and exit.
+Print the version; and exit.
 .TP
 .B -w
-Split each line into whitespace-separated words and compare word by word
-(record mode).
+Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode.
 .TP
-.BI -W " width"
+.B -X
+Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and
+suffixes) common to the inputs.  It then determines the LCS on whatever
+remains in between.  Common affixes are then restored to reconstruct the result.
+The
+.B -X
+option can be used to determine the performance benefit of Affix Trimming.
+.TP
+.B -y
+Emit side-by-side (parallel) output, in a manner similar to that of
+.BR diff (1).
+.TP
+.BI -Y " width"
 Set the per-side content width used by the parallel
 .BR -y
 format (default 80, minimum 7).  Content is truncated to this width, so the
 total output line is 1 + 2 x width characters.
-.TP
-.B -y
-Emit side-by-side (parallel) output, in a manner similar to
-.BR diff (1).
 .PP
 The
 .BR -h ,
@@ -321,8 +348,8 @@ without processing input files.
 .PP
 A double hyphen
 .B --
-ends command line options.  Remaining arguments are assumed to be operands, so a file
-whose name begins with a hyphen can follow double hyphen.
+can be used to end command line options.  Remaining arguments are assumed to be operands,
+so a file whose name begins with a hyphen can follow a double hyphen.
 .SH ALGORITHM
 The
 .B -A
@@ -347,7 +374,7 @@ The algorithms and their regimes:
 .B d
 Myers (edit distance): fastest on near-identical input (small
 .IR D ).
-The O(ND) minimal edit-script algorithm
+The O(ND) minimal edit-distance algorithm
 .RB ( N
 the sum of the two input lengths).  Its reconstruction history grows
 with the square of
@@ -397,7 +424,7 @@ common prefixes and suffixes.  The benefit scales with the affix fraction
 for every algorithm: the trim shrinks the input length for Myers, the match
 count for Hunt-Szymanski, and the occurrence tables for the Rick engines.
 The
-.B -a
+.B -X
 option bypasses Affix Trimming.
 .SH EXIT STATUS
 .TP
@@ -423,6 +450,9 @@ On a system whose locale defines digit grouping, counts are printed with
 comma separators (for example
 .BR "LCS Length = 4,591,960" );
 otherwise they are printed ungrouped.
+.SH NOTES
+Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and
+UTF-32 inputs are decoded to Unicode code points.
 .SH EXAMPLES
 .TP
 Compare two files line by line and show the differences:
@@ -435,7 +465,7 @@ nabla old.txt new.txt
 Compare side by side (parallel output) with 40-character sides and 2-space tab stops:
 .nf
 .RS
-nabla -yp -W 40 -t 2 old.txt new.txt
+nabla -y -Y 40 -t 2 old.txt new.txt
 .RE
 .fi
 .TP

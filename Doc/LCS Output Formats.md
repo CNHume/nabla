@@ -20,7 +20,7 @@ enum class Format { CIGAR, Edit, Parallel, Sequential };
 ```
 
 `-G`, `-u`, and `-y` set the format; the default is `Sequential`.  `-y` takes
-`-W` (width) and `-t` (tab size).  `-u` applies a default context (3 lines) to
+`-Y` (width) and `-t` (tab size).  `-u` applies a default context (3 lines) to
 whichever of `prefix`/`suffix` the user did not set with `-p`/`-s`.
 
 ## The formatter protocol
@@ -52,7 +52,7 @@ the minimal case.
 
 ## Parallel (`-y`)
 
-Lays out each delta's two sides in side-by-side columns, constrained to `-W`
+Lays out each delta's two sides in side-by-side columns, constrained to `-Y`
 characters per side with `-t`-space tab stops.  This is the two-column
 side-by-side view of `diff -y`.
 

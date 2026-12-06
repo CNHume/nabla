@@ -41,9 +41,9 @@ using formatters::Format;
 
 namespace {
   constexpr const char* usageSynopsis =
-    "Usage: nabla [-a] [-A <a|d|m|s|t>] [-b] [-C] [-F] [-G] [-h] [-H] [-i] "
+    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-C] [-F] [-G] [-h] [-H] [-i] "
     "[-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] [-Q] [-r <record_id>] "
-    "[-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] [-w] [-W <width>] [-y] "
+    "[-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] [-w] [-X] [-y] [-Y <width>] "
     "file1 file2";
 
   // -u default context
@@ -103,11 +103,14 @@ namespace cli {
       }
       else {                            // parse single character switch
         switch (token[1]) {
-        case 'a':                       // the affix switch (skip trimming)
-          if (len > 2)                  // superfluous value specified
-            usage = true;
+        case 'a':                       // the affix switch (set prefix and suffix)
+          if (len > 2)                  // whitespace optional
+            prefix = suffix = parse_uint32(&token[2], "affix");
+          else if (n + 1 < argc)        // whitespace allowed
+            prefix = suffix = parse_uint32(argv[++n], "affix");
           else
-            isaffix = true;             // pass common affixes into Compare()
+            usage = true;
+          isprefix = issuffix = true;
           break;
 
         case 'A':                       // the algorithm switch
@@ -335,7 +338,23 @@ namespace cli {
             isword = true;
           break;
 
-        case 'W':                       // the width switch (parallel layout)
+        case 'X':                       // the skip affix trimming switch
+          if (len > 2)                  // superfluous value specified
+            usage = true;
+          else
+            isaffix = true;             // pass common affixes into Compare()
+          break;
+
+        case 'y':                       // the parallel switch (side-by-side)
+          if (len > 2)                  // superfluous value specified
+            usage = true;
+          else {
+            format = Format::Parallel;
+            isparallel = true;
+          }
+          break;
+
+        case 'Y':                       // the width switch (parallel layout)
           if (len > 2)                  // whitespace optional
             width = parse_uint32(&token[2], "width");
           else if (n + 1 < argc)        // whitespace allowed
@@ -349,15 +368,6 @@ namespace cli {
               std::format(
                 "Invalid width: {}, minimum is {}",
                 width, MIN_PARALLEL_WIDTH));
-          break;
-
-        case 'y':                       // the parallel switch (side-by-side)
-          if (len > 2)                  // superfluous value specified
-            usage = true;
-          else {
-            format = Format::Parallel;
-            isparallel = true;
-          }
           break;
 
         default:                        // switch unknown

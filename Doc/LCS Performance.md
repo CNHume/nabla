@@ -119,15 +119,15 @@ Measured at 40% edit: RickTime's recording is 3.9 GB at 100 Kbp and overflows at
 
 Every table above uses random input, whose common prefix and suffix are
 negligible, so the Affix Trimming first pass costs only its `O(m + n)` scan
-there and `-a` (Compare All) reproduces the same numbers.  Its payoff is on
+there and `-X` (Compare All) reproduces the same numbers.  Its payoff is on
 inputs that do share affixes — versioned files, assembled genomes, repeated
 headers.
 
 The table below keeps a 100 Kbp prefix and a 100 Kbp suffix (200 Kbp of
 affixes) fixed and mutates only the middle 50 Kbp at 1% (`D = 855`), then runs
-each engine with Affix Trimming (default) and without it (`-a`):
+each engine with Affix Trimming (default) and without it (`-X`):
 
-| phase | engine | trimmed | `-a` (Compare All) |
+| phase | engine | trimmed | `-X` (Compare All) |
 |---|---|---|---|
 | length-only | Myers | 0.01s · 7MB | 0.02s · 8MB |
 | length-only | RickSpace | 0.07s · 10MB | 0.12s · 26MB |
@@ -139,21 +139,21 @@ each engine with Affix Trimming (default) and without it (`-a`):
 | reconstruction | Auto | 0.01s · 13MB [Myers] | 0.03s · 28MB [Myers] |
 
 Hunt–Szymanski times out in both columns (its `r` is ≈ 15.7B on DNA at
-250 Kbp).  The `-a` cost is the whole affix length fed to the algorithm.  It is
+250 Kbp).  The `-X` cost is the whole affix length fed to the algorithm.  It is
 largest for RickTime — the length-only find slows ~7× (0.02s → 0.14s) and the
 reconstruction recording grows 71 MB → 348 MB — and for Myers reconstruction,
 which slows ~4× (0.01s → 0.04s) while doubling memory (13 MB → 28 MB).
-RickSpace's `O(ns)` tables grow ~3× (14 MB → 42 MB) because `-a` tables the
+RickSpace's `O(ns)` tables grow ~3× (14 MB → 42 MB) because `-X` tables the
 full 250 Kbp instead of the 50 Kbp middle.  Trimming strips the 200 Kbp of
 affixes first, so the algorithm sees `N = m + n` = 100 K instead of 500 K at
 the same `D`.
 
 The same applies to the sparse-match regime, where Hunt–Szymanski is at home.
 With a 40 Kbp prefix and 40 Kbp suffix around a 10 Kbp middle over `s = 1000`,
-`-a` feeds the full 50 Kbp, so Hunt–Szymanski's `O((r + n) log n)` sees ~25×
+`-X` feeds the full 50 Kbp, so Hunt–Szymanski's `O((r + n) log n)` sees ~25×
 the matches (~2.55M instead of ~100K) and slows from ~instant to 0.15s:
 
-| engine (10% edit) | trimmed | `-a` (Compare All) |
+| engine (10% edit) | trimmed | `-X` (Compare All) |
 |---|---|---|
 | Hunt-Szymanski | 0.00s · 5MB | 0.15s · 6MB |
 | RickSpace | 0.15s · 157MB | 0.79s · 768MB |
