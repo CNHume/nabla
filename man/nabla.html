@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Sun Nov 22 02:57:03 2026 -->
+<!-- CreationDate: Sun Dec  6 07:04:52 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -28,6 +28,7 @@
 <a href="#ALGORITHM">ALGORITHM</a><br>
 <a href="#EXIT STATUS">EXIT STATUS</a><br>
 <a href="#ENVIRONMENT">ENVIRONMENT</a><br>
+<a href="#NOTES">NOTES</a><br>
 <a href="#EXAMPLES">EXAMPLES</a><br>
 <a href="#SEE ALSO">SEE ALSO</a><br>
 
@@ -40,7 +41,7 @@
 
 
 <p style="margin-left:9%; margin-top: 1em">nabla - find the
-longest common subsequence of two files</p>
+Longest Common Subsequence of two files</p>
 
 <h2>SYNOPSIS
 <a name="SYNOPSIS"></a>
@@ -59,12 +60,15 @@ longest common subsequence of two files</p>
 <p style="margin-left:9%; margin-top: 1em"><i><b>nabla</b></i>
 computes the Longest Common Subsequence (LCS) of
 <i>file1</i> and <i>file2</i>. By default, it prints their
-differences as an edit script; with <b>-C</b> it prints the
-common (matching) records instead, and with <b>-l</b> it
-prints only the LCS length.</p>
+differences as a sequence of edits. Given the <b>-C</b>
+option it prints the sequence of common (matching) records.
+Only the length, i.e., the number of matching pairs
+contained in the LCS, is printed if the <b>-l</b> option is
+specified.</p>
 
-<p style="margin-left:9%; margin-top: 1em">Each difference
-is introduced by a header line:</p>
+<p style="margin-left:9%; margin-top: 1em">In the default,
+sequential output format, differences are preceded by header
+lines, as follows:</p>
 
 <p style="margin-left:18%;"><b>&lt;&lt;&lt;&lt;&lt;</b> n
 <i>file1</i> [<i>begin</i>:<i>end</i>]
@@ -75,14 +79,16 @@ is introduced by a header line:</p>
 (records present only in <i>file2</i>)</p>
 
 <p style="margin-left:9%;">where <i>n</i> is the one-based
-difference number and <i>[begin:end]</i> the half-open range
-of records involved. A final line reports the LCS length,
-and when compiled with duration reporting enabled, a timing
-line such as <i>RickSpace: 28 operations in 9 &micro;s
-@3.111 MHz</i> follows.</p>
+difference number and <i>[begin:end]</i> the semi-open range
+of records involved. If the <b>-v</b> option is specified,
+additional performance metrics are reported, such as:</p>
 
-<p style="margin-left:9%; margin-top: 1em">The two files
-are compared at one of three granularities:</p>
+<p style="margin-left:18%;"><i>RickSpace: 28 operations in
+9 &micro;s @3.111 MHz</i></p>
+
+<p style="margin-left:9%; margin-top: 1em">The two input
+files are read, and compared in one of three processing
+modes:</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -96,7 +102,8 @@ are compared at one of three granularities:</p>
 <td width="82%">
 
 
-<p>each input line is one record (the default);</p></td></tr>
+<p>(the default) input files are processed as a sequence of
+records;</p> </td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="8%">
@@ -107,8 +114,8 @@ are compared at one of three granularities:</p>
 <td width="82%">
 
 
-<p>(<b>-T</b>) the whole file is one sequence of Unicode
-code points, so multi-byte characters are never split;</p></td></tr>
+<p>(<b>-T</b>) the whole file is processed as a sequence of
+Unicode code points;</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="8%">
@@ -119,13 +126,13 @@ code points, so multi-byte characters are never split;</p></td></tr>
 <td width="82%">
 
 
-<p>(<b>-w</b>) each whitespace-separated word is one
-record.</p> </td></tr>
+<p>(<b>-w</b>) Each whitespace-delimited word is processed
+as a single record.</p></td></tr>
 </table>
 
 <p style="margin-left:9%; margin-top: 1em">The <b>-A</b>
-option specifies one of four LCS algorithms, or automatic
-dispatch, as follows:</p>
+option selects automatic dispatch, or one of four LCS
+algorithms, as follows:</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -139,10 +146,10 @@ dispatch, as follows:</p>
 <td width="82%">
 
 
-<p style="margin-top: 1em">Automatic (the default):
-heuristic dispatch that selects the algorithm from the
-input&rsquo;s edit distance, match count, and alphabet
-size.</p> </td></tr>
+<p style="margin-top: 1em">Automatic (the default): A
+heuristic which selects the most efficient comparison
+algorithm based on the edit distance, match count, and
+alphabet size of the two inputs.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -153,7 +160,7 @@ size.</p> </td></tr>
 <td width="82%">
 
 
-<p>Myers (1986): the O(ND) minimal edit-script algorithm
+<p>Myers (1986): the O(ND) minimal edit-distance algorithm
 (<b>N</b> the sum of the two input lengths, <i>D</i> the
 edit distance); fastest on near-identical input.</p></td></tr>
 <tr valign="top" align="left">
@@ -166,8 +173,9 @@ edit distance); fastest on near-identical input.</p></td></tr>
 <td width="82%">
 
 
-<p>Hunt-Szymanski (1977): a threshold array over the match
-lists, O((r+n) log n) time.</p></td></tr>
+<p>Hunt-Szymanski (1977): update of candidate LCS
+thresholds over match lists in O((r+n) log n) time, where r
+is the number of matches.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -179,7 +187,7 @@ lists, O((r+n) log n) time.</p></td></tr>
 
 
 <p>RickSpace (Rick 2000): forward/backward contours plus
-Hirschberg recursion, O(ns) space.</p></td></tr>
+Hirschberg recursion in O(ns) space.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -190,15 +198,15 @@ Hirschberg recursion, O(ns) space.</p></td></tr>
 <td width="82%">
 
 
-<p>RickTime (Rick 1995): a single diagonal sweep, O(ns + d)
-space.</p> </td></tr>
+<p>RickTime (Rick 1995): a single diagonal sweep in O(ns +
+d) space.</p></td></tr>
 </table>
 
 <p style="margin-left:9%; margin-top: 1em">Automatic
 dispatch selects Myers when the edit distance is small,
 Hunt-Szymanski when the matches are sparse, RickTime when
-its match recording fits in memory, and RickSpace
-otherwise.</p>
+its match recording will fit in available memory, and
+RickSpace otherwise.</p>
 
 <h2>VARIANTS
 <a name="VARIANTS"></a>
@@ -218,15 +226,15 @@ otherwise.</p>
 
 
 <p style="margin-top: 1em">The default 32-bit position
-variant. It handles inputs of up to 4GB, which includes the
-human genome (~3.1 billion), and stores each position in 4
-bytes for maximal cache locality.</p></td></tr>
+variant handles inputs up to 4GB in length, which includes
+the human genome (~3.1 billion), storing each position in 4
+bytes for maximum cache locality.</p></td></tr>
 </table>
 
 <p style="margin-left:9%;"><b>nabla64</b></p>
 
-<p style="margin-left:18%;">The 64-bit position variant.
-Use it when the length of one or both inputs exceeds
+<p style="margin-left:18%;">A 64-bit position variant to be
+used when the length of one or both inputs exceeds
 nabla&rsquo;s 32-bit (4GB) limit.</p>
 
 <p style="margin-left:9%; margin-top: 1em">Both variants
@@ -241,33 +249,22 @@ default <b>make -C cli</b> produces <b>nabla</b>, and
 </h2>
 
 
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="9%"></td>
-<td width="3%">
+<p style="margin-left:9%; margin-top: 1em"><b>-a</b>
+<i>affix</i></p>
 
-
-<p style="margin-top: 1em"><b>-a</b></p></td>
-<td width="6%"></td>
-<td width="82%">
-
-
-<p style="margin-top: 1em">Skip Affix Trimming. By default,
-nabla first strips affixes (the prefixes and suffixes)
-common to the inputs, runs the LCS algorithm on what remains
-in between, then restores the affixes to reconstruct the
-result. The <b>-a</b> switch can be used to infer the
-performance benefit of Affix Trimming.</p></td></tr>
-</table>
+<p style="margin-left:18%;">Set the context before and
+after each difference to <i>affix</i> lines, shorthand for
+specifying both <b>-p</b> and <b>-s</b> with the same value.
+With <b>-u</b>, this reproduces the <b>-U</b> option of
+<b>diff</b>(1).</p>
 
 <p style="margin-left:9%;"><b>-A</b> <i>a|d|m|s|t</i></p>
 
 <p style="margin-left:18%;">Specify the LCS algorithm:
 <b>a</b> Automatic (the default), <b>d</b> Myers (1986),
 <b>m</b> Hunt-Szymanski (1977), <b>s</b> RickSpace (2000),
-or <b>t</b> RickTime (1995). Accepts <b>-Ad</b> or <b>-A
-d</b>.</p>
+or <b>t</b> RickTime (1995). Either <b>-Ad</b> or <b>-A
+d</b> can be specified.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -281,9 +278,9 @@ d</b>.</p>
 <td width="82%">
 
 
-<p>Ignore whitespace: Collapse each run of whitespace to a
-single space before comparing, and expand the reported spans
-back to their original positions.</p></td></tr>
+<p>Ignore whitespace: Collapse whitespace runs to single
+spaces before the comparison. Restore spans to their
+original positions for reporting afterwards.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -294,8 +291,8 @@ back to their original positions.</p></td></tr>
 <td width="82%">
 
 
-<p>Print the correspondence (the common, matching records)
-instead of the differences.</p></td></tr>
+<p>Print the (the common, matching record) correspondence
+instead of differences.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -306,14 +303,14 @@ instead of the differences.</p></td></tr>
 <td width="82%">
 
 
-<p>Treat the input files as FASTA and strip header lines;
-implies <b>-T</b>. Only one FASTA record of each file is
-used (either the first, or the record selected by the
-<i>record_id</i> specified via <b>-q</b> for the query file,
-or via <b>-r</b> for the reference file). Any other FASTA
-records will be ignored. When no <i>record_id</i> is given
-for a file, each ignored record of that file is reported
-with a warning.</p></td></tr>
+<p>Interpret the input files as FASTA, parsing FASTA
+headers if present. Implies <b>-T</b>. Only one FASTA record
+of each file is used (either the first, or the record
+selected by the <i>record_id</i> specified via <b>-q</b> for
+the query file, or via <b>-r</b> for the reference file).
+Any other FASTA records will be ignored. When no
+<i>record_id</i> is given for a file, each ignored record of
+that file is reported with a warning.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -325,8 +322,8 @@ with a warning.</p></td></tr>
 
 
 <p>Emit the (gapped) CIGAR alignment string; file1 is the
-reference and file2 the query. Incompatible with <b>-C</b>,
-<b>-u</b>, and <b>-y</b>.</p></td></tr>
+<i>reference</i> and file2 is the <i>query.</i> Incompatible
+with <b>-C</b>, <b>-u</b>, or <b>-y</b>.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -337,7 +334,7 @@ reference and file2 the query. Incompatible with <b>-C</b>,
 <td width="82%">
 
 
-<p>Print a usage synopsis and exit.</p></td></tr>
+<p>Print a usage synopsis; and exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -348,8 +345,8 @@ reference and file2 the query. Incompatible with <b>-C</b>,
 <td width="82%">
 
 
-<p>Print host information (name, locale, processor, and
-memory) and exit.</p></td></tr>
+<p>Print host information: hostname, locale, processor, and
+memory; and exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -360,15 +357,14 @@ memory) and exit.</p></td></tr>
 <td width="82%">
 
 
-<p>Perform a case-insensitive comparison.</p></td></tr>
+<p>Ignore case when comparing elements of the input
+sequences.</p> </td></tr>
 </table>
 
 <p style="margin-left:9%;"><b>-j</b> <i>join</i></p>
 
 <p style="margin-left:18%;">Coalesce nearby differences
-that lie within <i>join</i> records of each other. In
-unified <b>-u</b> mode it also merges intervals within that
-distance.</p>
+that lie within <i>join</i> elements of each other.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -389,7 +385,8 @@ formatting of the differences.</p></td></tr>
 <p style="margin-left:9%;"><b>-p</b> <i>prefix</i></p>
 
 <p style="margin-left:18%;">Print <i>prefix</i> lines of
-context before each difference.</p>
+context before each difference. See <b>-a</b> to set both
+prefix and suffix at once.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -403,18 +400,18 @@ context before each difference.</p>
 <td width="82%">
 
 
-<p>Draw a progress bar to standard error while the LCS is
-computed. The bar is shown only when standard error is a
-terminal.</p> </td></tr>
+<p>Draw a bar to standard error to monitor progress while
+the LCS is being computed. The progress bar is shown only
+when standard error is a terminal.</p></td></tr>
 </table>
 
 <p style="margin-left:9%;"><b>-q</b> <i>record_id</i></p>
 
-<p style="margin-left:18%;">Select which FASTA record of
-<i>file2</i> (the query) is used; implies <b>-F</b>. A
-<i>record_id</i> names a FASTA record, as described below;
-without <b>-q</b>, the first record of file2 will be used by
-default.</p>
+<p style="margin-left:18%;">Select a specific FASTA record
+of <i>file2</i> to be used as the <i>query</i>; implies
+<b>-F</b>. A <i>record_id</i> names a FASTA record, as
+detailed below. If the <b>-q</b> option is not specified,
+the first record of file2 will be used by default.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -428,18 +425,19 @@ default.</p>
 <td width="82%">
 
 
-<p>Treat <i>file1</i> and <i>file2</i> as literal strings
-rather than filenames; implies <b>-T</b>. Incompatible with
-<b>-F</b>, <b>-q</b>, and <b>-r</b>.</p></td></tr>
+<p>Treats the <i>file1</i> and <i>file2</i> command line
+arguments as literal strings rather than as filenames;
+implies <b>-T</b>. Incompatible with <b>-F</b>, <b>-q</b>,
+and <b>-r</b>.</p></td></tr>
 </table>
 
 <p style="margin-left:9%;"><b>-r</b> <i>record_id</i></p>
 
-<p style="margin-left:18%;">Select which FASTA record of
-<i>file1</i> (the reference) is used; implies <b>-F</b>. A
-<i>record_id</i> names a FASTA record, as described below;
-without <b>-r</b>, the first record of file1 will be used by
-default.</p>
+<p style="margin-left:18%;">Select a specific FASTA record
+of <i>file1</i> to be used as the <i>reference</i>; implies
+<b>-F</b>. A <i>record_id</i> names a FASTA record, as
+detailed below. If the <b>-r</b> option is not specified,
+the first record of file1 will be used by default.</p>
 
 <p style="margin-left:9%; margin-top: 1em">A FASTA
 <i>record_id</i> identifies a record in one of two ways: If
@@ -466,13 +464,14 @@ records actually processed are listed to standard error.
 -s</b> <i>suffix</i></p>
 
 <p style="margin-left:18%;">Print <i>suffix</i> lines of
-context after each difference.</p>
+context after each difference. See <b>-a</b> to set both
+prefix and suffix at once.</p>
 
 <p style="margin-left:9%;"><b>-t</b> <i>tabsize</i></p>
 
-<p style="margin-left:18%;">Set the tab size used to expand
-tab characters in the parallel <b>-y</b> output (default
-8).</p>
+<p style="margin-left:18%;">Set the (default 8) tab size
+used to expand tab characters in the parallel <b>-y</b>
+output.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -486,8 +485,8 @@ tab characters in the parallel <b>-y</b> output (default
 <td width="82%">
 
 
-<p>Compare the whole file as a sequence of Unicode code
-points (the text path) rather than line-by-line records.</p></td></tr>
+<p>Compare the whole file in text mode, as a sequence of
+Unicode code points rather than line-by-line records.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -502,9 +501,12 @@ points (the text path) rather than line-by-line records.</p></td></tr>
 format) instead of the default differences view. Context
 lines come from <b>-p</b> (prefix) and <b>-s</b> (suffix),
 defaulting to 3 for whichever is not given explicitly.
-<b>-u</b> is incompatible with <b>-C</b>, <b>-F</b>,
-<b>-G</b>, <b>-l</b>, <b>-Q</b>, <b>-T</b>, and <b>-y</b>.
-<b>-w</b> with <b>-u</b> is not yet implemented.</p></td></tr>
+Differences within <i>prefix</i>+<i>suffix</i> records of
+each other are merged into a single hunk; <b>-j</b> extends
+this distance by its <i>join</i> value. <b>-u</b> is
+incompatible with <b>-C</b>, <b>-F</b>, <b>-G</b>,
+<b>-l</b>, <b>-Q</b>, <b>-T</b>, and <b>-y</b>. <b>-u</b>
+does not support word mode.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -530,7 +532,7 @@ reported.</p> </td></tr>
 <td width="82%">
 
 
-<p>Print the version and exit.</p></td></tr>
+<p>Print the version; and exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -541,19 +543,24 @@ reported.</p> </td></tr>
 <td width="82%">
 
 
-<p>Split each line into whitespace-separated words and
-compare word by word (record mode).</p></td></tr>
-</table>
+<p>Split every line into whitespace-delimited words; and
+compare the entire sequence of words in record mode.</p></td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
 
-<p style="margin-left:9%;"><b>-W</b> <i>width</i></p>
 
-<p style="margin-left:18%;">Set the per-side content width
-used by the parallel <b>-y</b> format (default 80, minimum
-7). Content is truncated to this width, so the total output
-line is 1 + 2 x width characters.</p>
+<p><b>-X</b></p></td>
+<td width="6%"></td>
+<td width="82%">
 
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
+
+<p>Skip Affix Trimming. By default, nabla strips affixes
+(both prefixes and suffixes) common to the inputs. It then
+determines the LCS on whatever remains in between. Common
+affixes are then restored to reconstruct the result. The
+<b>-X</b> option can be used to determine the performance
+benefit of Affix Trimming.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -565,8 +572,15 @@ line is 1 + 2 x width characters.</p>
 
 
 <p>Emit side-by-side (parallel) output, in a manner similar
-to <b>diff</b>(1).</p></td></tr>
+to that of <b>diff</b>(1).</p></td></tr>
 </table>
+
+<p style="margin-left:9%;"><b>-Y</b> <i>width</i></p>
+
+<p style="margin-left:18%;">Set the per-side content width
+used by the parallel <b>-y</b> format (default 80, minimum
+7). Content is truncated to this width, so the total output
+line is 1 + 2 x width characters.</p>
 
 <p style="margin-left:9%; margin-top: 1em">The <b>-h</b>,
 <b>-H</b>, and <b>-V</b> switches are early-exit switches:
@@ -574,9 +588,9 @@ They each print their report, then terminate without
 processing input files.</p>
 
 <p style="margin-left:9%; margin-top: 1em">A double hyphen
-<b>--</b> ends command line options. Remaining arguments are
-assumed to be operands, so a file whose name begins with a
-hyphen can follow double hyphen.</p>
+<b>--</b> can be used to end command line options. Remaining
+arguments are assumed to be operands, so a file whose name
+begins with a hyphen can follow a double hyphen.</p>
 
 <h2>ALGORITHM
 <a name="ALGORITHM"></a>
@@ -619,7 +633,7 @@ and their regimes:</p>
 
 
 <p>Myers (edit distance): fastest on near-identical input
-(small <i>D</i>). The O(ND) minimal edit-script algorithm
+(small <i>D</i>). The O(ND) minimal edit-distance algorithm
 (<b>N</b> the sum of the two input lengths). Its
 reconstruction history grows with the square of <i>D</i>, so
 it is bounded by a memory-based budget.</p></td></tr>
@@ -729,7 +743,7 @@ common prefixes and suffixes. The benefit scales with the
 affix fraction for every algorithm: the trim shrinks the
 input length for Myers, the match count for Hunt-Szymanski,
 and the occurrence tables for the Rick engines. The
-<b>-a</b> option bypasses Affix Trimming.</p>
+<b>-X</b> option bypasses Affix Trimming.</p>
 
 <h2>EXIT STATUS
 <a name="EXIT STATUS"></a>
@@ -777,6 +791,15 @@ On a system whose locale defines digit grouping, counts are
 printed with comma separators (for example <b>LCS Length =
 4,591,960</b>); otherwise they are printed ungrouped.</p>
 
+<h2>NOTES
+<a name="NOTES"></a>
+</h2>
+
+
+<p style="margin-left:9%; margin-top: 1em">Input encoding
+is detected from a byte-order mark (BOM); UTF-8, UTF-16, and
+UTF-32 inputs are decoded to Unicode code points.</p>
+
 <h2>EXAMPLES
 <a name="EXAMPLES"></a>
 </h2>
@@ -791,7 +814,7 @@ files line by line and show the differences:</p>
 output) with 40-character sides and <br>
 2-space tab stops:</p>
 
-<p style="margin-left:18%;">nabla -yp -W 40 -t 2 old.txt
+<p style="margin-left:18%;">nabla -y -Y 40 -t 2 old.txt
 new.txt</p>
 
 <p style="margin-left:9%;">Compare as text (code points),
