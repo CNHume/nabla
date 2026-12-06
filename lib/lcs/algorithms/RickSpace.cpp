@@ -435,15 +435,19 @@ namespace lcs::algorithms {
 
       size_t prefix, suffix;
       Trim(occ, row0, row1, column0, column1, prefix, suffix);
-      for (size_t i = 0; i < prefix; i++)
-        out.push_back({ .row = (Index)(row0 + i), .column = (Index)(column0 + i) });
+      for (size_t i = 0; i < prefix; i++) {
+        Match prefixMatch{ .row = (Index)(row0 + i), .column = (Index)(column0 + i) };
+        out.push_back(prefixMatch);
+      }
 
       HirschbergCore(
         occ, row0 + prefix, row1 - suffix, column0 + prefix, column1 - suffix,
         out, progress);
 
-      for (size_t i = 0; i < suffix; i++)
-        out.push_back({ .row = (Index)(row1 - suffix + i), .column = (Index)(column1 - suffix + i) });
+      for (size_t i = 0; i < suffix; i++) {
+        Match suffixMatch{ .row = (Index)(row1 - suffix + i), .column = (Index)(column1 - suffix + i) };
+        out.push_back(suffixMatch);
+      }
     }
 
     void HirschbergCore(
@@ -469,7 +473,8 @@ namespace lcs::algorithms {
         for (auto row = row0; row < row1; row++) {
           auto symbol = occ.rowId[row];
           auto column = occ.next[symbol][bound];
-          out.push_back({ .row = (Index)row, .column = column });
+          Match leftmostMatch{ .row = (Index)row, .column = column };
+          out.push_back(leftmostMatch);
           bound = (size_t)column + 1;
         }
         return;
@@ -480,7 +485,8 @@ namespace lcs::algorithms {
         for (auto column = column0; column < column1; column++) {
           auto symbol = occ.colId[column];
           auto row = occ.next1[symbol][bound];
-          out.push_back({ .row = row, .column = (Index)column });
+          Match topmostMatch{ .row = row, .column = (Index)column };
+          out.push_back(topmostMatch);
           bound = (size_t)row + 1;
         }
         return;
