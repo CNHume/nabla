@@ -2,58 +2,42 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-#
+# 
 msgid ""
-msgstr ""
-"Project-Id-Version: nabla 1.4.0\n"
-"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-11-29 11:06-0800\n"
-"PO-Revision-Date: 2026-11-29 11:06-0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
-"Language: th\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
+msgstr "Project-Id-Version: nabla 1.4.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: th\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
-msgid "November 2026"
-msgstr "พฤศจิกายน 2026"
+msgid "December 2026"
+msgstr "ธันวาคม 2026"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "nabla 1.4"
 msgstr "nabla 1.4"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "User Commands"
 msgstr "คำสั่งผู้ใช้"
 
 #. type: SH
 #: nabla.1:3
-#, no-wrap
 msgid "NAME"
 msgstr "ชื่อ"
 
 #. type: Plain text
 #: nabla.1:5
-msgid "nabla - find the longest common subsequence of two files"
+msgid "nabla - find the Longest Common Subsequence of two files"
 msgstr "nabla - ค้นหาลำดับย่อยร่วมที่ยาวที่สุดของไฟล์สองไฟล์"
 
 #. type: SH
 #: nabla.1:5
-#, no-wrap
 msgid "SYNOPSIS"
 msgstr "บทสรุป"
 
@@ -64,874 +48,695 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
-#, no-wrap
 msgid "DESCRIPTION"
 msgstr "คำอธิบาย"
 
 #. type: Plain text
-#: nabla.1:20
-msgid ""
-"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
-"I<file2>.  By default, it prints their differences as an edit script; with "
-"B<-C> it prints the common (matching) records instead, and with B<-l> it "
-"prints only the LCS length."
-msgstr "B<nabla> คำนวณลำดับย่อยร่วมที่ยาวที่สุด (LCS) ของ I<file1> และ I<file2>  โดยค่าเริ่มต้น จะแสดงความแตกต่างของทั้งสองเป็นสคริปต์การแก้ไข เมื่อใช้ B<-C> จะแสดงระเบียนที่เหมือนกัน (ที่จับคู่) แทน และเมื่อใช้ B<-l> จะแสดงเฉพาะความยาวของ LCS"
+#: nabla.1:21
+msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
+msgstr "B<nabla> คำนวณลำดับย่อยร่วมที่ยาวที่สุด (LCS) ของ I<file1> และ I<file2>  โดยค่าเริ่มต้น จะแสดงความแตกต่างของทั้งสองเป็นลำดับของการแก้ไข  เมื่อใช้ตัวเลือก B<-C> จะแสดงลำดับของระเบียนที่เหมือนกัน (ที่จับคู่)  จะแสดงเฉพาะความยาว ซึ่งก็คือจำนวนคู่ที่จับคู่ที่อยู่ใน LCS เมื่อระบุตัวเลือก B<-l>"
 
 #. type: Plain text
-#: nabla.1:22
-msgid "Each difference is introduced by a header line:"
-msgstr "ความแตกต่างแต่ละรายการจะนำด้วยบรรทัดหัวเรื่อง:"
+#: nabla.1:23
+msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
+msgstr "ในรูปแบบเอาต์พุตตามลำดับซึ่งเป็นค่าเริ่มต้น ความแตกต่างจะนำหน้าด้วยบรรทัดหัวเรื่อง ดังนี้:"
 
 #. type: Plain text
-#: nabla.1:28
-#, no-wrap
-msgid ""
-"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
-"        (records present only in I<file1>)\n"
-"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
-"        (records present only in I<file2>)\n"
+#: nabla.1:29
+msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
 msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (ระเบียนที่มีเฉพาะใน I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (ระเบียนที่มีเฉพาะใน I<file2>)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid ""
-"where I<n> is the one-based difference number and I<[begin:end]> the half-"
-"open range of records involved.  A final line reports the LCS length, and "
-"when compiled with duration reporting enabled, a timing line such as "
-"I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz> follows."
-msgstr "โดยที่ I<n> คือหมายเลขความแตกต่างแบบนับจาก 1 และ I<[begin:end]> คือช่วงครึ่งเปิดของระเบียนที่เกี่ยวข้อง  บรรทัดสุดท้ายจะรายงานความยาวของ LCS และเมื่อคอมไพล์โดยเปิดใช้งานการรายงานระยะเวลา จะมีบรรทัดเวลาตามมา เช่น I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>"
+msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
+msgstr "โดยที่ I<n> คือหมายเลขความแตกต่างแบบนับจาก 1 และ I<[begin:end]> คือช่วงครึ่งเปิดของระเบียนที่เกี่ยวข้อง  หากระบุตัวเลือก B<-v> จะมีการรายงานเมตริกประสิทธิภาพเพิ่มเติม เช่น:"
 
 #. type: Plain text
-#: nabla.1:41
-msgid "The two files are compared at one of three granularities:"
-msgstr "ไฟล์ทั้งสองจะถูกเปรียบเทียบในหนึ่งในสามระดับความละเอียด:"
+#: nabla.1:42
+msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
+msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
+
+#. type: Plain text
+#: nabla.1:46
+msgid "The two input files are read, and compared in one of three processing modes:"
+msgstr "ไฟล์ข้อมูลนำเข้าทั้งสองจะถูกอ่าน และเปรียบเทียบในหนึ่งในสามโหมดการประมวลผล:"
 
 #. type: TP
-#: nabla.1:41
-#, no-wrap
+#: nabla.1:46
 msgid "B<record>"
 msgstr "B<record>"
 
 #. type: Plain text
-#: nabla.1:44
-msgid "each input line is one record (the default);"
-msgstr "แต่ละบรรทัดของข้อมูลนำเข้าคือหนึ่งระเบียน (ค่าเริ่มต้น);"
+#: nabla.1:49
+msgid "(the default) input files are processed as a sequence of records;"
+msgstr "(ค่าเริ่มต้น) ไฟล์ข้อมูลนำเข้าจะถูกประมวลผลเป็นลำดับของระเบียน;"
 
 #. type: TP
-#: nabla.1:44
-#, no-wrap
+#: nabla.1:49
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
-#: nabla.1:49
-msgid ""
-"(B<-T>)  the whole file is one sequence of Unicode code points, so multi-"
-"byte characters are never split;"
-msgstr "(B<-T>)  ทั้งไฟล์คือลำดับหนึ่งของจุดรหัส Unicode ดังนั้นอักขระหลายไบต์จะไม่ถูกแยกออกจากกัน;"
+#: nabla.1:53
+msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr "(B<-T>)  ทั้งไฟล์จะถูกประมวลผลเป็นลำดับของจุดรหัส Unicode;"
 
 #. type: TP
-#: nabla.1:49
-#, no-wrap
+#: nabla.1:53
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
-#: nabla.1:53
-msgid "(B<-w>)  each whitespace-separated word is one record."
-msgstr "(B<-w>)  แต่ละคำที่คั่นด้วยช่องว่างคือหนึ่งระเบียน"
+#: nabla.1:57
+msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgstr "(B<-w>)  แต่ละคำที่คั่นด้วยช่องว่างจะถูกประมวลผลเป็นระเบียนเดียว"
 
 #. type: Plain text
-#: nabla.1:57
-msgid ""
-"The B<-A> option specifies one of four LCS algorithms, or automatic "
-"dispatch, as follows:"
-msgstr "ตัวเลือก B<-A> ระบุหนึ่งในสี่อัลกอริทึมของ LCS หรือการจัดส่งอัตโนมัติ ดังนี้:"
+#: nabla.1:61
+msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
+msgstr "ตัวเลือก B<-A> เลือกการจัดส่งอัตโนมัติ หรือหนึ่งในสี่อัลกอริทึม LCS ดังนี้:"
 
 #. type: TP
-#: nabla.1:57
-#, no-wrap
+#: nabla.1:61
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
-#: nabla.1:61
-msgid ""
-"Automatic (the default): heuristic dispatch that selects the algorithm from "
-"the input's edit distance, match count, and alphabet size."
-msgstr "อัตโนมัติ (ค่าเริ่มต้น): การจัดส่งแบบฮิวริสติกที่เลือกอัลกอริทึมจากระยะทางการแก้ไข จำนวนการจับคู่ และขนาดชุดอักขระของข้อมูลนำเข้า"
+#: nabla.1:65
+msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
+msgstr "อัตโนมัติ (ค่าเริ่มต้น): ฮิวริสติกที่เลือกอัลกอริทึมการเปรียบเทียบที่มีประสิทธิภาพสูงสุดโดยพิจารณาจากระยะทางการแก้ไข จำนวนการจับคู่ และขนาดชุดอักขระของข้อมูลนำเข้าทั้งสอง"
 
 #. type: TP
-#: nabla.1:61 nabla.1:341
-#, no-wrap
+#: nabla.1:65 nabla.1:373
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
-#: nabla.1:68
-msgid ""
-"Myers (1986): the O(ND) minimal edit-script algorithm (B<N> the sum of the "
-"two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): อัลกอริทึมสคริปต์การแก้ไขน้อยที่สุด O(ND) (B<N> คือผลรวมของความยาวข้อมูลนำเข้าทั้งสอง I<D> คือระยะทางการแก้ไข); เร็วที่สุดกับข้อมูลที่เกือบเหมือนกัน"
+#: nabla.1:72
+msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr "Myers (1986): อัลกอริทึมระยะทางการแก้ไขน้อยที่สุด O(ND) (B<N> คือผลรวมของความยาวข้อมูลนำเข้าทั้งสอง I<D> คือระยะทางการแก้ไข); เร็วที่สุดกับข้อมูลที่เกือบเหมือนกัน"
 
 #. type: TP
-#: nabla.1:68 nabla.1:351
-#, no-wrap
+#: nabla.1:72 nabla.1:383
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
-#: nabla.1:72
-msgid ""
-"Hunt-Szymanski (1977): a threshold array over the match lists, O((r+n) log "
-"n) time."
-msgstr "Hunt-Szymanski (1977): อาร์เรย์ขีดแบ่งเหนือรายการการจับคู่ เวลา O((r+n) log n)"
+#: nabla.1:76
+msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
+msgstr "Hunt-Szymanski (1977): การอัปเดตขีดแบ่ง LCS ของตัวเลือกเหนือรายการการจับคู่ในเวลา O((r+n) log n) โดยที่ r คือจำนวนการจับคู่"
 
 #. type: TP
-#: nabla.1:72 nabla.1:356
-#, no-wrap
+#: nabla.1:76 nabla.1:388
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
-#: nabla.1:76
-msgid ""
-"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion, "
-"O(ns) space."
-msgstr "RickSpace (Rick 2000): เส้นขอบเดินหน้า/ถอยหลัง บวกกับการเรียกซ้ำแบบ Hirschberg พื้นที่ O(ns)"
+#: nabla.1:80
+msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
+msgstr "RickSpace (Rick 2000): เส้นขอบเดินหน้า/ถอยหลังบวกกับการเรียกซ้ำแบบ Hirschberg ในพื้นที่ O(ns)"
 
 #. type: TP
-#: nabla.1:76 nabla.1:361
-#, no-wrap
+#: nabla.1:80 nabla.1:393
 msgid "B<t>"
 msgstr "B<t>"
 
 #. type: Plain text
-#: nabla.1:79
-msgid "RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space."
-msgstr "RickTime (Rick 1995): การกวาดแนวทแยงเพียงครั้งเดียว พื้นที่ O(ns + d)"
+#: nabla.1:83
+msgid "RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space."
+msgstr "RickTime (Rick 1995): การกวาดแนวทแยงเพียงครั้งเดียวในพื้นที่ O(ns + d)"
 
 #. type: Plain text
-#: nabla.1:83
-msgid ""
-"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
-"Szymanski when the matches are sparse, RickTime when its match recording "
-"fits in memory, and RickSpace otherwise."
-msgstr "การจัดส่งอัตโนมัติจะเลือก Myers เมื่อระยะทางการแก้ไขมีค่าน้อย Hunt-Szymanski เมื่อการจับคู่กระจัดกระจาย RickTime เมื่อการบันทึกการจับคู่พอดีกับหน่วยความจำ และ RickSpace ในกรณีอื่น"
+#: nabla.1:87
+msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
+msgstr "การจัดส่งอัตโนมัติเลือก Myers เมื่อระยะทางการแก้ไขมีค่าน้อย Hunt-Szymanski เมื่อการจับคู่กระจัดกระจาย RickTime เมื่อการบันทึกการจับคู่ของมันพอดีกับหน่วยความจำที่มี และ RickSpace ในกรณีอื่น"
 
 #. type: SH
-#: nabla.1:83
-#, no-wrap
+#: nabla.1:87
 msgid "VARIANTS"
 msgstr "รุ่น"
 
 #. type: TP
-#: nabla.1:84
-#, no-wrap
+#: nabla.1:88
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
-#: nabla.1:89
-msgid ""
-"The default 32-bit position variant.  It handles inputs of up to 4GB, which "
-"includes the human genome (\\[ti]3.1 billion), and stores each position in 4 "
-"bytes for maximal cache locality."
-msgstr "รุ่นตำแหน่ง 32 บิตซึ่งเป็นค่าเริ่มต้น  รองรับข้อมูลนำเข้าขนาดสูงสุด 4GB ซึ่งครอบคลุมจีโนมมนุษย์ (\\[ti]3.1 พันล้าน) และเก็บแต่ละตำแหน่งใน 4 ไบต์เพื่อความเป็นท้องถิ่นของแคชสูงสุด"
+#: nabla.1:93
+msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
+msgstr "รุ่นตำแหน่ง 32 บิตซึ่งเป็นค่าเริ่มต้นรองรับข้อมูลนำเข้าที่มีความยาวสูงสุด 4GB ซึ่งครอบคลุมจีโนมมนุษย์ (\\[ti]3.1 พันล้าน) โดยเก็บแต่ละตำแหน่งใน 4 ไบต์เพื่อความเป็นท้องถิ่นของแคชสูงสุด"
 
 #. type: TP
-#: nabla.1:89
-#, no-wrap
+#: nabla.1:93
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
-#: nabla.1:93
-msgid ""
-"The 64-bit position variant.  Use it when the length of one or both inputs "
-"exceeds nabla's 32-bit (4GB) limit."
-msgstr "รุ่นตำแหน่ง 64 บิต  ใช้เมื่อความยาวของข้อมูลนำเข้าอย่างใดอย่างหนึ่งหรือทั้งสองเกินขีดจำกัด 32 บิต (4GB) ของ nabla"
+#: nabla.1:97
+msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
+msgstr "รุ่นตำแหน่ง 64 บิตที่ใช้เมื่อความยาวของข้อมูลนำเข้าอย่างใดอย่างหนึ่งหรือทั้งสองเกินขีดจำกัด 32 บิต (4GB) ของ nabla"
 
 #. type: Plain text
-#: nabla.1:103
-msgid ""
-"Both variants accept the same options and produce identical results for "
-"inputs that fit the 32-bit range.  Building from source, the default B<make "
-"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
-"BUILD_DIR=build64> produces B<nabla64>."
+#: nabla.1:107
+msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
 msgstr "ทั้งสองรุ่นยอมรับตัวเลือกเดียวกันและให้ผลลัพธ์เหมือนกันสำหรับข้อมูลที่อยู่ในช่วง 32 บิต  เมื่อสร้างจากซอร์สโค้ด ค่าเริ่มต้น B<make -C cli> จะสร้าง B<nabla> และ B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> จะสร้าง B<nabla64>"
 
 #. type: SH
-#: nabla.1:103
-#, no-wrap
+#: nabla.1:107
 msgid "OPTIONS"
 msgstr "ตัวเลือก"
 
 #. type: TP
-#: nabla.1:104
-#, no-wrap
-msgid "B<-a>"
-msgstr "B<-a>"
+#: nabla.1:108
+msgid "B<-a>I< affix>"
+msgstr "B<-a>I< affix>"
 
 #. type: Plain text
-#: nabla.1:111
-msgid ""
-"Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes "
-"and suffixes)  common to the inputs, runs the LCS algorithm on what remains "
-"in between, then restores the affixes to reconstruct the result.  The B<-a> "
-"switch can be used to infer the performance benefit of Affix Trimming."
-msgstr "ข้ามการตัดส่วนต่อร่วม (Affix Trimming)  โดยค่าเริ่มต้น nabla จะตัดส่วนต่อ (คำนำหน้าและคำต่อท้าย) ที่เหมือนกันของข้อมูลนำเข้าออกก่อน จากนั้นรันอัลกอริทึม LCS กับส่วนที่เหลือตรงกลาง แล้วจึงคืนส่วนต่อกลับเพื่อสร้างผลลัพธ์  สวิตช์ B<-a> สามารถใช้เพื่อประเมินประโยชน์ด้านประสิทธิภาพของการตัดส่วนต่อร่วมได้"
+#: nabla.1:122
+msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr "กำหนดบริบทก่อนและหลังความแตกต่างแต่ละรายการเป็น I<affix> บรรทัด ซึ่งเป็นตัวย่อสำหรับการระบุทั้ง B<-p> และ B<-s> ด้วยค่าเดียวกัน  เมื่อใช้ B<-u> จะเป็นการจำลองตัวเลือก B<-U> ของ B<diff>(1)"
 
 #. type: TP
-#: nabla.1:111
-#, no-wrap
+#: nabla.1:122
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
-#: nabla.1:127
-msgid ""
-"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
-"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
-"Accepts B<-Ad> or B<-A d>."
-msgstr "ระบุอัลกอริทึม LCS: B<a> อัตโนมัติ (ค่าเริ่มต้น), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) หรือ B<t> RickTime (1995)  ยอมรับ B<-Ad> หรือ B<-A d>"
+#: nabla.1:139
+msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
+msgstr "ระบุอัลกอริทึม LCS: B<a> อัตโนมัติ (ค่าเริ่มต้น), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) หรือ B<t> RickTime (1995)  สามารถระบุ B<-Ad> หรือ B<-A d> ได้"
 
 #. type: TP
-#: nabla.1:127
-#, no-wrap
+#: nabla.1:139
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
-#: nabla.1:131
-msgid ""
-"Ignore whitespace: Collapse each run of whitespace to a single space before "
-"comparing, and expand the reported spans back to their original positions."
-msgstr "ละเว้นช่องว่าง: ยุบช่องว่างที่ติดกันแต่ละช่วงให้เป็นช่องว่างเดียวก่อนการเปรียบเทียบ และขยายช่วงที่รายงานกลับไปยังตำแหน่งเดิม"
+#: nabla.1:143
+msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
+msgstr "ละเว้นช่องว่าง: ยุบช่องว่างที่ติดกันให้เป็นช่องว่างเดียวก่อนการเปรียบเทียบ  คืนช่วงต่าง ๆ กลับไปยังตำแหน่งเดิมเพื่อการรายงานภายหลัง"
 
 #. type: TP
-#: nabla.1:131
-#, no-wrap
+#: nabla.1:143
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
-#: nabla.1:135
-msgid ""
-"Print the correspondence (the common, matching records) instead of the "
-"differences."
+#: nabla.1:146
+msgid "Print the (the common, matching record) correspondence instead of differences."
 msgstr "แสดงความสอดคล้อง (ระเบียนที่เหมือนกัน ที่จับคู่กัน) แทนความแตกต่าง"
 
 #. type: TP
-#: nabla.1:135
-#, no-wrap
+#: nabla.1:146
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
-#: nabla.1:150
-msgid ""
-"Treat the input files as FASTA and strip header lines; implies B<-T>.  Only "
-"one FASTA record of each file is used (either the first, or the record "
-"selected by the I<record_id> specified via B<-q> for the query file, or via "
-"B<-r> for the reference file).  Any other FASTA records will be ignored.  "
-"When no I<record_id> is given for a file, each ignored record of that file "
-"is reported with a warning."
-msgstr "ปฏิบัติต่อไฟล์ข้อมูลนำเข้าเป็น FASTA และตัดบรรทัดหัวเรื่องออก; เทียบเท่าการใช้ B<-T>  จะใช้ระเบียน FASTA เพียงหนึ่งระเบียนของแต่ละไฟล์ (ไม่ว่าจะเป็นระเบียนแรก หรือระเบียนที่เลือกโดย I<record_id> ที่ระบุผ่าน B<-q> สำหรับไฟล์คิวรี หรือผ่าน B<-r> สำหรับไฟล์อ้างอิง)  ระเบียน FASTA อื่น ๆ จะถูกละเว้น  เมื่อไม่มีการให้ I<record_id> สำหรับไฟล์ใด ระเบียนที่ถูกละเว้นแต่ละระเบียนของไฟล์นั้นจะถูกรายงานพร้อมคำเตือน"
+#: nabla.1:161
+msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
+msgstr "ตีความไฟล์ข้อมูลนำเข้าเป็น FASTA โดยแยกวิเคราะห์ส่วนหัว FASTA หากมี  เทียบเท่าการใช้ B<-T>  จะใช้ระเบียน FASTA เพียงหนึ่งระเบียนของแต่ละไฟล์ (ไม่ว่าจะเป็นระเบียนแรก หรือระเบียนที่เลือกโดย I<record_id> ที่ระบุผ่าน B<-q> สำหรับไฟล์คิวรี หรือผ่าน B<-r> สำหรับไฟล์อ้างอิง)  ระเบียน FASTA อื่น ๆ จะถูกละเว้น  เมื่อไม่มีการให้ I<record_id> สำหรับไฟล์ใด ระเบียนที่ถูกละเว้นแต่ละระเบียนของไฟล์นั้นจะถูกรายงานพร้อมคำเตือน"
 
 #. type: TP
-#: nabla.1:150
-#, no-wrap
+#: nabla.1:161
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
-#: nabla.1:158
-msgid ""
-"Emit the (gapped) CIGAR alignment string; file1 is the reference and file2 "
-"the query.  Incompatible with B<-C>, B<-u>, and B<-y>."
-msgstr "แสดงสตริงการจัดแนว CIGAR (แบบมีช่องว่าง); file1 คือข้อมูลอ้างอิงและ file2 คือคิวรี  เข้ากันไม่ได้กับ B<-C>, B<-u> และ B<-y>"
+#: nabla.1:172
+msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr "แสดงสตริงการจัดแนว CIGAR (แบบมีช่องว่าง); file1 คือ I<ข้อมูลอ้างอิง> และ file2 คือ I<คิวรี.>  เข้ากันไม่ได้กับ B<-C>, B<-u> หรือ B<-y>"
 
 #. type: TP
-#: nabla.1:158
-#, no-wrap
+#: nabla.1:172
 msgid "B<-h>"
 msgstr "B<-h>"
 
 #. type: Plain text
-#: nabla.1:161
-msgid "Print a usage synopsis and exit."
-msgstr "แสดงบทสรุปการใช้งานแล้วออก"
+#: nabla.1:175
+msgid "Print a usage synopsis; and exit."
+msgstr "แสดงบทสรุปการใช้งาน; แล้วออก"
 
 #. type: TP
-#: nabla.1:161
-#, no-wrap
+#: nabla.1:175
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
-#: nabla.1:164
-msgid "Print host information (name, locale, processor, and memory) and exit."
-msgstr "แสดงข้อมูลของเครื่อง (ชื่อ โลแคล โปรเซสเซอร์ และหน่วยความจำ) แล้วออก"
+#: nabla.1:178
+msgid "Print host information: hostname, locale, processor, and memory; and exit."
+msgstr "แสดงข้อมูลของเครื่อง: ชื่อเครื่อง โลแคล โปรเซสเซอร์ และหน่วยความจำ; แล้วออก"
 
 #. type: TP
-#: nabla.1:164
-#, no-wrap
+#: nabla.1:178
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
-#: nabla.1:167
-msgid "Perform a case-insensitive comparison."
-msgstr "ทำการเปรียบเทียบแบบไม่แยกตัวพิมพ์ใหญ่เล็ก"
+#: nabla.1:181
+msgid "Ignore case when comparing elements of the input sequences."
+msgstr "ละเว้นตัวพิมพ์ใหญ่เล็กเมื่อเปรียบเทียบสมาชิกของลำดับข้อมูลนำเข้า"
 
 #. type: TP
-#: nabla.1:167
-#, no-wrap
+#: nabla.1:181
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
-#: nabla.1:174
-msgid ""
-"Coalesce nearby differences that lie within I<join> records of each other.  "
-"In unified B<-u> mode it also merges intervals within that distance."
-msgstr "รวมความแตกต่างที่อยู่ใกล้กันภายในระยะ I<join> ระเบียนเข้าด้วยกัน  ในโหมด B<-u> แบบ unified ยังรวมช่วงที่อยู่ภายในระยะนั้นด้วย"
+#: nabla.1:186
+msgid "Coalesce nearby differences that lie within I<join> elements of each other."
+msgstr "รวมความแตกต่างที่อยู่ใกล้กันภายในระยะ I<join> สมาชิกเข้าด้วยกัน"
 
 #. type: TP
-#: nabla.1:174
-#, no-wrap
+#: nabla.1:186
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
-#: nabla.1:177
-msgid ""
-"Report only the LCS length.  Skip reconstruction and formatting of the "
-"differences."
+#: nabla.1:189
+msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
 msgstr "รายงานเฉพาะความยาวของ LCS  ข้ามการสร้างใหม่และการจัดรูปแบบความแตกต่าง"
 
 #. type: TP
-#: nabla.1:177
-#, no-wrap
+#: nabla.1:189
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
-#: nabla.1:182
-msgid "Print I<prefix> lines of context before each difference."
-msgstr "แสดงบรรทัดบริบท I<prefix> บรรทัดก่อนความแตกต่างแต่ละรายการ"
+#: nabla.1:196
+msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
+msgstr "แสดงบรรทัดบริบท I<prefix> บรรทัดก่อนความแตกต่างแต่ละรายการ  ดู B<-a> เพื่อกำหนดทั้งคำนำหน้าและคำต่อท้ายพร้อมกัน"
 
 #. type: TP
-#: nabla.1:182
-#, no-wrap
+#: nabla.1:196
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
-#: nabla.1:186
-msgid ""
-"Draw a progress bar to standard error while the LCS is computed.  The bar is "
-"shown only when standard error is a terminal."
-msgstr "วาดแถบความคืบหน้าไปยังข้อผิดพลาดมาตรฐานระหว่างการคำนวณ LCS  แถบจะแสดงเฉพาะเมื่อข้อผิดพลาดมาตรฐานเป็นเทอร์มินัล"
+#: nabla.1:200
+msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
+msgstr "วาดแถบไปยังข้อผิดพลาดมาตรฐานเพื่อติดตามความคืบหน้าระหว่างการคำนวณ LCS  แถบความคืบหน้าจะแสดงเฉพาะเมื่อข้อผิดพลาดมาตรฐานเป็นเทอร์มินัล"
 
 #. type: TP
-#: nabla.1:186
-#, no-wrap
+#: nabla.1:200
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:197
-msgid ""
-"Select which FASTA record of I<file2> (the query) is used; implies B<-F>.  A "
-"I<record_id> names a FASTA record, as described below; without B<-q>, the "
-"first record of file2 will be used by default."
-msgstr "เลือกว่าจะใช้ระเบียน FASTA ใดของ I<file2> (คิวรี); เทียบเท่าการใช้ B<-F>  I<record_id> ระบุชื่อระเบียน FASTA ตามที่อธิบายด้านล่าง หากไม่มี B<-q> จะใช้ระเบียนแรกของ file2 เป็นค่าเริ่มต้น"
+#: nabla.1:213
+msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
+msgstr "เลือกระเบียน FASTA เฉพาะของ I<file2> เพื่อใช้เป็น I<คิวรี>; เทียบเท่าการใช้ B<-F>  I<record_id> ระบุชื่อระเบียน FASTA ตามที่อธิบายด้านล่าง  หากไม่ระบุตัวเลือก B<-q> จะใช้ระเบียนแรกของ file2 เป็นค่าเริ่มต้น"
 
 #. type: TP
-#: nabla.1:197
-#, no-wrap
+#: nabla.1:213
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
-#: nabla.1:210
-msgid ""
-"Treat I<file1> and I<file2> as literal strings rather than filenames; "
-"implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "ปฏิบัติต่อ I<file1> และ I<file2> เป็นสตริงตามตัวอักษรแทนชื่อไฟล์; เทียบเท่าการใช้ B<-T>  เข้ากันไม่ได้กับ B<-F>, B<-q> และ B<-r>"
+#: nabla.1:226
+msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
+msgstr "ปฏิบัติต่ออาร์กิวเมนต์บรรทัดคำสั่ง I<file1> และ I<file2> เป็นสตริงตามตัวอักษรแทนชื่อไฟล์; เทียบเท่าการใช้ B<-T>  เข้ากันไม่ได้กับ B<-F>, B<-q> และ B<-r>"
 
 #. type: TP
-#: nabla.1:210
-#, no-wrap
+#: nabla.1:226
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:221
-msgid ""
-"Select which FASTA record of I<file1> (the reference) is used; implies B<-"
-"F>.  A I<record_id> names a FASTA record, as described below; without B<-r>, "
-"the first record of file1 will be used by default."
-msgstr "เลือกว่าจะใช้ระเบียน FASTA ใดของ I<file1> (ข้อมูลอ้างอิง); เทียบเท่าการใช้ B<-F>  I<record_id> ระบุชื่อระเบียน FASTA ตามที่อธิบายด้านล่าง หากไม่มี B<-r> จะใช้ระเบียนแรกของ file1 เป็นค่าเริ่มต้น"
+#: nabla.1:239
+msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
+msgstr "เลือกระเบียน FASTA เฉพาะของ I<file1> เพื่อใช้เป็น I<ข้อมูลอ้างอิง>; เทียบเท่าการใช้ B<-F>  I<record_id> ระบุชื่อระเบียน FASTA ตามที่อธิบายด้านล่าง  หากไม่ระบุตัวเลือก B<-r> จะใช้ระเบียนแรกของ file1 เป็นค่าเริ่มต้น"
 
 #. type: Plain text
-#: nabla.1:227
-msgid ""
-"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
-"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
-"will be interpreted as a record name."
+#: nabla.1:245
+msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
 msgstr "I<record_id> ของ FASTA ระบุระเบียนด้วยสองวิธีใดวิธีหนึ่ง: หากเป็นสตริงตัวเลข จะตีความเป็นดัชนีระเบียนแบบนับจาก 1  มิฉะนั้นจะตีความเป็นชื่อระเบียน"
 
 #. type: Plain text
-#: nabla.1:240
-msgid ""
-"Record names may be preceded by an equal sign B<(=)> to indicate that the "
-"subsequent string is to be interpreted as a record name, even if it may "
-"appear to be a numeric string.  So a record whose name is all digits is "
-"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
-"or B<-r> 42B<.>"
+#: nabla.1:258
+msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
 msgstr "ชื่อระเบียนอาจนำหน้าด้วยเครื่องหมายเท่ากับ B<(=)> เพื่อระบุว่าสตริงที่ตามมาจะถูกตีความเป็นชื่อระเบียน แม้ว่าอาจดูเหมือนเป็นสตริงตัวเลขก็ตาม  ดังนั้นระเบียนที่ชื่อเป็นตัวเลขล้วนจึงเขียนเป็น B<-q> =42 หรือ B<-r> =42B<,> ซึ่งต่างจากระเบียนที่ 42 ที่เขียน B<-q> 42 หรือ B<-r> 42B<.>"
 
 #. type: Plain text
-#: nabla.1:249
-msgid ""
-"A valid record name must be an exact, case-sensitive match on the "
-"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
-"line (defline).  A I<record_id> that matches no record is an error.  Under "
-"B<-v>, the filename, name, and description of those records actually "
-"processed are listed to standard error."
+#: nabla.1:267
+msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
 msgstr "ชื่อระเบียนที่ถูกต้องต้องตรงกับตัวระบุแบบตรงทั้งหมดและแยกตัวพิมพ์ใหญ่เล็ก ซึ่งเป็นโทเค็นแรกที่คั่นด้วยช่องว่างของบรรทัดนิยาม 'E<gt>' (defline)  I<record_id> ที่ไม่ตรงกับระเบียนใดถือเป็นข้อผิดพลาด  ภายใต้ B<-v> ชื่อไฟล์ ชื่อ และคำอธิบายของระเบียนที่ถูกประมวลผลจริงจะถูกแสดงไปยังข้อผิดพลาดมาตรฐาน"
 
 #. type: TP
-#: nabla.1:249
-#, no-wrap
+#: nabla.1:267
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
-#: nabla.1:254
-msgid "Print I<suffix> lines of context after each difference."
-msgstr "แสดงบรรทัดบริบท I<suffix> บรรทัดหลังความแตกต่างแต่ละรายการ"
+#: nabla.1:274
+msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
+msgstr "แสดงบรรทัดบริบท I<suffix> บรรทัดหลังความแตกต่างแต่ละรายการ  ดู B<-a> เพื่อกำหนดทั้งคำนำหน้าและคำต่อท้ายพร้อมกัน"
 
 #. type: TP
-#: nabla.1:254
-#, no-wrap
+#: nabla.1:274
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
-#: nabla.1:259
-msgid ""
-"Set the tab size used to expand tab characters in the parallel B<-y> output "
-"(default 8)."
-msgstr "กำหนดขนาดแท็บที่ใช้ขยายอักขระแท็บในเอาต์พุตแบบขนานของ B<-y> (ค่าเริ่มต้น 8)"
+#: nabla.1:279
+msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
+msgstr "กำหนดขนาดแท็บ (ค่าเริ่มต้น 8) ที่ใช้ขยายอักขระแท็บในเอาต์พุตแบบขนานของ B<-y>"
 
 #. type: TP
-#: nabla.1:259
-#, no-wrap
+#: nabla.1:279
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
-#: nabla.1:263
-msgid ""
-"Compare the whole file as a sequence of Unicode code points (the text path)  "
-"rather than line-by-line records."
-msgstr "เปรียบเทียบทั้งไฟล์เป็นลำดับของจุดรหัส Unicode (เส้นทางแบบข้อความ) แทนที่จะเป็นระเบียนทีละบรรทัด"
+#: nabla.1:283
+msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
+msgstr "เปรียบเทียบทั้งไฟล์ในโหมดข้อความ เป็นลำดับของจุดรหัส Unicode แทนระเบียนทีละบรรทัด"
 
 #. type: TP
-#: nabla.1:263
-#, no-wrap
+#: nabla.1:283
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
-#: nabla.1:285
-msgid ""
-"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
-"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
-"s> (suffix), defaulting to 3 for whichever is not given explicitly.  B<-u> "
-"is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  "
-"B<-w> with B<-u> is not yet implemented."
-msgstr "แสดงแพตช์ diff แบบ unified ของ GNU สำหรับไฟล์ทั้งสอง (รูปแบบ Edit) แทนมุมมองความแตกต่างแบบค่าเริ่มต้น  บรรทัดบริบทมาจาก B<-p> (คำนำหน้า) และ B<-s> (คำต่อท้าย) โดยค่าเริ่มต้นเป็น 3 สำหรับส่วนที่ไม่ได้ระบุอย่างชัดแจ้ง  B<-u> เข้ากันไม่ได้กับ B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> และ B<-y>  การใช้ B<-w> ร่วมกับ B<-u> ยังไม่ได้ถูกนำมาใช้"
+#: nabla.1:310
+msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
+msgstr "แสดงแพตช์ diff แบบ unified ของ GNU สำหรับไฟล์ทั้งสอง (รูปแบบ Edit) แทนมุมมองความแตกต่างแบบค่าเริ่มต้น  บรรทัดบริบทมาจาก B<-p> (คำนำหน้า) และ B<-s> (คำต่อท้าย) โดยค่าเริ่มต้นเป็น 3 สำหรับส่วนที่ไม่ได้ระบุอย่างชัดแจ้ง  ความแตกต่างที่อยู่ภายในระยะ I<prefix>+I<suffix> ระเบียนของกันและกันจะถูกรวมเป็น hunk เดียว; B<-j> ขยายระยะนี้ด้วยค่า I<join> ของมัน  B<-u> เข้ากันไม่ได้กับ B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> และ B<-y>  B<-u> ไม่รองรับโหมดคำ"
 
 #. type: TP
-#: nabla.1:285
-#, no-wrap
+#: nabla.1:310
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
-#: nabla.1:291
-msgid ""
-"Enable verbose output: Print the LCS length, the start and finish wall-clock "
-"times, and a timing summary; by default, only the differences are shown.  "
-"With B<-F>, the name and description of processed FASTA records are reported."
+#: nabla.1:316
+msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
 msgstr "เปิดใช้เอาต์พุตแบบละเอียด: แสดงความยาวของ LCS เวลานาฬิกาเริ่มต้นและสิ้นสุด และสรุปเวลา โดยค่าเริ่มต้นจะแสดงเฉพาะความแตกต่าง  เมื่อใช้ B<-F> จะรายงานชื่อและคำอธิบายของระเบียน FASTA ที่ถูกประมวลผล"
 
 #. type: TP
-#: nabla.1:291
-#, no-wrap
+#: nabla.1:316
 msgid "B<-V>"
 msgstr "B<-V>"
 
 #. type: Plain text
-#: nabla.1:294
-msgid "Print the version and exit."
-msgstr "แสดงเวอร์ชันแล้วออก"
+#: nabla.1:319
+msgid "Print the version; and exit."
+msgstr "แสดงเวอร์ชัน; แล้วออก"
 
 #. type: TP
-#: nabla.1:294
-#, no-wrap
+#: nabla.1:319
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
-#: nabla.1:298
-msgid ""
-"Split each line into whitespace-separated words and compare word by word "
-"(record mode)."
-msgstr "แยกแต่ละบรรทัดเป็นคำที่คั่นด้วยช่องว่าง แล้วเปรียบเทียบทีละคำ (โหมดระเบียน)"
+#: nabla.1:322
+msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
+msgstr "แยกทุกบรรทัดเป็นคำที่คั่นด้วยช่องว่าง; และเปรียบเทียบลำดับคำทั้งหมดในโหมดระเบียน"
 
 #. type: TP
-#: nabla.1:298
-#, no-wrap
-msgid "B<-W>I< width>"
-msgstr "B<-W>I< width>"
+#: nabla.1:322
+msgid "B<-X>"
+msgstr "B<-X>"
 
 #. type: Plain text
-#: nabla.1:304
-msgid ""
-"Set the per-side content width used by the parallel B<-y> format (default "
-"80, minimum 7).  Content is truncated to this width, so the total output "
-"line is 1 + 2 x width characters."
-msgstr "กำหนดความกว้างเนื้อหาต่อด้านที่ใช้โดยรูปแบบขนาน B<-y> (ค่าเริ่มต้น 80 ต่ำสุด 7)  เนื้อหาจะถูกตัดให้เหลือความกว้างนี้ ดังนั้นบรรทัดเอาต์พุตรวมจึงมีอักขระ 1 + 2 x width ตัว"
+#: nabla.1:330
+msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
+msgstr "ข้ามการตัดส่วนต่อร่วม  โดยค่าเริ่มต้น nabla จะตัดส่วนต่อ (ทั้งคำนำหน้าและคำต่อท้าย) ที่เหมือนกันของข้อมูลนำเข้าออก  จากนั้นจึงกำหนด LCS จากสิ่งที่เหลืออยู่ตรงกลาง  แล้วคืนส่วนต่อที่เหมือนกันกลับเพื่อสร้างผลลัพธ์  ตัวเลือก B<-X> สามารถใช้เพื่อประเมินประโยชน์ด้านประสิทธิภาพของการตัดส่วนต่อร่วม"
 
 #. type: TP
-#: nabla.1:304
-#, no-wrap
+#: nabla.1:330
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
-#: nabla.1:308
-msgid "Emit side-by-side (parallel) output, in a manner similar to B<diff>(1)."
+#: nabla.1:334
+msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
 msgstr "แสดงเอาต์พุตเคียงข้าง (ขนาน) ในลักษณะคล้ายกับ B<diff>(1)"
 
+#. type: TP
+#: nabla.1:334
+msgid "B<-Y>I< width>"
+msgstr "B<-Y>I< width>"
+
 #. type: Plain text
-#: nabla.1:316
-msgid ""
-"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
-"print their report, then terminate without processing input files."
+#: nabla.1:340
+msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
+msgstr "กำหนดความกว้างเนื้อหาต่อด้านที่ใช้โดยรูปแบบขนาน B<-y> (ค่าเริ่มต้น 80 ต่ำสุด 7)  เนื้อหาจะถูกตัดให้เหลือความกว้างนี้ ดังนั้นบรรทัดเอาต์พุตรวมจึงมีอักขระ 1 + 2 x width ตัว"
+
+#. type: Plain text
+#: nabla.1:348
+msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
 msgstr "สวิตช์ B<-h>, B<-H> และ B<-V> เป็นสวิตช์ที่ออกก่อนกำหนด: แต่ละสวิตช์จะแสดงรายงานของตน แล้วสิ้นสุดการทำงานโดยไม่ประมวลผลไฟล์ข้อมูลนำเข้า"
 
 #. type: Plain text
-#: nabla.1:321
-msgid ""
-"A double hyphen B<--> ends command line options.  Remaining arguments are "
-"assumed to be operands, so a file whose name begins with a hyphen can follow "
-"double hyphen."
-msgstr "ขีดคู่ B<--> สิ้นสุดตัวเลือกบนบรรทัดคำสั่ง  อาร์กิวเมนต์ที่เหลือจะถือเป็นตัวถูกดำเนินการ ดังนั้นไฟล์ที่มีชื่อขึ้นต้นด้วยขีดจึงสามารถตามหลังขีดคู่ได้"
+#: nabla.1:353
+msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
+msgstr "ขีดคู่ B<--> สามารถใช้เพื่อสิ้นสุดตัวเลือกบนบรรทัดคำสั่ง  อาร์กิวเมนต์ที่เหลือจะถือเป็นตัวถูกดำเนินการ ดังนั้นไฟล์ที่มีชื่อขึ้นต้นด้วยขีดจึงสามารถตามหลังขีดคู่ได้"
 
 #. type: SH
-#: nabla.1:321
-#, no-wrap
+#: nabla.1:353
 msgid "ALGORITHM"
 msgstr "อัลกอริทึม"
 
 #. type: Plain text
-#: nabla.1:326
-msgid ""
-"The B<-A> option chooses among four algorithms, each fastest in its own "
-"regime.  Three independent properties of the input decide which regime "
-"applies:"
+#: nabla.1:358
+msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
 msgstr "ตัวเลือก B<-A> เลือกหนึ่งในสี่อัลกอริทึม ซึ่งแต่ละอันเร็วที่สุดในขอบเขตของตน  คุณสมบัติสามประการที่เป็นอิสระต่อกันของข้อมูลนำเข้าเป็นตัวกำหนดว่าจะใช้ขอบเขตใด:"
 
 #. type: TP
-#: nabla.1:326
-#, no-wrap
+#: nabla.1:358
 msgid "Edit distance"
 msgstr "ระยะทางการแก้ไข"
 
 #. type: Plain text
-#: nabla.1:330
+#: nabla.1:362
 msgid "I<D>: insertions plus deletions of the minimal edit script."
 msgstr "I<D>: จำนวนการแทรกบวกการลบของสคริปต์การแก้ไขน้อยที่สุด"
 
 #. type: TP
-#: nabla.1:330
-#, no-wrap
+#: nabla.1:362
 msgid "Match count"
 msgstr "จำนวนการจับคู่"
 
 #. type: Plain text
-#: nabla.1:335
-msgid ""
-"I<r>: the number of matched position pairs; low for sparse matches, high for "
-"small alphabets."
+#: nabla.1:367
+msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
 msgstr "I<r>: จำนวนคู่ตำแหน่งที่จับคู่กัน มีค่าน้อยสำหรับการจับคู่กระจัดกระจาย และมีค่ามากสำหรับชุดอักขระขนาดเล็ก"
 
 #. type: TP
-#: nabla.1:335
-#, no-wrap
+#: nabla.1:367
 msgid "Alphabet size"
 msgstr "ขนาดชุดอักขระ"
 
 #. type: Plain text
-#: nabla.1:339
+#: nabla.1:371
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
 msgstr "I<s>: จำนวนสัญลักษณ์ที่แตกต่างกัน ซึ่งเป็นตัวกำหนดขนาดของตารางที่ Rick สร้าง"
 
 #. type: Plain text
-#: nabla.1:341
+#: nabla.1:373
 msgid "The algorithms and their regimes:"
 msgstr "อัลกอริทึมและขอบเขตของแต่ละอัน:"
 
 #. type: Plain text
-#: nabla.1:351
-msgid ""
-"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
-"O(ND) minimal edit-script algorithm (B<N> the sum of the two input "
-"lengths).  Its reconstruction history grows with the square of I<D>, so it "
-"is bounded by a memory-based budget."
-msgstr "Myers (ระยะทางการแก้ไข): เร็วที่สุดกับข้อมูลที่เกือบเหมือนกัน (I<D> มีค่าน้อย)  อัลกอริทึมสคริปต์การแก้ไขน้อยที่สุด O(ND) (B<N> คือผลรวมของความยาวข้อมูลนำเข้าทั้งสอง)  ประวัติการสร้างใหม่ของมันเติบโตตามกำลังสองของ I<D> จึงถูกจำกัดด้วยงบประมาณตามหน่วยความจำ"
+#: nabla.1:383
+msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
+msgstr "Myers (ระยะทางการแก้ไข): เร็วที่สุดกับข้อมูลที่เกือบเหมือนกัน (I<D> มีค่าน้อย)  อัลกอริทึมระยะทางการแก้ไขน้อยที่สุด O(ND) (B<N> คือผลรวมของความยาวข้อมูลนำเข้าทั้งสอง)  ประวัติการสร้างใหม่ของมันเติบโตตามกำลังสองของ I<D> จึงถูกจำกัดด้วยงบประมาณตามหน่วยความจำ"
 
 #. type: Plain text
-#: nabla.1:356
-msgid ""
-"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
-"large alphabet), the regime its threshold array is built for."
+#: nabla.1:388
+msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
 msgstr "Hunt-Szymanski (การจับคู่): เร็วที่สุดเมื่อการจับคู่กระจัดกระจาย (I<r> มีค่าน้อย ชุดอักขระขนาดใหญ่) ซึ่งเป็นขอบเขตที่อาร์เรย์ขีดแบ่งของมันถูกสร้างมาเพื่อ"
 
 #. type: Plain text
-#: nabla.1:361
-msgid ""
-"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
-"recursion, so it never exhausts memory and completes when no other algorithm "
-"does."
+#: nabla.1:393
+msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
 msgstr "RickSpace (พื้นที่): ตัวสำรองที่ใช้หน่วยความจำเชิงเส้น; พื้นที่ O(ns) ผ่านการเรียกซ้ำแบบ Hirschberg ดังนั้นจึงไม่ทำให้หน่วยความจำหมดและทำงานสำเร็จเมื่ออัลกอริทึมอื่นทำไม่ได้"
 
 #. type: Plain text
-#: nabla.1:366
-msgid ""
-"RickTime (time): fastest when the matches are dense (high I<r>), when its "
-"dominant-match recording fits in memory."
+#: nabla.1:398
+msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
 msgstr "RickTime (เวลา): เร็วที่สุดเมื่อการจับคู่หนาแน่น (I<r> มีค่ามาก) เมื่อการบันทึกการจับคู่เด่นของมันพอดีกับหน่วยความจำ"
 
 #. type: Plain text
-#: nabla.1:374
-msgid ""
-"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
-"symbol counts and selects in order:"
+#: nabla.1:406
+msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
 msgstr "การจัดส่งอัตโนมัติ ( B<-Aa> ซึ่งเป็นค่าเริ่มต้น) ประมาณค่า I<D> และ I<r> จากจำนวนสัญลักษณ์ แล้วเลือกตามลำดับ:"
 
 #. type: IP
-#: nabla.1:375
-#, no-wrap
+#: nabla.1:407
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
-#: nabla.1:377
+#: nabla.1:409
 msgid "Myers when the edit distance lower bound is at most 2000;"
 msgstr "Myers เมื่อขอบล่างของระยะทางการแก้ไขมีค่าไม่เกิน 2000;"
 
 #. type: IP
-#: nabla.1:377
-#, no-wrap
+#: nabla.1:409
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
-#: nabla.1:380
-msgid ""
-"Hunt-Szymanski when the match count is at most 100 times the shorter input "
-"length (sparse matches);"
+#: nabla.1:412
+msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
 msgstr "Hunt-Szymanski เมื่อจำนวนการจับคู่มีค่าไม่เกิน 100 เท่าของความยาวข้อมูลนำเข้าที่สั้นกว่า (การจับคู่กระจัดกระจาย);"
 
 #. type: IP
-#: nabla.1:380
-#, no-wrap
+#: nabla.1:412
 msgid "3."
 msgstr "3."
 
 #. type: Plain text
-#: nabla.1:382
+#: nabla.1:414
 msgid "RickTime when its recording budget covers the shorter input;"
 msgstr "RickTime เมื่องบประมาณการบันทึกของมันครอบคลุมข้อมูลนำเข้าที่สั้นกว่า;"
 
 #. type: IP
-#: nabla.1:382
-#, no-wrap
+#: nabla.1:414
 msgid "4."
 msgstr "4."
 
 #. type: Plain text
-#: nabla.1:384
+#: nabla.1:416
 msgid "RickSpace otherwise."
 msgstr "RickSpace ในกรณีอื่น"
 
 #. type: Plain text
-#: nabla.1:389
-msgid ""
-"B<-v> reports which algorithm is selected by automatic dispatch, and "
-"explains the reason for this selection."
+#: nabla.1:421
+msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
 msgstr "B<-v> รายงานว่าอัลกอริทึมใดถูกเลือกโดยการจัดส่งอัตโนมัติ และอธิบายเหตุผลของการเลือกนั้น"
 
 #. type: Plain text
-#: nabla.1:397
-msgid ""
-"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
-"common prefixes and suffixes.  The benefit scales with the affix fraction "
-"for every algorithm: the trim shrinks the input length for Myers, the match "
-"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
-"The B<-a> option bypasses Affix Trimming."
-msgstr "หมายเหตุ: แต่ละอัลกอริทึมจะนำหน้าด้วยขั้นตอนการตัดส่วนต่อร่วมซึ่งตัดคำนำหน้าและคำต่อท้ายที่เหมือนกันออก  ประโยชน์จะแปรผันตามสัดส่วนของส่วนต่อสำหรับทุกอัลกอริทึม: การตัดช่วยลดความยาวข้อมูลนำเข้าสำหรับ Myers จำนวนการจับคู่สำหรับ Hunt-Szymanski และตารางการปรากฏสำหรับเอนจิน Rick  ตัวเลือก B<-a> จะข้ามการตัดส่วนต่อร่วม"
+#: nabla.1:429
+msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
+msgstr "หมายเหตุ: แต่ละอัลกอริทึมจะนำหน้าด้วยขั้นตอนการตัดส่วนต่อร่วมซึ่งตัดคำนำหน้าและคำต่อท้ายที่เหมือนกันออก  ประโยชน์จะแปรผันตามสัดส่วนของส่วนต่อสำหรับทุกอัลกอริทึม: การตัดช่วยลดความยาวข้อมูลนำเข้าสำหรับ Myers จำนวนการจับคู่สำหรับ Hunt-Szymanski และตารางการปรากฏสำหรับเอนจิน Rick  ตัวเลือก B<-X> จะข้ามการตัดส่วนต่อร่วม"
 
 #. type: SH
-#: nabla.1:397
-#, no-wrap
+#: nabla.1:429
 msgid "EXIT STATUS"
 msgstr "สถานะการออก"
 
 #. type: TP
-#: nabla.1:398
-#, no-wrap
+#: nabla.1:430
 msgid "B<0>"
 msgstr "B<0>"
 
 #. type: Plain text
-#: nabla.1:405
+#: nabla.1:437
 msgid "Success (including B<-h>, B<-V>, and B<-H>)."
 msgstr "สำเร็จ (รวมถึง B<-h>, B<-V> และ B<-H>)"
 
 #. type: TP
-#: nabla.1:405
-#, no-wrap
+#: nabla.1:437
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
-#: nabla.1:408
-msgid ""
-"Error: a command-line parse failure, a missing file, or an algorithm failure."
+#: nabla.1:440
+msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
 msgstr "ข้อผิดพลาด: การแยกวิเคราะห์บรรทัดคำสั่งล้มเหลว ไฟล์หายไป หรืออัลกอริทึมล้มเหลว"
 
 #. type: SH
-#: nabla.1:408
-#, no-wrap
+#: nabla.1:440
 msgid "ENVIRONMENT"
 msgstr "สภาพแวดล้อม"
 
 #. type: Plain text
-#: nabla.1:421
-msgid ""
-"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
-"the thousands separator used in the reported counts and the locale name "
-"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
-"printed with comma separators (for example B<LCS Length = 4,591,960>); "
-"otherwise they are printed ungrouped."
+#: nabla.1:453
+msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
 msgstr "โลแคล (โดยเฉพาะ B<LANG>, B<LC_ALL> และ B<LC_NUMERIC>) ควบคุมตัวคั่นหลักพันที่ใช้ในจำนวนที่นับได้ที่รายงาน และชื่อโลแคลที่แสดงโดย B<-H>  บนระบบที่โลแคลกำหนดการจัดกลุ่มตัวเลข จำนวนจะถูกแสดงพร้อมตัวคั่นจุลภาค (เช่น B<LCS Length = 4,591,960>) มิฉะนั้นจะแสดงโดยไม่จัดกลุ่ม"
 
 #. type: SH
-#: nabla.1:421
-#, no-wrap
+#: nabla.1:453
+msgid "NOTES"
+msgstr "หมายเหตุ"
+
+#. type: Plain text
+#: nabla.1:456
+msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
+msgstr "การเข้ารหัสข้อมูลนำเข้าถูกตรวจจับจากเครื่องหมายลำดับไบต์ (BOM); ข้อมูลนำเข้า UTF-8, UTF-16 และ UTF-32 จะถูกถอดรหัสเป็นจุดรหัส Unicode"
+
+#. type: SH
+#: nabla.1:456
 msgid "EXAMPLES"
 msgstr "ตัวอย่าง"
 
 #. type: TP
-#: nabla.1:422
-#, no-wrap
+#: nabla.1:457
 msgid "Compare two files line by line and show the differences:"
 msgstr "เปรียบเทียบไฟล์สองไฟล์ทีละบรรทัดและแสดงความแตกต่าง:"
 
 #. type: Plain text
-#: nabla.1:427
-#, no-wrap
+#: nabla.1:462
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:429
-#, no-wrap
+#: nabla.1:464
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "เปรียบเทียบเคียงข้าง (เอาต์พุตขนาน) โดยมีด้านละ 40 อักขระและจุดหยุดแท็บ 2 ช่องว่าง:"
 
 #. type: Plain text
-#: nabla.1:434
-#, no-wrap
-msgid "nabla -yp -W 40 -t 2 old.txt new.txt\n"
-msgstr "nabla -yp -W 40 -t 2 old.txt new.txt\n"
+#: nabla.1:469
+msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
+msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:436
-#, no-wrap
+#: nabla.1:471
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "เปรียบเทียบเป็นข้อความ (จุดรหัส) แบบไม่แยกตัวพิมพ์ใหญ่เล็ก และแสดงเฉพาะความยาว:"
 
 #. type: Plain text
-#: nabla.1:441
-#, no-wrap
+#: nabla.1:476
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
-#: nabla.1:443
-#, no-wrap
+#: nabla.1:478
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "เปรียบเทียบจีโนม FASTA กับหนึ่งในรุ่นย่อย (variant) ที่บันทึกไว้ (ระเบียนชื่อ \"100\"),"
 
 #. type: Plain text
-#: nabla.1:446
+#: nabla.1:481
 msgid "using the linear-space algorithm and showing the matches:"
 msgstr "โดยใช้อัลกอริทึมพื้นที่เชิงเส้นและแสดงการจับคู่:"
 
 #. type: Plain text
-#: nabla.1:449
-#, no-wrap
+#: nabla.1:484
 msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
 msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
 
 #. type: TP
-#: nabla.1:451
-#, no-wrap
+#: nabla.1:486
 msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
 msgstr "เปรียบเทียบสองระเบียนของไฟล์รุ่นย่อย โดยข้อมูลอ้างอิง \"100\" เทียบกับคิวรี \"1000\":"
 
 #. type: Plain text
-#: nabla.1:456
-#, no-wrap
+#: nabla.1:491
 msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
 msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
 
 #. type: TP
-#: nabla.1:458
-#, no-wrap
+#: nabla.1:493
 msgid "Compare two literal strings rather than files:"
 msgstr "เปรียบเทียบสตริงตามตัวอักษรสองสตริงแทนไฟล์:"
 
 #. type: Plain text
-#: nabla.1:463
-#, no-wrap
+#: nabla.1:498
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
 #. type: SH
-#: nabla.1:465
-#, no-wrap
+#: nabla.1:500
 msgid "SEE ALSO"
 msgstr "ดูเพิ่มเติม"
 
 #. type: Plain text
-#: nabla.1:468
+#: nabla.1:503
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:473
-msgid ""
-"The LCS algorithms and their performance bounds are described in I<LCS "
-"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+#: nabla.1:508
+msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
 msgstr "อัลกอริทึม LCS และขอบเขตประสิทธิภาพของมันได้รับการอธิบายไว้ใน I<LCS Algorithms.md> และ I<LCS Performance.md> ในเอกสารของโครงการ"

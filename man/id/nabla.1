@@ -4,18 +4,20 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "November 2026" "nabla 1.4" "Perintah Pengguna"
+.TH NABLA 1 "Desember 2026" "nabla 1.4" "Perintah Pengguna"
 .SH NAMA
 nabla \- temukan subsekuens bersama terpanjang dari dua berkas
 .SH RINGKASAN
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH DESKRIPSI
 \fBnabla\fP menghitung subsekuens bersama terpanjang (LCS) dari \fIfile1\fP dan
-\fIfile2\fP.  Secara bawaan, ia mencetak perbedaannya sebagai skrip edit;
-dengan \fB\-C\fP ia mencetak rekaman yang sama (cocok) sebagai gantinya, dan
-dengan \fB\-l\fP ia hanya mencetak panjang LCS.
+\fIfile2\fP.  Secara bawaan, ia mencetak perbedaannya sebagai urutan edit.
+Dengan opsi \fB\-C\fP, ia mencetak urutan rekaman umum (yang cocok).  Hanya
+panjangnya, yaitu jumlah pasangan yang cocok yang terdapat dalam LCS, yang
+dicetak jika opsi \fB\-l\fP ditentukan.
 .PP
-Setiap perbedaan diawali oleh satu baris tajuk:
+Dalam format keluaran sekuensial bawaan, perbedaan didahului oleh baris
+tajuk, sebagai berikut:
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -24,58 +26,63 @@ Setiap perbedaan diawali oleh satu baris tajuk:
         (rekaman yang hanya ada di \fIfile2\fP)
 .fi
 .RE
-di mana \fIn\fP adalah nomor perbedaan berbasis satu dan \fI[begin:end]\fP rentang
-setengah\-terbuka dari rekaman yang terlibat.  Satu baris terakhir melaporkan
-panjang LCS, dan ketika dikompilasi dengan pelaporan durasi diaktifkan,
-baris pewaktuan seperti \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP menyusul.
+di mana \fIn\fP adalah nomor perbedaan berbasis satu dan \fI[begin:end]\fP adalah
+rentang setengah\-terbuka dari rekaman yang terlibat.  Jika opsi \fB\-v\fP
+ditentukan, metrik kinerja tambahan dilaporkan, seperti:
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-Kedua berkas dibandingkan pada salah satu dari tiga granularitas:
+Kedua berkas masukan dibaca, dan dibandingkan dalam salah satu dari tiga
+mode pemrosesan:
 .TP 
 \fBrecord\fP
-setiap baris masukan adalah satu rekaman (bawaan);
+(bawaan) berkas masukan diproses sebagai urutan rekaman;
 .TP 
 \fBtext\fP
-(\fB\-T\fP)  seluruh berkas adalah satu sekuens titik kode Unicode, sehingga
-karakter multi\-bita tidak pernah terpecah;
+(\fB\-T\fP)  seluruh berkas diproses sebagai urutan titik kode Unicode;
 .TP 
 \fBword\fP
-(\fB\-w\fP)  setiap kata yang dipisahkan spasi adalah satu rekaman.
+(\fB\-w\fP)  Setiap kata yang dipisahkan spasi diproses sebagai satu rekaman.
 .PP
-Opsi \fB\-A\fP menentukan salah satu dari empat algoritma LCS, atau pengiriman
-otomatis, sebagai berikut:
+Opsi \fB\-A\fP memilih pengiriman otomatis, atau salah satu dari empat algoritma
+LCS, sebagai berikut:
 .TP 
 \fBa\fP
-Otomatis (bawaan): pengiriman heuristik yang memilih algoritma berdasarkan
-jarak edit, jumlah kecocokan, dan ukuran alfabet dari masukan.
+Otomatis (bawaan): Heuristik yang memilih algoritma perbandingan paling
+efisien berdasarkan jarak edit, jumlah kecocokan, dan ukuran alfabet dari
+kedua masukan.
 .TP 
 \fBd\fP
-Myers (1986): algoritma skrip\-edit minimal O(ND) (\fBN\fP adalah jumlah dari
-dua panjang masukan, \fID\fP jarak edit); tercepat pada masukan yang hampir
-identik.
+Myers (1986): algoritma jarak\-edit minimal O(ND) (\fBN\fP adalah jumlah dari
+dua panjang masukan, \fID\fP adalah jarak edit); tercepat pada masukan yang
+hampir identik.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): larik ambang pada daftar kecocokan, waktu O((r+n) log
-n).
+Hunt\-Szymanski (1977): pembaruan ambang LCS kandidat atas daftar kecocokan
+dalam waktu O((r+n) log n), di mana r adalah jumlah kecocokan.
 .TP 
 \fBs\fP
-RickSpace (Rick 2000): kontur maju/mundur ditambah rekursi Hirschberg, ruang
-O(ns).
+RickSpace (Rick 2000): kontur maju/mundur plus rekursi Hirschberg dalam
+ruang O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): sapuan diagonal tunggal, ruang O(ns + d).
+RickTime (Rick 1995): sapuan diagonal tunggal dalam ruang O(ns + d).
 .PP
 Pengiriman otomatis memilih Myers ketika jarak editnya kecil, Hunt\-Szymanski
 ketika kecocokannya renggang, RickTime ketika perekaman kecocokannya muat di
-memori, dan RickSpace untuk selainnya.
+memori yang tersedia, dan RickSpace untuk selainnya.
 .SH VARIAN
 .TP 
 \fBnabla\fP
-Varian posisi 32\-bit bawaan.  Ia menangani masukan hingga 4GB, yang mencakup
-genom manusia (\[ti]3,1 miliar), dan menyimpan setiap posisi dalam 4 bita
-untuk lokalitas cache maksimal.
+Varian posisi 32\-bit bawaan menangani masukan hingga panjang 4GB, yang
+mencakup genom manusia (\[ti]3,1 miliar), dengan menyimpan setiap posisi
+dalam 4 bita untuk lokalitas cache maksimal.
 .TP 
 \fBnabla64\fP
-Varian posisi 64\-bit.  Gunakan ini ketika panjang salah satu atau kedua
+Varian posisi 64\-bit yang digunakan ketika panjang salah satu atau kedua
 masukan melampaui batas 32\-bit (4GB) nabla.
 .PP
 Kedua varian menerima opsi yang sama dan menghasilkan hasil yang identik
@@ -83,78 +90,78 @@ untuk masukan yang muat dalam rentang 32\-bit.  Saat membangun dari sumber,
 \fBmake \-C cli\fP bawaan menghasilkan \fBnabla\fP, dan \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP menghasilkan \fBnabla64\fP.
 .SH OPSI
 .TP 
-\fB\-a\fP
-Lewati Pemangkasan Afiks.  Secara bawaan, nabla terlebih dahulu membuang
-afiks (awalan dan akhiran) yang sama pada masukan, menjalankan algoritma LCS
-pada bagian yang tersisa di antaranya, lalu memulihkan afiks untuk
-merekonstruksi hasilnya.  Sakelar \fB\-a\fP dapat digunakan untuk menyimpulkan
-manfaat kinerja dari Pemangkasan Afiks.
+\fB\-a\fP\fI affix\fP
+Atur konteks sebelum dan sesudah setiap perbedaan menjadi \fIaffix\fP baris,
+singkatan untuk menentukan \fB\-p\fP dan \fB\-s\fP dengan nilai yang sama.  Dengan
+\fB\-u\fP, ini mereproduksi opsi \fB\-U\fP dari \fBdiff\fP(1).
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 Tentukan algoritma LCS: \fBa\fP Otomatis (bawaan), \fBd\fP Myers (1986), \fBm\fP
 Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), atau \fBt\fP RickTime (1995).
-Menerima \fB\-Ad\fP atau \fB\-A d\fP.
+Dapat ditentukan \fB\-Ad\fP atau \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Abaikan spasi: Ciutkan setiap rentetan spasi menjadi satu spasi tunggal
-sebelum membandingkan, dan kembangkan rentang yang dilaporkan kembali ke
-posisi aslinya.
+Abaikan spasi: Ciutkan rentetan spasi menjadi spasi tunggal sebelum
+perbandingan.  Pulihkan rentang ke posisi aslinya untuk pelaporan
+sesudahnya.
 .TP 
 \fB\-C\fP
-Cetak korespondensi (rekaman yang sama/cocok) alih\-alih perbedaannya.
+Cetak korespondensi (rekaman umum, yang cocok) alih\-alih perbedaan.
 .TP 
 \fB\-F\fP
-Perlakukan berkas masukan sebagai FASTA dan buang baris tajuk; menyiratkan
-\fB\-T\fP.  Hanya satu rekaman FASTA dari setiap berkas yang digunakan (baik
-yang pertama, atau rekaman yang dipilih oleh \fIrecord_id\fP yang ditentukan
-lewat \fB\-q\fP untuk berkas kueri, atau lewat \fB\-r\fP untuk berkas referensi).
-Rekaman FASTA lainnya akan diabaikan.  Bila tidak ada \fIrecord_id\fP yang
-diberikan untuk sebuah berkas, setiap rekaman yang diabaikan dari berkas itu
-dilaporkan dengan peringatan.
+Tafsirkan berkas masukan sebagai FASTA, dengan menguraikan tajuk FASTA jika
+ada.  Menyiratkan \fB\-T\fP.  Hanya satu rekaman FASTA dari setiap berkas yang
+digunakan (baik yang pertama, atau rekaman yang dipilih oleh \fIrecord_id\fP
+yang ditentukan melalui \fB\-q\fP untuk berkas kueri, atau melalui \fB\-r\fP untuk
+berkas referensi).  Rekaman FASTA lainnya akan diabaikan.  Ketika tidak ada
+\fIrecord_id\fP yang diberikan untuk sebuah berkas, setiap rekaman yang
+diabaikan dari berkas tersebut dilaporkan dengan peringatan.
 .TP 
 \fB\-G\fP
-Keluarkan string penjajaran CIGAR (bergap); file1 adalah referensi dan file2
-adalah kueri.  Tidak kompatibel dengan \fB\-C\fP, \fB\-u\fP, dan \fB\-y\fP.
+Keluarkan string penjajaran CIGAR (bergap); file1 adalah \fIreferensi\fP dan
+file2 adalah \fIkueri.\fP Tidak kompatibel dengan \fB\-C\fP, \fB\-u\fP, atau \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Cetak ringkasan penggunaan dan keluar.
+Cetak ringkasan penggunaan; dan keluar.
 .TP 
 \fB\-H\fP
-Cetak informasi hos (nama, lokal, prosesor, dan memori) dan keluar.
+Cetak informasi hos: nama hos, lokal, prosesor, dan memori; dan keluar.
 .TP 
 \fB\-i\fP
-Lakukan perbandingan yang tidak peka huruf besar/kecil.
+Abaikan huruf besar/kecil saat membandingkan elemen urutan masukan.
 .TP 
 \fB\-j\fP\fI join\fP
-Gabungkan perbedaan berdekatan yang terletak dalam jarak \fIjoin\fP rekaman
-satu sama lain.  Dalam mode terpadu \fB\-u\fP, ia juga menggabungkan interval
-dalam jarak tersebut.
+Gabungkan perbedaan berdekatan yang terletak dalam jarak \fIjoin\fP elemen satu
+sama lain.
 .TP 
 \fB\-l\fP
 Laporkan hanya panjang LCS.  Lewati rekonstruksi dan pemformatan perbedaan.
 .TP 
 \fB\-p\fP\fI prefix\fP
-Cetak \fIprefix\fP baris konteks sebelum setiap perbedaan.
+Cetak \fIprefix\fP baris konteks sebelum setiap perbedaan.  Lihat \fB\-a\fP untuk
+menetapkan awalan dan akhiran sekaligus.
 .TP 
 \fB\-P\fP
-Gambar bilah kemajuan ke galat standar saat LCS dihitung.  Bilah hanya
-ditampilkan ketika galat standar adalah terminal.
+Gambar bilah ke galat standar untuk memantau kemajuan saat LCS sedang
+dihitung.  Bilah kemajuan hanya ditampilkan ketika galat standar adalah
+terminal.
 .TP 
 \fB\-q\fP\fI record_id\fP
-Pilih rekaman FASTA mana dari \fIfile2\fP (kueri) yang digunakan; menyiratkan
-\fB\-F\fP.  Sebuah \fIrecord_id\fP menamai sebuah rekaman FASTA, seperti dijelaskan
-di bawah; tanpa \fB\-q\fP, rekaman pertama dari file2 akan digunakan secara
-bawaan.
+Pilih rekaman FASTA tertentu dari \fIfile2\fP untuk digunakan sebagai \fIkueri\fP;
+menyiratkan \fB\-F\fP.  Sebuah \fIrecord_id\fP menamai sebuah rekaman FASTA,
+seperti dijelaskan di bawah.  Jika opsi \fB\-q\fP tidak ditentukan, rekaman
+pertama dari file2 akan digunakan secara bawaan.
 .TP 
 \fB\-Q\fP
-Perlakukan \fIfile1\fP dan \fIfile2\fP sebagai string literal alih\-alih nama
-berkas; menyiratkan \fB\-T\fP.  Tidak kompatibel dengan \fB\-F\fP, \fB\-q\fP, dan \fB\-r\fP.
+Memperlakukan argumen baris perintah \fIfile1\fP dan \fIfile2\fP sebagai string
+literal alih\-alih sebagai nama berkas; menyiratkan \fB\-T\fP.  Tidak kompatibel
+dengan \fB\-F\fP, \fB\-q\fP, dan \fB\-r\fP.
 .TP 
 \fB\-r\fP\fI record_id\fP
-Pilih rekaman FASTA mana dari \fIfile1\fP (referensi) yang digunakan;
-menyiratkan \fB\-F\fP.  Sebuah \fIrecord_id\fP menamai sebuah rekaman FASTA,
-seperti dijelaskan di bawah; tanpa \fB\-r\fP, rekaman pertama dari file1 akan
-digunakan secara bawaan.
+Pilih rekaman FASTA tertentu dari \fIfile1\fP untuk digunakan sebagai
+\fIreferensi\fP; menyiratkan \fB\-F\fP.  Sebuah \fIrecord_id\fP menamai sebuah rekaman
+FASTA, seperti dijelaskan di bawah.  Jika opsi \fB\-r\fP tidak ditentukan,
+rekaman pertama dari file1 akan digunakan secara bawaan.
 .PP
 Sebuah \fIrecord_id\fP FASTA mengidentifikasi rekaman melalui salah satu dari
 dua cara: Jika berupa string numerik, ia ditafsirkan sebagai indeks rekaman
@@ -174,22 +181,25 @@ deskripsi dari rekaman yang benar\-benar diproses dicantumkan ke galat
 standar.
 .TP 
 \fB\-s\fP\fI suffix\fP
-Cetak \fIsuffix\fP baris konteks setelah setiap perbedaan.
+Cetak \fIsuffix\fP baris konteks setelah setiap perbedaan.  Lihat \fB\-a\fP untuk
+menetapkan awalan dan akhiran sekaligus.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Atur ukuran tab yang digunakan untuk mengembangkan karakter tab pada
-keluaran paralel \fB\-y\fP (bawaan 8).
+Atur ukuran tab (bawaan 8) yang digunakan untuk mengembangkan karakter tab
+pada keluaran paralel \fB\-y\fP.
 .TP 
 \fB\-T\fP
-Bandingkan seluruh berkas sebagai sekuens titik kode Unicode (jalur teks)
+Bandingkan seluruh berkas dalam mode teks, sebagai urutan titik kode Unicode
 alih\-alih rekaman baris demi baris.
 .TP 
 \fB\-u\fP
 Keluarkan patch diff terpadu GNU dari kedua berkas (format Edit) alih\-alih
 tampilan perbedaan bawaan.  Baris konteks berasal dari \fB\-p\fP (awalan) dan
 \fB\-s\fP (akhiran), dengan bawaan 3 untuk mana pun yang tidak diberikan secara
-eksplisit.  \fB\-u\fP tidak kompatibel dengan \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP,
-\fB\-T\fP, dan \fB\-y\fP.  \fB\-w\fP dengan \fB\-u\fP belum diimplementasikan.
+eksplisit.  Perbedaan dalam jarak \fIprefix\fP+\fIsuffix\fP rekaman satu sama lain
+digabung menjadi satu hunk; \fB\-j\fP memperluas jarak ini sebesar nilai
+\fIjoin\fP\-nya.  \fB\-u\fP tidak kompatibel dengan \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP,
+\fB\-Q\fP, \fB\-T\fP, dan \fB\-y\fP.  \fB\-u\fP tidak mendukung mode kata.
 .TP 
 \fB\-v\fP
 Aktifkan keluaran verbose: Cetak panjang LCS, waktu jam\-dinding awal dan
@@ -198,27 +208,34 @@ ditampilkan.  Dengan \fB\-F\fP, nama dan deskripsi rekaman FASTA yang diproses
 dilaporkan.
 .TP 
 \fB\-V\fP
-Cetak versi dan keluar.
+Cetak versi; dan keluar.
 .TP 
 \fB\-w\fP
-Pecah setiap baris menjadi kata\-kata yang dipisahkan spasi dan bandingkan
-kata demi kata (mode rekaman).
+Pecah setiap baris menjadi kata\-kata yang dipisahkan spasi; dan bandingkan
+seluruh urutan kata dalam mode rekaman.
 .TP 
-\fB\-W\fP\fI width\fP
+\fB\-X\fP
+Lewati Pemangkasan Afiks.  Secara bawaan, nabla membuang afiks (baik awalan
+maupun akhiran) yang umum pada masukan.  Ia kemudian menentukan LCS pada apa
+pun yang tersisa di antaranya.  Afiks yang umum kemudian dipulihkan untuk
+merekonstruksi hasilnya.  Opsi \fB\-X\fP dapat digunakan untuk menentukan
+manfaat kinerja dari Pemangkasan Afiks.
+.TP 
+\fB\-y\fP
+Keluarkan keluaran berdampingan (paralel), dengan cara yang mirip dengan
+\fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
 Atur lebar konten per sisi yang digunakan oleh format paralel \fB\-y\fP (bawaan
 80, minimum 7).  Konten dipotong hingga lebar ini, sehingga total baris
 keluaran adalah 1 + 2 x lebar karakter.
-.TP 
-\fB\-y\fP
-Keluarkan keluaran berdampingan (paralel), dengan cara yang mirip
-\fBdiff\fP(1).
 .PP
 Sakelar \fB\-h\fP, \fB\-H\fP, dan \fB\-V\fP adalah sakelar keluar\-dini: Masing\-masing
 mencetak laporannya, lalu berhenti tanpa memproses berkas masukan.
 .PP
-Tanda hubung ganda \fB\-\-\fP mengakhiri opsi baris perintah.  Argumen yang
-tersisa dianggap sebagai operan, sehingga berkas yang namanya diawali tanda
-hubung dapat mengikuti tanda hubung ganda.
+Tanda hubung ganda \fB\-\-\fP dapat digunakan untuk mengakhiri opsi baris
+perintah.  Argumen yang tersisa dianggap sebagai operan, sehingga berkas
+yang namanya diawali tanda hubung dapat mengikuti tanda hubung ganda.
 .SH ALGORITMA
 Opsi \fB\-A\fP memilih di antara empat algoritma, masing\-masing tercepat pada
 rezimnya sendiri.  Tiga properti masukan yang independen menentukan rezim
@@ -239,8 +256,8 @@ Algoritma dan rezimnya:
 .TP 
 \fBd\fP
 Myers (jarak edit): tercepat pada masukan yang hampir identik (\fID\fP kecil).
-Algoritma skrip\-edit minimal O(ND) (\fBN\fP adalah jumlah dari dua panjang
-masukan).  Riwayat rekonstruksinya tumbuh seiring kuadrat \fID\fP, sehingga
+Algoritma jarak\-edit minimal O(ND) (\fBN\fP adalah jumlah dari dua panjang
+masukan).  Riwayat rekonstruksinya tumbuh seiring kuadrat \fID\fP, sehingga ia
 dibatasi oleh anggaran berbasis memori.
 .TP 
 \fBm\fP
@@ -273,11 +290,11 @@ RickSpace untuk selainnya.
 \fB\-v\fP melaporkan algoritma mana yang dipilih oleh pengiriman otomatis, dan
 menjelaskan alasan pemilihan tersebut.
 .PP
-Catatan: Setiap algoritma didahului oleh sebuah lintasan Pemangkasan Afiks
-yang membuang awalan dan akhiran yang sama.  Manfaatnya bertambah seiring
-fraksi afiks untuk setiap algoritma: pemangkasan mengecilkan panjang masukan
-untuk Myers, jumlah kecocokan untuk Hunt\-Szymanski, dan tabel kemunculan
-untuk mesin Rick.  Opsi \fB\-a\fP melewati Pemangkasan Afiks.
+Catatan: Setiap algoritma didahului oleh lintasan Pemangkasan Afiks yang
+membuang awalan dan akhiran yang umum.  Manfaatnya bertambah seiring fraksi
+afiks untuk setiap algoritma: pemangkasan mengecilkan panjang masukan untuk
+Myers, jumlah kecocokan untuk Hunt\-Szymanski, dan tabel kemunculan untuk
+mesin Rick.  Opsi \fB\-X\fP melewati Pemangkasan Afiks.
 .SH "STATUS KELUAR"
 .TP 
 \fB0\fP
@@ -291,6 +308,9 @@ Lokal (khususnya \fBLANG\fP, \fBLC_ALL\fP, dan \fBLC_NUMERIC\fP) mengendalikan
 pemisah ribuan yang digunakan pada hitungan yang dilaporkan dan nama lokal
 yang ditampilkan oleh \fB\-H\fP.  Pada sistem yang lokalnya mendefinisikan
 pengelompokan digit, hitungan dicetak dengan pemisah koma (misalnya \fBLCS Length = 4,591,960\fP); selain itu hitungan dicetak tanpa pengelompokan.
+.SH CATATAN
+Pengodean masukan dideteksi dari tanda urutan bita (BOM); masukan UTF\-8,
+UTF\-16, dan UTF\-32 didekode menjadi titik kode Unicode.
 .SH CONTOH
 .TP 
 Bandingkan dua berkas baris demi baris dan tampilkan perbedaannya:
@@ -303,7 +323,7 @@ nabla old.txt new.txt
 Bandingkan berdampingan (keluaran paralel) dengan sisi 40 karakter dan perhentian tab 2 spasi:
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

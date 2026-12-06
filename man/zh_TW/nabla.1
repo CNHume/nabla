@@ -4,16 +4,16 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 2026年11月 "nabla 1.4" 使用者命令
+.TH NABLA 1 2026年12月 "nabla 1.4" 使用者命令
 .SH 名稱
 nabla \- 找出兩個檔案的最長公共子序列
 .SH 概要
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH 描述
-\fBnabla\fP 計算 \fIfile1\fP 與 \fIfile2\fP 的最長公共子序列 (LCS)。預設情況下，它會以編輯腳本的形式列印兩者的差異；使用
-\fB\-C\fP 時改為列印共同（匹配）的記錄，而使用 \fB\-l\fP 時只列印 LCS 長度。
+\fBnabla\fP 計算 \fIfile1\fP 與 \fIfile2\fP 的最長公共子序列 (LCS)。預設情況下，它會以一系列編輯的形式列印兩者的差異。指定
+\fB\-C\fP 選項時改為列印共同（匹配）記錄的序列。指定 \fB\-l\fP 選項時，只會列印長度，亦即 LCS 中所包含的匹配配對數量。
 .PP
-每個差異都由一行標頭引入：
+在預設的循序輸出格式中，每個差異之前會帶有下列標頭行：
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -22,30 +22,35 @@ nabla \- 找出兩個檔案的最長公共子序列
         （僅存在於 \fIfile2\fP 的記錄）
 .fi
 .RE
-其中 \fIn\fP 是以 1 為起始的差異編號，而 \fI[begin:end]\fP 是所涉及記錄的半開區間。最後一行會報告 LCS
-長度；若編譯時啟用了持續時間報告，則會接續一行計時資訊，例如 \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP。
+其中 \fIn\fP 是以 1 為起始的差異編號，\fI[begin:end]\fP 是所涉及記錄的半開區間。若指定了 \fB\-v\fP
+選項，還會報告額外的效能指標，例如：
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-兩個檔案會在下列三種粒度之一進行比較：
+讀取兩個輸入檔案，並以下列三種處理模式之一進行比較：
 .TP 
 \fBrecord\fP
-每一輸入行都是一筆記錄（預設值）；
+（預設值）輸入檔案會被視為一連串記錄來處理；
 .TP 
 \fBtext\fP
-（\fB\-T\fP）整個檔案是一段 Unicode 碼點序列，因此多位元組字元絕不會被拆開；
+（\fB\-T\fP）整個檔案會被視為一段 Unicode 碼點序列來處理；
 .TP 
 \fBword\fP
-（\fB\-w\fP）每個以空白分隔的字詞都是一筆記錄。
+（\fB\-w\fP）每個以空白分隔的字詞會被視為一筆記錄來處理。
 .PP
-\fB\-A\fP 選項可指定下列四種 LCS 演算法之一，或自動分派：
+\fB\-A\fP 選項可指定自動分派，或下列四種 LCS 演算法之一：
 .TP 
 \fBa\fP
-自動（預設值）：根據輸入的編輯距離、匹配數量和字母表大小來選擇演算法的啟發式分派。
+自動（預設值）：一種啟發式方法，會根據兩個輸入的編輯距離、匹配數量和字母表大小來選擇最有效率的比較演算法。
 .TP 
 \fBd\fP
-Myers (1986)：O(ND) 最小編輯腳本演算法（\fBN\fP 為兩個輸入長度的總和，\fID\fP 為編輯距離）；在近乎相同的輸入上最快。
+Myers (1986)：O(ND) 最小編輯距離演算法（\fBN\fP 為兩個輸入長度的總和，\fID\fP 為編輯距離）；在近乎相同的輸入上最快。
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977)：在匹配清單上建立閾值陣列，時間複雜度為 O((r+n) log n)。
+Hunt\-Szymanski (1977)：在匹配清單上更新候選 LCS 閾值，時間複雜度為 O((r+n) log n)，其中 r 為匹配數。
 .TP 
 \fBs\fP
 RickSpace (Rick 2000)：前向／後向輪廓加上 Hirschberg 遞迴，空間複雜度為 O(ns)。
@@ -53,73 +58,75 @@ RickSpace (Rick 2000)：前向／後向輪廓加上 Hirschberg 遞迴，空間�
 \fBt\fP
 RickTime (Rick 1995)：單一對角線掃描，空間複雜度為 O(ns + d)。
 .PP
-自動分派會在編輯距離小時選擇 Myers、匹配稀疏時選擇 Hunt\-Szymanski、其匹配記錄可放入記憶體時選擇 RickTime，其餘情況則選擇
-RickSpace。
+自動分派會在編輯距離小時選擇 Myers、匹配稀疏時選擇 Hunt\-Szymanski、其匹配記錄可放入可用記憶體時選擇
+RickTime，其餘情況則選擇 RickSpace。
 .SH 變體
 .TP 
 \fBnabla\fP
-預設的 32 位元位置變體。它可處理最高 4GB 的輸入，其中包括人類基因組（\[ti]31 億），並以 4 位元組儲存每個位置以達到最佳的快取局部性。
+預設的 32 位元位置變體可處理長度最高達 4GB 的輸入，其中包括人類基因組（\[ti]31 億），並以每位置 4 位元組儲存以達到最佳的快取局部性。
 .TP 
 \fBnabla64\fP
-64 位元位置變體。當一個或兩個輸入的長度超過 nabla 的 32 位元（4GB）上限時使用它。
+64 位元位置變體，當一個或兩個輸入的長度超過 nabla 的 32 位元（4GB）上限時使用。
 .PP
 兩種變體接受相同的選項，且對於落在 32 位元範圍內的輸入會產生相同的結果。從原始碼建置時，預設的 \fBmake \-C cli\fP 會產生
 \fBnabla\fP，而 \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP 會產生 \fBnabla64\fP。
 .SH 選項
 .TP 
-\fB\-a\fP
-略過「詞綴修剪」。預設情況下，nabla 會先剝除輸入之間共同的詞綴（字首與字尾），在剩餘的中間部分執行 LCS 演算法，然後還原詞綴以重建結果。可使用
-\fB\-a\fP 開關來推斷「詞綴修剪」所帶來的效能效益。
+\fB\-a\fP\fI affix\fP
+將每個差異前後的上下文設定為 \fIaffix\fP 行，這是同時以相同值指定 \fB\-p\fP 與 \fB\-s\fP 的簡寫。搭配 \fB\-u\fP 使用時，可重現
+\fBdiff\fP(1) 的 \fB\-U\fP 選項。
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 指定 LCS 演算法：\fBa\fP 自動（預設值）、\fBd\fP Myers (1986)、\fBm\fP Hunt\-Szymanski (1977)、\fBs\fP
-RickSpace (2000) 或 \fBt\fP RickTime (1995)。接受 \fB\-Ad\fP 或 \fB\-A d\fP 形式。
+RickSpace (2000) 或 \fBt\fP RickTime (1995)。可指定 \fB\-Ad\fP 或 \fB\-A d\fP。
 .TP 
 \fB\-b\fP
-忽略空白：比較前先將每一段連續空白摺疊為單一空格，並將所報告的跨度還原回其原始位置。
+忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始位置。
 .TP 
 \fB\-C\fP
-列印對應（共同、匹配的記錄），而非差異。
+列印（共同、匹配之記錄的）對應關係，而非差異。
 .TP 
 \fB\-F\fP
-將輸入檔案視為 FASTA 並剝除標頭行；此選項隱含 \fB\-T\fP。每個檔案只會使用一筆 FASTA 記錄（第一筆，或是透過 \fB\-q\fP 為查詢檔案指定的
-\fIrecord_id\fP 所選取的記錄，或透過 \fB\-r\fP 為參考檔案所指定的記錄）。其他 FASTA 記錄一律忽略。若未為某個檔案指定
-\fIrecord_id\fP，則該檔案中每一筆被忽略的記錄都會以警告回報。
+將輸入檔案解譯為 FASTA，若存在 FASTA 標頭則進行剖析。此選項隱含 \fB\-T\fP。每個檔案只會使用一筆 FASTA 記錄（第一筆，或是由透過
+\fB\-q\fP 為查詢檔案指定、透過 \fB\-r\fP 為參考檔案指定之 \fIrecord_id\fP 所選取的記錄）。其他 FASTA
+記錄一律忽略。若未為某個檔案指定 \fIrecord_id\fP，則該檔案中每一筆被忽略的記錄都會以警告回報。
 .TP 
 \fB\-G\fP
-輸出（含空位的）CIGAR 比對字串；file1 為參考序列，file2 為查詢序列。與 \fB\-C\fP、\fB\-u\fP 及 \fB\-y\fP 不相容。
+輸出（含空位的）CIGAR 比對字串；file1 為 \fIreference\fP，file2 為 \fIquery.\fP。與 \fB\-C\fP、\fB\-u\fP 或
+\fB\-y\fP 不相容。
 .TP 
 \fB\-h\fP
 列印用法概要後退出。
 .TP 
 \fB\-H\fP
-列印主機資訊（名稱、地區設定、處理器與記憶體）後退出。
+列印主機資訊：主機名稱、地區設定、處理器與記憶體，然後退出。
 .TP 
 \fB\-i\fP
-執行不區分大小寫的比較。
+比較輸入序列的元素時忽略大小寫。
 .TP 
 \fB\-j\fP\fI join\fP
-合併彼此距離在 \fIjoin\fP 筆記錄以內的相鄰差異。在統一的 \fB\-u\fP 模式下，它也會合併該距離內的區間。
+合併彼此距離在 \fIjoin\fP 個元素以內的相鄰差異。
 .TP 
 \fB\-l\fP
 只報告 LCS 長度。略過差異的重建與格式化。
 .TP 
 \fB\-p\fP\fI prefix\fP
-在每個差異之前列印 \fIprefix\fP 行上下文。
+在每個差異之前列印 \fIprefix\fP 行上下文。要同時設定字首與字尾，請參見 \fB\-a\fP。
 .TP 
 \fB\-P\fP
-計算 LCS 時在標準錯誤輸出繪製進度條。僅當標準錯誤輸出為終端機時才會顯示進度條。
+計算 LCS 期間在標準錯誤輸出繪製進度條以監控進度。僅當標準錯誤輸出為終端機時才會顯示進度條。
 .TP 
 \fB\-q\fP\fI record_id\fP
-選取要使用 \fIfile2\fP（查詢序列）的哪一筆 FASTA 記錄；此選項隱含 \fB\-F\fP。\fIrecord_id\fP 用以指定一筆 FASTA
-記錄，詳見下文；若未指定 \fB\-q\fP，預設使用 file2 的第一筆記錄。
+選取 \fIfile2\fP 中要作為 \fIquery\fP 使用的特定 FASTA 記錄；此選項隱含 \fB\-F\fP。\fIrecord_id\fP 用以指定一筆
+FASTA 記錄，詳見下文。若未指定 \fB\-q\fP 選項，預設使用 file2 的第一筆記錄。
 .TP 
 \fB\-Q\fP
-將 \fIfile1\fP 與 \fIfile2\fP 視為字面字串，而非檔名；此選項隱含 \fB\-T\fP。與 \fB\-F\fP、\fB\-q\fP 及 \fB\-r\fP 不相容。
+將 \fIfile1\fP 與 \fIfile2\fP 命令列引數視為字面字串，而非檔名；此選項隱含 \fB\-T\fP。與 \fB\-F\fP、\fB\-q\fP 及 \fB\-r\fP
+不相容。
 .TP 
 \fB\-r\fP\fI record_id\fP
-選取要使用 \fIfile1\fP（參考序列）的哪一筆 FASTA 記錄；此選項隱含 \fB\-F\fP。\fIrecord_id\fP 用以指定一筆 FASTA
-記錄，詳見下文；若未指定 \fB\-r\fP，預設使用 file1 的第一筆記錄。
+選取 \fIfile1\fP 中要作為 \fIreference\fP 使用的特定 FASTA 記錄；此選項隱含 \fB\-F\fP。\fIrecord_id\fP 用以指定一筆
+FASTA 記錄，詳見下文。若未指定 \fB\-r\fP 選項，預設使用 file1 的第一筆記錄。
 .PP
 FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數值字串，則解讀為以 1 為起始的記錄索引；否則解讀為記錄名稱。
 .PP
@@ -130,18 +137,19 @@ FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數
 若未匹配任何記錄即為錯誤。在 \fB\-v\fP 下，實際處理之記錄的檔名、名稱與描述會列於標準錯誤輸出。
 .TP 
 \fB\-s\fP\fI suffix\fP
-在每個差異之後列印 \fIsuffix\fP 行上下文。
+在每個差異之後列印 \fIsuffix\fP 行上下文。要同時設定字首與字尾，請參見 \fB\-a\fP。
 .TP 
 \fB\-t\fP\fI tabsize\fP
-設定在並排 \fB\-y\fP 輸出中用來展開定位字元的定位寬度（預設值為 8）。
+設定並排 \fB\-y\fP 輸出中用來展開定位字元的定位寬度（預設值為 8）。
 .TP 
 \fB\-T\fP
-將整個檔案視為一段 Unicode 碼點序列（文字路徑）進行比較，而非逐行記錄。
+在文字模式下將整個檔案視為一段 Unicode 碼點序列進行比較，而非逐行記錄。
 .TP 
 \fB\-u\fP
 輸出兩個檔案的 GNU 統一 diff 補丁（Edit 格式），而非預設的差異檢視。上下文行來自 \fB\-p\fP（字首）與
-\fB\-s\fP（字尾），未明確指定者預設為 3。\fB\-u\fP 與 \fB\-C\fP、\fB\-F\fP、\fB\-G\fP、\fB\-l\fP、\fB\-Q\fP、\fB\-T\fP 及 \fB\-y\fP
-不相容。\fB\-w\fP 與 \fB\-u\fP 的組合尚未實作。
+\fB\-s\fP（字尾），未明確指定者預設為 3。彼此相距在 \fIprefix\fP+\fIsuffix\fP 筆記錄以內的差異會合併為單一區塊（hunk）；\fB\-j\fP
+會將此距離再擴充 \fIjoin\fP 的值。\fB\-u\fP 與 \fB\-C\fP、\fB\-F\fP、\fB\-G\fP、\fB\-l\fP、\fB\-Q\fP、\fB\-T\fP 及 \fB\-y\fP
+不相容。\fB\-u\fP 不支援單字模式。
 .TP 
 \fB\-v\fP
 啟用詳細輸出：列印 LCS 長度、開始與結束的實際耗時，以及計時摘要；預設情況下只顯示差異。搭配 \fB\-F\fP 時，會回報已處理 FASTA
@@ -151,18 +159,22 @@ FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數
 列印版本後退出。
 .TP 
 \fB\-w\fP
-將每一行分割為以空白分隔的字詞，並逐字詞比較（記錄模式）。
+將每一行分割為以空白分隔的字詞，並在記錄模式下比較整個字詞序列。
 .TP 
-\fB\-W\fP\fI width\fP
-設定並排 \fB\-y\fP 格式所使用的單側內容寬度（預設值 80，最小值 7）。內容會被截斷到此寬度，因此輸出行的總長度為 1 + 2 x width
-個字元。
+\fB\-X\fP
+略過「詞綴修剪」。預設情況下，nabla 會剝除輸入之間共有的詞綴（字首與字尾），然後在中間剩餘的部分上決定
+LCS，最後還原共有詞綴以重建結果。\fB\-X\fP 選項可用於判斷「詞綴修剪」所帶來的效能效益。
 .TP 
 \fB\-y\fP
 以類似 \fBdiff\fP(1) 的方式輸出並排（平行）的結果。
+.TP 
+\fB\-Y\fP\fI width\fP
+設定並排 \fB\-y\fP 格式所使用的單側內容寬度（預設值 80，最小值 7）。內容會被截斷到此寬度，因此輸出行的總長度為 1 + 2 x width
+個字元。
 .PP
 \fB\-h\fP、\fB\-H\fP 與 \fB\-V\fP 開關屬於提早退出的開關：它們各自列印其報告，然後在未處理輸入檔案的情況下終止。
 .PP
-雙連字號 \fB\-\-\fP 表示命令列選項的結束。其餘引數視為運算元，因此名稱以連字號開頭的檔案可以接在雙連字號之後。
+雙連字號 \fB\-\-\fP 可用於結束命令列選項。其餘引數視為運算元，因此名稱以連字號開頭的檔案可以接在雙連字號之後。
 .SH 演算法
 \fB\-A\fP 選項會在四種演算法中擇一，每種演算法在其各自的適用範圍內最快。輸入的三個獨立性質決定採用哪一種適用範圍：
 .TP 
@@ -178,7 +190,7 @@ FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數
 各演算法及其適用範圍：
 .TP 
 \fBd\fP
-Myers（編輯距離）：在近乎相同的輸入（\fID\fP 較小）上最快。O(ND) 最小編輯腳本演算法（\fBN\fP 為兩個輸入長度的總和）。其重建歷史會隨
+Myers（編輯距離）：在近乎相同的輸入（\fID\fP 較小）上最快。O(ND) 最小編輯距離演算法（\fBN\fP 為兩個輸入長度的總和）。其重建歷史會隨
 \fID\fP 的平方成長，因此受到以記憶體為基礎的預算所限制。
 .TP 
 \fBm\fP
@@ -206,7 +218,7 @@ RickTime（時間）：當匹配密集（\fIr\fP 較高）且其主導匹配記�
 \fB\-v\fP 會報告自動分派所選定的演算法，並解釋此選擇的原因。
 .PP
 注意：每個演算法之前都會先進行一次「詞綴修剪」程序，以剝除共同的字首與字尾。對每一種演算法而言，效益會隨詞綴所占比例而增減：修剪會縮小 Myers
-的輸入長度、Hunt\-Szymanski 的匹配數量，以及 Rick 引擎的出現次數表。\fB\-a\fP 選項會略過「詞綴修剪」。
+的輸入長度、Hunt\-Szymanski 的匹配數量，以及 Rick 引擎的出現次數表。\fB\-X\fP 選項會略過「詞綴修剪」。
 .SH 退出狀態
 .TP 
 \fB0\fP
@@ -217,6 +229,8 @@ RickTime（時間）：當匹配密集（\fIr\fP 較高）且其主導匹配記�
 .SH 環境變數
 地區設定（特別是 \fBLANG\fP、\fBLC_ALL\fP 與 \fBLC_NUMERIC\fP）控制報告計數時所用的千位分隔符號，以及 \fB\-H\fP
 所顯示的地區設定名稱。在定義了數字分組的地區設定之系統上，計數會以逗號分隔符列印（例如 \fBLCS Length = 4,591,960\fP）；否則會以未分組的形式列印。
+.SH 備註
+輸入編碼由位元組順序標記（BOM）偵測；UTF\-8、UTF\-16 及 UTF\-32 輸入會被解碼為 Unicode 碼點。
 .SH 範例
 .TP 
 逐行比較兩個檔案並顯示差異：
@@ -229,7 +243,7 @@ nabla old.txt new.txt
 以兩側各 40 字元寬、定位停駐點為 2 個空格的方式進行並排（平行輸出）比較：
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

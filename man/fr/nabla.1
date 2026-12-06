@@ -4,19 +4,21 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "novembre 2026" "nabla 1.4" "Commandes utilisateur"
+.TH NABLA 1 "décembre 2026" "nabla 1.4" "Commandes utilisateur"
 .SH NOM
 nabla \- trouve la plus longue sous\-séquence commune de deux fichiers
 .SH SYNOPSIS
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH DESCRIPTION
 \fBnabla\fP calcule la plus longue sous\-séquence commune (LCS) de \fIfile1\fP et
-de \fIfile2\fP. Par défaut, il affiche leurs différences sous forme de script
-d'édition ; avec \fB\-C\fP, il affiche à la place les enregistrements communs
-(qui concordent), et avec \fB\-l\fP, il affiche uniquement la longueur de la
-LCS.
+de \fIfile2\fP.  Par défaut, il affiche leurs différences sous forme de script
+d'édition.  Avec l'option \fB\-C\fP, il affiche la séquence des enregistrements
+communs (qui concordent).  Seule la longueur, c'est\-à\-dire le nombre de
+paires correspondantes contenues dans la LCS, est affichée si l'option \fB\-l\fP
+est spécifiée.
 .PP
-Chaque différence est introduite par une ligne d'en\-tête :
+Dans le format de sortie séquentiel par défaut, les différences sont
+précédées de lignes d'en\-tête, comme suit :
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -25,40 +27,48 @@ Chaque différence est introduite par une ligne d'en\-tête :
         (enregistrements présents uniquement dans \fIfile2\fP)
 .fi
 .RE
-où \fIn\fP est le numéro de différence numéroté à partir de 1 et \fI[begin:end]\fP
-la plage semi\-ouverte des enregistrements concernés. Une dernière ligne
-indique la longueur de la LCS et, lorsque la compilation active la mesure
-des durées, une ligne de chronométrage telle que \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP suit.
+où \fIn\fP est le numéro de différence compté à partir de 1 et \fI[begin:end]\fP
+la plage semi\-ouverte des enregistrements concernés.  Si l'option \fB\-v\fP est
+spécifiée, des métriques de performance supplémentaires sont rapportées,
+telles que :
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-Les deux fichiers sont comparés selon l'une des trois granularités suivantes
-:
+Les deux fichiers d'entrée sont lus, puis comparés selon l'un des trois
+modes de traitement suivants :
 .TP 
 \fBrecord\fP
-chaque ligne d'entrée constitue un enregistrement (par défaut) ;
+(par défaut) les fichiers d'entrée sont traités comme une séquence
+d'enregistrements ;
 .TP 
 \fBtext\fP
-(\fB\-T\fP) le fichier entier constitue une seule séquence de points de code
-Unicode, de sorte que les caractères multi\-octets ne sont jamais scindés ;
+(\fB\-T\fP)  le fichier entier est traité comme une séquence de points de code
+Unicode ;
 .TP 
 \fBword\fP
-(\fB\-w\fP) chaque mot séparé par des espaces constitue un enregistrement.
+(\fB\-w\fP)  chaque mot délimité par des espaces est traité comme un seul
+enregistrement.
 .PP
-L'option \fB\-A\fP spécifie l'un des quatre algorithmes de LCS, ou la
-répartition automatique, comme suit :
+L'option \fB\-A\fP sélectionne la répartition automatique, ou l'un des quatre
+algorithmes de LCS, comme suit :
 .TP 
 \fBa\fP
-Automatique (par défaut) : répartition heuristique qui choisit l'algorithme
-en fonction de la distance d'édition, du nombre de correspondances et de la
-taille de l'alphabet de l'entrée.
+Automatique (par défaut) : une heuristique qui sélectionne l'algorithme de
+comparaison le plus efficace en fonction de la distance d'édition, du nombre
+de correspondances et de la taille de l'alphabet des deux entrées.
 .TP 
 \fBd\fP
-Myers (1986) : l'algorithme de script d'édition minimal en O(ND) (\fBN\fP est
-la somme des deux longueurs d'entrée, \fID\fP la distance d'édition) ; le plus
+Myers (1986) : l'algorithme de distance d'édition minimale en O(ND) (\fBN\fP la
+somme des deux longueurs d'entrée, \fID\fP la distance d'édition) ; le plus
 rapide sur des entrées quasi identiques.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977) : un tableau de seuils sur les listes de
-correspondances, en temps O((r+n) log n).
+Hunt\-Szymanski (1977) : mise à jour des seuils LCS candidats sur les listes
+de correspondances en temps O((r+n) log n), où r est le nombre de
+correspondances.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000) : contours avant/arrière plus récursion de Hirschberg,
@@ -67,20 +77,20 @@ en espace O(ns).
 \fBt\fP
 RickTime (Rick 1995) : un seul balayage diagonal, en espace O(ns + d).
 .PP
-La répartition automatique choisit Myers lorsque la distance d'édition est
-faible, Hunt\-Szymanski lorsque les correspondances sont clairsemées,
-RickTime lorsque son enregistrement des correspondances tient en mémoire, et
-RickSpace dans les autres cas.
+La répartition automatique sélectionne Myers lorsque la distance d'édition
+est faible, Hunt\-Szymanski lorsque les correspondances sont clairsemées,
+RickTime lorsque son enregistrement des correspondances tient dans la
+mémoire disponible, et RickSpace dans les autres cas.
 .SH VARIANTES
 .TP 
 \fBnabla\fP
-La variante de position 32 bits par défaut. Elle traite des entrées allant
-jusqu'à 4 Go, ce qui inclut le génome humain (\[ti]3,1 milliards), et stocke
-chaque position sur 4 octets pour une localité de cache maximale.
+La variante de position 32 bits par défaut traite des entrées allant jusqu'à
+4 Go de longueur, ce qui inclut le génome humain (\[ti]3,1 milliards), en
+stockant chaque position sur 4 octets pour une localité de cache maximale.
 .TP 
 \fBnabla64\fP
-La variante de position 64 bits. Utilisez\-la lorsque la longueur de l'une
-des entrées ou des deux dépasse la limite 32 bits (4 Go) de nabla.
+Une variante de position 64 bits à utiliser lorsque la longueur de l'une des
+entrées ou des deux dépasse la limite 32 bits (4 Go) de nabla.
 .PP
 Les deux variantes acceptent les mêmes options et produisent des résultats
 identiques pour les entrées qui tiennent dans la plage 32 bits. Lors d'une
@@ -88,82 +98,81 @@ compilation depuis les sources, \fBmake \-C cli\fP produit par défaut \fBnabla\
 et \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP produit \fBnabla64\fP.
 .SH OPTIONS
 .TP 
-\fB\-a\fP
-Ignore l'élagage des affixes. Par défaut, nabla retire d'abord les affixes
-(les préfixes et les suffixes) communs aux entrées, exécute l'algorithme de
-LCS sur ce qui reste entre eux, puis restaure les affixes pour reconstituer
-le résultat. L'option \fB\-a\fP peut servir à évaluer le gain de performance de
-l'élagage des affixes.
+\fB\-a\fP\fI affix\fP
+Définit le contexte avant et après chaque différence sur \fIaffix\fP lignes, un
+raccourci pour spécifier à la fois \fB\-p\fP et \fB\-s\fP avec la même valeur.  Avec
+\fB\-u\fP, cela reproduit l'option \fB\-U\fP de \fBdiff\fP(1).
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 Spécifie l'algorithme de LCS : \fBa\fP Automatique (par défaut), \fBd\fP Myers
 (1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) ou \fBt\fP RickTime
-(1995). Accepte \fB\-Ad\fP ou \fB\-A d\fP.
+(1995).  \fB\-Ad\fP ou \fB\-A d\fP peuvent être spécifiés.
 .TP 
 \fB\-b\fP
-Ignore les espaces : réduit chaque suite d'espaces à un seul espace avant la
-comparaison, puis réétend les plages signalées à leurs positions d'origine.
+Ignorer les espaces : réduire les suites d'espaces en espaces uniques avant
+la comparaison.  Restaurer les plages à leurs positions d'origine pour la
+restitution ultérieure.
 .TP 
 \fB\-C\fP
 Affiche la correspondance (les enregistrements communs, qui concordent) au
 lieu des différences.
 .TP 
 \fB\-F\fP
-Traite les fichiers d'entrée comme des fichiers FASTA et supprime les lignes
-d'en\-tête ; implique \fB\-T\fP. Un seul enregistrement FASTA de chaque fichier
-est utilisé (soit le premier, soit l'enregistrement sélectionné par le
-\fIrecord_id\fP spécifié via \fB\-q\fP pour le fichier requête, ou via \fB\-r\fP pour
-le fichier de référence). Tout autre enregistrement FASTA sera
-ignoré. Lorsqu'aucun \fIrecord_id\fP n'est fourni pour un fichier, chaque
+Interprète les fichiers d'entrée comme des fichiers FASTA, en analysant les
+en\-têtes FASTA s'ils sont présents.  Implique \fB\-T\fP.  Un seul enregistrement
+FASTA de chaque fichier est utilisé (soit le premier, soit l'enregistrement
+sélectionné par le \fIrecord_id\fP spécifié via \fB\-q\fP pour le fichier requête,
+ou via \fB\-r\fP pour le fichier de référence).  Tout autre enregistrement FASTA
+sera ignoré.  Lorsqu'aucun \fIrecord_id\fP n'est fourni pour un fichier, chaque
 enregistrement ignoré de ce fichier est signalé par un avertissement.
 .TP 
 \fB\-G\fP
-Émet la chaîne d'alignement CIGAR (avec trous) ; file1 est la référence et
-file2 la requête. Incompatible avec \fB\-C\fP, \fB\-u\fP et \fB\-y\fP.
+Émet la chaîne d'alignement CIGAR (avec trous) ; file1 est la \fIréférence\fP
+et file2 la \fIrequête.\fP Incompatible avec \fB\-C\fP, \fB\-u\fP ou \fB\-y\fP.
 .TP 
 \fB\-h\fP
 Affiche un synopsis d'utilisation et quitte.
 .TP 
 \fB\-H\fP
-Affiche les informations sur la machine (nom, locale, processeur et mémoire)
-et quitte.
+Affiche les informations sur l'hôte : nom d'hôte, locale, processeur et
+mémoire ; puis quitte.
 .TP 
 \fB\-i\fP
-Effectue une comparaison sans distinction de casse.
+Ignore la casse lors de la comparaison des éléments des séquences d'entrée.
 .TP 
 \fB\-j\fP\fI join\fP
-Fusionne les différences proches situées à \fIjoin\fP enregistrements l'une de
-l'autre. En mode unifié \fB\-u\fP, elle fusionne également les intervalles
-situés dans cette distance.
+Fusionne les différences proches situées à \fIjoin\fP éléments l'une de
+l'autre.
 .TP 
 \fB\-l\fP
 N'indique que la longueur de la LCS. Omet la reconstruction et la mise en
 forme des différences.
 .TP 
 \fB\-p\fP\fI prefix\fP
-Affiche \fIprefix\fP lignes de contexte avant chaque différence.
+Affiche \fIprefix\fP lignes de contexte avant chaque différence.  Voir \fB\-a\fP
+pour définir à la fois le préfixe et le suffixe.
 .TP 
 \fB\-P\fP
-Trace une barre de progression sur la sortie d'erreur standard pendant le
-calcul de la LCS. La barre n'est affichée que lorsque la sortie d'erreur
-standard est un terminal.
+Dessine une barre sur la sortie d'erreur standard pour suivre la progression
+pendant le calcul de la LCS.  La barre de progression n'est affichée que
+lorsque la sortie d'erreur standard est un terminal.
 .TP 
 \fB\-q\fP\fI record_id\fP
-Sélectionne l'enregistrement FASTA de \fIfile2\fP (la requête) à utiliser ;
-implique \fB\-F\fP. Un \fIrecord_id\fP nomme un enregistrement FASTA, comme décrit
-ci\-dessous ; sans \fB\-q\fP, le premier enregistrement de file2 sera utilisé par
-défaut.
+Sélectionne un enregistrement FASTA spécifique de \fIfile2\fP à utiliser comme
+\fIrequête\fP ; implique \fB\-F\fP.  Un \fIrecord_id\fP nomme un enregistrement FASTA,
+comme décrit ci\-dessous.  Si l'option \fB\-q\fP n'est pas spécifiée, le premier
+enregistrement de file2 sera utilisé par défaut.
 .TP 
 \fB\-Q\fP
-Traite \fIfile1\fP et \fIfile2\fP comme des chaînes littérales plutôt que comme
-des noms de fichiers ; implique \fB\-T\fP. Incompatible avec \fB\-F\fP, \fB\-q\fP et
-\fB\-r\fP.
+Traite les arguments de ligne de commande \fIfile1\fP et \fIfile2\fP comme des
+chaînes littérales plutôt que comme des noms de fichiers ; implique \fB\-T\fP.
+Incompatible avec \fB\-F\fP, \fB\-q\fP et \fB\-r\fP.
 .TP 
 \fB\-r\fP\fI record_id\fP
-Sélectionne l'enregistrement FASTA de \fIfile1\fP (la référence) à utiliser ;
-implique \fB\-F\fP. Un \fIrecord_id\fP nomme un enregistrement FASTA, comme décrit
-ci\-dessous ; sans \fB\-r\fP, le premier enregistrement de file1 sera utilisé par
-défaut.
+Sélectionne un enregistrement FASTA spécifique de \fIfile1\fP à utiliser comme
+\fIréférence\fP ; implique \fB\-F\fP.  Un \fIrecord_id\fP nomme un enregistrement
+FASTA, comme décrit ci\-dessous.  Si l'option \fB\-r\fP n'est pas spécifiée, le
+premier enregistrement de file1 sera utilisé par défaut.
 .PP
 Un \fIrecord_id\fP FASTA identifie un enregistrement de l'une des deux manières
 suivantes : s'il s'agit d'une chaîne numérique, il est interprété comme un
@@ -185,23 +194,26 @@ nom et la description des enregistrements réellement traités sont listés sur
 la sortie d'erreur standard.
 .TP 
 \fB\-s\fP\fI suffix\fP
-Affiche \fIsuffix\fP lignes de contexte après chaque différence.
+Affiche \fIsuffix\fP lignes de contexte après chaque différence.  Voir \fB\-a\fP
+pour définir à la fois le préfixe et le suffixe.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Définit la taille de tabulation utilisée pour développer les caractères de
-tabulation dans la sortie parallèle \fB\-y\fP (8 par défaut).
+Définit la taille de tabulation (8 par défaut) utilisée pour développer les
+caractères de tabulation dans la sortie parallèle \fB\-y\fP.
 .TP 
 \fB\-T\fP
-Compare l'ensemble du fichier comme une séquence de points de code Unicode
-(le chemin texte) plutôt que comme des enregistrements ligne par ligne.
+Compare l'ensemble du fichier en mode texte, comme une séquence de points de
+code Unicode plutôt que comme des enregistrements ligne par ligne.
 .TP 
 \fB\-u\fP
 Émet un patch diff unifié GNU des deux fichiers (le format Edit) au lieu de
-la vue des différences par défaut. Les lignes de contexte proviennent de
-\fB\-p\fP (préfixe) et de \fB\-s\fP (suffixe), avec une valeur par défaut de 3 pour
-celle qui n'est pas donnée explicitement. \fB\-u\fP est incompatible avec \fB\-C\fP,
-\fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP et \fB\-y\fP. \fB\-w\fP avec \fB\-u\fP n'est pas
-encore implémenté.
+la vue des différences par défaut.  Les lignes de contexte proviennent de
+\fB\-p\fP (préfixe) et de \fB\-s\fP (suffixe), avec la valeur 3 par défaut pour
+celui qui n'est pas donné explicitement.  Les différences situées à
+\fIprefix\fP+\fIsuffix\fP enregistrements l'une de l'autre sont fusionnées en un
+seul hunk ; \fB\-j\fP étend cette distance de sa valeur \fIjoin\fP.  \fB\-u\fP est
+incompatible avec \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP et \fB\-y\fP.  \fB\-u\fP
+ne prend pas en charge le mode mot.
 .TP 
 \fB\-v\fP
 Active la sortie détaillée : affiche la longueur de la LCS, les heures de
@@ -213,26 +225,33 @@ description des enregistrements FASTA traités sont indiqués.
 Affiche la version et quitte.
 .TP 
 \fB\-w\fP
-Découpe chaque ligne en mots séparés par des espaces et compare mot à mot
-(mode enregistrement).
+Découpe chaque ligne en mots délimités par des espaces ; et compare la
+séquence entière de mots en mode enregistrement.
 .TP 
-\fB\-W\fP\fI width\fP
-Définit la largeur de contenu par côté utilisée par le format parallèle
-\fB\-y\fP (80 par défaut, minimum 7). Le contenu est tronqué à cette largeur, de
-sorte que la ligne de sortie totale fait 1 + 2 x largeur caractères.
+\fB\-X\fP
+Ignorer l'élagage des affixes.  Par défaut, nabla retire les affixes (à la
+fois les préfixes et les suffixes) communs aux entrées.  Il détermine
+ensuite la LCS sur ce qui reste entre les deux.  Les affixes communs sont
+ensuite restaurés pour reconstruire le résultat.  L'option \fB\-X\fP peut être
+utilisée pour déterminer le gain de performance de l'élagage des affixes.
 .TP 
 \fB\-y\fP
 Émet une sortie côte à côte (parallèle), d'une manière similaire à
 \fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
+Définit la largeur de contenu par côté utilisée par le format parallèle
+\fB\-y\fP (80 par défaut, minimum 7). Le contenu est tronqué à cette largeur, de
+sorte que la ligne de sortie totale fait 1 + 2 x largeur caractères.
 .PP
 Les options \fB\-h\fP, \fB\-H\fP et \fB\-V\fP sont des options de sortie anticipée :
 chacune affiche son rapport, puis se termine sans traiter les fichiers
 d'entrée.
 .PP
-Un double trait d'union \fB\-\-\fP met fin aux options de la ligne de
-commande. Les arguments restants sont considérés comme des opérandes, de
-sorte qu'un fichier dont le nom commence par un trait d'union peut suivre le
-double trait d'union.
+Un double trait d'union \fB\-\-\fP peut être utilisé pour terminer les options de
+la ligne de commande.  Les arguments restants sont considérés comme des
+opérandes, de sorte qu'un fichier dont le nom commence par un trait d'union
+peut suivre un double trait d'union.
 .SH ALGORITHME
 L'option \fB\-A\fP choisit parmi quatre algorithmes, chacun étant le plus rapide
 dans son propre régime. Trois propriétés indépendantes de l'entrée
@@ -253,8 +272,8 @@ Les algorithmes et leurs régimes :
 .TP 
 \fBd\fP
 Myers (distance d'édition) : le plus rapide sur des entrées quasi identiques
-(\fID\fP petit). L'algorithme de script d'édition minimal en O(ND) (\fBN\fP est la
-somme des deux longueurs d'entrée). Son historique de reconstruction croît
+(\fID\fP petit).  L'algorithme de distance d'édition minimale en O(ND) (\fBN\fP la
+somme des deux longueurs d'entrée).  Son historique de reconstruction croît
 avec le carré de \fID\fP, de sorte qu'il est borné par un budget fondé sur la
 mémoire.
 .TP 
@@ -293,11 +312,11 @@ RickSpace dans les autres cas.
 et explique la raison de cette sélection.
 .PP
 Remarque : chaque algorithme est précédé d'une passe d'élagage des affixes
-qui retire les préfixes et suffixes communs. Le gain varie avec la fraction
-d'affixes pour chaque algorithme : l'élagage réduit la longueur d'entrée
-pour Myers, le nombre de correspondances pour Hunt\-Szymanski et les tables
-d'occurrences pour les moteurs Rick. L'option \fB\-a\fP contourne l'élagage des
-affixes.
+qui retire les préfixes et les suffixes communs.  Le gain varie avec la
+fraction d'affixes pour chaque algorithme : l'élagage réduit la longueur
+d'entrée pour Myers, le nombre de correspondances pour Hunt\-Szymanski et les
+tables d'occurrences pour les moteurs Rick.  L'option \fB\-X\fP contourne
+l'élagage des affixes.
 .SH "CODE DE RETOUR"
 .TP 
 \fB0\fP
@@ -313,6 +332,10 @@ locale affiché par \fB\-H\fP. Sur un système dont la locale définit un
 groupement des chiffres, les comptages sont affichés avec des séparateurs
 par virgules (par exemple \fBLCS Length = 4,591,960\fP) ; sinon, ils sont
 affichés sans groupement.
+.SH NOTES
+L'encodage d'entrée est détecté à partir d'une marque d'ordre des octets
+(BOM) ; les entrées UTF\-8, UTF\-16 et UTF\-32 sont décodées en points de code
+Unicode.
 .SH EXEMPLES
 .TP 
 Compare deux fichiers ligne par ligne et affiche les différences :
@@ -325,7 +348,7 @@ nabla old.txt new.txt
 Compare côte à côte (sortie parallèle) avec des côtés de 40 caractères et des taquets de tabulation de 2 espaces :
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

@@ -4,18 +4,20 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "Kasım 2026" "nabla 1.4" "Kullanıcı Komutları"
+.TH NABLA 1 "Aralık 2026" "nabla 1.4" "Kullanıcı Komutları"
 .SH İSİM
 nabla \- iki dosyanın en uzun ortak alt dizisini bulur
 .SH SÖZDİZİMİ
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH AÇIKLAMA
 \fBnabla\fP, \fIfile1\fP ve \fIfile2\fP dosyalarının en uzun ortak alt dizisini (LCS)
-hesaplar.  Varsayılan olarak, farklarını bir düzenleme betiği olarak
-yazdırır; \fB\-C\fP ile bunun yerine ortak (eşleşen) kayıtları yazdırır ve \fB\-l\fP
-ile yalnızca LCS uzunluğunu yazdırır.
+hesaplar.  Varsayılan olarak farklarını bir düzenleme işlemleri dizisi
+olarak yazdırır.  \fB\-C\fP seçeneği verildiğinde ortak (eşleşen) kayıtların
+dizisini yazdırır.  \fB\-l\fP seçeneği belirtildiğinde yalnızca uzunluk, yani
+LCS'de bulunan eşleşen çiftlerin sayısı yazdırılır.
 .PP
-Her fark, bir başlık satırıyla başlar:
+Varsayılan sıralı çıktı biçiminde farklardan önce başlık satırları gelir;
+şöyle ki:
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -25,36 +27,41 @@ Her fark, bir başlık satırıyla başlar:
 .fi
 .RE
 burada \fIn\fP 1 tabanlı fark numarası ve \fI[begin:end]\fP ilgili kayıtların yarı
-açık aralığıdır.  Son bir satır LCS uzunluğunu bildirir ve süre raporlama
-etkin olarak derlendiğinde, \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP gibi bir zamanlama satırı bunu izler.
+açık aralığıdır.  \fB\-v\fP seçeneği belirtilirse aşağıdaki gibi ek performans
+ölçümleri bildirilir:
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-İki dosya üç ayrıntı düzeyinden birinde karşılaştırılır:
+İki girdi dosyası okunur ve üç işleme kipinden birinde karşılaştırılır:
 .TP 
 \fBrecord\fP
-her girdi satırı bir kayıttır (varsayılan);
+(varsayılan) girdi dosyaları bir kayıt dizisi olarak işlenir;
 .TP 
 \fBtext\fP
-(\fB\-T\fP)  dosyanın tamamı tek bir Unicode kod noktası dizisidir, böylece çok
-baytlı karakterler asla bölünmez;
+(\fB\-T\fP)  dosyanın tamamı bir Unicode kod noktası dizisi olarak işlenir;
 .TP 
 \fBword\fP
-(\fB\-w\fP)  boşlukla ayrılmış her sözcük bir kayıttır.
+(\fB\-w\fP)  boşlukla ayrılmış her sözcük tek bir kayıt olarak işlenir.
 .PP
-\fB\-A\fP seçeneği, aşağıdaki gibi dört LCS algoritmasından birini veya otomatik
-gönderimi belirtir:
+\fB\-A\fP seçeneği, aşağıdaki gibi otomatik gönderimi veya dört LCS
+algoritmasından birini seçer:
 .TP 
 \fBa\fP
-Otomatik (varsayılan): algoritmayı girdinin düzenleme mesafesine, eşleşme
-sayısına ve alfabe boyutuna göre seçen sezgisel gönderim.
+Otomatik (varsayılan): düzenleme mesafesi, eşleşme sayısı ve iki girdinin
+alfabe boyutuna dayanarak en verimli karşılaştırma algoritmasını seçen bir
+sezgisel.
 .TP 
 \fBd\fP
-Myers (1986): O(ND) en küçük düzenleme betiği algoritması (\fBN\fP iki girdi
+Myers (1986): O(ND) en küçük düzenleme mesafesi algoritması (\fBN\fP iki girdi
 uzunluğunun toplamı, \fID\fP düzenleme mesafesi); neredeyse aynı girdide en
 hızlıdır.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): eşleşme listeleri üzerinde bir eşik dizisi, O((r+n)
-log n) süre.
+Hunt\-Szymanski (1977): eşleşme listeleri üzerinde aday LCS eşiklerinin
+güncellenmesi, O((r+n) log n) süre; burada r eşleşme sayısıdır.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000): ileri/geri konturlar artı Hirschberg özyinelemesi,
@@ -64,94 +71,94 @@ O(ns) alan.
 RickTime (Rick 1995): tek bir köşegen taraması, O(ns + d) alan.
 .PP
 Otomatik gönderim, düzenleme mesafesi küçük olduğunda Myers'ı, eşleşmeler
-seyrek olduğunda Hunt\-Szymanski'yi, eşleşme kaydı belleğe sığdığında
-RickTime'ı ve bunun dışında RickSpace'i seçer.
+seyrek olduğunda Hunt\-Szymanski'yi, eşleşme kaydı kullanılabilir belleğe
+sığdığında RickTime'ı ve bunun dışında RickSpace'i seçer.
 .SH ÇEŞİTLER
 .TP 
 \fBnabla\fP
-Varsayılan 32 bit konum çeşidi.  4GB'a kadar girdileri işler — buna insan
-genomu da dahildir (\[ti]3,1 milyar) — ve en yüksek önbellek yerelliği için
-her konumu 4 baytta saklar.
+Varsayılan 32 bit konum çeşidi, uzunluğu 4GB'a kadar olan girdileri işler —
+buna insan genomu da dahildir (\[ti]3,1 milyar) — ve en yüksek önbellek
+yerelliği için her konumu 4 baytta saklar.
 .TP 
 \fBnabla64\fP
-64 bit konum çeşidi.  Girdilerden birinin veya her ikisinin uzunluğu
-nabla'nın 32 bit (4GB) sınırını aştığında bunu kullanın.
+Girdilerden birinin veya her ikisinin uzunluğu nabla'nın 32 bit (4GB)
+sınırını aştığında kullanılacak 64 bit konum çeşidi.
 .PP
 Her iki çeşit de aynı seçenekleri kabul eder ve 32 bit aralığa sığan
 girdiler için aynı sonuçları üretir.  Kaynaktan derlerken, varsayılan \fBmake \-C cli\fP komutu \fBnabla\fP ikili dosyasını, \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP komutu ise \fBnabla64\fP ikili dosyasını üretir.
 .SH SEÇENEKLER
 .TP 
-\fB\-a\fP
-Ek Kırpma işlemini atla.  Varsayılan olarak, nabla önce girdilerde ortak
-olan ekleri (önekleri ve sonekleri) ayıklar, LCS algoritmasını arada kalan
-kısım üzerinde çalıştırır, sonra sonucu yeniden oluşturmak için ekleri geri
-koyar.  \fB\-a\fP anahtarı, Ek Kırpma işleminin performans kazancını anlamak
-için kullanılabilir.
+\fB\-a\fP\fI affix\fP
+Her farktan önceki ve sonraki bağlamı \fIaffix\fP satır olarak ayarla; bu,
+\fB\-p\fP ve \fB\-s\fP seçeneklerini aynı değerle belirtmenin kısa yoludur.  \fB\-u\fP
+ile birlikte bu, \fBdiff\fP(1) komutunun \fB\-U\fP seçeneğini yeniden üretir.
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 LCS algoritmasını belirtin: \fBa\fP Otomatik (varsayılan), \fBd\fP Myers (1986),
 \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) veya \fBt\fP RickTime
-(1995).  \fB\-Ad\fP veya \fB\-A d\fP biçimini kabul eder.
+(1995).  \fB\-Ad\fP veya \fB\-A d\fP belirtilebilir.
 .TP 
 \fB\-b\fP
-Boşlukları yok say: Karşılaştırmadan önce her boşluk dizisini tek bir
-boşluğa indirge ve bildirilen aralıkları özgün konumlarına geri genişlet.
+Boşlukları yok say: Karşılaştırmadan önce boşluk dizilerini tek boşluklara
+indirge.  Ardından raporlama için aralıkları özgün konumlarına geri getir.
 .TP 
 \fB\-C\fP
-Farklar yerine eşleşmeyi (ortak, eşleşen kayıtları) yazdır.
+Farklar yerine (ortak, eşleşen kayıt) karşılıklarını yazdır.
 .TP 
 \fB\-F\fP
-Girdi dosyalarını FASTA olarak ele al ve başlık satırlarını ayıkla; \fB\-T\fP
-anlamına gelir.  Her dosyanın yalnızca bir FASTA kaydı kullanılır (ya ilki,
-ya da sorgu dosyası için \fB\-q\fP ile veya referans dosyası için \fB\-r\fP ile
-belirtilen \fIrecord_id\fP tarafından seçilen kayıt).  Diğer tüm FASTA
+Girdi dosyalarını FASTA olarak ele al ve varsa FASTA başlıklarını ayıkla;
+\fB\-T\fP anlamına gelir.  Her dosyanın yalnızca bir FASTA kaydı kullanılır (ya
+ilki, ya da sorgu dosyası için \fB\-q\fP ile veya referans dosyası için \fB\-r\fP
+ile belirtilen \fIrecord_id\fP tarafından seçilen kayıt).  Diğer tüm FASTA
 kayıtları yok sayılır.  Bir dosya için \fIrecord_id\fP verilmediğinde, o
 dosyanın yok sayılan her kaydı bir uyarıyla bildirilir.
 .TP 
 \fB\-G\fP
-(Boşluklu) CIGAR hizalama dizgisini yayınla; file1 referans, file2
-sorgudur.  \fB\-C\fP, \fB\-u\fP ve \fB\-y\fP ile uyumsuzdur.
+(Boşluklu) CIGAR hizalama dizgisini yayınla; file1 \fIreference\fP, file2 ise
+\fIquery.\fP olur.  \fB\-C\fP, \fB\-u\fP veya \fB\-y\fP ile uyumsuzdur.
 .TP 
 \fB\-h\fP
 Kullanım özetini yazdır ve çık.
 .TP 
 \fB\-H\fP
-Ana bilgisayar bilgilerini (ad, yerel ayar, işlemci ve bellek) yazdır ve
-çık.
+Ana bilgisayar bilgilerini yazdır: ana bilgisayar adı, yerel ayar, işlemci
+ve bellek; ve çık.
 .TP 
 \fB\-i\fP
-Büyük/küçük harf duyarsız bir karşılaştırma yap.
+Girdi dizilerinin öğelerini karşılaştırırken büyük/küçük harf duyarlılığını
+yok say.
 .TP 
 \fB\-j\fP\fI join\fP
-Birbirine \fIjoin\fP kayıt uzaklığında olan yakın farkları birleştir.  Birleşik
-\fB\-u\fP kipinde, bu uzaklık içindeki aralıkları da birleştirir.
+Birbirine \fIjoin\fP öğe uzaklığında olan yakın farkları birleştir.
 .TP 
 \fB\-l\fP
 Yalnızca LCS uzunluğunu bildir.  Farkların yeniden oluşturulmasını ve
 biçimlendirilmesini atla.
 .TP 
 \fB\-p\fP\fI prefix\fP
-Her farktan önce \fIprefix\fP satır bağlam yazdır.
+Her farktan önce \fIprefix\fP satır bağlam yazdır.  Önek ve soneki aynı anda
+ayarlamak için \fB\-a\fP seçeneğine bakın.
 .TP 
 \fB\-P\fP
-LCS hesaplanırken standart hataya bir ilerleme çubuğu çiz.  Çubuk yalnızca
-standart hata bir uçbirim olduğunda gösterilir.
+LCS hesaplanırken ilerlemeyi izlemek için standart hataya bir çubuk çiz.
+İlerleme çubuğu yalnızca standart hata bir uçbirim olduğunda gösterilir.
 .TP 
 \fB\-q\fP\fI record_id\fP
-\fIfile2\fP dosyasının (sorgu) hangi FASTA kaydının kullanılacağını seçer;
-\fB\-F\fP anlamına gelir.  Bir \fIrecord_id\fP, aşağıda açıklandığı gibi bir FASTA
-kaydını adlandırır; \fB\-q\fP olmadan, varsayılan olarak file2'nin ilk kaydı
-kullanılır.
+\fIquery\fP olarak kullanılacak belirli bir \fIfile2\fP FASTA kaydını seç; \fB\-F\fP
+anlamına gelir.  Bir \fIrecord_id\fP, aşağıda açıklandığı gibi bir FASTA
+kaydını adlandırır.  \fB\-q\fP seçeneği belirtilmezse varsayılan olarak
+file2'nin ilk kaydı kullanılır.
 .TP 
 \fB\-Q\fP
-\fIfile1\fP ve \fIfile2\fP öğelerini dosya adları yerine gerçek dizgiler olarak
-ele al; \fB\-T\fP anlamına gelir.  \fB\-F\fP, \fB\-q\fP ve \fB\-r\fP ile uyumsuzdur.
+\fIfile1\fP ve \fIfile2\fP komut satırı bağımsız değişkenlerini dosya adları
+yerine gerçek dizgiler olarak ele alır; \fB\-T\fP anlamına gelir.  \fB\-F\fP, \fB\-q\fP
+ve \fB\-r\fP ile uyumsuzdur.
 .TP 
 \fB\-r\fP\fI record_id\fP
-\fIfile1\fP dosyasının (referans) hangi FASTA kaydının kullanılacağını seçer;
+\fIreference\fP olarak kullanılacak belirli bir \fIfile1\fP FASTA kaydını seç;
 \fB\-F\fP anlamına gelir.  Bir \fIrecord_id\fP, aşağıda açıklandığı gibi bir FASTA
-kaydını adlandırır; \fB\-r\fP olmadan, varsayılan olarak file1'in ilk kaydı
-kullanılır.
+kaydını adlandırır.  \fB\-r\fP seçeneği belirtilmezse varsayılan olarak file1'in
+ilk kaydı kullanılır.
 .PP
 Bir FASTA \fIrecord_id\fP'si, bir kaydı iki yoldan biriyle tanımlar: Sayısal
 bir dizgiyse, 1 tabanlı kayıt dizini olarak yorumlanır.  Aksi takdirde bir
@@ -170,22 +177,25 @@ bir hatadır.  \fB\-v\fP altında, gerçekten işlenen kayıtların dosya adı, 
 açıklaması standart hataya listelenir.
 .TP 
 \fB\-s\fP\fI suffix\fP
-Her farktan sonra \fIsuffix\fP satır bağlam yazdır.
+Her farktan sonra \fIsuffix\fP satır bağlam yazdır.  Önek ve soneki aynı anda
+ayarlamak için \fB\-a\fP seçeneğine bakın.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Paralel \fB\-y\fP çıktısında sekme karakterlerini genişletmek için kullanılan
 sekme boyutunu ayarla (varsayılan 8).
 .TP 
 \fB\-T\fP
-Dosyanın tamamını satır satır kayıtlar yerine bir Unicode kod noktası dizisi
-olarak (metin yolu) karşılaştır.
+Dosyanın tamamını metin kipinde, satır satır kayıtlar yerine bir Unicode kod
+noktası dizisi olarak karşılaştır.
 .TP 
 \fB\-u\fP
 Varsayılan farklar görünümü yerine iki dosyanın GNU birleşik diff yamasını
 (Düzenleme biçimi) yayınla.  Bağlam satırları \fB\-p\fP (önek) ve \fB\-s\fP (sonek)
-seçeneklerinden gelir; açıkça verilmeyen için varsayılan 3'tür.  \fB\-u\fP;
-\fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP ve \fB\-y\fP ile uyumsuzdur.  \fB\-w\fP ile
-\fB\-u\fP henüz uygulanmamıştır.
+seçeneklerinden gelir; açıkça verilmeyen için varsayılan 3'tür.  Birbirine
+\fIprefix\fP+\fIsuffix\fP kayıt uzaklığında olan farklar tek bir yığında
+birleştirilir; \fB\-j\fP bu uzaklığı \fIjoin\fP değeri kadar genişletir.  \fB\-u\fP;
+\fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP ve \fB\-y\fP ile uyumsuzdur.  \fB\-u\fP
+sözcük kipini desteklemez.
 .TP 
 \fB\-v\fP
 Ayrıntılı çıktıyı etkinleştir: LCS uzunluğunu, başlangıç ve bitiş duvar
@@ -197,23 +207,31 @@ bildirilir.
 Sürümü yazdır ve çık.
 .TP 
 \fB\-w\fP
-Her satırı boşlukla ayrılmış sözcüklere böl ve sözcük sözcük karşılaştır
-(kayıt kipi).
+Her satırı boşlukla ayrılmış sözcüklere böl ve sözcüklerin tüm dizisini
+kayıt kipinde karşılaştır.
 .TP 
-\fB\-W\fP\fI width\fP
-Paralel \fB\-y\fP biçimi tarafından kullanılan taraf başına içerik genişliğini
-ayarla (varsayılan 80, en az 7).  İçerik bu genişliğe kısaltılır, böylece
-toplam çıktı satırı 1 + 2 x genişlik karakter olur.
+\fB\-X\fP
+Ek Kırpma işlemini atla.  Varsayılan olarak nabla, girdilerde ortak olan
+ekleri (önekleri ve sonekleri) ayıklar.  Ardından arada kalan kısım üzerinde
+LCS'yi belirler.  Sonra ortak ekler, sonucu yeniden oluşturmak için geri
+konur.  \fB\-X\fP seçeneği, Ek Kırpma işleminin performans kazancını belirlemek
+için kullanılabilir.
 .TP 
 \fB\-y\fP
 \fBdiff\fP(1) komutuna benzer biçimde yan yana (paralel) çıktı yayınla.
+.TP 
+\fB\-Y\fP\fI width\fP
+Paralel \fB\-y\fP biçimi tarafından kullanılan taraf başına içerik genişliğini
+ayarla (varsayılan 80, en az 7).  İçerik bu genişliğe kısaltılır, böylece
+toplam çıktı satırı 1 + 2 x genişlik karakter olur.
 .PP
 \fB\-h\fP, \fB\-H\fP ve \fB\-V\fP anahtarları erken çıkış anahtarlarıdır: Her biri
 raporunu yazdırır, sonra girdi dosyalarını işlemeden sonlanır.
 .PP
-Çift kısa çizgi \fB\-\-\fP komut satırı seçeneklerini sonlandırır.  Kalan
-bağımsız değişkenler işlenen olarak kabul edilir, böylece adı kısa çizgiyle
-başlayan bir dosya çift kısa çizgiden sonra gelebilir.
+Komut satırı seçeneklerini sonlandırmak için çift kısa çizgi \fB\-\-\fP
+kullanılabilir.  Kalan bağımsız değişkenler işlenen olarak kabul edilir,
+böylece adı kısa çizgiyle başlayan bir dosya çift kısa çizgiden sonra
+gelebilir.
 .SH ALGORİTMA
 \fB\-A\fP seçeneği, her biri kendi bölgesinde en hızlı olan dört algoritma
 arasından seçim yapar.  Hangi bölgenin geçerli olduğuna girdinin üç bağımsız
@@ -234,7 +252,7 @@ Algoritmalar ve bölgeleri:
 .TP 
 \fBd\fP
 Myers (düzenleme mesafesi): neredeyse aynı girdide (küçük \fID\fP) en
-hızlıdır.  O(ND) en küçük düzenleme betiği algoritması (\fBN\fP iki girdi
+hızlıdır.  O(ND) en küçük düzenleme mesafesi algoritması (\fBN\fP iki girdi
 uzunluğunun toplamı).  Yeniden oluşturma geçmişi \fID\fP'nin karesiyle büyür,
 bu nedenle bellek tabanlı bir bütçeyle sınırlıdır.
 .TP 
@@ -271,7 +289,7 @@ ve bu seçimin nedenini açıklar.
 Not: Her algoritmadan önce ortak önekleri ve sonekleri ayıklayan bir Ek
 Kırpma geçişi gelir.  Kazanç, her algoritma için ek oranıyla ölçeklenir:
 kırpma, Myers için girdi uzunluğunu, Hunt\-Szymanski için eşleşme sayısını ve
-Rick motorları için oluşum tablolarını küçültür.  \fB\-a\fP seçeneği Ek Kırpma
+Rick motorları için oluşum tablolarını küçültür.  \fB\-X\fP seçeneği Ek Kırpma
 işlemini atlar.
 .SH "ÇIKIŞ DURUMU"
 .TP 
@@ -287,6 +305,9 @@ sayılarda kullanılan binlik ayracı ve \fB\-H\fP tarafından gösterilen yerel
 adını denetler.  Yerel ayarı basamak gruplaması tanımlayan bir sistemde,
 sayılar virgül ayraçlarıyla yazdırılır (örneğin \fBLCS Length = 4,591,960\fP);
 aksi takdirde gruplanmadan yazdırılır.
+.SH NOTLAR
+Girdi kodlaması bir bayt sırası işaretinden (BOM) algılanır; UTF\-8, UTF\-16
+ve UTF\-32 girdileri Unicode kod noktalarına çözülür.
 .SH ÖRNEKLER
 .TP 
 İki dosyayı satır satır karşılaştır ve farkları göster:
@@ -299,7 +320,7 @@ nabla old.txt new.txt
 40 karakterlik kenarlar ve 2 boşlukluk sekme duraklarıyla yan yana (paralel çıktı) karşılaştır:
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

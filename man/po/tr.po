@@ -2,59 +2,42 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-#
+# 
 msgid ""
-msgstr ""
-"Project-Id-Version: nabla 1.4.0\n"
-"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-11-29 11:06-0800\n"
-"PO-Revision-Date: 2026-11-29 11:06-0800\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
-"Language: tr\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: nabla 1.4.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: tr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
-msgid "November 2026"
-msgstr "Kasım 2026"
+msgid "December 2026"
+msgstr "Aralık 2026"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "nabla 1.4"
 msgstr "nabla 1.4"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
 msgid "User Commands"
 msgstr "Kullanıcı Komutları"
 
 #. type: SH
 #: nabla.1:3
-#, no-wrap
 msgid "NAME"
 msgstr "İSİM"
 
 #. type: Plain text
 #: nabla.1:5
-msgid "nabla - find the longest common subsequence of two files"
+msgid "nabla - find the Longest Common Subsequence of two files"
 msgstr "nabla - iki dosyanın en uzun ortak alt dizisini bulur"
 
 #. type: SH
 #: nabla.1:5
-#, no-wrap
 msgid "SYNOPSIS"
 msgstr "SÖZDİZİMİ"
 
@@ -65,874 +48,695 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
-#, no-wrap
 msgid "DESCRIPTION"
 msgstr "AÇIKLAMA"
 
 #. type: Plain text
-#: nabla.1:20
-msgid ""
-"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
-"I<file2>.  By default, it prints their differences as an edit script; with "
-"B<-C> it prints the common (matching) records instead, and with B<-l> it "
-"prints only the LCS length."
-msgstr "B<nabla>, I<file1> ve I<file2> dosyalarının en uzun ortak alt dizisini (LCS) hesaplar.  Varsayılan olarak, farklarını bir düzenleme betiği olarak yazdırır; B<-C> ile bunun yerine ortak (eşleşen) kayıtları yazdırır ve B<-l> ile yalnızca LCS uzunluğunu yazdırır."
+#: nabla.1:21
+msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
+msgstr "B<nabla>, I<file1> ve I<file2> dosyalarının en uzun ortak alt dizisini (LCS) hesaplar.  Varsayılan olarak farklarını bir düzenleme işlemleri dizisi olarak yazdırır.  B<-C> seçeneği verildiğinde ortak (eşleşen) kayıtların dizisini yazdırır.  B<-l> seçeneği belirtildiğinde yalnızca uzunluk, yani LCS'de bulunan eşleşen çiftlerin sayısı yazdırılır."
 
 #. type: Plain text
-#: nabla.1:22
-msgid "Each difference is introduced by a header line:"
-msgstr "Her fark, bir başlık satırıyla başlar:"
+#: nabla.1:23
+msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
+msgstr "Varsayılan sıralı çıktı biçiminde farklardan önce başlık satırları gelir; şöyle ki:"
 
 #. type: Plain text
-#: nabla.1:28
-#, no-wrap
-msgid ""
-"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
-"        (records present only in I<file1>)\n"
-"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
-"        (records present only in I<file2>)\n"
+#: nabla.1:29
+msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
 msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (yalnızca I<file1> dosyasında bulunan kayıtlar)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (yalnızca I<file2> dosyasında bulunan kayıtlar)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid ""
-"where I<n> is the one-based difference number and I<[begin:end]> the half-"
-"open range of records involved.  A final line reports the LCS length, and "
-"when compiled with duration reporting enabled, a timing line such as "
-"I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz> follows."
-msgstr "burada I<n> 1 tabanlı fark numarası ve I<[begin:end]> ilgili kayıtların yarı açık aralığıdır.  Son bir satır LCS uzunluğunu bildirir ve süre raporlama etkin olarak derlendiğinde, I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz> gibi bir zamanlama satırı bunu izler."
+msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
+msgstr "burada I<n> 1 tabanlı fark numarası ve I<[begin:end]> ilgili kayıtların yarı açık aralığıdır.  B<-v> seçeneği belirtilirse aşağıdaki gibi ek performans ölçümleri bildirilir:"
 
 #. type: Plain text
-#: nabla.1:41
-msgid "The two files are compared at one of three granularities:"
-msgstr "İki dosya üç ayrıntı düzeyinden birinde karşılaştırılır:"
+#: nabla.1:42
+msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
+msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
+
+#. type: Plain text
+#: nabla.1:46
+msgid "The two input files are read, and compared in one of three processing modes:"
+msgstr "İki girdi dosyası okunur ve üç işleme kipinden birinde karşılaştırılır:"
 
 #. type: TP
-#: nabla.1:41
-#, no-wrap
+#: nabla.1:46
 msgid "B<record>"
 msgstr "B<record>"
 
 #. type: Plain text
-#: nabla.1:44
-msgid "each input line is one record (the default);"
-msgstr "her girdi satırı bir kayıttır (varsayılan);"
+#: nabla.1:49
+msgid "(the default) input files are processed as a sequence of records;"
+msgstr "(varsayılan) girdi dosyaları bir kayıt dizisi olarak işlenir;"
 
 #. type: TP
-#: nabla.1:44
-#, no-wrap
+#: nabla.1:49
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
-#: nabla.1:49
-msgid ""
-"(B<-T>)  the whole file is one sequence of Unicode code points, so multi-"
-"byte characters are never split;"
-msgstr "(B<-T>)  dosyanın tamamı tek bir Unicode kod noktası dizisidir, böylece çok baytlı karakterler asla bölünmez;"
+#: nabla.1:53
+msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr "(B<-T>)  dosyanın tamamı bir Unicode kod noktası dizisi olarak işlenir;"
 
 #. type: TP
-#: nabla.1:49
-#, no-wrap
+#: nabla.1:53
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
-#: nabla.1:53
-msgid "(B<-w>)  each whitespace-separated word is one record."
-msgstr "(B<-w>)  boşlukla ayrılmış her sözcük bir kayıttır."
+#: nabla.1:57
+msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgstr "(B<-w>)  boşlukla ayrılmış her sözcük tek bir kayıt olarak işlenir."
 
 #. type: Plain text
-#: nabla.1:57
-msgid ""
-"The B<-A> option specifies one of four LCS algorithms, or automatic "
-"dispatch, as follows:"
-msgstr "B<-A> seçeneği, aşağıdaki gibi dört LCS algoritmasından birini veya otomatik gönderimi belirtir:"
+#: nabla.1:61
+msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
+msgstr "B<-A> seçeneği, aşağıdaki gibi otomatik gönderimi veya dört LCS algoritmasından birini seçer:"
 
 #. type: TP
-#: nabla.1:57
-#, no-wrap
+#: nabla.1:61
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
-#: nabla.1:61
-msgid ""
-"Automatic (the default): heuristic dispatch that selects the algorithm from "
-"the input's edit distance, match count, and alphabet size."
-msgstr "Otomatik (varsayılan): algoritmayı girdinin düzenleme mesafesine, eşleşme sayısına ve alfabe boyutuna göre seçen sezgisel gönderim."
+#: nabla.1:65
+msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
+msgstr "Otomatik (varsayılan): düzenleme mesafesi, eşleşme sayısı ve iki girdinin alfabe boyutuna dayanarak en verimli karşılaştırma algoritmasını seçen bir sezgisel."
 
 #. type: TP
-#: nabla.1:61 nabla.1:341
-#, no-wrap
+#: nabla.1:65 nabla.1:373
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
-#: nabla.1:68
-msgid ""
-"Myers (1986): the O(ND) minimal edit-script algorithm (B<N> the sum of the "
-"two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): O(ND) en küçük düzenleme betiği algoritması (B<N> iki girdi uzunluğunun toplamı, I<D> düzenleme mesafesi); neredeyse aynı girdide en hızlıdır."
+#: nabla.1:72
+msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr "Myers (1986): O(ND) en küçük düzenleme mesafesi algoritması (B<N> iki girdi uzunluğunun toplamı, I<D> düzenleme mesafesi); neredeyse aynı girdide en hızlıdır."
 
 #. type: TP
-#: nabla.1:68 nabla.1:351
-#, no-wrap
+#: nabla.1:72 nabla.1:383
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
-#: nabla.1:72
-msgid ""
-"Hunt-Szymanski (1977): a threshold array over the match lists, O((r+n) log "
-"n) time."
-msgstr "Hunt-Szymanski (1977): eşleşme listeleri üzerinde bir eşik dizisi, O((r+n) log n) süre."
+#: nabla.1:76
+msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
+msgstr "Hunt-Szymanski (1977): eşleşme listeleri üzerinde aday LCS eşiklerinin güncellenmesi, O((r+n) log n) süre; burada r eşleşme sayısıdır."
 
 #. type: TP
-#: nabla.1:72 nabla.1:356
-#, no-wrap
+#: nabla.1:76 nabla.1:388
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
-#: nabla.1:76
-msgid ""
-"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion, "
-"O(ns) space."
+#: nabla.1:80
+msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
 msgstr "RickSpace (Rick 2000): ileri/geri konturlar artı Hirschberg özyinelemesi, O(ns) alan."
 
 #. type: TP
-#: nabla.1:76 nabla.1:361
-#, no-wrap
+#: nabla.1:80 nabla.1:393
 msgid "B<t>"
 msgstr "B<t>"
 
 #. type: Plain text
-#: nabla.1:79
-msgid "RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space."
+#: nabla.1:83
+msgid "RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space."
 msgstr "RickTime (Rick 1995): tek bir köşegen taraması, O(ns + d) alan."
 
 #. type: Plain text
-#: nabla.1:83
-msgid ""
-"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
-"Szymanski when the matches are sparse, RickTime when its match recording "
-"fits in memory, and RickSpace otherwise."
-msgstr "Otomatik gönderim, düzenleme mesafesi küçük olduğunda Myers'ı, eşleşmeler seyrek olduğunda Hunt-Szymanski'yi, eşleşme kaydı belleğe sığdığında RickTime'ı ve bunun dışında RickSpace'i seçer."
+#: nabla.1:87
+msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
+msgstr "Otomatik gönderim, düzenleme mesafesi küçük olduğunda Myers'ı, eşleşmeler seyrek olduğunda Hunt-Szymanski'yi, eşleşme kaydı kullanılabilir belleğe sığdığında RickTime'ı ve bunun dışında RickSpace'i seçer."
 
 #. type: SH
-#: nabla.1:83
-#, no-wrap
+#: nabla.1:87
 msgid "VARIANTS"
 msgstr "ÇEŞİTLER"
 
 #. type: TP
-#: nabla.1:84
-#, no-wrap
+#: nabla.1:88
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
-#: nabla.1:89
-msgid ""
-"The default 32-bit position variant.  It handles inputs of up to 4GB, which "
-"includes the human genome (\\[ti]3.1 billion), and stores each position in 4 "
-"bytes for maximal cache locality."
-msgstr "Varsayılan 32 bit konum çeşidi.  4GB'a kadar girdileri işler — buna insan genomu da dahildir (\\[ti]3,1 milyar) — ve en yüksek önbellek yerelliği için her konumu 4 baytta saklar."
+#: nabla.1:93
+msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
+msgstr "Varsayılan 32 bit konum çeşidi, uzunluğu 4GB'a kadar olan girdileri işler — buna insan genomu da dahildir (\\[ti]3,1 milyar) — ve en yüksek önbellek yerelliği için her konumu 4 baytta saklar."
 
 #. type: TP
-#: nabla.1:89
-#, no-wrap
+#: nabla.1:93
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
-#: nabla.1:93
-msgid ""
-"The 64-bit position variant.  Use it when the length of one or both inputs "
-"exceeds nabla's 32-bit (4GB) limit."
-msgstr "64 bit konum çeşidi.  Girdilerden birinin veya her ikisinin uzunluğu nabla'nın 32 bit (4GB) sınırını aştığında bunu kullanın."
+#: nabla.1:97
+msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
+msgstr "Girdilerden birinin veya her ikisinin uzunluğu nabla'nın 32 bit (4GB) sınırını aştığında kullanılacak 64 bit konum çeşidi."
 
 #. type: Plain text
-#: nabla.1:103
-msgid ""
-"Both variants accept the same options and produce identical results for "
-"inputs that fit the 32-bit range.  Building from source, the default B<make "
-"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
-"BUILD_DIR=build64> produces B<nabla64>."
+#: nabla.1:107
+msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
 msgstr "Her iki çeşit de aynı seçenekleri kabul eder ve 32 bit aralığa sığan girdiler için aynı sonuçları üretir.  Kaynaktan derlerken, varsayılan B<make -C cli> komutu B<nabla> ikili dosyasını, B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> komutu ise B<nabla64> ikili dosyasını üretir."
 
 #. type: SH
-#: nabla.1:103
-#, no-wrap
+#: nabla.1:107
 msgid "OPTIONS"
 msgstr "SEÇENEKLER"
 
 #. type: TP
-#: nabla.1:104
-#, no-wrap
-msgid "B<-a>"
-msgstr "B<-a>"
+#: nabla.1:108
+msgid "B<-a>I< affix>"
+msgstr "B<-a>I< affix>"
 
 #. type: Plain text
-#: nabla.1:111
-msgid ""
-"Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes "
-"and suffixes)  common to the inputs, runs the LCS algorithm on what remains "
-"in between, then restores the affixes to reconstruct the result.  The B<-a> "
-"switch can be used to infer the performance benefit of Affix Trimming."
-msgstr "Ek Kırpma işlemini atla.  Varsayılan olarak, nabla önce girdilerde ortak olan ekleri (önekleri ve sonekleri) ayıklar, LCS algoritmasını arada kalan kısım üzerinde çalıştırır, sonra sonucu yeniden oluşturmak için ekleri geri koyar.  B<-a> anahtarı, Ek Kırpma işleminin performans kazancını anlamak için kullanılabilir."
+#: nabla.1:122
+msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr "Her farktan önceki ve sonraki bağlamı I<affix> satır olarak ayarla; bu, B<-p> ve B<-s> seçeneklerini aynı değerle belirtmenin kısa yoludur.  B<-u> ile birlikte bu, B<diff>(1) komutunun B<-U> seçeneğini yeniden üretir."
 
 #. type: TP
-#: nabla.1:111
-#, no-wrap
+#: nabla.1:122
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
-#: nabla.1:127
-msgid ""
-"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
-"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
-"Accepts B<-Ad> or B<-A d>."
-msgstr "LCS algoritmasını belirtin: B<a> Otomatik (varsayılan), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) veya B<t> RickTime (1995).  B<-Ad> veya B<-A d> biçimini kabul eder."
+#: nabla.1:139
+msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
+msgstr "LCS algoritmasını belirtin: B<a> Otomatik (varsayılan), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) veya B<t> RickTime (1995).  B<-Ad> veya B<-A d> belirtilebilir."
 
 #. type: TP
-#: nabla.1:127
-#, no-wrap
+#: nabla.1:139
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
-#: nabla.1:131
-msgid ""
-"Ignore whitespace: Collapse each run of whitespace to a single space before "
-"comparing, and expand the reported spans back to their original positions."
-msgstr "Boşlukları yok say: Karşılaştırmadan önce her boşluk dizisini tek bir boşluğa indirge ve bildirilen aralıkları özgün konumlarına geri genişlet."
+#: nabla.1:143
+msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
+msgstr "Boşlukları yok say: Karşılaştırmadan önce boşluk dizilerini tek boşluklara indirge.  Ardından raporlama için aralıkları özgün konumlarına geri getir."
 
 #. type: TP
-#: nabla.1:131
-#, no-wrap
+#: nabla.1:143
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
-#: nabla.1:135
-msgid ""
-"Print the correspondence (the common, matching records) instead of the "
-"differences."
-msgstr "Farklar yerine eşleşmeyi (ortak, eşleşen kayıtları) yazdır."
+#: nabla.1:146
+msgid "Print the (the common, matching record) correspondence instead of differences."
+msgstr "Farklar yerine (ortak, eşleşen kayıt) karşılıklarını yazdır."
 
 #. type: TP
-#: nabla.1:135
-#, no-wrap
+#: nabla.1:146
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
-#: nabla.1:150
-msgid ""
-"Treat the input files as FASTA and strip header lines; implies B<-T>.  Only "
-"one FASTA record of each file is used (either the first, or the record "
-"selected by the I<record_id> specified via B<-q> for the query file, or via "
-"B<-r> for the reference file).  Any other FASTA records will be ignored.  "
-"When no I<record_id> is given for a file, each ignored record of that file "
-"is reported with a warning."
-msgstr "Girdi dosyalarını FASTA olarak ele al ve başlık satırlarını ayıkla; B<-T> anlamına gelir.  Her dosyanın yalnızca bir FASTA kaydı kullanılır (ya ilki, ya da sorgu dosyası için B<-q> ile veya referans dosyası için B<-r> ile belirtilen I<record_id> tarafından seçilen kayıt).  Diğer tüm FASTA kayıtları yok sayılır.  Bir dosya için I<record_id> verilmediğinde, o dosyanın yok sayılan her kaydı bir uyarıyla bildirilir."
+#: nabla.1:161
+msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
+msgstr "Girdi dosyalarını FASTA olarak ele al ve varsa FASTA başlıklarını ayıkla; B<-T> anlamına gelir.  Her dosyanın yalnızca bir FASTA kaydı kullanılır (ya ilki, ya da sorgu dosyası için B<-q> ile veya referans dosyası için B<-r> ile belirtilen I<record_id> tarafından seçilen kayıt).  Diğer tüm FASTA kayıtları yok sayılır.  Bir dosya için I<record_id> verilmediğinde, o dosyanın yok sayılan her kaydı bir uyarıyla bildirilir."
 
 #. type: TP
-#: nabla.1:150
-#, no-wrap
+#: nabla.1:161
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
-#: nabla.1:158
-msgid ""
-"Emit the (gapped) CIGAR alignment string; file1 is the reference and file2 "
-"the query.  Incompatible with B<-C>, B<-u>, and B<-y>."
-msgstr "(Boşluklu) CIGAR hizalama dizgisini yayınla; file1 referans, file2 sorgudur.  B<-C>, B<-u> ve B<-y> ile uyumsuzdur."
+#: nabla.1:172
+msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr "(Boşluklu) CIGAR hizalama dizgisini yayınla; file1 I<reference>, file2 ise I<query.> olur.  B<-C>, B<-u> veya B<-y> ile uyumsuzdur."
 
 #. type: TP
-#: nabla.1:158
-#, no-wrap
+#: nabla.1:172
 msgid "B<-h>"
 msgstr "B<-h>"
 
 #. type: Plain text
-#: nabla.1:161
-msgid "Print a usage synopsis and exit."
+#: nabla.1:175
+msgid "Print a usage synopsis; and exit."
 msgstr "Kullanım özetini yazdır ve çık."
 
 #. type: TP
-#: nabla.1:161
-#, no-wrap
+#: nabla.1:175
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
-#: nabla.1:164
-msgid "Print host information (name, locale, processor, and memory) and exit."
-msgstr "Ana bilgisayar bilgilerini (ad, yerel ayar, işlemci ve bellek) yazdır ve çık."
+#: nabla.1:178
+msgid "Print host information: hostname, locale, processor, and memory; and exit."
+msgstr "Ana bilgisayar bilgilerini yazdır: ana bilgisayar adı, yerel ayar, işlemci ve bellek; ve çık."
 
 #. type: TP
-#: nabla.1:164
-#, no-wrap
+#: nabla.1:178
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
-#: nabla.1:167
-msgid "Perform a case-insensitive comparison."
-msgstr "Büyük/küçük harf duyarsız bir karşılaştırma yap."
+#: nabla.1:181
+msgid "Ignore case when comparing elements of the input sequences."
+msgstr "Girdi dizilerinin öğelerini karşılaştırırken büyük/küçük harf duyarlılığını yok say."
 
 #. type: TP
-#: nabla.1:167
-#, no-wrap
+#: nabla.1:181
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
-#: nabla.1:174
-msgid ""
-"Coalesce nearby differences that lie within I<join> records of each other.  "
-"In unified B<-u> mode it also merges intervals within that distance."
-msgstr "Birbirine I<join> kayıt uzaklığında olan yakın farkları birleştir.  Birleşik B<-u> kipinde, bu uzaklık içindeki aralıkları da birleştirir."
+#: nabla.1:186
+msgid "Coalesce nearby differences that lie within I<join> elements of each other."
+msgstr "Birbirine I<join> öğe uzaklığında olan yakın farkları birleştir."
 
 #. type: TP
-#: nabla.1:174
-#, no-wrap
+#: nabla.1:186
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
-#: nabla.1:177
-msgid ""
-"Report only the LCS length.  Skip reconstruction and formatting of the "
-"differences."
+#: nabla.1:189
+msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
 msgstr "Yalnızca LCS uzunluğunu bildir.  Farkların yeniden oluşturulmasını ve biçimlendirilmesini atla."
 
 #. type: TP
-#: nabla.1:177
-#, no-wrap
+#: nabla.1:189
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
-#: nabla.1:182
-msgid "Print I<prefix> lines of context before each difference."
-msgstr "Her farktan önce I<prefix> satır bağlam yazdır."
+#: nabla.1:196
+msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
+msgstr "Her farktan önce I<prefix> satır bağlam yazdır.  Önek ve soneki aynı anda ayarlamak için B<-a> seçeneğine bakın."
 
 #. type: TP
-#: nabla.1:182
-#, no-wrap
+#: nabla.1:196
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
-#: nabla.1:186
-msgid ""
-"Draw a progress bar to standard error while the LCS is computed.  The bar is "
-"shown only when standard error is a terminal."
-msgstr "LCS hesaplanırken standart hataya bir ilerleme çubuğu çiz.  Çubuk yalnızca standart hata bir uçbirim olduğunda gösterilir."
+#: nabla.1:200
+msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
+msgstr "LCS hesaplanırken ilerlemeyi izlemek için standart hataya bir çubuk çiz.  İlerleme çubuğu yalnızca standart hata bir uçbirim olduğunda gösterilir."
 
 #. type: TP
-#: nabla.1:186
-#, no-wrap
+#: nabla.1:200
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:197
-msgid ""
-"Select which FASTA record of I<file2> (the query) is used; implies B<-F>.  A "
-"I<record_id> names a FASTA record, as described below; without B<-q>, the "
-"first record of file2 will be used by default."
-msgstr "I<file2> dosyasının (sorgu) hangi FASTA kaydının kullanılacağını seçer; B<-F> anlamına gelir.  Bir I<record_id>, aşağıda açıklandığı gibi bir FASTA kaydını adlandırır; B<-q> olmadan, varsayılan olarak file2'nin ilk kaydı kullanılır."
+#: nabla.1:213
+msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
+msgstr "I<query> olarak kullanılacak belirli bir I<file2> FASTA kaydını seç; B<-F> anlamına gelir.  Bir I<record_id>, aşağıda açıklandığı gibi bir FASTA kaydını adlandırır.  B<-q> seçeneği belirtilmezse varsayılan olarak file2'nin ilk kaydı kullanılır."
 
 #. type: TP
-#: nabla.1:197
-#, no-wrap
+#: nabla.1:213
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
-#: nabla.1:210
-msgid ""
-"Treat I<file1> and I<file2> as literal strings rather than filenames; "
-"implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "I<file1> ve I<file2> öğelerini dosya adları yerine gerçek dizgiler olarak ele al; B<-T> anlamına gelir.  B<-F>, B<-q> ve B<-r> ile uyumsuzdur."
+#: nabla.1:226
+msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
+msgstr "I<file1> ve I<file2> komut satırı bağımsız değişkenlerini dosya adları yerine gerçek dizgiler olarak ele alır; B<-T> anlamına gelir.  B<-F>, B<-q> ve B<-r> ile uyumsuzdur."
 
 #. type: TP
-#: nabla.1:210
-#, no-wrap
+#: nabla.1:226
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:221
-msgid ""
-"Select which FASTA record of I<file1> (the reference) is used; implies B<-"
-"F>.  A I<record_id> names a FASTA record, as described below; without B<-r>, "
-"the first record of file1 will be used by default."
-msgstr "I<file1> dosyasının (referans) hangi FASTA kaydının kullanılacağını seçer; B<-F> anlamına gelir.  Bir I<record_id>, aşağıda açıklandığı gibi bir FASTA kaydını adlandırır; B<-r> olmadan, varsayılan olarak file1'in ilk kaydı kullanılır."
+#: nabla.1:239
+msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
+msgstr "I<reference> olarak kullanılacak belirli bir I<file1> FASTA kaydını seç; B<-F> anlamına gelir.  Bir I<record_id>, aşağıda açıklandığı gibi bir FASTA kaydını adlandırır.  B<-r> seçeneği belirtilmezse varsayılan olarak file1'in ilk kaydı kullanılır."
 
 #. type: Plain text
-#: nabla.1:227
-msgid ""
-"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
-"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
-"will be interpreted as a record name."
+#: nabla.1:245
+msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
 msgstr "Bir FASTA I<record_id>'si, bir kaydı iki yoldan biriyle tanımlar: Sayısal bir dizgiyse, 1 tabanlı kayıt dizini olarak yorumlanır.  Aksi takdirde bir kayıt adı olarak yorumlanır."
 
 #. type: Plain text
-#: nabla.1:240
-msgid ""
-"Record names may be preceded by an equal sign B<(=)> to indicate that the "
-"subsequent string is to be interpreted as a record name, even if it may "
-"appear to be a numeric string.  So a record whose name is all digits is "
-"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
-"or B<-r> 42B<.>"
+#: nabla.1:258
+msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
 msgstr "Kayıt adlarından önce, sonraki dizginin sayısal bir dizgi gibi görünse bile bir kayıt adı olarak yorumlanacağını belirtmek için bir eşittir işareti B<(=)> gelebilir.  Bu nedenle, adı tamamen rakamlardan oluşan bir kayıt B<-q> =42 veya B<-r> =42B<,> biçiminde yazılır; bu, B<-q> 42 veya B<-r> 42B<.> biçiminde yazılan 42. kayıttan farklıdır."
 
 #. type: Plain text
-#: nabla.1:249
-msgid ""
-"A valid record name must be an exact, case-sensitive match on the "
-"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
-"line (defline).  A I<record_id> that matches no record is an error.  Under "
-"B<-v>, the filename, name, and description of those records actually "
-"processed are listed to standard error."
+#: nabla.1:267
+msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
 msgstr "Geçerli bir kayıt adı, tanımlayıcı üzerinde — 'E<gt>' tanım satırının (defline) boşlukla ayrılmış ilk belirteci — birebir, büyük/küçük harfe duyarlı bir eşleşme olmalıdır.  Hiçbir kayıtla eşleşmeyen bir I<record_id> bir hatadır.  B<-v> altında, gerçekten işlenen kayıtların dosya adı, adı ve açıklaması standart hataya listelenir."
 
 #. type: TP
-#: nabla.1:249
-#, no-wrap
+#: nabla.1:267
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
-#: nabla.1:254
-msgid "Print I<suffix> lines of context after each difference."
-msgstr "Her farktan sonra I<suffix> satır bağlam yazdır."
+#: nabla.1:274
+msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
+msgstr "Her farktan sonra I<suffix> satır bağlam yazdır.  Önek ve soneki aynı anda ayarlamak için B<-a> seçeneğine bakın."
 
 #. type: TP
-#: nabla.1:254
-#, no-wrap
+#: nabla.1:274
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
-#: nabla.1:259
-msgid ""
-"Set the tab size used to expand tab characters in the parallel B<-y> output "
-"(default 8)."
+#: nabla.1:279
+msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
 msgstr "Paralel B<-y> çıktısında sekme karakterlerini genişletmek için kullanılan sekme boyutunu ayarla (varsayılan 8)."
 
 #. type: TP
-#: nabla.1:259
-#, no-wrap
+#: nabla.1:279
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
-#: nabla.1:263
-msgid ""
-"Compare the whole file as a sequence of Unicode code points (the text path)  "
-"rather than line-by-line records."
-msgstr "Dosyanın tamamını satır satır kayıtlar yerine bir Unicode kod noktası dizisi olarak (metin yolu) karşılaştır."
+#: nabla.1:283
+msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
+msgstr "Dosyanın tamamını metin kipinde, satır satır kayıtlar yerine bir Unicode kod noktası dizisi olarak karşılaştır."
 
 #. type: TP
-#: nabla.1:263
-#, no-wrap
+#: nabla.1:283
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
-#: nabla.1:285
-msgid ""
-"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
-"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
-"s> (suffix), defaulting to 3 for whichever is not given explicitly.  B<-u> "
-"is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  "
-"B<-w> with B<-u> is not yet implemented."
-msgstr "Varsayılan farklar görünümü yerine iki dosyanın GNU birleşik diff yamasını (Düzenleme biçimi) yayınla.  Bağlam satırları B<-p> (önek) ve B<-s> (sonek) seçeneklerinden gelir; açıkça verilmeyen için varsayılan 3'tür.  B<-u>; B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> ve B<-y> ile uyumsuzdur.  B<-w> ile B<-u> henüz uygulanmamıştır."
+#: nabla.1:310
+msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
+msgstr "Varsayılan farklar görünümü yerine iki dosyanın GNU birleşik diff yamasını (Düzenleme biçimi) yayınla.  Bağlam satırları B<-p> (önek) ve B<-s> (sonek) seçeneklerinden gelir; açıkça verilmeyen için varsayılan 3'tür.  Birbirine I<prefix>+I<suffix> kayıt uzaklığında olan farklar tek bir yığında birleştirilir; B<-j> bu uzaklığı I<join> değeri kadar genişletir.  B<-u>; B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> ve B<-y> ile uyumsuzdur.  B<-u> sözcük kipini desteklemez."
 
 #. type: TP
-#: nabla.1:285
-#, no-wrap
+#: nabla.1:310
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
-#: nabla.1:291
-msgid ""
-"Enable verbose output: Print the LCS length, the start and finish wall-clock "
-"times, and a timing summary; by default, only the differences are shown.  "
-"With B<-F>, the name and description of processed FASTA records are reported."
+#: nabla.1:316
+msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
 msgstr "Ayrıntılı çıktıyı etkinleştir: LCS uzunluğunu, başlangıç ve bitiş duvar saati sürelerini ve bir zamanlama özetini yazdır; varsayılan olarak yalnızca farklar gösterilir.  B<-F> ile, işlenen FASTA kayıtlarının adı ve açıklaması bildirilir."
 
 #. type: TP
-#: nabla.1:291
-#, no-wrap
+#: nabla.1:316
 msgid "B<-V>"
 msgstr "B<-V>"
 
 #. type: Plain text
-#: nabla.1:294
-msgid "Print the version and exit."
+#: nabla.1:319
+msgid "Print the version; and exit."
 msgstr "Sürümü yazdır ve çık."
 
 #. type: TP
-#: nabla.1:294
-#, no-wrap
+#: nabla.1:319
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
-#: nabla.1:298
-msgid ""
-"Split each line into whitespace-separated words and compare word by word "
-"(record mode)."
-msgstr "Her satırı boşlukla ayrılmış sözcüklere böl ve sözcük sözcük karşılaştır (kayıt kipi)."
+#: nabla.1:322
+msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
+msgstr "Her satırı boşlukla ayrılmış sözcüklere böl ve sözcüklerin tüm dizisini kayıt kipinde karşılaştır."
 
 #. type: TP
-#: nabla.1:298
-#, no-wrap
-msgid "B<-W>I< width>"
-msgstr "B<-W>I< width>"
+#: nabla.1:322
+msgid "B<-X>"
+msgstr "B<-X>"
 
 #. type: Plain text
-#: nabla.1:304
-msgid ""
-"Set the per-side content width used by the parallel B<-y> format (default "
-"80, minimum 7).  Content is truncated to this width, so the total output "
-"line is 1 + 2 x width characters."
-msgstr "Paralel B<-y> biçimi tarafından kullanılan taraf başına içerik genişliğini ayarla (varsayılan 80, en az 7).  İçerik bu genişliğe kısaltılır, böylece toplam çıktı satırı 1 + 2 x genişlik karakter olur."
+#: nabla.1:330
+msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
+msgstr "Ek Kırpma işlemini atla.  Varsayılan olarak nabla, girdilerde ortak olan ekleri (önekleri ve sonekleri) ayıklar.  Ardından arada kalan kısım üzerinde LCS'yi belirler.  Sonra ortak ekler, sonucu yeniden oluşturmak için geri konur.  B<-X> seçeneği, Ek Kırpma işleminin performans kazancını belirlemek için kullanılabilir."
 
 #. type: TP
-#: nabla.1:304
-#, no-wrap
+#: nabla.1:330
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
-#: nabla.1:308
-msgid "Emit side-by-side (parallel) output, in a manner similar to B<diff>(1)."
+#: nabla.1:334
+msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
 msgstr "B<diff>(1) komutuna benzer biçimde yan yana (paralel) çıktı yayınla."
 
+#. type: TP
+#: nabla.1:334
+msgid "B<-Y>I< width>"
+msgstr "B<-Y>I< width>"
+
 #. type: Plain text
-#: nabla.1:316
-msgid ""
-"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
-"print their report, then terminate without processing input files."
+#: nabla.1:340
+msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
+msgstr "Paralel B<-y> biçimi tarafından kullanılan taraf başına içerik genişliğini ayarla (varsayılan 80, en az 7).  İçerik bu genişliğe kısaltılır, böylece toplam çıktı satırı 1 + 2 x genişlik karakter olur."
+
+#. type: Plain text
+#: nabla.1:348
+msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
 msgstr "B<-h>, B<-H> ve B<-V> anahtarları erken çıkış anahtarlarıdır: Her biri raporunu yazdırır, sonra girdi dosyalarını işlemeden sonlanır."
 
 #. type: Plain text
-#: nabla.1:321
-msgid ""
-"A double hyphen B<--> ends command line options.  Remaining arguments are "
-"assumed to be operands, so a file whose name begins with a hyphen can follow "
-"double hyphen."
-msgstr "Çift kısa çizgi B<--> komut satırı seçeneklerini sonlandırır.  Kalan bağımsız değişkenler işlenen olarak kabul edilir, böylece adı kısa çizgiyle başlayan bir dosya çift kısa çizgiden sonra gelebilir."
+#: nabla.1:353
+msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
+msgstr "Komut satırı seçeneklerini sonlandırmak için çift kısa çizgi B<--> kullanılabilir.  Kalan bağımsız değişkenler işlenen olarak kabul edilir, böylece adı kısa çizgiyle başlayan bir dosya çift kısa çizgiden sonra gelebilir."
 
 #. type: SH
-#: nabla.1:321
-#, no-wrap
+#: nabla.1:353
 msgid "ALGORITHM"
 msgstr "ALGORİTMA"
 
 #. type: Plain text
-#: nabla.1:326
-msgid ""
-"The B<-A> option chooses among four algorithms, each fastest in its own "
-"regime.  Three independent properties of the input decide which regime "
-"applies:"
+#: nabla.1:358
+msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
 msgstr "B<-A> seçeneği, her biri kendi bölgesinde en hızlı olan dört algoritma arasından seçim yapar.  Hangi bölgenin geçerli olduğuna girdinin üç bağımsız özelliği karar verir:"
 
 #. type: TP
-#: nabla.1:326
-#, no-wrap
+#: nabla.1:358
 msgid "Edit distance"
 msgstr "Düzenleme mesafesi"
 
 #. type: Plain text
-#: nabla.1:330
+#: nabla.1:362
 msgid "I<D>: insertions plus deletions of the minimal edit script."
 msgstr "I<D>: en küçük düzenleme betiğinin eklemeleri artı silmeleri."
 
 #. type: TP
-#: nabla.1:330
-#, no-wrap
+#: nabla.1:362
 msgid "Match count"
 msgstr "Eşleşme sayısı"
 
 #. type: Plain text
-#: nabla.1:335
-msgid ""
-"I<r>: the number of matched position pairs; low for sparse matches, high for "
-"small alphabets."
+#: nabla.1:367
+msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
 msgstr "I<r>: eşleşen konum çiftlerinin sayısı; seyrek eşleşmeler için düşük, küçük alfabeler için yüksek."
 
 #. type: TP
-#: nabla.1:335
-#, no-wrap
+#: nabla.1:367
 msgid "Alphabet size"
 msgstr "Alfabe boyutu"
 
 #. type: Plain text
-#: nabla.1:339
+#: nabla.1:371
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
 msgstr "I<s>: Rick'ın oluşturduğu tablonun boyutunu belirleyen farklı simgelerin sayısı."
 
 #. type: Plain text
-#: nabla.1:341
+#: nabla.1:373
 msgid "The algorithms and their regimes:"
 msgstr "Algoritmalar ve bölgeleri:"
 
 #. type: Plain text
-#: nabla.1:351
-msgid ""
-"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
-"O(ND) minimal edit-script algorithm (B<N> the sum of the two input "
-"lengths).  Its reconstruction history grows with the square of I<D>, so it "
-"is bounded by a memory-based budget."
-msgstr "Myers (düzenleme mesafesi): neredeyse aynı girdide (küçük I<D>) en hızlıdır.  O(ND) en küçük düzenleme betiği algoritması (B<N> iki girdi uzunluğunun toplamı).  Yeniden oluşturma geçmişi I<D>'nin karesiyle büyür, bu nedenle bellek tabanlı bir bütçeyle sınırlıdır."
+#: nabla.1:383
+msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
+msgstr "Myers (düzenleme mesafesi): neredeyse aynı girdide (küçük I<D>) en hızlıdır.  O(ND) en küçük düzenleme mesafesi algoritması (B<N> iki girdi uzunluğunun toplamı).  Yeniden oluşturma geçmişi I<D>'nin karesiyle büyür, bu nedenle bellek tabanlı bir bütçeyle sınırlıdır."
 
 #. type: Plain text
-#: nabla.1:356
-msgid ""
-"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
-"large alphabet), the regime its threshold array is built for."
+#: nabla.1:388
+msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
 msgstr "Hunt-Szymanski (eşleşmeler): eşleşmeler seyrek olduğunda (düşük I<r>, büyük alfabe) en hızlıdır; eşik dizisi bu bölge için oluşturulmuştur."
 
 #. type: Plain text
-#: nabla.1:361
-msgid ""
-"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
-"recursion, so it never exhausts memory and completes when no other algorithm "
-"does."
+#: nabla.1:393
+msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
 msgstr "RickSpace (alan): doğrusal bellekli yedek; Hirschberg özyinelemesiyle O(ns) alan, böylece belleği asla tüketmez ve başka hiçbir algoritmanın tamamlayamadığı durumda tamamlar."
 
 #. type: Plain text
-#: nabla.1:366
-msgid ""
-"RickTime (time): fastest when the matches are dense (high I<r>), when its "
-"dominant-match recording fits in memory."
+#: nabla.1:398
+msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
 msgstr "RickTime (süre): eşleşmeler yoğun olduğunda (yüksek I<r>), baskın eşleşme kaydı belleğe sığdığında en hızlıdır."
 
 #. type: Plain text
-#: nabla.1:374
-msgid ""
-"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
-"symbol counts and selects in order:"
+#: nabla.1:406
+msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
 msgstr "Otomatik gönderim (B<-Aa>, varsayılan), simge sayılarından I<D> ve I<r> değerlerini tahmin eder ve sırayla seçim yapar:"
 
 #. type: IP
-#: nabla.1:375
-#, no-wrap
+#: nabla.1:407
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
-#: nabla.1:377
+#: nabla.1:409
 msgid "Myers when the edit distance lower bound is at most 2000;"
 msgstr "Düzenleme mesafesi alt sınırı en çok 2000 olduğunda Myers;"
 
 #. type: IP
-#: nabla.1:377
-#, no-wrap
+#: nabla.1:409
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
-#: nabla.1:380
-msgid ""
-"Hunt-Szymanski when the match count is at most 100 times the shorter input "
-"length (sparse matches);"
+#: nabla.1:412
+msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
 msgstr "Eşleşme sayısı en çok kısa girdi uzunluğunun 100 katı olduğunda (seyrek eşleşmeler) Hunt-Szymanski;"
 
 #. type: IP
-#: nabla.1:380
-#, no-wrap
+#: nabla.1:412
 msgid "3."
 msgstr "3."
 
 #. type: Plain text
-#: nabla.1:382
+#: nabla.1:414
 msgid "RickTime when its recording budget covers the shorter input;"
 msgstr "Kayıt bütçesi kısa girdiyi karşıladığında RickTime;"
 
 #. type: IP
-#: nabla.1:382
-#, no-wrap
+#: nabla.1:414
 msgid "4."
 msgstr "4."
 
 #. type: Plain text
-#: nabla.1:384
+#: nabla.1:416
 msgid "RickSpace otherwise."
 msgstr "Bunun dışında RickSpace."
 
 #. type: Plain text
-#: nabla.1:389
-msgid ""
-"B<-v> reports which algorithm is selected by automatic dispatch, and "
-"explains the reason for this selection."
+#: nabla.1:421
+msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
 msgstr "B<-v>, otomatik gönderim tarafından hangi algoritmanın seçildiğini bildirir ve bu seçimin nedenini açıklar."
 
 #. type: Plain text
-#: nabla.1:397
-msgid ""
-"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
-"common prefixes and suffixes.  The benefit scales with the affix fraction "
-"for every algorithm: the trim shrinks the input length for Myers, the match "
-"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
-"The B<-a> option bypasses Affix Trimming."
-msgstr "Not: Her algoritmadan önce ortak önekleri ve sonekleri ayıklayan bir Ek Kırpma geçişi gelir.  Kazanç, her algoritma için ek oranıyla ölçeklenir: kırpma, Myers için girdi uzunluğunu, Hunt-Szymanski için eşleşme sayısını ve Rick motorları için oluşum tablolarını küçültür.  B<-a> seçeneği Ek Kırpma işlemini atlar."
+#: nabla.1:429
+msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
+msgstr "Not: Her algoritmadan önce ortak önekleri ve sonekleri ayıklayan bir Ek Kırpma geçişi gelir.  Kazanç, her algoritma için ek oranıyla ölçeklenir: kırpma, Myers için girdi uzunluğunu, Hunt-Szymanski için eşleşme sayısını ve Rick motorları için oluşum tablolarını küçültür.  B<-X> seçeneği Ek Kırpma işlemini atlar."
 
 #. type: SH
-#: nabla.1:397
-#, no-wrap
+#: nabla.1:429
 msgid "EXIT STATUS"
 msgstr "ÇIKIŞ DURUMU"
 
 #. type: TP
-#: nabla.1:398
-#, no-wrap
+#: nabla.1:430
 msgid "B<0>"
 msgstr "B<0>"
 
 #. type: Plain text
-#: nabla.1:405
+#: nabla.1:437
 msgid "Success (including B<-h>, B<-V>, and B<-H>)."
 msgstr "Başarı (B<-h>, B<-V> ve B<-H> dahil)."
 
 #. type: TP
-#: nabla.1:405
-#, no-wrap
+#: nabla.1:437
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
-#: nabla.1:408
-msgid ""
-"Error: a command-line parse failure, a missing file, or an algorithm failure."
+#: nabla.1:440
+msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
 msgstr "Hata: bir komut satırı ayrıştırma hatası, eksik bir dosya veya bir algoritma hatası."
 
 #. type: SH
-#: nabla.1:408
-#, no-wrap
+#: nabla.1:440
 msgid "ENVIRONMENT"
 msgstr "ORTAM"
 
 #. type: Plain text
-#: nabla.1:421
-msgid ""
-"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
-"the thousands separator used in the reported counts and the locale name "
-"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
-"printed with comma separators (for example B<LCS Length = 4,591,960>); "
-"otherwise they are printed ungrouped."
+#: nabla.1:453
+msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
 msgstr "Yerel ayar (özellikle B<LANG>, B<LC_ALL> ve B<LC_NUMERIC>), bildirilen sayılarda kullanılan binlik ayracı ve B<-H> tarafından gösterilen yerel ayar adını denetler.  Yerel ayarı basamak gruplaması tanımlayan bir sistemde, sayılar virgül ayraçlarıyla yazdırılır (örneğin B<LCS Length = 4,591,960>); aksi takdirde gruplanmadan yazdırılır."
 
 #. type: SH
-#: nabla.1:421
-#, no-wrap
+#: nabla.1:453
+msgid "NOTES"
+msgstr "NOTLAR"
+
+#. type: Plain text
+#: nabla.1:456
+msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
+msgstr "Girdi kodlaması bir bayt sırası işaretinden (BOM) algılanır; UTF-8, UTF-16 ve UTF-32 girdileri Unicode kod noktalarına çözülür."
+
+#. type: SH
+#: nabla.1:456
 msgid "EXAMPLES"
 msgstr "ÖRNEKLER"
 
 #. type: TP
-#: nabla.1:422
-#, no-wrap
+#: nabla.1:457
 msgid "Compare two files line by line and show the differences:"
 msgstr "İki dosyayı satır satır karşılaştır ve farkları göster:"
 
 #. type: Plain text
-#: nabla.1:427
-#, no-wrap
+#: nabla.1:462
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:429
-#, no-wrap
+#: nabla.1:464
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "40 karakterlik kenarlar ve 2 boşlukluk sekme duraklarıyla yan yana (paralel çıktı) karşılaştır:"
 
 #. type: Plain text
-#: nabla.1:434
-#, no-wrap
-msgid "nabla -yp -W 40 -t 2 old.txt new.txt\n"
-msgstr "nabla -yp -W 40 -t 2 old.txt new.txt\n"
+#: nabla.1:469
+msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
+msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:436
-#, no-wrap
+#: nabla.1:471
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "Metin olarak (kod noktaları), büyük/küçük harf duyarsız biçimde, yalnızca uzunluğu göstererek karşılaştır:"
 
 #. type: Plain text
-#: nabla.1:441
-#, no-wrap
+#: nabla.1:476
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
-#: nabla.1:443
-#, no-wrap
+#: nabla.1:478
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "Bir FASTA genomunu kayıtlı varyantlarından biriyle (\"100\" adlı kayıt) karşılaştır,"
 
 #. type: Plain text
-#: nabla.1:446
+#: nabla.1:481
 msgid "using the linear-space algorithm and showing the matches:"
 msgstr "doğrusal alan algoritmasını kullanarak ve eşleşmeleri göstererek:"
 
 #. type: Plain text
-#: nabla.1:449
-#, no-wrap
+#: nabla.1:484
 msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
 msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
 
 #. type: TP
-#: nabla.1:451
-#, no-wrap
+#: nabla.1:486
 msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
 msgstr "Varyantlar dosyasının iki kaydını, \"100\" referansı ile \"1000\" sorgusunu karşılaştır:"
 
 #. type: Plain text
-#: nabla.1:456
-#, no-wrap
+#: nabla.1:491
 msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
 msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
 
 #. type: TP
-#: nabla.1:458
-#, no-wrap
+#: nabla.1:493
 msgid "Compare two literal strings rather than files:"
 msgstr "Dosyalar yerine iki gerçek dizgiyi karşılaştır:"
 
 #. type: Plain text
-#: nabla.1:463
-#, no-wrap
+#: nabla.1:498
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
 #. type: SH
-#: nabla.1:465
-#, no-wrap
+#: nabla.1:500
 msgid "SEE ALSO"
 msgstr "AYRICA BAKINIZ"
 
 #. type: Plain text
-#: nabla.1:468
+#: nabla.1:503
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:473
-msgid ""
-"The LCS algorithms and their performance bounds are described in I<LCS "
-"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+#: nabla.1:508
+msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
 msgstr "LCS algoritmaları ve bunların performans sınırları, proje belgelerindeki I<LCS Algorithms.md> ve I<LCS Performance.md> dosyalarında açıklanmaktadır."

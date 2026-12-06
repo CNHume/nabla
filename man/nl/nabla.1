@@ -4,19 +4,21 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "november 2026" "nabla 1.4" Gebruikerscommando's
+.TH NABLA 1 "december 2026" "nabla 1.4" Gebruikerscommando's
 .SH NAAM
 nabla \- vindt de langste gemeenschappelijke deelreeks van twee bestanden
 .SH SAMENVATTING
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH BESCHRIJVING
 \fBnabla\fP berekent de langste gemeenschappelijke deelreeks (LCS) van \fIfile1\fP
-en \fIfile2\fP. Standaard worden de verschillen afgedrukt als een
-bewerkingsscript; met \fB\-C\fP worden in plaats daarvan de gemeenschappelijke
-(overeenkomende) records afgedrukt, en met \fB\-l\fP wordt alleen de LCS\-lengte
-afgedrukt.
+en \fIfile2\fP.  Standaard worden de verschillen afgedrukt als een reeks
+bewerkingen.  Met de optie \fB\-C\fP wordt in plaats daarvan de reeks
+gemeenschappelijke (overeenkomende) records afgedrukt.  Alleen de lengte,
+dat wil zeggen het aantal overeenkomende paren in de LCS, wordt afgedrukt
+als de optie \fB\-l\fP is opgegeven.
 .PP
-Elk verschil wordt ingeleid door een kopregel:
+In de standaard, sequentiële uitvoerindeling worden verschillen voorafgegaan
+door kopregels, als volgt:
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -26,140 +28,147 @@ Elk verschil wordt ingeleid door een kopregel:
 .fi
 .RE
 waarbij \fIn\fP het op 1 gebaseerde verschilnummer is en \fI[begin:end]\fP het
-halfopen bereik van de betrokken records. Een laatste regel meldt de
-LCS\-lengte, en wanneer de compilatie is uitgevoerd met ingeschakelde
-duurrapportage volgt een timingregel zoals \fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP.
+halfopen bereik van de betrokken records.  Als de optie \fB\-v\fP is opgegeven,
+worden aanvullende prestatiegegevens gerapporteerd, zoals:
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-De twee bestanden worden vergeleken op een van drie granulariteiten:
+De twee invoerbestanden worden gelezen en vergeleken in een van drie
+verwerkingsmodi:
 .TP 
 \fBrecord\fP
-elke invoerregel is één record (de standaard);
+(de standaard) invoerbestanden worden verwerkt als een reeks records;
 .TP 
 \fBtext\fP
-(\fB\-T\fP) het hele bestand is één reeks Unicode\-codepunten, zodat
-multibyte\-tekens nooit worden gesplitst;
+(\fB\-T\fP)  het hele bestand wordt verwerkt als een reeks Unicode\-codepunten;
 .TP 
 \fBword\fP
-(\fB\-w\fP) elk door witruimte gescheiden woord is één record.
+(\fB\-w\fP)  elk door witruimte gescheiden woord wordt verwerkt als één record.
 .PP
-De optie \fB\-A\fP specificeert een van de vier LCS\-algoritmen, of automatische
-selectie, als volgt:
+De optie \fB\-A\fP selecteert automatische toewijzing, of een van de vier
+LCS\-algoritmen, als volgt:
 .TP 
 \fBa\fP
-Automatisch (de standaard): heuristische selectie die het algoritme kiest op
-basis van de bewerkingsafstand, het aantal overeenkomsten en de
-alfabetgrootte van de invoer.
+Automatisch (de standaard): een heuristiek die het meest efficiënte
+vergelijkingsalgoritme selecteert op basis van de bewerkingsafstand, het
+aantal overeenkomsten en de alfabetgrootte van de twee invoeren.
 .TP 
 \fBd\fP
-Myers (1986): het O(ND) minimale bewerkingsscript\-algoritme (\fBN\fP de som van
-de twee invoerlengtes, \fID\fP de bewerkingsafstand); het snelst bij nagenoeg
-identieke invoer.
+Myers (1986): het O(ND) minimale bewerkingsafstand\-algoritme (\fBN\fP de som
+van de twee invoerlengtes, \fID\fP de bewerkingsafstand); het snelst bij
+nagenoeg identieke invoer.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): een drempelarray over de overeenkomstlijsten, O((r+n)
-log n) tijd.
+Hunt\-Szymanski (1977): bijwerken van kandidaat\-LCS\-drempels over
+overeenkomstlijsten in O((r+n) log n) tijd, waarbij r het aantal
+overeenkomsten is.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000): voorwaartse/achterwaartse contouren plus
-Hirschberg\-recursie, O(ns) geheugen.
+Hirschberg\-recursie in O(ns) geheugen.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): een enkele diagonale doorloop, O(ns + d) geheugen.
+RickTime (Rick 1995): een enkele diagonale doorloop in O(ns + d) geheugen.
 .PP
-Automatische selectie kiest Myers wanneer de bewerkingsafstand klein is,
-Hunt\-Szymanski wanneer de overeenkomsten dun gezaaid zijn, RickTime wanneer
-de overeenkomstregistratie in het geheugen past, en anders RickSpace.
+Automatische toewijzing selecteert Myers wanneer de bewerkingsafstand klein
+is, Hunt\-Szymanski wanneer de overeenkomsten dun gezaaid zijn, RickTime
+wanneer de overeenkomstregistratie in het beschikbare geheugen past, en
+anders RickSpace.
 .SH VARIANTEN
 .TP 
 \fBnabla\fP
-De standaard 32\-bits positievariant. Deze verwerkt invoer tot 4 GB, wat het
+De standaard 32\-bits positievariant verwerkt invoer tot 4 GB lang, wat het
 menselijk genoom omvat (\[ti]3,1 miljard), en slaat elke positie op in 4
 bytes voor maximale cache\-lokaliteit.
 .TP 
 \fBnabla64\fP
-De 64\-bits positievariant. Gebruik deze wanneer de lengte van een of beide
-invoeren de 32\-bits (4 GB) limiet van nabla overschrijdt.
+Een 64\-bits positievariant die moet worden gebruikt wanneer de lengte van
+een of beide invoeren de 32\-bits (4 GB) limiet van nabla overschrijdt.
 .PP
 Beide varianten accepteren dezelfde opties en produceren identieke
 resultaten voor invoer die binnen het 32\-bits bereik past. Bij het bouwen
 vanuit de bron produceert de standaard \fBmake \-C cli\fP \fBnabla\fP, en \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP produceert \fBnabla64\fP.
 .SH OPTIES
 .TP 
-\fB\-a\fP
-Affix\-verwijdering overslaan. Standaard verwijdert nabla eerst de affixen
-(de voor\- en achtervoegsels) die de invoeren gemeen hebben, voert vervolgens
-het LCS\-algoritme uit op wat ertussen overblijft, en herstelt daarna de
-affixen om het resultaat te reconstrueren. De schakelaar \fB\-a\fP kan worden
-gebruikt om het prestatievoordeel van affix\-verwijdering te bepalen.
+\fB\-a\fP\fI affix\fP
+Stel de context vóór en na elk verschil in op \fIaffix\fP regels; een afkorting
+voor het opgeven van zowel \fB\-p\fP als \fB\-s\fP met dezelfde waarde.  Met \fB\-u\fP
+reproduceert dit de \fB\-U\fP optie van \fBdiff\fP(1).
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 Specificeer het LCS\-algoritme: \fBa\fP Automatisch (de standaard), \fBd\fP Myers
-(1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) of \fBt\fP RickTime
-(1995). Accepteert \fB\-Ad\fP of \fB\-A d\fP.
+(1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), of \fBt\fP RickTime
+(1995).  Zowel \fB\-Ad\fP als \fB\-A d\fP kan worden opgegeven.
 .TP 
 \fB\-b\fP
-Witruimte negeren: vouw elke reeks witruimte vóór het vergelijken samen tot
-één spatie, en breid de gerapporteerde bereiken weer uit naar hun
-oorspronkelijke posities.
+Witruimte negeren: vouw reeksen witruimte vóór de vergelijking samen tot
+enkele spaties.  Herstel daarna de bereiken naar hun oorspronkelijke
+posities voor de rapportage.
 .TP 
 \fB\-C\fP
 Druk de correspondentie (de gemeenschappelijke, overeenkomende records) af
 in plaats van de verschillen.
 .TP 
 \fB\-F\fP
-Behandel de invoerbestanden als FASTA en verwijder de kopregels; impliceert
-\fB\-T\fP. Van elk bestand wordt slechts één FASTA\-record gebruikt (ofwel het
-eerste, ofwel het record dat is geselecteerd door de \fIrecord_id\fP die via
-\fB\-q\fP voor het querybestand is opgegeven, of via \fB\-r\fP voor het
-referentiebestand). Eventuele andere FASTA\-records worden genegeerd. Wanneer
-voor een bestand geen \fIrecord_id\fP is opgegeven, wordt elk genegeerd record
-van dat bestand met een waarschuwing gemeld.
+Interpreteer de invoerbestanden als FASTA en parseer de FASTA\-headers indien
+aanwezig.  Impliceert \fB\-T\fP.  Van elk bestand wordt slechts één FASTA\-record
+gebruikt (ofwel het eerste, ofwel het record dat is geselecteerd door de
+\fIrecord_id\fP die via \fB\-q\fP voor het querybestand is opgegeven, of via \fB\-r\fP
+voor het referentiebestand).  Eventuele andere FASTA\-records worden
+genegeerd.  Wanneer voor een bestand geen \fIrecord_id\fP is opgegeven, wordt
+elk genegeerd record van dat bestand met een waarschuwing gerapporteerd.
 .TP 
 \fB\-G\fP
-Geef de CIGAR\-uitlijningsstring (met gaps) uit; file1 is de referentie en
-file2 de query. Onverenigbaar met \fB\-C\fP, \fB\-u\fP en \fB\-y\fP.
+Geef de (met gaps) CIGAR\-uitlijningsstring uit; file1 is de \fIreference\fP en
+file2 is de \fIquery.\fP Onverenigbaar met \fB\-C\fP, \fB\-u\fP of \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Druk een gebruiksoverzicht af en sluit af.
+Druk een gebruiksoverzicht af; en sluit af.
 .TP 
 \fB\-H\fP
-Druk hostinformatie af (naam, locale, processor en geheugen) en sluit af.
+Druk hostinformatie af: hostnaam, locale, processor en geheugen; en sluit
+af.
 .TP 
 \fB\-i\fP
-Voer een niet hoofdlettergevoelige vergelijking uit.
+Negeer het onderscheid tussen hoofdletters en kleine letters bij het
+vergelijken van elementen van de invoerreeksen.
 .TP 
 \fB\-j\fP\fI join\fP
-Voeg nabijgelegen verschillen samen die binnen \fIjoin\fP records van elkaar
-liggen. In de unified\-modus \fB\-u\fP worden ook intervallen binnen die afstand
-samengevoegd.
+Voeg nabijgelegen verschillen samen die binnen \fIjoin\fP elementen van elkaar
+liggen.
 .TP 
 \fB\-l\fP
 Meld alleen de LCS\-lengte. Sla de reconstructie en opmaak van de verschillen
 over.
 .TP 
 \fB\-p\fP\fI prefix\fP
-Druk \fIprefix\fP contextregels af vóór elk verschil.
+Druk \fIprefix\fP contextregels af vóór elk verschil.  Zie \fB\-a\fP om zowel
+prefix als suffix in één keer in te stellen.
 .TP 
 \fB\-P\fP
-Teken een voortgangsbalk naar de standaardfout terwijl de LCS wordt
-berekend. De balk wordt alleen weergegeven wanneer de standaardfout een
-terminal is.
+Teken een balk naar de standaardfout om de voortgang te volgen terwijl de
+LCS wordt berekend.  De voortgangsbalk wordt alleen weergegeven wanneer de
+standaardfout een terminal is.
 .TP 
 \fB\-q\fP\fI record_id\fP
-Selecteer welk FASTA\-record van \fIfile2\fP (de query) wordt gebruikt;
-impliceert \fB\-F\fP. Een \fIrecord_id\fP benoemt een FASTA\-record, zoals hieronder
-beschreven; zonder \fB\-q\fP wordt standaard het eerste record van file2
-gebruikt.
+Selecteer een specifiek FASTA\-record van \fIfile2\fP dat als de \fIquery\fP moet
+worden gebruikt; impliceert \fB\-F\fP.  Een \fIrecord_id\fP benoemt een
+FASTA\-record, zoals hieronder beschreven.  Als de optie \fB\-q\fP niet is
+opgegeven, wordt standaard het eerste record van file2 gebruikt.
 .TP 
 \fB\-Q\fP
-Behandel \fIfile1\fP en \fIfile2\fP als letterlijke strings in plaats van als
-bestandsnamen; impliceert \fB\-T\fP. Onverenigbaar met \fB\-F\fP, \fB\-q\fP en \fB\-r\fP.
+Behandelt de \fIfile1\fP en \fIfile2\fP opdrachtregelargumenten als letterlijke
+strings in plaats van als bestandsnamen; impliceert \fB\-T\fP.  Onverenigbaar
+met \fB\-F\fP, \fB\-q\fP en \fB\-r\fP.
 .TP 
 \fB\-r\fP\fI record_id\fP
-Selecteer welk FASTA\-record van \fIfile1\fP (de referentie) wordt gebruikt;
-impliceert \fB\-F\fP. Een \fIrecord_id\fP benoemt een FASTA\-record, zoals hieronder
-beschreven; zonder \fB\-r\fP wordt standaard het eerste record van file1
-gebruikt.
+Selecteer een specifiek FASTA\-record van \fIfile1\fP dat als de \fIreference\fP
+moet worden gebruikt; impliceert \fB\-F\fP.  Een \fIrecord_id\fP benoemt een
+FASTA\-record, zoals hieronder beschreven.  Als de optie \fB\-r\fP niet is
+opgegeven, wordt standaard het eerste record van file1 gebruikt.
 .PP
 Een FASTA\-\fIrecord_id\fP identificeert een record op een van twee manieren:
 als het een numerieke string is, wordt deze geïnterpreteerd als een op 1
@@ -181,23 +190,25 @@ beschrijving van de daadwerkelijk verwerkte records naar de standaardfout
 afgedrukt.
 .TP 
 \fB\-s\fP\fI suffix\fP
-Druk \fIsuffix\fP contextregels af na elk verschil.
+Druk \fIsuffix\fP contextregels af na elk verschil.  Zie \fB\-a\fP om zowel prefix
+als suffix in één keer in te stellen.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Stel de tabgrootte in die wordt gebruikt om tabtekens in de parallelle
-\fB\-y\fP\-uitvoer uit te breiden (standaard 8).
+Stel de (standaard 8) tabgrootte in die wordt gebruikt om tabtekens in de
+parallelle \fB\-y\fP uitvoer uit te breiden.
 .TP 
 \fB\-T\fP
-Vergelijk het hele bestand als een reeks Unicode\-codepunten (het tekstpad)
+Vergelijk het hele bestand in tekstmodus, als een reeks Unicode\-codepunten
 in plaats van als records per regel.
 .TP 
 \fB\-u\fP
 Genereer een GNU unified diff\-patch van de twee bestanden (het Edit\-formaat)
-in plaats van de standaardweergave van verschillen. Contextregels komen van
+in plaats van de standaardweergave van verschillen.  Contextregels komen van
 \fB\-p\fP (prefix) en \fB\-s\fP (suffix), met standaard 3 voor degene die niet
-expliciet is opgegeven. \fB\-u\fP is onverenigbaar met \fB\-C\fP, \fB\-F\fP, \fB\-G\fP,
-\fB\-l\fP, \fB\-Q\fP, \fB\-T\fP en \fB\-y\fP. \fB\-w\fP samen met \fB\-u\fP is nog niet
-geïmplementeerd.
+expliciet is opgegeven.  Verschillen die binnen \fIprefix\fP+\fIsuffix\fP records
+van elkaar liggen, worden samengevoegd tot één hunk; \fB\-j\fP vergroot deze
+afstand met de waarde van \fIjoin\fP.  \fB\-u\fP is onverenigbaar met \fB\-C\fP, \fB\-F\fP,
+\fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP en \fB\-y\fP.  \fB\-u\fP ondersteunt de woordmodus niet.
 .TP 
 \fB\-v\fP
 Schakel uitgebreide uitvoer in: druk de LCS\-lengte af, de begin\- en eindtijd
@@ -206,28 +217,37 @@ verschillen getoond. Met \fB\-F\fP worden de naam en beschrijving van de
 verwerkte FASTA\-records gemeld.
 .TP 
 \fB\-V\fP
-Druk de versie af en sluit af.
+Druk de versie af; en sluit af.
 .TP 
 \fB\-w\fP
-Splits elke regel in door witruimte gescheiden woorden en vergelijk woord
-voor woord (recordmodus).
+Splits elke regel in door witruimte gescheiden woorden; en vergelijk de hele
+reeks woorden in recordmodus.
 .TP 
-\fB\-W\fP\fI width\fP
-Stel de inhoudsbreedte per zijde in die wordt gebruikt door het parallelle
-\fB\-y\fP\-formaat (standaard 80, minimum 7). Inhoud wordt afgekapt tot deze
-breedte, zodat de totale uitvoerregel 1 + 2 x breedte tekens bedraagt.
+\fB\-X\fP
+Affix\-verwijdering overslaan.  Standaard verwijdert nabla affixen (zowel
+voor\- als achtervoegsels) die de invoeren gemeen hebben.  Vervolgens bepaalt
+het de LCS over wat daartussen overblijft.  Gemeenschappelijke affixen
+worden daarna hersteld om het resultaat te reconstrueren.  De optie \fB\-X\fP
+kan worden gebruikt om het prestatievoordeel van Affix\-verwijdering te
+bepalen.
 .TP 
 \fB\-y\fP
 Geef naast elkaar geplaatste (parallelle) uitvoer, op een manier die
 vergelijkbaar is met \fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
+Stel de inhoudsbreedte per zijde in die wordt gebruikt door het parallelle
+\fB\-y\fP\-formaat (standaard 80, minimum 7). Inhoud wordt afgekapt tot deze
+breedte, zodat de totale uitvoerregel 1 + 2 x breedte tekens bedraagt.
 .PP
 De schakelaars \fB\-h\fP, \fB\-H\fP en \fB\-V\fP zijn schakelaars met vroegtijdige
 afsluiting: ze drukken elk hun rapport af en beëindigen daarna zonder de
 invoerbestanden te verwerken.
 .PP
-Een dubbel koppelteken \fB\-\-\fP beëindigt de opdrachtregelopties. De resterende
-argumenten worden als operanden beschouwd, zodat een bestand waarvan de naam
-met een koppelteken begint op het dubbele koppelteken kan volgen.
+Een dubbel koppelteken \fB\-\-\fP kan worden gebruikt om de opdrachtregelopties
+te beëindigen.  Resterende argumenten worden als operanden beschouwd, zodat
+een bestand waarvan de naam met een koppelteken begint op het dubbele
+koppelteken kan volgen.
 .SH ALGORITME
 De optie \fB\-A\fP kiest tussen vier algoritmen, elk het snelst in zijn eigen
 regime. Drie onafhankelijke eigenschappen van de invoer bepalen welk regime
@@ -248,8 +268,8 @@ De algoritmen en hun regimes:
 .TP 
 \fBd\fP
 Myers (bewerkingsafstand): het snelst bij nagenoeg identieke invoer (kleine
-\fID\fP). Het O(ND) minimale bewerkingsscript\-algoritme (\fBN\fP de som van de
-twee invoerlengtes). De reconstructiegeschiedenis groeit met het kwadraat
+\fID\fP).  Het O(ND) minimale bewerkingsafstand\-algoritme (\fBN\fP de som van de
+twee invoerlengtes).  De reconstructiegeschiedenis groeit met het kwadraat
 van \fID\fP, en wordt daarom begrensd door een op geheugen gebaseerd budget.
 .TP 
 \fBm\fP
@@ -283,12 +303,12 @@ Anders RickSpace.
 \fB\-v\fP meldt welk algoritme door de automatische selectie wordt gekozen, en
 legt de reden voor deze keuze uit.
 .PP
-Opmerking: elk algoritme wordt voorafgegaan door een affix\-verwijderingsstap
-die gemeenschappelijke voor\- en achtervoegsels verwijdert. Het voordeel
+Opmerking: elk algoritme wordt voorafgegaan door een Affix\-verwijderingsstap
+die gemeenschappelijke voor\- en achtervoegsels verwijdert.  Het voordeel
 schaalt voor elk algoritme met de affixfractie: de verwijdering verkleint de
 invoerlengte voor Myers, het aantal overeenkomsten voor Hunt\-Szymanski, en
-de voorkomentabellen voor de Rick\-motoren. De optie \fB\-a\fP omzeilt
-affix\-verwijdering.
+de voorkomentabellen voor de Rick\-motoren.  De optie \fB\-X\fP omzeilt
+Affix\-verwijdering.
 .SH AFSLUITSTATUS
 .TP 
 \fB0\fP
@@ -304,6 +324,9 @@ gebruikt en de localenaam die door \fB\-H\fP wordt getoond. Op een systeem
 waarvan de locale cijfergroepering definieert, worden aantallen met komma's
 als scheidingsteken afgedrukt (bijvoorbeeld \fBLCS Length = 4,591,960\fP);
 anders worden ze zonder groepering afgedrukt.
+.SH OPMERKINGEN
+Invoercodering wordt gedetecteerd aan de hand van een byte\-order mark (BOM);
+UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar Unicode\-codepunten.
 .SH VOORBEELDEN
 .TP 
 Vergelijk twee bestanden regel voor regel en toon de verschillen:
@@ -316,7 +339,7 @@ nabla old.txt new.txt
 Vergelijk naast elkaar (parallelle uitvoer) met zijden van 40 tekens en tabstops van 2 spaties:
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

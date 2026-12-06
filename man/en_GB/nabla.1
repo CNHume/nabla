@@ -4,18 +4,20 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "November 2026" "nabla 1.4" "User Commands"
+.TH NABLA 1 "December 2026" "nabla 1.4" "User Commands"
 .SH NAME
-nabla \- find the longest common subsequence of two files
+nabla \- find the Longest Common Subsequence of two files
 .SH SYNOPSIS
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH DESCRIPTION
 \fBnabla\fP computes the Longest Common Subsequence (LCS) of \fIfile1\fP and
-\fIfile2\fP.  By default, it prints their differences as an edit script; with
-\fB\-C\fP it prints the common (matching) records instead, and with \fB\-l\fP it
-prints only the LCS length.
+\fIfile2\fP.  By default, it prints their differences as a sequence of edits.
+Given the \fB\-C\fP option it prints the sequence of common (matching) records.
+Only the length, i.e., the number of matching pairs contained in the LCS, is
+printed if the \fB\-l\fP option is specified.
 .PP
-Each difference is introduced by a header line:
+In the default, sequential output format, differences are preceded by header
+lines, as follows:
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -25,130 +27,137 @@ Each difference is introduced by a header line:
 .fi
 .RE
 where \fIn\fP is the one\-based difference number and \fI[begin:end]\fP the
-half\-open range of records involved.  A final line reports the LCS length,
-and when compiled with duration reporting enabled, a timing line such as
-\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP follows.
+semi\-open range of records involved.  If the \fB\-v\fP option is specified,
+additional performance metrics are reported, such as:
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-The two files are compared at one of three granularities:
+The two input files are read, and compared in one of three processing modes:
 .TP 
 \fBrecord\fP
-each input line is one record (the default);
+(the default) input files are processed as a sequence of records;
 .TP 
 \fBtext\fP
-(\fB\-T\fP)  the whole file is one sequence of Unicode code points, so
-multi\-byte characters are never split;
+(\fB\-T\fP)  the whole file is processed as a sequence of Unicode code points;
 .TP 
 \fBword\fP
-(\fB\-w\fP)  each whitespace\-separated word is one record.
+(\fB\-w\fP)  Each whitespace\-delimited word is processed as a single record.
 .PP
-The \fB\-A\fP option specifies one of four LCS algorithms, or automatic
-dispatch, as follows:
+The \fB\-A\fP option selects automatic dispatch, or one of four LCS algorithms,
+as follows:
 .TP 
 \fBa\fP
-Automatic (the default): heuristic dispatch that selects the algorithm from
-the input's edit distance, match count, and alphabet size.
+Automatic (the default): A heuristic which selects the most efficient
+comparison algorithm based on the edit distance, match count, and alphabet
+size of the two inputs.
 .TP 
 \fBd\fP
-Myers (1986): the O(ND) minimal edit\-script algorithm (\fBN\fP the sum of the
+Myers (1986): the O(ND) minimal edit\-distance algorithm (\fBN\fP the sum of the
 two input lengths, \fID\fP the edit distance); fastest on near\-identical input.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): a threshold array over the match lists, O((r+n) log
-n) time.
+Hunt\-Szymanski (1977): update of candidate LCS thresholds over match lists
+in O((r+n) log n) time, where r is the number of matches.
 .TP 
 \fBs\fP
-RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion,
-O(ns) space.
+RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion
+in O(ns) space.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): a single diagonal sweep, O(ns + d) space.
+RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space.
 .PP
 Automatic dispatch selects Myers when the edit distance is small,
 Hunt\-Szymanski when the matches are sparse, RickTime when its match
-recording fits in memory, and RickSpace otherwise.
+recording will fit in available memory, and RickSpace otherwise.
 .SH VARIANTS
 .TP 
 \fBnabla\fP
-The default 32\-bit position variant.  It handles inputs of up to 4GB, which
-includes the human genome (\[ti]3.1 billion), and stores each position in 4
-bytes for maximal cache locality.
+The default 32\-bit position variant handles inputs up to 4GB in length,
+which includes the human genome (\[ti]3.1 billion), storing each position in
+4 bytes for maximum cache locality.
 .TP 
 \fBnabla64\fP
-The 64\-bit position variant.  Use it when the length of one or both inputs
+A 64\-bit position variant to be used when the length of one or both inputs
 exceeds nabla's 32\-bit (4GB) limit.
 .PP
 Both variants accept the same options and produce identical results for
 inputs that fit the 32\-bit range.  Building from source, the default \fBmake \-C cli\fP produces \fBnabla\fP, and \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP produces \fBnabla64\fP.
 .SH OPTIONS
 .TP 
-\fB\-a\fP
-Skip Affix Trimming.  By default, nabla first strips affixes (the prefixes
-and suffixes)  common to the inputs, runs the LCS algorithm on what remains
-in between, then restores the affixes to reconstruct the result.  The \fB\-a\fP
-switch can be used to infer the performance benefit of Affix Trimming.
+\fB\-a\fP\fI affix\fP
+Set the context before and after each difference to \fIaffix\fP lines,
+shorthand for specifying both \fB\-p\fP and \fB\-s\fP with the same value.  With
+\fB\-u\fP, this reproduces the \fB\-U\fP option of \fBdiff\fP(1).
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 Specify the LCS algorithm: \fBa\fP Automatic (the default), \fBd\fP Myers (1986),
 \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), or \fBt\fP RickTime (1995).
-Accepts \fB\-Ad\fP or \fB\-A d\fP.
+Either \fB\-Ad\fP or \fB\-A d\fP can be specified.
 .TP 
 \fB\-b\fP
-Ignore whitespace: Collapse each run of whitespace to a single space before
-comparing, and expand the reported spans back to their original positions.
+Ignore whitespace: Collapse whitespace runs to single spaces before the
+comparison.  Restore spans to their original positions for reporting
+afterwards.
 .TP 
 \fB\-C\fP
-Print the correspondence (the common, matching records) instead of the
+Print the (the common, matching record) correspondence instead of
 differences.
 .TP 
 \fB\-F\fP
-Treat the input files as FASTA and strip header lines; implies \fB\-T\fP.  Only
-one FASTA record of each file is used (either the first, or the record
-selected by the \fIrecord_id\fP specified via \fB\-q\fP for the query file, or via
-\fB\-r\fP for the reference file).  Any other FASTA records will be ignored.
-When no \fIrecord_id\fP is given for a file, each ignored record of that file
-is reported with a warning.
+Interpret the input files as FASTA, parsing FASTA headers if present.
+Implies \fB\-T\fP.  Only one FASTA record of each file is used (either the
+first, or the record selected by the \fIrecord_id\fP specified via \fB\-q\fP for
+the query file, or via \fB\-r\fP for the reference file).  Any other FASTA
+records will be ignored.  When no \fIrecord_id\fP is given for a file, each
+ignored record of that file is reported with a warning.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the reference and file2
-the query.  Incompatible with \fB\-C\fP, \fB\-u\fP, and \fB\-y\fP.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Print a usage synopsis and exit.
+Print a usage synopsis; and exit.
 .TP 
 \fB\-H\fP
-Print host information (name, locale, processor, and memory) and exit.
+Print host information: hostname, locale, processor, and memory; and exit.
 .TP 
 \fB\-i\fP
-Perform a case\-insensitive comparison.
+Ignore case when comparing elements of the input sequences.
 .TP 
 \fB\-j\fP\fI join\fP
-Coalesce nearby differences that lie within \fIjoin\fP records of each other.
-In unified \fB\-u\fP mode it also merges intervals within that distance.
+Coalesce nearby differences that lie within \fIjoin\fP elements of each other.
 .TP 
 \fB\-l\fP
 Report only the LCS length.  Skip reconstruction and formatting of the
 differences.
 .TP 
 \fB\-p\fP\fI prefix\fP
-Print \fIprefix\fP lines of context before each difference.
+Print \fIprefix\fP lines of context before each difference.  See \fB\-a\fP to set
+both prefix and suffix at once.
 .TP 
 \fB\-P\fP
-Draw a progress bar to standard error while the LCS is computed.  The bar is
-shown only when standard error is a terminal.
+Draw a bar to standard error to monitor progress while the LCS is being
+computed.  The progress bar is shown only when standard error is a terminal.
 .TP 
 \fB\-q\fP\fI record_id\fP
-Select which FASTA record of \fIfile2\fP (the query) is used; implies \fB\-F\fP.  A
-\fIrecord_id\fP names a FASTA record, as described below; without \fB\-q\fP, the
-first record of file2 will be used by default.
+Select a specific FASTA record of \fIfile2\fP to be used as the \fIquery\fP;
+implies \fB\-F\fP.  A \fIrecord_id\fP names a FASTA record, as detailed below.  If
+the \fB\-q\fP option is not specified, the first record of file2 will be used by
+default.
 .TP 
 \fB\-Q\fP
-Treat \fIfile1\fP and \fIfile2\fP as literal strings rather than filenames;
-implies \fB\-T\fP.  Incompatible with \fB\-F\fP, \fB\-q\fP, and \fB\-r\fP.
+Treats the \fIfile1\fP and \fIfile2\fP command line arguments as literal strings
+rather than as filenames; implies \fB\-T\fP.  Incompatible with \fB\-F\fP, \fB\-q\fP,
+and \fB\-r\fP.
 .TP 
 \fB\-r\fP\fI record_id\fP
-Select which FASTA record of \fIfile1\fP (the reference) is used; implies
-\fB\-F\fP.  A \fIrecord_id\fP names a FASTA record, as described below; without
-\fB\-r\fP, the first record of file1 will be used by default.
+Select a specific FASTA record of \fIfile1\fP to be used as the \fIreference\fP;
+implies \fB\-F\fP.  A \fIrecord_id\fP names a FASTA record, as detailed below.  If
+the \fB\-r\fP option is not specified, the first record of file1 will be used by
+default.
 .PP
 A FASTA \fIrecord_id\fP identifies a record in one of two ways: If it is a
 numeric string, it is interpreted as a 1\-based record index.  Otherwise it
@@ -167,22 +176,25 @@ line (defline).  A \fIrecord_id\fP that matches no record is an error.  Under
 processed are listed to standard error.
 .TP 
 \fB\-s\fP\fI suffix\fP
-Print \fIsuffix\fP lines of context after each difference.
+Print \fIsuffix\fP lines of context after each difference.  See \fB\-a\fP to set
+both prefix and suffix at once.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Set the tab size used to expand tab characters in the parallel \fB\-y\fP output
-(default 8).
+Set the (default 8) tab size used to expand tab characters in the parallel
+\fB\-y\fP output.
 .TP 
 \fB\-T\fP
-Compare the whole file as a sequence of Unicode code points (the text path)
+Compare the whole file in text mode, as a sequence of Unicode code points
 rather than line\-by\-line records.
 .TP 
 \fB\-u\fP
 Emit a GNU unified diff patch of the two files (the Edit format) instead of
 the default differences view.  Context lines come from \fB\-p\fP (prefix) and
 \fB\-s\fP (suffix), defaulting to 3 for whichever is not given explicitly.
-\fB\-u\fP is incompatible with \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP, and
-\fB\-y\fP.  \fB\-w\fP with \fB\-u\fP is not yet implemented.
+Differences within \fIprefix\fP+\fIsuffix\fP records of each other are merged into
+a single hunk; \fB\-j\fP extends this distance by its \fIjoin\fP value.  \fB\-u\fP is
+incompatible with \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP, and \fB\-y\fP.
+\fB\-u\fP does not support word mode.
 .TP 
 \fB\-v\fP
 Enable verbose output: Print the LCS length, the start and finish wall\-clock
@@ -191,26 +203,34 @@ With \fB\-F\fP, the name and description of processed FASTA records are
 reported.
 .TP 
 \fB\-V\fP
-Print the version and exit.
+Print the version; and exit.
 .TP 
 \fB\-w\fP
-Split each line into whitespace\-separated words and compare word by word
-(record mode).
+Split every line into whitespace\-delimited words; and compare the entire
+sequence of words in record mode.
 .TP 
-\fB\-W\fP\fI width\fP
+\fB\-X\fP
+Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and
+suffixes) common to the inputs.  It then determines the LCS on whatever
+remains in between.  Common affixes are then restored to reconstruct the
+result.  The \fB\-X\fP option can be used to determine the performance benefit
+of Affix Trimming.
+.TP 
+\fB\-y\fP
+Emit side\-by\-side (parallel) output, in a manner similar to that of
+\fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
 Set the per\-side content width used by the parallel \fB\-y\fP format (default
 80, minimum 7).  Content is truncated to this width, so the total output
 line is 1 + 2 x width characters.
-.TP 
-\fB\-y\fP
-Emit side\-by\-side (parallel) output, in a manner similar to \fBdiff\fP(1).
 .PP
 The \fB\-h\fP, \fB\-H\fP, and \fB\-V\fP switches are early\-exit switches: They each
 print their report, then terminate without processing input files.
 .PP
-A double hyphen \fB\-\-\fP ends command line options.  Remaining arguments are
-assumed to be operands, so a file whose name begins with a hyphen can follow
-double hyphen.
+A double hyphen \fB\-\-\fP can be used to end command line options.  Remaining
+arguments are assumed to be operands, so a file whose name begins with a
+hyphen can follow a double hyphen.
 .SH ALGORITHM
 The \fB\-A\fP option chooses among four algorithms, each fastest in its own
 regime.  Three independent properties of the input decide which regime
@@ -230,7 +250,7 @@ The algorithms and their regimes:
 .TP 
 \fBd\fP
 Myers (edit distance): fastest on near\-identical input (small \fID\fP).  The
-O(ND) minimal edit\-script algorithm (\fBN\fP the sum of the two input
+O(ND) minimal edit\-distance algorithm (\fBN\fP the sum of the two input
 lengths).  Its reconstruction history grows with the square of \fID\fP, so it
 is bounded by a memory\-based budget.
 .TP 
@@ -268,7 +288,7 @@ Note: Each algorithm is preceded by an Affix Trimming pass which strips
 common prefixes and suffixes.  The benefit scales with the affix fraction
 for every algorithm: the trim shrinks the input length for Myers, the match
 count for Hunt\-Szymanski, and the occurrence tables for the Rick engines.
-The \fB\-a\fP option bypasses Affix Trimming.
+The \fB\-X\fP option bypasses Affix Trimming.
 .SH "EXIT STATUS"
 .TP 
 \fB0\fP
@@ -283,6 +303,9 @@ the thousands separator used in the reported counts and the locale name
 shown by \fB\-H\fP.  On a system whose locale defines digit grouping, counts are
 printed with comma separators (for example \fBLCS Length = 4,591,960\fP);
 otherwise they are printed ungrouped.
+.SH NOTES
+Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
+UTF\-32 inputs are decoded to Unicode code points.
 .SH EXAMPLES
 .TP 
 Compare two files line by line and show the differences:
@@ -295,7 +318,7 @@ nabla old.txt new.txt
 Compare side by side (parallel output) with 40\-character sides and 2\-space tab stops:
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 

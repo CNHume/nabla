@@ -4,18 +4,20 @@
 .\" This file was generated with po4a. Translate the source file.
 .\"
 .\"*******************************************************************
-.TH NABLA 1 "tháng 11 năm 2026" "nabla 1.4" "Lệnh của người dùng"
+.TH NABLA 1 "tháng 12 năm 2026" "nabla 1.4" "Lệnh của người dùng"
 .SH TÊN
 nabla \- tìm dãy con chung dài nhất của hai tệp
 .SH "CÚ PHÁP"
 \fBnabla\fP [\fIoptions\fP] [\-\-] \fIfile1 file2\fP
 .SH "MÔ TẢ"
 \fBnabla\fP tính dãy con chung dài nhất (LCS) của \fIfile1\fP và \fIfile2\fP.  Theo
-mặc định, nó in các khác biệt của chúng dưới dạng tập lệnh chỉnh sửa; với
-\fB\-C\fP nó in các bản ghi chung (trùng khớp) thay vào đó, và với \fB\-l\fP nó chỉ
-in độ dài LCS.
+mặc định, nó in các khác biệt của chúng dưới dạng một chuỗi các thao tác
+chỉnh sửa.  Với tùy chọn \fB\-C\fP, nó in chuỗi các bản ghi chung (trùng khớp).
+Chỉ độ dài, tức là số cặp trùng khớp có trong LCS, được in nếu tùy chọn
+\fB\-l\fP được chỉ định.
 .PP
-Mỗi khác biệt được bắt đầu bằng một dòng tiêu đề:
+Trong định dạng đầu ra tuần tự mặc định, các khác biệt được đặt trước bởi
+các dòng tiêu đề, như sau:
 .RS
 .nf
 \fB<<<<<\fP n \fIfile1\fP [\fIbegin\fP:\fIend\fP] \fB<<<<<\fP
@@ -25,58 +27,63 @@ Mỗi khác biệt được bắt đầu bằng một dòng tiêu đề:
 .fi
 .RE
 trong đó \fIn\fP là số thứ tự khác biệt tính từ 1 và \fI[begin:end]\fP là khoảng
-nửa mở của các bản ghi liên quan.  Một dòng cuối cùng báo cáo độ dài LCS, và
-khi được biên dịch với chức năng báo cáo thời lượng, một dòng định thời như
-\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP sẽ theo sau.
+nửa mở của các bản ghi liên quan.  Nếu tùy chọn \fB\-v\fP được chỉ định, các
+thước đo hiệu năng bổ sung sẽ được báo cáo, chẳng hạn như:
+.RS
+.nf
+\fIRickSpace: 28 operations in 9 \[u00B5]s @3.111 MHz\fP
+.fi
+.RE
 .PP
-Hai tệp được so sánh ở một trong ba mức độ chi tiết:
+Hai tệp đầu vào được đọc và được so sánh theo một trong ba chế độ xử lý:
 .TP 
 \fBrecord\fP
-mỗi dòng đầu vào là một bản ghi (mặc định);
+(mặc định) các tệp đầu vào được xử lý như một chuỗi các bản ghi;
 .TP 
 \fBtext\fP
-(\fB\-T\fP)  toàn bộ tệp là một chuỗi các điểm mã Unicode, vì vậy các ký tự
-nhiều byte không bao giờ bị tách ra;
+(\fB\-T\fP)  toàn bộ tệp được xử lý như một chuỗi các điểm mã Unicode;
 .TP 
 \fBword\fP
-(\fB\-w\fP)  mỗi từ được phân tách bởi khoảng trắng là một bản ghi.
+(\fB\-w\fP)  Mỗi từ được phân tách bởi khoảng trắng được xử lý như một bản ghi
+duy nhất.
 .PP
-Tùy chọn \fB\-A\fP chỉ định một trong bốn thuật toán LCS, hoặc điều phối tự
-động, như sau:
+Tùy chọn \fB\-A\fP chọn điều phối tự động, hoặc một trong bốn thuật toán LCS,
+như sau:
 .TP 
 \fBa\fP
-Tự động (mặc định): điều phối heuristic chọn thuật toán dựa trên khoảng cách
-chỉnh sửa, số lượng khớp và kích thước bảng chữ cái của đầu vào.
+Tự động (mặc định): Một phương pháp heuristic chọn thuật toán so sánh hiệu
+quả nhất dựa trên khoảng cách chỉnh sửa, số lượng khớp và kích thước bảng
+chữ cái của hai đầu vào.
 .TP 
 \fBd\fP
-Myers (1986): thuật toán tập lệnh chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng độ
-dài của hai đầu vào, \fID\fP là khoảng cách chỉnh sửa); nhanh nhất trên đầu vào
-gần như giống hệt.
+Myers (1986): thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng
+độ dài của hai đầu vào, \fID\fP là khoảng cách chỉnh sửa); nhanh nhất trên đầu
+vào gần như giống hệt.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): một mảng ngưỡng trên các danh sách khớp, thời gian
-O((r+n) log n).
+Hunt\-Szymanski (1977): cập nhật các ngưỡng LCS ứng viên trên các danh sách
+khớp trong thời gian O((r+n) log n), trong đó r là số lượng khớp.
 .TP 
 \fBs\fP
-RickSpace (Rick 2000): các đường bao tiến/lùi cộng với đệ quy Hirschberg,
-không gian O(ns).
+RickSpace (Rick 2000): các đường bao tiến/lùi cộng với đệ quy Hirschberg
+trong không gian O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): một lần quét đường chéo duy nhất, không gian O(ns +
-d).
+RickTime (Rick 1995): một lần quét đường chéo duy nhất trong không gian O(ns
++ d).
 .PP
 Điều phối tự động chọn Myers khi khoảng cách chỉnh sửa nhỏ, Hunt\-Szymanski
-khi các khớp thưa thớt, RickTime khi việc ghi khớp của nó vừa trong bộ nhớ,
-và RickSpace trong các trường hợp còn lại.
+khi các khớp thưa thớt, RickTime khi việc ghi khớp của nó vừa với bộ nhớ khả
+dụng, và RickSpace trong các trường hợp còn lại.
 .SH "BIẾN THỂ"
 .TP 
 \fBnabla\fP
-Biến thể vị trí 32\-bit mặc định.  Nó xử lý các đầu vào lên tới 4GB, bao gồm
-cả bộ gen người (\[ti]3,1 tỷ), và lưu mỗi vị trí trong 4 byte để tối đa hóa
-tính cục bộ bộ nhớ đệm.
+Biến thể vị trí 32\-bit mặc định xử lý các đầu vào có độ dài lên tới 4GB, bao
+gồm cả bộ gen người (\[ti]3,1 tỷ), lưu mỗi vị trí trong 4 byte để tối đa hóa
+tính cục bộ của bộ nhớ đệm.
 .TP 
 \fBnabla64\fP
-Biến thể vị trí 64\-bit.  Hãy dùng nó khi độ dài của một hoặc cả hai đầu vào
+Một biến thể vị trí 64\-bit được dùng khi độ dài của một hoặc cả hai đầu vào
 vượt quá giới hạn 32\-bit (4GB) của nabla.
 .PP
 Cả hai biến thể chấp nhận cùng các tùy chọn và cho kết quả giống hệt nhau
@@ -84,74 +91,77 @@ Cả hai biến thể chấp nhận cùng các tùy chọn và cho kết quả g
 lệnh mặc định \fBmake \-C cli\fP tạo ra \fBnabla\fP, và \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP tạo ra \fBnabla64\fP.
 .SH "TÙY CHỌN"
 .TP 
-\fB\-a\fP
-Bỏ qua việc Cắt tỉa phụ tố.  Theo mặc định, trước tiên nabla loại bỏ các phụ
-tố (tiền tố và hậu tố) chung của các đầu vào, chạy thuật toán LCS trên phần
-còn lại ở giữa, rồi khôi phục các phụ tố để tái tạo kết quả.  Công tắc \fB\-a\fP
-có thể được dùng để suy ra lợi ích hiệu năng của việc Cắt tỉa phụ tố.
+\fB\-a\fP\fI affix\fP
+Đặt ngữ cảnh trước và sau mỗi khác biệt thành \fIaffix\fP dòng, là cách viết
+tắt để chỉ định cả \fB\-p\fP và \fB\-s\fP với cùng một giá trị.  Với \fB\-u\fP, điều này
+tái tạo tùy chọn \fB\-U\fP của \fBdiff\fP(1).
 .TP 
 \fB\-A\fP\fI a|d|m|s|t\fP
 Chỉ định thuật toán LCS: \fBa\fP Tự động (mặc định), \fBd\fP Myers (1986), \fBm\fP
-Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), hoặc \fBt\fP RickTime (1995).
-Chấp nhận \fB\-Ad\fP hoặc \fB\-A d\fP.
+Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), hoặc \fBt\fP RickTime (1995).  Có
+thể chỉ định \fB\-Ad\fP hoặc \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Bỏ qua khoảng trắng: Thu gọn mỗi chuỗi khoảng trắng liên tiếp thành một dấu
-cách trước khi so sánh, và mở rộng các khoảng được báo cáo trở lại vị trí
-ban đầu của chúng.
+Bỏ qua khoảng trắng: Thu gọn các chuỗi khoảng trắng liên tiếp thành một dấu
+cách trước khi so sánh.  Khôi phục các khoảng về vị trí ban đầu của chúng để
+báo cáo sau đó.
 .TP 
 \fB\-C\fP
-In phần tương ứng (các bản ghi chung, trùng khớp) thay vì các khác biệt.
+In phần tương ứng (bản ghi chung, trùng khớp) thay vì các khác biệt.
 .TP 
 \fB\-F\fP
-Xử lý các tệp đầu vào như FASTA và loại bỏ các dòng tiêu đề; ngụ ý \fB\-T\fP.
-Chỉ một bản ghi FASTA của mỗi tệp được sử dụng (hoặc là bản ghi đầu tiên,
-hoặc bản ghi được chọn bởi \fIrecord_id\fP chỉ định qua \fB\-q\fP cho tệp truy vấn,
-hoặc qua \fB\-r\fP cho tệp tham chiếu).  Mọi bản ghi FASTA khác sẽ bị bỏ qua.
-Khi không có \fIrecord_id\fP nào được đưa ra cho một tệp, mỗi bản ghi bị bỏ qua
-của tệp đó được báo cáo kèm theo cảnh báo.
+Diễn giải các tệp đầu vào như FASTA, phân tích các tiêu đề FASTA nếu có.
+Ngụ ý \fB\-T\fP.  Chỉ một bản ghi FASTA của mỗi tệp được sử dụng (hoặc là bản
+ghi đầu tiên, hoặc bản ghi được chọn bởi \fIrecord_id\fP chỉ định qua \fB\-q\fP cho
+tệp truy vấn, hoặc qua \fB\-r\fP cho tệp tham chiếu).  Mọi bản ghi FASTA khác sẽ
+bị bỏ qua.  Khi không có \fIrecord_id\fP nào được đưa ra cho một tệp, mỗi bản
+ghi bị bỏ qua của tệp đó được báo cáo kèm theo cảnh báo.
 .TP 
 \fB\-G\fP
-Xuất chuỗi căn chỉnh CIGAR (có khoảng trống); file1 là tham chiếu và file2
-là truy vấn.  Không tương thích với \fB\-C\fP, \fB\-u\fP, và \fB\-y\fP.
+Xuất chuỗi căn chỉnh CIGAR (có khoảng trống); file1 là \fItham chiếu\fP và
+file2 là \fItruy vấn.\fP  Không tương thích với \fB\-C\fP, \fB\-u\fP hoặc \fB\-y\fP.
 .TP 
 \fB\-h\fP
-In phần tóm tắt cách dùng và thoát.
+In phần tóm tắt cách dùng; và thoát.
 .TP 
 \fB\-H\fP
-In thông tin máy chủ (tên, ngôn ngữ địa phương, bộ xử lý và bộ nhớ) và
-thoát.
+In thông tin máy chủ: tên máy chủ, ngôn ngữ địa phương, bộ xử lý và bộ nhớ;
+và thoát.
 .TP 
 \fB\-i\fP
-Thực hiện so sánh không phân biệt hoa thường.
+Bỏ qua phân biệt hoa thường khi so sánh các phần tử của các chuỗi đầu vào.
 .TP 
 \fB\-j\fP\fI join\fP
-Gộp các khác biệt gần nhau nằm trong phạm vi \fIjoin\fP bản ghi của nhau.
-Trong chế độ hợp nhất \fB\-u\fP, nó cũng gộp các khoảng trong khoảng cách đó.
+Gộp các khác biệt gần nhau nằm trong phạm vi \fIjoin\fP phần tử của nhau.
 .TP 
 \fB\-l\fP
 Chỉ báo cáo độ dài LCS.  Bỏ qua việc tái tạo và định dạng các khác biệt.
 .TP 
 \fB\-p\fP\fI prefix\fP
-In \fIprefix\fP dòng ngữ cảnh trước mỗi khác biệt.
+In \fIprefix\fP dòng ngữ cảnh trước mỗi khác biệt.  Xem \fB\-a\fP để đặt cả tiền tố
+và hậu tố cùng lúc.
 .TP 
 \fB\-P\fP
-Vẽ một thanh tiến trình ra lỗi chuẩn trong khi LCS đang được tính.  Thanh
-này chỉ được hiển thị khi lỗi chuẩn là một thiết bị đầu cuối.
+Vẽ một thanh ra lỗi chuẩn để theo dõi tiến trình trong khi LCS đang được
+tính.  Thanh tiến trình chỉ được hiển thị khi lỗi chuẩn là một thiết bị đầu
+cuối.
 .TP 
 \fB\-q\fP\fI record_id\fP
-Chọn bản ghi FASTA nào của \fIfile2\fP (truy vấn) được sử dụng; ngụ ý \fB\-F\fP.
-Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên dưới; nếu
-không có \fB\-q\fP, bản ghi đầu tiên của file2 sẽ được dùng theo mặc định.
+Chọn một bản ghi FASTA cụ thể của \fIfile2\fP để dùng làm \fItruy vấn\fP; ngụ ý
+\fB\-F\fP.  Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên
+dưới.  Nếu tùy chọn \fB\-q\fP không được chỉ định, bản ghi đầu tiên của file2 sẽ
+được dùng theo mặc định.
 .TP 
 \fB\-Q\fP
-Xử lý \fIfile1\fP và \fIfile2\fP như các chuỗi ký tự theo nghĩa đen thay vì tên
-tệp; ngụ ý \fB\-T\fP.  Không tương thích với \fB\-F\fP, \fB\-q\fP, và \fB\-r\fP.
+Xử lý các đối số dòng lệnh \fIfile1\fP và \fIfile2\fP như các chuỗi ký tự theo
+nghĩa đen thay vì tên tệp; ngụ ý \fB\-T\fP.  Không tương thích với \fB\-F\fP, \fB\-q\fP
+và \fB\-r\fP.
 .TP 
 \fB\-r\fP\fI record_id\fP
-Chọn bản ghi FASTA nào của \fIfile1\fP (tham chiếu) được sử dụng; ngụ ý \fB\-F\fP.
-Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên dưới; nếu
-không có \fB\-r\fP, bản ghi đầu tiên của file1 sẽ được dùng theo mặc định.
+Chọn một bản ghi FASTA cụ thể của \fIfile1\fP để dùng làm \fItham chiếu\fP; ngụ ý
+\fB\-F\fP.  Một \fIrecord_id\fP đặt tên cho một bản ghi FASTA, như được mô tả bên
+dưới.  Nếu tùy chọn \fB\-r\fP không được chỉ định, bản ghi đầu tiên của file1 sẽ
+được dùng theo mặc định.
 .PP
 Một \fIrecord_id\fP FASTA xác định một bản ghi theo một trong hai cách: Nếu nó
 là một chuỗi số, nó được hiểu là chỉ mục bản ghi tính từ 1.  Nếu không, nó
@@ -169,22 +179,25 @@ Với \fB\-v\fP, tên tệp, tên và mô tả của các bản ghi thực sự 
 liệt kê ra lỗi chuẩn.
 .TP 
 \fB\-s\fP\fI suffix\fP
-In \fIsuffix\fP dòng ngữ cảnh sau mỗi khác biệt.
+In \fIsuffix\fP dòng ngữ cảnh sau mỗi khác biệt.  Xem \fB\-a\fP để đặt cả tiền tố
+và hậu tố cùng lúc.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Đặt kích thước tab dùng để mở rộng các ký tự tab trong đầu ra song song
-\fB\-y\fP (mặc định 8).
+Đặt kích thước tab (mặc định 8) dùng để mở rộng các ký tự tab trong đầu ra
+song song \fB\-y\fP.
 .TP 
 \fB\-T\fP
-So sánh toàn bộ tệp như một chuỗi các điểm mã Unicode (đường dẫn văn bản)
-thay vì các bản ghi theo từng dòng.
+So sánh toàn bộ tệp ở chế độ văn bản, như một chuỗi các điểm mã Unicode thay
+vì các bản ghi theo từng dòng.
 .TP 
 \fB\-u\fP
 Xuất một bản vá diff hợp nhất kiểu GNU của hai tệp (định dạng Edit) thay vì
 chế độ xem khác biệt mặc định.  Các dòng ngữ cảnh đến từ \fB\-p\fP (tiền tố) và
-\fB\-s\fP (hậu tố), mặc định là 3 cho cái nào không được chỉ định rõ.  \fB\-u\fP
-không tương thích với \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP, và \fB\-y\fP.
-\fB\-w\fP đi kèm \fB\-u\fP chưa được triển khai.
+\fB\-s\fP (hậu tố), mặc định là 3 cho cái nào không được chỉ định rõ.  Các khác
+biệt nằm trong phạm vi \fIprefix\fP+\fIsuffix\fP bản ghi của nhau được gộp thành
+một hunk duy nhất; \fB\-j\fP mở rộng khoảng cách này theo giá trị \fIjoin\fP của
+nó.  \fB\-u\fP không tương thích với \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP và
+\fB\-y\fP.  \fB\-u\fP không hỗ trợ chế độ từ.
 .TP 
 \fB\-v\fP
 Bật đầu ra chi tiết: In độ dài LCS, thời gian đồng hồ thực lúc bắt đầu và
@@ -193,26 +206,33 @@ kết thúc, và một bản tóm tắt định thời; theo mặc định, ch�
 báo cáo.
 .TP 
 \fB\-V\fP
-In phiên bản và thoát.
+In phiên bản; và thoát.
 .TP 
 \fB\-w\fP
-Tách mỗi dòng thành các từ được phân tách bởi khoảng trắng và so sánh từng
-từ một (chế độ bản ghi).
+Tách mỗi dòng thành các từ được phân tách bởi khoảng trắng; và so sánh toàn
+bộ chuỗi từ ở chế độ bản ghi.
 .TP 
-\fB\-W\fP\fI width\fP
+\fB\-X\fP
+Bỏ qua việc Cắt tỉa phụ tố.  Theo mặc định, nabla loại bỏ các phụ tố (cả
+tiền tố và hậu tố) chung của các đầu vào.  Sau đó nó xác định LCS trên phần
+còn lại ở giữa.  Các phụ tố chung sau đó được khôi phục để tái tạo kết quả.
+Tùy chọn \fB\-X\fP có thể được dùng để xác định lợi ích hiệu năng của việc Cắt
+tỉa phụ tố.
+.TP 
+\fB\-y\fP
+Xuất đầu ra cạnh nhau (song song), theo cách tương tự như \fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
 Đặt độ rộng nội dung mỗi bên được dùng bởi định dạng song song \fB\-y\fP (mặc
 định 80, tối thiểu 7).  Nội dung bị cắt bớt theo độ rộng này, vì vậy tổng
 dòng đầu ra dài 1 + 2 x width ký tự.
-.TP 
-\fB\-y\fP
-Xuất đầu ra cạnh nhau (song song), theo cách tương tự \fBdiff\fP(1).
 .PP
 Các công tắc \fB\-h\fP, \fB\-H\fP, và \fB\-V\fP là các công tắc thoát sớm: Mỗi cái in
 báo cáo của nó, rồi kết thúc mà không xử lý các tệp đầu vào.
 .PP
-Dấu gạch nối kép \fB\-\-\fP kết thúc các tùy chọn dòng lệnh.  Các đối số còn lại
-được coi là toán hạng, vì vậy một tệp có tên bắt đầu bằng dấu gạch nối có
-thể theo sau dấu gạch nối kép.
+Dấu gạch nối kép \fB\-\-\fP có thể được dùng để kết thúc các tùy chọn dòng lệnh.
+Các đối số còn lại được coi là toán hạng, vì vậy một tệp có tên bắt đầu bằng
+dấu gạch nối có thể theo sau dấu gạch nối kép.
 .SH "THUẬT TOÁN"
 Tùy chọn \fB\-A\fP chọn giữa bốn thuật toán, mỗi cái nhanh nhất trong chế độ
 riêng của nó.  Ba thuộc tính độc lập của đầu vào quyết định chế độ nào được
@@ -233,9 +253,9 @@ Các thuật toán và chế độ của chúng:
 .TP 
 \fBd\fP
 Myers (khoảng cách chỉnh sửa): nhanh nhất trên đầu vào gần như giống hệt
-(\fID\fP nhỏ).  Thuật toán tập lệnh chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng độ
-dài hai đầu vào).  Lịch sử tái tạo của nó tăng theo bình phương của \fID\fP, vì
-vậy nó bị giới hạn bởi một ngân sách dựa trên bộ nhớ.
+(\fID\fP nhỏ).  Thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng
+độ dài hai đầu vào).  Lịch sử tái tạo của nó tăng theo bình phương của \fID\fP,
+vì vậy nó bị giới hạn bởi một ngân sách dựa trên bộ nhớ.
 .TP 
 \fBm\fP
 Hunt\-Szymanski (các khớp): nhanh nhất khi các khớp thưa thớt (\fIr\fP thấp,
@@ -271,7 +291,7 @@ Lưu ý: Mỗi thuật toán được đặt trước bởi một lượt Cắt 
 tiền tố và hậu tố chung.  Lợi ích tăng theo tỷ lệ phụ tố đối với mọi thuật
 toán: việc cắt tỉa thu nhỏ độ dài đầu vào đối với Myers, số lượng khớp đối
 với Hunt\-Szymanski, và các bảng xuất hiện đối với các động cơ Rick.  Tùy
-chọn \fB\-a\fP bỏ qua việc Cắt tỉa phụ tố.
+chọn \fB\-X\fP bỏ qua việc Cắt tỉa phụ tố.
 .SH "TRẠNG THÁI THOÁT"
 .TP 
 \fB0\fP
@@ -285,6 +305,9 @@ khiển dấu phân tách hàng nghìn được dùng trong các số đếm đ�
 tên ngôn ngữ địa phương được hiển thị bởi \fB\-H\fP.  Trên hệ thống mà ngôn ngữ
 địa phương định nghĩa việc nhóm chữ số, các số đếm được in với dấu phẩy phân
 tách (ví dụ \fBLCS Length = 4,591,960\fP); nếu không, chúng được in không nhóm.
+.SH "GHI CHÚ"
+Mã hóa đầu vào được phát hiện từ dấu thứ tự byte (BOM); các đầu vào UTF\-8,
+UTF\-16 và UTF\-32 được giải mã thành các điểm mã Unicode.
 .SH "VÍ DỤ"
 .TP 
 So sánh hai tệp theo từng dòng và hiển thị các khác biệt:
@@ -297,7 +320,7 @@ nabla old.txt new.txt
 So sánh cạnh nhau (đầu ra song song) với các bên 40 ký tự và điểm dừng tab 2 khoảng trắng:
 .nf
 .RS
-nabla \-yp \-W 40 \-t 2 old.txt new.txt
+nabla \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
