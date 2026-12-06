@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: nabla 1.4.0\n"
+"Project-Id-Version: nabla 1.5.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
 "POT-Creation-Date: 2026-12-05 23:05-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
@@ -32,7 +32,7 @@ msgstr ""
 #. type: TH
 #: nabla.1:2
 #, no-wrap
-msgid "nabla 1.4"
+msgid "nabla 1.5"
 msgstr ""
 
 #. type: TH
