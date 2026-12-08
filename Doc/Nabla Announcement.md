@@ -139,19 +139,20 @@ e │                    ●   │
 Hunt–Szymanski is the first algorithm to trade the whole contour for its
 dominant elements alone.
 
-#### RickTime (1995) — the diagonal sweep
+#### RickTime (1995) — one forward pass over the contours
 
-A single sweep down the diagonal, processing row `l` and column `l` together,
-with two threshold arrays (`rowThresh[k]` and `colThresh[k]`).  A completed
-class is never revisited, capping each class's work at `~ n−p` steps — the
-source of the `p(n−p)` side of the bound.
+A forward-only pass that finds the dominant matches of successive contours
+`FC[k]`: at diagonal `l` it processes row `l` and column `l` together, with two
+threshold arrays (`rowThresh[k]` and `colThresh[k]`).  A completed class is
+never revisited, capping each class's work at `~ n−p` steps — the source of the
+`p(n−p)` side of the bound.
 
 ```
    n i g h t i n g a l e s
   ┌────────────────────────┐
 u │╱                       │
 n │  ╱                     │
-i │    ╱                   │  one sweep
+i │    ╱                   │  one pass
 m │      ╱                 │
 a │        ╱               │
 g │          ╱             │
