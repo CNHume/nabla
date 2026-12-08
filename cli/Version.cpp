@@ -22,11 +22,12 @@
 namespace cli {
 
   std::string Version::ToString() {
-    const std::string buildSuffix = *buildId ? std::format(" (build {})", buildId) : "";
+    const std::string buildSuffix = *buildId ?
+      std::format(" (build {})", buildId) : "";
     return std::format(
       "{} {}{}{}\n"
       "Copyright (C) {} {}\n"
-      "License LGPLv3+: GNU LGPL version 3 or later <https://gnu.org/licenses/lgpl.html>.\n"
+      "License: GNU Lesser General Public License v3.0 or later <https://gnu.org/licenses/lgpl.html>.\n"
       "This is free software: you are free to change and redistribute it.\n"
       "There is NO WARRANTY, to the extent permitted by law.\n",
       programName, programVersion, buildFlavor, buildSuffix, copyrightYears, author);
