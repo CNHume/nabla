@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Sun Dec  6 07:53:22 2026 -->
+<!-- CreationDate: Tue Dec  8 03:26:42 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -828,23 +828,30 @@ of its recorded variants (record named <br>
 &quot;100&quot;),</p>
 
 <p style="margin-left:18%;">using the linear-space
-algorithm and showing the matches: <br>
-nabla -As -C -F -q =100 ecoli_mg1655.seq
-ecoli_mg1655_variants.fna</p>
+algorithm and writing the CIGAR alignment to a file: <br>
+nabla -As -G -F -q =100 ecoli_mg1655.seq
+ecoli_mg1655_variants.fna &gt; output.txt</p>
 
 <p style="margin-left:9%;">Compare two records of the
 variants file, the &quot;100&quot; reference vs the <br>
-&quot;1000&quot; query:</p>
+&quot;1000&quot; query,</p>
 
-<p style="margin-left:18%;">nabla -As -C -F -r =100 -q
-=1000 ecoli_mg1655_variants.fna
-ecoli_mg1655_variants.fna</p>
+<p style="margin-left:18%;">writing the CIGAR alignment to
+a file: <br>
+nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna
+ecoli_mg1655_variants.fna &gt; output.txt</p>
 
 <p style="margin-left:9%;">Compare two literal strings
 rather than files:</p>
 
 <p style="margin-left:18%;">nabla -Q &quot;the quick sly
 fox jumped&quot; &quot;over the lazy brown dog&quot;</p>
+
+<p style="margin-left:9%;">Compare two single-word literals
+(no quoting needed):</p>
+
+<p style="margin-left:18%;">nabla -Q kindergarten
+interrogated</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>
