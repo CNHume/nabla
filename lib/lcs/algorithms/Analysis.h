@@ -69,8 +69,8 @@ namespace lcs::algorithms {
     static constexpr std::uint64_t EditThreshold = 2000;
     // Match-count bound below which Hunt-Szymanski is preferred: r / shortest
     // ≤ SparseMatchCount means the matches are sparse; above it they are dense
-    // and the dispatcher runs RickTime speculatively, falling back to
-    // RickSpace when its recording exceeds the memory budget.
+    // and the dispatcher chooses RickTime for the length-only find or RickSpace
+    // for reconstruction.
     static constexpr std::uint64_t SparseMatchCount = 100;
   };
 

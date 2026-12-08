@@ -39,9 +39,8 @@ namespace lcs::algorithms {
 
   //
   // Thrown when reconstruction's dominant-match recording would exceed the
-  // memory budget.  The -Aa dispatcher catches this and falls back to RickSpace
-  // (linear space), so it can run RickTime speculatively without a separate
-  // probe pass.
+  // memory budget.  The caller catches this and falls back to RickSpace
+  // (linear space) instead of exhausting memory.
   //
   struct RickTimeBudgetExceeded : public std::runtime_error {
     explicit RickTimeBudgetExceeded(const std::string& what)

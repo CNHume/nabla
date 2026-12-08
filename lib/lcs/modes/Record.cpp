@@ -182,8 +182,8 @@ namespace lcs::modes {
     if (algorithm == Algorithm::Automatic) {
       //
       // Heuristic dispatch over records: probe Myers with a tight band, then
-      // choose among Hunt-Szymanski (sparse) and a speculative RickTime run with
-      // a linear-space RickSpace fallback, with record strings as the symbols.
+      // choose among Hunt-Szymanski (sparse), RickTime (dense length-only), and
+      // RickSpace (dense reconstruction), with record strings as the symbols.
       //
       unordered_map<string, uint64_t> count1, count2;
       for (const auto& rec : r1)
@@ -211,8 +211,8 @@ namespace lcs::modes {
           reason = format("{} matches are sparse", matches);
         }
         else if (intervals == nullptr) {
-          // Length-only: RickTime's find phase is fastest; the switch falls
-          // back to RickSpace when its recording would overflow memory.
+          // Length-only: RickTime's find phase is fastest, and it records
+          // nothing, so no memory budget is involved.
           algorithm = Algorithm::RickTime;
           reason = format(
             "{} matches are dense.  Trying RickTime (for LCS Length).", matches);
