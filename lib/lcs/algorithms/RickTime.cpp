@@ -224,7 +224,7 @@ namespace lcs::algorithms {
         (uint64_t)m, (uint64_t)n, t.next1.size());
 
     //
-    // Single diagonal sweep: one forward pass over the m diagonals.  At each
+    // Forward-only pass: one pass over the m diagonals.  At each
     // diagonal l the sweep handles two frontiers in the same pass — row l
     // (dominant matches (l, j) with j >= l, i.e., at/right of the diagonal) and
     // column l (dominant matches (i, l) with i > l, i.e., below the diagonal).
@@ -235,7 +235,7 @@ namespace lcs::algorithms {
     //
     for (int64_t l = 0; l < m; l++) {
       //
-      // Report the fraction of the single diagonal sweep completed.
+      // Report the fraction of the forward-only pass completed.
       // The one pass over the m diagonals makes this monotonic.
       //
       if (progress)

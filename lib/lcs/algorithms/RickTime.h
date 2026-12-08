@@ -15,7 +15,7 @@
 //
 // 2026-10-15 CNHume  Created RickTime class
 //
-// Rick (1995) flexible LCS algorithm: a diagonal sweep that computes dominant
+// Rick (1995) flexible LCS algorithm: a forward-only pass that computes dominant
 // matches row-by-row and column-by-column with two threshold arrays.
 //
 // It reaches the O(ns + min{pm, p(n-p)}) time bound, at O(ns + d) space,
@@ -63,7 +63,7 @@ namespace lcs::algorithms {
     //
     // Record path: build the O(ns) tables from the shared match lists, using
     // match-list pointer identity as the symbol->id compression, then run the
-    // same diagonal sweep.  The caller guarantees size1 <= size2.
+    // same forward-only pass.  The caller guarantees size1 <= size2.
     //
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
