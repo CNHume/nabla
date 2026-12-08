@@ -49,28 +49,6 @@ namespace lcs::formatters {
     }
 
     //
-    // Replace tabs with spaces to the next tabsize-column stop, so each
-    // character occupies one display column and the truncated content
-    // lines up with the border rule.
-    //
-    string ExpandTabs(const string& text, uint32_t tabsize) {
-      string out;
-      size_t column = 0;
-      for (auto c : text) {
-        if (c == '\t') {
-          auto spaces = tabsize - column % tabsize;
-          out.append(spaces, ' ');
-          column += spaces;
-        }
-        else {
-          out.push_back(c);
-          column++;
-        }
-      }
-      return out;
-    }
-
-    //
     // Center text within width using fill, without truncating over-long text,
     // matching the behavior of format's '^' alignment.
     //
@@ -84,9 +62,8 @@ namespace lcs::formatters {
     }
   }
 
-  Parallel::Parallel(uint32_t width, uint32_t tabsize) :
-    width_(width),
-    tabsize_(max(tabsize, 1u)) {}
+  Parallel::Parallel(uint32_t width) :
+    width_(width) {}
 
   // Both sides share the same width for now; they may diverge later.
   uint32_t Parallel::leftWidth() const {
@@ -148,10 +125,10 @@ namespace lcs::formatters {
       auto center = (bar1 || bar2) ?
         horizontalCenter : contentCenter;
       auto line1 = i < side1.lines.size() ?
-        ExpandTabs(side1.lines[i], tabsize_) :
+        side1.lines[i] :
         bar1 ? string(leftWidth(), horizontal) : string{};
       auto line2 = i < side2.lines.size() ?
-        ExpandTabs(side2.lines[i], tabsize_) :
+        side2.lines[i] :
         bar2 ? string(rightWidth(), horizontal) : string{};
       text +=
         format("{:<{}}{}{:<{}}\n",

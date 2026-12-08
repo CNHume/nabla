@@ -56,7 +56,7 @@ Length File::Correspondence(
     statistics->label2 = label2;
   }
   auto format = Formatter::Make(
-    options.format, options.width, options.tabsize);
+    options.format, options.width);
   if (options.istext) {
     u32string s1, s2;
     if (options.isquote) {
@@ -109,7 +109,7 @@ Length File::Correspondence(
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
       RecordDriver::Show(
-        *format, *intervals, r1, r2, label1, label2);
+        *format, *intervals, r1, r2, label1, label2, options.tabsize);
   }
   return length;
 }
@@ -131,7 +131,7 @@ Length File::Difference(
   if (options.istext) {
     // Text mode
     auto format = Formatter::Make(
-      options.format, options.width, options.tabsize);
+      options.format, options.width);
     u32string s1, s2;
     if (options.isquote) {
       // Treat filename arguments as literal strings.
@@ -179,7 +179,7 @@ Length File::Difference(
     auto r2 = Record::Read(options.filename2, options.isword);
     if (options.format == Format::Edit) {
       auto format = Formatter::Make(
-        options.format, options.width, options.tabsize);
+        options.format, options.width);
       shared_ptr<Delta> differences;
       shared_ptr<Delta> matches;
       auto pintervals = intervals != nullptr ? &differences : nullptr;
@@ -197,12 +197,12 @@ Length File::Difference(
         // Identical files do not show any intervals
         if (!editIntervals.empty())
           RecordDriver::Show(
-            *format, editIntervals, r1, r2, label1, label2);
+            *format, editIntervals, r1, r2, label1, label2, options.tabsize);
       }
     }
     else {
       auto format = Formatter::Make(
-        options.format, options.width, options.tabsize);
+        options.format, options.width);
       length = Record::Difference(
         intervals, statistics, progress, r1, r2,
         options.algorithm, options.ignorecase, options.ignorespace,
@@ -210,7 +210,7 @@ Length File::Difference(
         options.join, options.prefix, options.suffix);
       if (intervals != nullptr)
         RecordDriver::Show(
-          *format, *intervals, r1, r2, label1, label2);
+          *format, *intervals, r1, r2, label1, label2, options.tabsize);
     }
   }
   return length;

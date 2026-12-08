@@ -39,6 +39,12 @@ namespace lcs::formatters {
   };
 
   //
+  // Replace tabs with spaces to the next tabsize-column stop, so each
+  // character occupies one display column.
+  //
+  std::string ExpandTabs(const std::string& text, std::uint32_t tabsize);
+
+  //
   // Formatter is the dispatch base for output layouts.  The Format specifier
   // selects a concrete subclass; the content classes build SideSpans and call
   // Layout() to render each Delta.
@@ -50,7 +56,7 @@ namespace lcs::formatters {
     // format takes the per-side content width and the tab size.
     //
     static std::unique_ptr<Formatter> Make(
-      Format format, std::uint32_t width, std::uint32_t tabsize);
+      Format format, std::uint32_t width);
 
     virtual ~Formatter() = default;
 

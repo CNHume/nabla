@@ -33,7 +33,7 @@ namespace lcs::formatters {
   //
   class Parallel : public Formatter {
   public:
-    explicit Parallel(std::uint32_t width, std::uint32_t tabsize);
+    explicit Parallel(std::uint32_t width);
 
     void BeginResult(
       const std::string& label1, const std::string& label2,
@@ -45,7 +45,6 @@ namespace lcs::formatters {
 
   private:
     std::uint32_t width_;
-    std::uint32_t tabsize_;
 
     std::uint32_t leftWidth() const;
     std::uint32_t rightWidth() const;

@@ -37,17 +37,19 @@ namespace lcs::formatters {
     static Length Show(
       Formatter& format, std::shared_ptr<Delta> deltas,
       const RECORDS& r1, const RECORDS& r2,
-      const std::string& label1, const std::string& label2);
+      const std::string& label1, const std::string& label2,
+      std::uint32_t tabsize);
 
     static Length Show(
       Formatter& format, const EDIT_INTERVALS& intervals,
       const RECORDS& r1, const RECORDS& r2,
-      const std::string& label1, const std::string& label2);
+      const std::string& label1, const std::string& label2,
+      std::uint32_t tabsize);
 
   private:
     static SideSpan MakeSpan(
       const std::string& label, const RECORDS& records,
-      Index begin, Index end);
+      Index begin, Index end, std::uint32_t tabsize);
   };
 
 } // namespace lcs::formatters

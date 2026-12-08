@@ -50,14 +50,15 @@ namespace lcs::formatters {
   Length RecordDriver::Show(
     Formatter& format, shared_ptr<Delta> deltas,
     const RECORDS& r1, const RECORDS& r2,
-    const string& label1, const string& label2) {
+    const string& label1, const string& label2,
+    uint32_t tabsize) {
     format.BeginResult(
       label1, label2, (Length)r1.size(), (Length)r2.size());
     uint32_t ndelta = 0;                  // # of deltas
     for (auto next = deltas; next != nullptr;
       next = dynamic_pointer_cast<Delta>(next->next)) {
-      auto side1 = MakeSpan(label1, r1, next->begin1, next->end1);
-      auto side2 = MakeSpan(label2, r2, next->begin2, next->end2);
+      auto side1 = MakeSpan(label1, r1, next->begin1, next->end1, tabsize);
+      auto side2 = MakeSpan(label2, r2, next->begin2, next->end2, tabsize);
       format.Layout(ndelta, side1, side2);
       ndelta++;
     }
@@ -68,7 +69,8 @@ namespace lcs::formatters {
   Length RecordDriver::Show(
     Formatter& format, const EDIT_INTERVALS& intervals,
     const RECORDS& r1, const RECORDS& r2,
-    const string& label1, const string& label2) {
+    const string& label1, const string& label2,
+    uint32_t tabsize) {
     format.BeginResult(
       label1, label2, (Length)r1.size(), (Length)r2.size());
     uint32_t ndelta = 0;                  // # of runs
@@ -77,8 +79,8 @@ namespace lcs::formatters {
         interval.front()->begin1, interval.back()->end1,
         interval.front()->begin2, interval.back()->end2);
       for (const auto& run : interval) {
-        auto side1 = MakeSpan(label1, r1, run->begin1, run->end1);
-        auto side2 = MakeSpan(label2, r2, run->begin2, run->end2);
+        auto side1 = MakeSpan(label1, r1, run->begin1, run->end1, tabsize);
+        auto side2 = MakeSpan(label2, r2, run->begin2, run->end2, tabsize);
         format.Layout(ndelta, side1, side2, run->kind);
         ndelta++;
       }
@@ -89,13 +91,15 @@ namespace lcs::formatters {
 
   SideSpan RecordDriver::MakeSpan(
     const string& label, const RECORDS& records,
-    Index begin, Index end) {
+    Index begin, Index end, uint32_t tabsize) {
     SideSpan span;
     span.label = label;
     span.begin = begin;
     span.end = end;
     span.lines.assign(
       records.begin() + begin, records.begin() + end);
+    for (auto& line : span.lines)
+      line = ExpandTabs(line, tabsize);
     return span;
   }
 
