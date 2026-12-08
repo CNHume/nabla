@@ -137,12 +137,36 @@ A binary search optimization due to [Hunt and Szymanski 1977][^5] can be applied
 
     A, B are input strings of lengths m, n respectively (m ≤ n)
     p is the length of the LCS
+    D = m + n − 2p is the edit distance
     M is the set of matches (i, j) such that A[i] = B[j]
     r is the match count of M (the number of matched position pairs)
     η = r/(mn) is the match density of M — the matching efficiency — in the closed interval [0,1]
     s is the magnitude of the alphabet Σ of distinct symbols in A + B
     d is the number of dominant matches
     n − p is the gap: the number of positions in B not on the LCS
+
+## Shape and difficulty
+
+An LCS instance is described at two granularities.  Its **shape** is the
+triple `(m, n, s)` — the two lengths and the alphabet size — the extensive,
+coarse description, which sizes the instance and its `O(ns)` occurrence
+tables, and which is the parameterization of Aho, Hirschberg, and Ullman
+(see `LCS Foundations.md`).  Its **difficulty** is the pair `(D, r)` — the
+edit distance and the match count — the structural description measured by
+probing the strings; together with the shared `s`, `(D, r, s)` is the basis
+on which the automatic selector routes.
+
+For a fixed shape, the **box** is the set of difficulties `(D, r)` attainable
+by some pair of strings of that shape; Aho, Hirschberg, and Ullman's bound is
+a guarantee over this whole box — the worst difficulty any such pair can
+present.  A **regime** is a region of the box over which one algorithm is the
+fastest choice; the selector's thresholds partition the box into the four
+regimes.
+
+The two bases are not equivalent: `s` is shared, and the remaining
+coordinates map through the string content — `r = Σ_σ count₁[σ]·count₂[σ]` is
+a function of the frequencies, while `D = m + n − 2p` is a function of the
+symbol order — so neither `(m, n)` nor `(D, r)` determines the other.
 
 The Rick bound `O(ns + min{pm, p(n−p)})` is three terms: `ns`, the occurrence
 table build (one next-occurrence table per symbol, over the longer string, paid
