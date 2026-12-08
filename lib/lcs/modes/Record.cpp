@@ -215,7 +215,7 @@ namespace lcs::modes {
           // back to RickSpace when its recording would overflow memory.
           algorithm = Algorithm::RickTime;
           reason = format(
-            "{} matches are dense.  Trying RickTime (LCS Length).", matches);
+            "{} matches are dense.  Trying RickTime (for LCS Length).", matches);
         }
         else {
           // Interval reconstruction: RickTime's O(d log d) dominant-match sort is
@@ -223,7 +223,7 @@ namespace lcs::modes {
           // directly in linear space.
           algorithm = Algorithm::RickSpace;
           reason = format(
-            "{} matches are dense.  Trying RickSpace (LCS Trace).", matches);
+            "{} matches are dense.  Trying RickSpace (for LCS Trace).", matches);
         }
       }
       if (isverbose)
