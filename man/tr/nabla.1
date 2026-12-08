@@ -332,17 +332,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Bir FASTA genomunu kayıtlı varyantlarından biriyle ("100" adlı kayıt) karşılaştır,
-doğrusal alan algoritmasını kullanarak ve eşleşmeleri göstererek:
+doğrusal bellek algoritmasını kullanarak ve CIGAR hizalamasını bir dosyaya
+yazarak:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Varyantlar dosyasının iki kaydını, "100" referansı ile "1000" sorgusunu karşılaştır:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR hizalamasını bir dosyaya yazarak:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -350,6 +352,13 @@ Dosyalar yerine iki gerçek dizgiyi karşılaştır:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+İki tek sözcüklü değişmezi karşılaştırın (tırnak gerekmez):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "AYRICA BAKINIZ"

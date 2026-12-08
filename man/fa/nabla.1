@@ -325,17 +325,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 مقایسهٔ یک ژنوم FASTA با یکی از نسخه‌های ثبت‌شدهٔ آن (رکوردی به نام "100")،
-با استفاده از الگوریتم فضای خطی و نمایش تطابق‌ها:
+با استفاده از الگوریتم فضای خطی و نوشتن هم‌ترازی CIGAR در یک پرونده:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-مقایسهٔ دو رکورد از پروندهٔ نسخه‌ها، مرجع "100" در برابر پرس‌وجوی "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+نوشتن هم‌ترازی CIGAR در یک پرونده:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -343,6 +344,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+مقایسهٔ دو لیترال تک‌کلمه‌ای (بدون نیاز به نقل‌قول):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "همچنین ببینید"

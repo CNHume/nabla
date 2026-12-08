@@ -330,17 +330,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Porovná genom FASTA s jednou z jeho zaznamenaných variant (záznam pojmenovaný "100"),
-za použití algoritmu s lineární pamětí a se zobrazením shod:
+s použitím algoritmu s lineární pamětí a se zápisem zarovnání CIGAR do
+souboru:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Porovná dva záznamy souboru variant, referenci "100" proti dotazu "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+se zápisem zarovnání CIGAR do souboru:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -348,6 +350,13 @@ Porovná dva literální řetězce namísto souborů:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Porovnejte dva jednoslovné literály (uvozovky nejsou zapotřebí):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VIZ TAKÉ"

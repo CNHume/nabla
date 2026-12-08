@@ -2,32 +2,47 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-# 
+#
 msgid ""
-msgstr "Project-Id-Version: nabla 1.5.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+msgstr ""
+"Project-Id-Version: nabla 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "December 2026"
 msgstr "2026年12月"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "nabla 1.5"
 msgstr "nabla 1.5"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "User Commands"
 msgstr "使用者命令"
 
 #. type: SH
 #: nabla.1:3
+#, no-wrap
 msgid "NAME"
 msgstr "名稱"
 
@@ -38,6 +53,7 @@ msgstr "nabla - 找出兩個檔案的最長公共子序列"
 
 #. type: SH
 #: nabla.1:5
+#, no-wrap
 msgid "SYNOPSIS"
 msgstr "概要"
 
@@ -48,41 +64,69 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
+#, no-wrap
 msgid "DESCRIPTION"
 msgstr "描述"
 
 #. type: Plain text
 #: nabla.1:21
-msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
-msgstr "B<nabla> 計算 I<file1> 與 I<file2> 的最長公共子序列 (LCS)。預設情況下，它會以一系列編輯的形式列印兩者的差異。指定 B<-C> 選項時改為列印共同（匹配）記錄的序列。指定 B<-l> 選項時，只會列印長度，亦即 LCS 中所包含的匹配配對數量。"
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as a sequence of edits.  "
+"Given the B<-C> option it prints the sequence of common (matching) records.  "
+"Only the length, i.e., the number of matching pairs contained in the LCS, is "
+"printed if the B<-l> option is specified."
+msgstr ""
+"B<nabla> 計算 I<file1> 與 I<file2> 的最長公共子序列 (LCS)。預設情況下，它會以"
+"一系列編輯的形式列印兩者的差異。指定 B<-C> 選項時改為列印共同（匹配）記錄的序"
+"列。指定 B<-l> 選項時，只會列印長度，亦即 LCS 中所包含的匹配配對數量。"
 
 #. type: Plain text
 #: nabla.1:23
-msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
+msgid ""
+"In the default, sequential output format, differences are preceded by header "
+"lines, as follows:"
 msgstr "在預設的循序輸出格式中，每個差異之前會帶有下列標頭行："
 
 #. type: Plain text
 #: nabla.1:29
-msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
-msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        （僅存在於 I<file1> 的記錄）\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        （僅存在於 I<file2> 的記錄）\n"
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        （僅存在於 I<file1> 的記錄）\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        （僅存在於 I<file2> 的記錄）\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
-msgstr "其中 I<n> 是以 1 為起始的差異編號，I<[begin:end]> 是所涉及記錄的半開區間。若指定了 B<-v> 選項，還會報告額外的效能指標，例如："
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the semi-"
+"open range of records involved.  If the B<-v> option is specified, "
+"additional performance metrics are reported, such as:"
+msgstr ""
+"其中 I<n> 是以 1 為起始的差異編號，I<[begin:end]> 是所涉及記錄的半開區間。若"
+"指定了 B<-v> 選項，還會報告額外的效能指標，例如："
 
 #. type: Plain text
 #: nabla.1:42
+#, no-wrap
 msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 
 #. type: Plain text
 #: nabla.1:46
-msgid "The two input files are read, and compared in one of three processing modes:"
+msgid ""
+"The two input files are read, and compared in one of three processing modes:"
 msgstr "讀取兩個輸入檔案，並以下列三種處理模式之一進行比較："
 
 #. type: TP
 #: nabla.1:46
+#, no-wrap
 msgid "B<record>"
 msgstr "B<record>"
 
@@ -93,71 +137,99 @@ msgstr "（預設值）輸入檔案會被視為一連串記錄來處理；"
 
 #. type: TP
 #: nabla.1:49
+#, no-wrap
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
 #: nabla.1:53
-msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgid ""
+"(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
 msgstr "（B<-T>）整個檔案會被視為一段 Unicode 碼點序列來處理；"
 
 #. type: TP
 #: nabla.1:53
+#, no-wrap
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
 #: nabla.1:57
-msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgid ""
+"(B<-w>)  Each whitespace-delimited word is processed as a single record."
 msgstr "（B<-w>）每個以空白分隔的字詞會被視為一筆記錄來處理。"
 
 #. type: Plain text
 #: nabla.1:61
-msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
+msgid ""
+"The B<-A> option selects automatic dispatch, or one of four LCS algorithms, "
+"as follows:"
 msgstr "B<-A> 選項可指定自動分派，或下列四種 LCS 演算法之一："
 
 #. type: TP
 #: nabla.1:61
+#, no-wrap
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
 #: nabla.1:65
-msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
-msgstr "自動（預設值）：一種啟發式方法，會根據兩個輸入的編輯距離、匹配數量和字母表大小來選擇最有效率的比較演算法。"
+msgid ""
+"Automatic (the default): A heuristic which selects the most efficient "
+"comparison algorithm based on the edit distance, match count, and alphabet "
+"size of the two inputs."
+msgstr ""
+"自動（預設值）：一種啟發式方法，會根據兩個輸入的編輯距離、匹配數量和字母表大"
+"小來選擇最有效率的比較演算法。"
 
 #. type: TP
 #: nabla.1:65 nabla.1:373
+#, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
 #: nabla.1:72
-msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986)：O(ND) 最小編輯距離演算法（B<N> 為兩個輸入長度的總和，I<D> 為編輯距離）；在近乎相同的輸入上最快。"
+msgid ""
+"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr ""
+"Myers (1986)：O(ND) 最小編輯距離演算法（B<N> 為兩個輸入長度的總和，I<D> 為編"
+"輯距離）；在近乎相同的輸入上最快。"
 
 #. type: TP
 #: nabla.1:72 nabla.1:383
+#, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
 #: nabla.1:76
-msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
-msgstr "Hunt-Szymanski (1977)：在匹配清單上更新候選 LCS 閾值，時間複雜度為 O((r+n) log n)，其中 r 為匹配數。"
+msgid ""
+"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"in O((r+n) log n) time, where r is the number of matches."
+msgstr ""
+"Hunt-Szymanski (1977)：在匹配清單上更新候選 LCS 閾值，時間複雜度為 O((r+n) "
+"log n)，其中 r 為匹配數。"
 
 #. type: TP
 #: nabla.1:76 nabla.1:388
+#, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
 #: nabla.1:80
-msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
-msgstr "RickSpace (Rick 2000)：前向／後向輪廓加上 Hirschberg 遞迴，空間複雜度為 O(ns)。"
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
+"in O(ns) space."
+msgstr ""
+"RickSpace (Rick 2000)：前向／後向輪廓加上 Hirschberg 遞迴，空間複雜度為 "
+"O(ns)。"
 
 #. type: TP
 #: nabla.1:80 nabla.1:393
+#, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
@@ -168,106 +240,170 @@ msgstr "RickTime (Rick 1995)：單一對角線掃描，空間複雜度為 O(ns +
 
 #. type: Plain text
 #: nabla.1:87
-msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
-msgstr "自動分派會在編輯距離小時選擇 Myers、匹配稀疏時選擇 Hunt-Szymanski、其匹配記錄可放入可用記憶體時選擇 RickTime，其餘情況則選擇 RickSpace。"
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"will fit in available memory, and RickSpace otherwise."
+msgstr ""
+"自動分派會在編輯距離小時選擇 Myers、匹配稀疏時選擇 Hunt-Szymanski、其匹配記錄"
+"可放入可用記憶體時選擇 RickTime，其餘情況則選擇 RickSpace。"
 
 #. type: SH
 #: nabla.1:87
+#, no-wrap
 msgid "VARIANTS"
 msgstr "變體"
 
 #. type: TP
 #: nabla.1:88
+#, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
 #: nabla.1:93
-msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
-msgstr "預設的 32 位元位置變體可處理長度最高達 4GB 的輸入，其中包括人類基因組（\\[ti]31 億），並以每位置 4 位元組儲存以達到最佳的快取局部性。"
+msgid ""
+"The default 32-bit position variant handles inputs up to 4GB in length, "
+"which includes the human genome (\\[ti]3.1 billion), storing each position "
+"in 4 bytes for maximum cache locality."
+msgstr ""
+"預設的 32 位元位置變體可處理長度最高達 4GB 的輸入，其中包括人類基因組（\\"
+"[ti]31 億），並以每位置 4 位元組儲存以達到最佳的快取局部性。"
 
 #. type: TP
 #: nabla.1:93
+#, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
 #: nabla.1:97
-msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
-msgstr "64 位元位置變體，當一個或兩個輸入的長度超過 nabla 的 32 位元（4GB）上限時使用。"
+msgid ""
+"A 64-bit position variant to be used when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr ""
+"64 位元位置變體，當一個或兩個輸入的長度超過 nabla 的 32 位元（4GB）上限時使"
+"用。"
 
 #. type: Plain text
 #: nabla.1:107
-msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
-msgstr "兩種變體接受相同的選項，且對於落在 32 位元範圍內的輸入會產生相同的結果。從原始碼建置時，預設的 B<make -C cli> 會產生 B<nabla>，而 B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> 會產生 B<nabla64>。"
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr ""
+"兩種變體接受相同的選項，且對於落在 32 位元範圍內的輸入會產生相同的結果。從原"
+"始碼建置時，預設的 B<make -C cli> 會產生 B<nabla>，而 B<make -C cli "
+"LENGTH_SIZE=64 BUILD_DIR=build64> 會產生 B<nabla64>。"
 
 #. type: SH
 #: nabla.1:107
+#, no-wrap
 msgid "OPTIONS"
 msgstr "選項"
 
 #. type: TP
 #: nabla.1:108
+#, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
 #: nabla.1:122
-msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
-msgstr "將每個差異前後的上下文設定為 I<affix> 行，這是同時以相同值指定 B<-p> 與 B<-s> 的簡寫。搭配 B<-u> 使用時，可重現 B<diff>(1) 的 B<-U> 選項。"
+msgid ""
+"Set the context before and after each difference to I<affix> lines, "
+"shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
+"u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr ""
+"將每個差異前後的上下文設定為 I<affix> 行，這是同時以相同值指定 B<-p> 與 B<-"
+"s> 的簡寫。搭配 B<-u> 使用時，可重現 B<diff>(1) 的 B<-U> 選項。"
 
 #. type: TP
 #: nabla.1:122
+#, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
 #: nabla.1:139
-msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
-msgstr "指定 LCS 演算法：B<a> 自動（預設值）、B<d> Myers (1986)、B<m> Hunt-Szymanski (1977)、B<s> RickSpace (2000) 或 B<t> RickTime (1995)。可指定 B<-Ad> 或 B<-A d>。"
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Either B<-Ad> or B<-A d> can be specified."
+msgstr ""
+"指定 LCS 演算法：B<a> 自動（預設值）、B<d> Myers (1986)、B<m> Hunt-Szymanski "
+"(1977)、B<s> RickSpace (2000) 或 B<t> RickTime (1995)。可指定 B<-Ad> 或 B<-A "
+"d>。"
 
 #. type: TP
 #: nabla.1:139
+#, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:143
-msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
-msgstr "忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始位置。"
+msgid ""
+"Ignore whitespace: Collapse whitespace runs to single spaces before the "
+"comparison.  Restore spans to their original positions for reporting "
+"afterwards."
+msgstr ""
+"忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始"
+"位置。"
 
 #. type: TP
 #: nabla.1:143
+#, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
 #: nabla.1:146
-msgid "Print the (the common, matching record) correspondence instead of differences."
+msgid ""
+"Print the (the common, matching record) correspondence instead of "
+"differences."
 msgstr "列印（共同、匹配之記錄的）對應關係，而非差異。"
 
 #. type: TP
 #: nabla.1:146
+#, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
 #: nabla.1:161
-msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
-msgstr "將輸入檔案解譯為 FASTA，若存在 FASTA 標頭則進行剖析。此選項隱含 B<-T>。每個檔案只會使用一筆 FASTA 記錄（第一筆，或是由透過 B<-q> 為查詢檔案指定、透過 B<-r> 為參考檔案指定之 I<record_id> 所選取的記錄）。其他 FASTA 記錄一律忽略。若未為某個檔案指定 I<record_id>，則該檔案中每一筆被忽略的記錄都會以警告回報。"
+msgid ""
+"Interpret the input files as FASTA, parsing FASTA headers if present.  "
+"Implies B<-T>.  Only one FASTA record of each file is used (either the "
+"first, or the record selected by the I<record_id> specified via B<-q> for "
+"the query file, or via B<-r> for the reference file).  Any other FASTA "
+"records will be ignored.  When no I<record_id> is given for a file, each "
+"ignored record of that file is reported with a warning."
+msgstr ""
+"將輸入檔案解譯為 FASTA，若存在 FASTA 標頭則進行剖析。此選項隱含 B<-T>。每個檔"
+"案只會使用一筆 FASTA 記錄（第一筆，或是由透過 B<-q> 為查詢檔案指定、透過 B<-"
+"r> 為參考檔案指定之 I<record_id> 所選取的記錄）。其他 FASTA 記錄一律忽略。若"
+"未為某個檔案指定 I<record_id>，則該檔案中每一筆被忽略的記錄都會以警告回報。"
 
 #. type: TP
 #: nabla.1:161
+#, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
 #: nabla.1:172
-msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
-msgstr "輸出（含空位的）CIGAR 比對字串；file1 為 I<reference>，file2 為 I<query.>。與 B<-C>、B<-u> 或 B<-y> 不相容。"
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
+"file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr ""
+"輸出（含空位的）CIGAR 比對字串；file1 為 I<reference>，file2 為 I<query.>。"
+"與 B<-C>、B<-u> 或 B<-y> 不相容。"
 
 #. type: TP
 #: nabla.1:172
+#, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
@@ -278,16 +414,19 @@ msgstr "列印用法概要後退出。"
 
 #. type: TP
 #: nabla.1:175
+#, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
 #: nabla.1:178
-msgid "Print host information: hostname, locale, processor, and memory; and exit."
+msgid ""
+"Print host information: hostname, locale, processor, and memory; and exit."
 msgstr "列印主機資訊：主機名稱、地區設定、處理器與記憶體，然後退出。"
 
 #. type: TP
 #: nabla.1:178
+#, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
@@ -298,141 +437,229 @@ msgstr "比較輸入序列的元素時忽略大小寫。"
 
 #. type: TP
 #: nabla.1:181
+#, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
 #: nabla.1:186
-msgid "Coalesce nearby differences that lie within I<join> elements of each other."
+msgid ""
+"Coalesce nearby differences that lie within I<join> elements of each other."
 msgstr "合併彼此距離在 I<join> 個元素以內的相鄰差異。"
 
 #. type: TP
 #: nabla.1:186
+#, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
 #: nabla.1:189
-msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
 msgstr "只報告 LCS 長度。略過差異的重建與格式化。"
 
 #. type: TP
 #: nabla.1:189
+#, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
 #: nabla.1:196
-msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "在每個差異之前列印 I<prefix> 行上下文。要同時設定字首與字尾，請參見 B<-a>。"
+msgid ""
+"Print I<prefix> lines of context before each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"在每個差異之前列印 I<prefix> 行上下文。要同時設定字首與字尾，請參見 B<-a>。"
 
 #. type: TP
 #: nabla.1:196
+#, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
 #: nabla.1:200
-msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
-msgstr "計算 LCS 期間在標準錯誤輸出繪製進度條以監控進度。僅當標準錯誤輸出為終端機時才會顯示進度條。"
+msgid ""
+"Draw a bar to standard error to monitor progress while the LCS is being "
+"computed.  The progress bar is shown only when standard error is a terminal."
+msgstr ""
+"計算 LCS 期間在標準錯誤輸出繪製進度條以監控進度。僅當標準錯誤輸出為終端機時才"
+"會顯示進度條。"
 
 #. type: TP
 #: nabla.1:200
+#, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:213
-msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
-msgstr "選取 I<file2> 中要作為 I<query> 使用的特定 FASTA 記錄；此選項隱含 B<-F>。I<record_id> 用以指定一筆 FASTA 記錄，詳見下文。若未指定 B<-q> 選項，預設使用 file2 的第一筆記錄。"
+msgid ""
+"Select a specific FASTA record of I<file2> to be used as the I<query>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-q> option is not specified, the first record of file2 will be used by "
+"default."
+msgstr ""
+"選取 I<file2> 中要作為 I<query> 使用的特定 FASTA 記錄；此選項隱含 B<-F>。"
+"I<record_id> 用以指定一筆 FASTA 記錄，詳見下文。若未指定 B<-q> 選項，預設使"
+"用 file2 的第一筆記錄。"
 
 #. type: TP
 #: nabla.1:213
+#, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
 #: nabla.1:226
-msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "將 I<file1> 與 I<file2> 命令列引數視為字面字串，而非檔名；此選項隱含 B<-T>。與 B<-F>、B<-q> 及 B<-r> 不相容。"
+msgid ""
+"Treats the I<file1> and I<file2> command line arguments as literal strings "
+"rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
+"and B<-r>."
+msgstr ""
+"將 I<file1> 與 I<file2> 命令列引數視為字面字串，而非檔名；此選項隱含 B<-T>。"
+"與 B<-F>、B<-q> 及 B<-r> 不相容。"
 
 #. type: TP
 #: nabla.1:226
+#, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:239
-msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
-msgstr "選取 I<file1> 中要作為 I<reference> 使用的特定 FASTA 記錄；此選項隱含 B<-F>。I<record_id> 用以指定一筆 FASTA 記錄，詳見下文。若未指定 B<-r> 選項，預設使用 file1 的第一筆記錄。"
+msgid ""
+"Select a specific FASTA record of I<file1> to be used as the I<reference>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-r> option is not specified, the first record of file1 will be used by "
+"default."
+msgstr ""
+"選取 I<file1> 中要作為 I<reference> 使用的特定 FASTA 記錄；此選項隱含 B<-F>。"
+"I<record_id> 用以指定一筆 FASTA 記錄，詳見下文。若未指定 B<-r> 選項，預設使"
+"用 file1 的第一筆記錄。"
 
 #. type: Plain text
 #: nabla.1:245
-msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
-msgstr "FASTA 的 I<record_id> 以下列兩種方式之一來識別記錄：若是數值字串，則解讀為以 1 為起始的記錄索引；否則解讀為記錄名稱。"
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr ""
+"FASTA 的 I<record_id> 以下列兩種方式之一來識別記錄：若是數值字串，則解讀為以 "
+"1 為起始的記錄索引；否則解讀為記錄名稱。"
 
 #. type: Plain text
 #: nabla.1:258
-msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
-msgstr "記錄名稱前可加上等號 B<(=)>，以表示後續的字串應被解讀為記錄名稱，即使它看起來可能是數值字串。因此，名稱全為數字的記錄會寫成 B<-q> =42 或 B<-r> =42B<,>，有別於第 42 筆記錄的 B<-q> 42 或 B<-r> 42B<.>。"
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr ""
+"記錄名稱前可加上等號 B<(=)>，以表示後續的字串應被解讀為記錄名稱，即使它看起來"
+"可能是數值字串。因此，名稱全為數字的記錄會寫成 B<-q> =42 或 B<-r> =42B<,>，有"
+"別於第 42 筆記錄的 B<-q> 42 或 B<-r> 42B<.>。"
 
 #. type: Plain text
 #: nabla.1:267
-msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
-msgstr "有效的記錄名稱必須與識別碼（即 'E<gt>' 定義行（defline）中第一個以空白分隔的語彙單元）完全且區分大小寫地匹配。I<record_id> 若未匹配任何記錄即為錯誤。在 B<-v> 下，實際處理之記錄的檔名、名稱與描述會列於標準錯誤輸出。"
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr ""
+"有效的記錄名稱必須與識別碼（即 'E<gt>' 定義行（defline）中第一個以空白分隔的"
+"語彙單元）完全且區分大小寫地匹配。I<record_id> 若未匹配任何記錄即為錯誤。在 "
+"B<-v> 下，實際處理之記錄的檔名、名稱與描述會列於標準錯誤輸出。"
 
 #. type: TP
 #: nabla.1:267
+#, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
 #: nabla.1:274
-msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "在每個差異之後列印 I<suffix> 行上下文。要同時設定字首與字尾，請參見 B<-a>。"
+msgid ""
+"Print I<suffix> lines of context after each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"在每個差異之後列印 I<suffix> 行上下文。要同時設定字首與字尾，請參見 B<-a>。"
 
 #. type: TP
 #: nabla.1:274
+#, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
 #: nabla.1:279
-msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
+msgid ""
+"Set the (default 8) tab size used to expand tab characters in the parallel "
+"B<-y> output."
 msgstr "設定並排 B<-y> 輸出中用來展開定位字元的定位寬度（預設值為 8）。"
 
 #. type: TP
 #: nabla.1:279
+#, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
 #: nabla.1:283
-msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
-msgstr "在文字模式下將整個檔案視為一段 Unicode 碼點序列進行比較，而非逐行記錄。"
+msgid ""
+"Compare the whole file in text mode, as a sequence of Unicode code points "
+"rather than line-by-line records."
+msgstr ""
+"在文字模式下將整個檔案視為一段 Unicode 碼點序列進行比較，而非逐行記錄。"
 
 #. type: TP
 #: nabla.1:283
+#, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
 #: nabla.1:310
-msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
-msgstr "輸出兩個檔案的 GNU 統一 diff 補丁（Edit 格式），而非預設的差異檢視。上下文行來自 B<-p>（字首）與 B<-s>（字尾），未明確指定者預設為 3。彼此相距在 I<prefix>+I<suffix> 筆記錄以內的差異會合併為單一區塊（hunk）；B<-j> 會將此距離再擴充 I<join> 的值。B<-u> 與 B<-C>、B<-F>、B<-G>、B<-l>、B<-Q>、B<-T> 及 B<-y> 不相容。B<-u> 不支援單字模式。"
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
+"Differences within I<prefix>+I<suffix> records of each other are merged into "
+"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
+"u> does not support word mode."
+msgstr ""
+"輸出兩個檔案的 GNU 統一 diff 補丁（Edit 格式），而非預設的差異檢視。上下文行"
+"來自 B<-p>（字首）與 B<-s>（字尾），未明確指定者預設為 3。彼此相距在 "
+"I<prefix>+I<suffix> 筆記錄以內的差異會合併為單一區塊（hunk）；B<-j> 會將此距"
+"離再擴充 I<join> 的值。B<-u> 與 B<-C>、B<-F>、B<-G>、B<-l>、B<-Q>、B<-T> 及 "
+"B<-y> 不相容。B<-u> 不支援單字模式。"
 
 #. type: TP
 #: nabla.1:310
+#, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
 #: nabla.1:316
-msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
-msgstr "啟用詳細輸出：列印 LCS 長度、開始與結束的實際耗時，以及計時摘要；預設情況下只顯示差異。搭配 B<-F> 時，會回報已處理 FASTA 記錄的名稱與描述。"
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr ""
+"啟用詳細輸出：列印 LCS 長度、開始與結束的實際耗時，以及計時摘要；預設情況下只"
+"顯示差異。搭配 B<-F> 時，會回報已處理 FASTA 記錄的名稱與描述。"
 
 #. type: TP
 #: nabla.1:316
+#, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
@@ -443,66 +670,103 @@ msgstr "列印版本後退出。"
 
 #. type: TP
 #: nabla.1:319
+#, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
 #: nabla.1:322
-msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
+msgid ""
+"Split every line into whitespace-delimited words; and compare the entire "
+"sequence of words in record mode."
 msgstr "將每一行分割為以空白分隔的字詞，並在記錄模式下比較整個字詞序列。"
 
 #. type: TP
 #: nabla.1:322
+#, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
 #: nabla.1:330
-msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
-msgstr "略過「詞綴修剪」。預設情況下，nabla 會剝除輸入之間共有的詞綴（字首與字尾），然後在中間剩餘的部分上決定 LCS，最後還原共有詞綴以重建結果。B<-X> 選項可用於判斷「詞綴修剪」所帶來的效能效益。"
+msgid ""
+"Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
+"suffixes) common to the inputs.  It then determines the LCS on whatever "
+"remains in between.  Common affixes are then restored to reconstruct the "
+"result.  The B<-X> option can be used to determine the performance benefit "
+"of Affix Trimming."
+msgstr ""
+"略過「詞綴修剪」。預設情況下，nabla 會剝除輸入之間共有的詞綴（字首與字尾），"
+"然後在中間剩餘的部分上決定 LCS，最後還原共有詞綴以重建結果。B<-X> 選項可用於"
+"判斷「詞綴修剪」所帶來的效能效益。"
 
 #. type: TP
 #: nabla.1:330
+#, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
 #: nabla.1:334
-msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
+msgid ""
+"Emit side-by-side (parallel) output, in a manner similar to that of "
+"B<diff>(1)."
 msgstr "以類似 B<diff>(1) 的方式輸出並排（平行）的結果。"
 
 #. type: TP
 #: nabla.1:334
+#, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
 #: nabla.1:340
-msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
-msgstr "設定並排 B<-y> 格式所使用的單側內容寬度（預設值 80，最小值 7）。內容會被截斷到此寬度，因此輸出行的總長度為 1 + 2 x width 個字元。"
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr ""
+"設定並排 B<-y> 格式所使用的單側內容寬度（預設值 80，最小值 7）。內容會被截斷"
+"到此寬度，因此輸出行的總長度為 1 + 2 x width 個字元。"
 
 #. type: Plain text
 #: nabla.1:348
-msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
-msgstr "B<-h>、B<-H> 與 B<-V> 開關屬於提早退出的開關：它們各自列印其報告，然後在未處理輸入檔案的情況下終止。"
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr ""
+"B<-h>、B<-H> 與 B<-V> 開關屬於提早退出的開關：它們各自列印其報告，然後在未處"
+"理輸入檔案的情況下終止。"
 
 #. type: Plain text
 #: nabla.1:353
-msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
-msgstr "雙連字號 B<--> 可用於結束命令列選項。其餘引數視為運算元，因此名稱以連字號開頭的檔案可以接在雙連字號之後。"
+msgid ""
+"A double hyphen B<--> can be used to end command line options.  Remaining "
+"arguments are assumed to be operands, so a file whose name begins with a "
+"hyphen can follow a double hyphen."
+msgstr ""
+"雙連字號 B<--> 可用於結束命令列選項。其餘引數視為運算元，因此名稱以連字號開頭"
+"的檔案可以接在雙連字號之後。"
 
 #. type: SH
 #: nabla.1:353
+#, no-wrap
 msgid "ALGORITHM"
 msgstr "演算法"
 
 #. type: Plain text
 #: nabla.1:358
-msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
-msgstr "B<-A> 選項會在四種演算法中擇一，每種演算法在其各自的適用範圍內最快。輸入的三個獨立性質決定採用哪一種適用範圍："
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr ""
+"B<-A> 選項會在四種演算法中擇一，每種演算法在其各自的適用範圍內最快。輸入的三"
+"個獨立性質決定採用哪一種適用範圍："
 
 #. type: TP
 #: nabla.1:358
+#, no-wrap
 msgid "Edit distance"
 msgstr "編輯距離"
 
@@ -513,16 +777,20 @@ msgstr "I<D>：最小編輯腳本的插入次數加刪除次數。"
 
 #. type: TP
 #: nabla.1:362
+#, no-wrap
 msgid "Match count"
 msgstr "匹配數量"
 
 #. type: Plain text
 #: nabla.1:367
-msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
 msgstr "I<r>：匹配位置配對的數量；匹配稀疏時較低，字母表較小時較高。"
 
 #. type: TP
 #: nabla.1:367
+#, no-wrap
 msgid "Alphabet size"
 msgstr "字母表大小"
 
@@ -538,31 +806,54 @@ msgstr "各演算法及其適用範圍："
 
 #. type: Plain text
 #: nabla.1:383
-msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
-msgstr "Myers（編輯距離）：在近乎相同的輸入（I<D> 較小）上最快。O(ND) 最小編輯距離演算法（B<N> 為兩個輸入長度的總和）。其重建歷史會隨 I<D> 的平方成長，因此受到以記憶體為基礎的預算所限制。"
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr ""
+"Myers（編輯距離）：在近乎相同的輸入（I<D> 較小）上最快。O(ND) 最小編輯距離演"
+"算法（B<N> 為兩個輸入長度的總和）。其重建歷史會隨 I<D> 的平方成長，因此受到以"
+"記憶體為基礎的預算所限制。"
 
 #. type: Plain text
 #: nabla.1:388
-msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
-msgstr "Hunt-Szymanski（匹配）：當匹配稀疏（I<r> 較低、字母表較大）時最快，這正是其閾值陣列所針對的適用範圍。"
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr ""
+"Hunt-Szymanski（匹配）：當匹配稀疏（I<r> 較低、字母表較大）時最快，這正是其閾"
+"值陣列所針對的適用範圍。"
 
 #. type: Plain text
 #: nabla.1:393
-msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
-msgstr "RickSpace（空間）：線性記憶體的後備方案；透過 Hirschberg 遞迴達到 O(ns) 的空間，因此絕不會耗盡記憶體，且在其他演算法都無法完成時仍能完成。"
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr ""
+"RickSpace（空間）：線性記憶體的後備方案；透過 Hirschberg 遞迴達到 O(ns) 的空"
+"間，因此絕不會耗盡記憶體，且在其他演算法都無法完成時仍能完成。"
 
 #. type: Plain text
 #: nabla.1:398
-msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
-msgstr "RickTime（時間）：當匹配密集（I<r> 較高）且其主導匹配記錄可放入記憶體時最快。"
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr ""
+"RickTime（時間）：當匹配密集（I<r> 較高）且其主導匹配記錄可放入記憶體時最快。"
 
 #. type: Plain text
 #: nabla.1:406
-msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
-msgstr "自動分派（B<-Aa>，預設值）會根據符號計數估計 I<D> 與 I<r>，並依序選擇："
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr ""
+"自動分派（B<-Aa>，預設值）會根據符號計數估計 I<D> 與 I<r>，並依序選擇："
 
 #. type: IP
 #: nabla.1:407
+#, no-wrap
 msgid "1."
 msgstr "1."
 
@@ -573,16 +864,21 @@ msgstr "當編輯距離下界至多為 2000 時選擇 Myers；"
 
 #. type: IP
 #: nabla.1:409
+#, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
 #: nabla.1:412
-msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
-msgstr "當匹配數量至多為較短輸入長度的 100 倍（匹配稀疏）時選擇 Hunt-Szymanski；"
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr ""
+"當匹配數量至多為較短輸入長度的 100 倍（匹配稀疏）時選擇 Hunt-Szymanski；"
 
 #. type: IP
 #: nabla.1:412
+#, no-wrap
 msgid "3."
 msgstr "3."
 
@@ -593,6 +889,7 @@ msgstr "當其記錄預算足以涵蓋較短輸入時選擇 RickTime；"
 
 #. type: IP
 #: nabla.1:414
+#, no-wrap
 msgid "4."
 msgstr "4."
 
@@ -603,21 +900,34 @@ msgstr "否則選擇 RickSpace。"
 
 #. type: Plain text
 #: nabla.1:421
-msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
 msgstr "B<-v> 會報告自動分派所選定的演算法，並解釋此選擇的原因。"
 
 #. type: Plain text
 #: nabla.1:429
-msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
-msgstr "注意：每個演算法之前都會先進行一次「詞綴修剪」程序，以剝除共同的字首與字尾。對每一種演算法而言，效益會隨詞綴所占比例而增減：修剪會縮小 Myers 的輸入長度、Hunt-Szymanski 的匹配數量，以及 Rick 引擎的出現次數表。B<-X> 選項會略過「詞綴修剪」。"
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-X> option bypasses Affix Trimming."
+msgstr ""
+"注意：每個演算法之前都會先進行一次「詞綴修剪」程序，以剝除共同的字首與字尾。"
+"對每一種演算法而言，效益會隨詞綴所占比例而增減：修剪會縮小 Myers 的輸入長度、"
+"Hunt-Szymanski 的匹配數量，以及 Rick 引擎的出現次數表。B<-X> 選項會略過「詞綴"
+"修剪」。"
 
 #. type: SH
 #: nabla.1:429
+#, no-wrap
 msgid "EXIT STATUS"
 msgstr "退出狀態"
 
 #. type: TP
 #: nabla.1:430
+#, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
@@ -628,115 +938,169 @@ msgstr "成功（包括 B<-h>、B<-V> 及 B<-H>）。"
 
 #. type: TP
 #: nabla.1:437
+#, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
 #: nabla.1:440
-msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
 msgstr "錯誤：命令列解析失敗、檔案遺失或演算法失敗。"
 
 #. type: SH
 #: nabla.1:440
+#, no-wrap
 msgid "ENVIRONMENT"
 msgstr "環境變數"
 
 #. type: Plain text
 #: nabla.1:453
-msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
-msgstr "地區設定（特別是 B<LANG>、B<LC_ALL> 與 B<LC_NUMERIC>）控制報告計數時所用的千位分隔符號，以及 B<-H> 所顯示的地區設定名稱。在定義了數字分組的地區設定之系統上，計數會以逗號分隔符列印（例如 B<LCS Length = 4,591,960>）；否則會以未分組的形式列印。"
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr ""
+"地區設定（特別是 B<LANG>、B<LC_ALL> 與 B<LC_NUMERIC>）控制報告計數時所用的千"
+"位分隔符號，以及 B<-H> 所顯示的地區設定名稱。在定義了數字分組的地區設定之系統"
+"上，計數會以逗號分隔符列印（例如 B<LCS Length = 4,591,960>）；否則會以未分組"
+"的形式列印。"
 
 #. type: SH
 #: nabla.1:453
+#, no-wrap
 msgid "NOTES"
 msgstr "備註"
 
 #. type: Plain text
 #: nabla.1:456
-msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
-msgstr "輸入編碼由位元組順序標記（BOM）偵測；UTF-8、UTF-16 及 UTF-32 輸入會被解碼為 Unicode 碼點。"
+msgid ""
+"Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
+"UTF-32 inputs are decoded to Unicode code points."
+msgstr ""
+"輸入編碼由位元組順序標記（BOM）偵測；UTF-8、UTF-16 及 UTF-32 輸入會被解碼為 "
+"Unicode 碼點。"
 
 #. type: SH
 #: nabla.1:456
+#, no-wrap
 msgid "EXAMPLES"
 msgstr "範例"
 
 #. type: TP
 #: nabla.1:457
+#, no-wrap
 msgid "Compare two files line by line and show the differences:"
 msgstr "逐行比較兩個檔案並顯示差異："
 
 #. type: Plain text
 #: nabla.1:462
+#, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:464
+#, no-wrap
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "以兩側各 40 字元寬、定位停駐點為 2 個空格的方式進行並排（平行輸出）比較："
 
 #. type: Plain text
 #: nabla.1:469
+#, no-wrap
 msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:471
+#, no-wrap
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "以文字（碼點）方式、不區分大小寫地比較，只顯示長度："
 
 #. type: Plain text
 #: nabla.1:476
+#, no-wrap
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
 #: nabla.1:478
+#, no-wrap
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "將 FASTA 基因組與其記錄的變體之一（記錄名稱為 \"100\"）進行比較，"
 
 #. type: Plain text
 #: nabla.1:481
-msgid "using the linear-space algorithm and showing the matches:"
-msgstr "使用線性空間演算法並顯示匹配："
+msgid ""
+"using the linear-space algorithm and writing the CIGAR alignment to a file:"
+msgstr "使用線性空間演算法並將 CIGAR 比對結果寫入檔案："
 
 #. type: Plain text
 #: nabla.1:484
-msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+#, no-wrap
+msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
 #: nabla.1:486
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+#, fuzzy, no-wrap
+#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
 msgstr "比較變體檔案的兩筆記錄：\"100\" 參考序列對 \"1000\" 查詢序列："
 
 #. type: Plain text
-#: nabla.1:491
-msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+#: nabla.1:489
+msgid "writing the CIGAR alignment to a file:"
+msgstr "將 CIGAR 比對結果寫入檔案："
+
+#. type: Plain text
+#: nabla.1:492
+#, no-wrap
+msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:493
+#: nabla.1:494
+#, no-wrap
 msgid "Compare two literal strings rather than files:"
 msgstr "比較兩個字面字串而非檔案："
 
 #. type: Plain text
-#: nabla.1:498
+#: nabla.1:499
+#, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
+#. type: TP
+#: nabla.1:501
+#, no-wrap
+msgid "Compare two single-word literals (no quoting needed):"
+msgstr "比較兩個單字字面值（無需加引號）："
+
+#. type: Plain text
+#: nabla.1:506
+#, no-wrap
+msgid "nabla -Q kindergarten interrogated\n"
+msgstr "nabla -Q kindergarten interrogated\n"
+
 #. type: SH
-#: nabla.1:500
+#: nabla.1:508
+#, no-wrap
 msgid "SEE ALSO"
 msgstr "參見"
 
 #. type: Plain text
-#: nabla.1:503
+#: nabla.1:511
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:508
-msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
-msgstr "LCS 演算法及其效能界限，說明於專案文件中的 I<LCS Algorithms.md> 與 I<LCS Performance.md>。"
+#: nabla.1:516
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr ""
+"LCS 演算法及其效能界限，說明於專案文件中的 I<LCS Algorithms.md> 與 I<LCS "
+"Performance.md>。"

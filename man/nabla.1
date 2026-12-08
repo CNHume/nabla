@@ -477,17 +477,18 @@ nabla -i -l -T a.fa b.fa
 .fi
 .TP
 Compare a FASTA genome with one of its recorded variants (record named "100"),
-using the linear-space algorithm and showing the matches:
+using the linear-space algorithm and writing the CIGAR alignment to a file:
 .nf
 .RS
-nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP
-Compare two records of the variants file, the "100" reference vs the "1000" query:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+writing the CIGAR alignment to a file:
 .nf
 .RS
-nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP
@@ -495,6 +496,13 @@ Compare two literal strings rather than files:
 .nf
 .RS
 nabla -Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP
+Compare two single-word literals (no quoting needed):
+.nf
+.RS
+nabla -Q kindergarten interrogated
 .RE
 .fi
 .SH SEE ALSO

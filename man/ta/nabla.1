@@ -357,17 +357,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 ஒரு FASTA மரபணுத் தொகுதியை அதன் பதிவு செய்யப்பட்ட வகைகளில் ஒன்றுடன் ஒப்பிடவும் (பெயர் "100" பதிவு),
-நேரியல்\-இட வழிமுறையைப் பயன்படுத்தி, பொருத்தங்களைக் காட்டி:
+நேரியல் நினைவிட வழிமுறையைப் பயன்படுத்தி, CIGAR சீரமைப்பை ஒரு கோப்பில் எழுதி:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-வகைகள் கோப்பின் இரு பதிவுகளை ஒப்பிடவும், "100" குறிப்பு எதிர் "1000" வினவல்:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR சீரமைப்பை ஒரு கோப்பில் எழுதி:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -375,6 +376,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+இரண்டு ஒற்றைச் சொல் நேரடி மதிப்புகளை ஒப்பிடுக (மேற்கோள் தேவையில்லை):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "மேலும் காண்க"

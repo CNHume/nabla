@@ -331,17 +331,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 एक FASTA जीनोम की उसके दर्ज संस्करणों में से एक (रिकॉर्ड नाम "100") के साथ तुलना करें,
-रैखिक\-स्थान एल्गोरिदम का उपयोग करते हुए और मिलान दिखाते हुए:
+रैखिक\-स्थान एल्गोरिथ्म का उपयोग करके और CIGAR संरेखण को एक फ़ाइल में लिखकर:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-संस्करण फ़ाइल के दो रिकॉर्ड की तुलना करें, "100" संदर्भ बनाम "1000" क्वेरी:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR संरेखण को एक फ़ाइल में लिखकर:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -349,6 +350,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+दो एकल\-शब्द लिटरल की तुलना करें (उद्धरण चिह्नों की आवश्यकता नहीं):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "यह भी देखें"

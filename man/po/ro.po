@@ -2,32 +2,49 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-# 
+#
 msgid ""
-msgstr "Project-Id-Version: nabla 1.5.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ro\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < 20)) ? 1 : 2;\n"
+msgstr ""
+"Project-Id-Version: nabla 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n==1 ? 0 : (n==0 || (n%100 > 0 && n%100 < "
+"20)) ? 1 : 2;\n"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "December 2026"
 msgstr "decembrie 2026"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "nabla 1.5"
 msgstr "nabla 1.5"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "User Commands"
 msgstr "Comenzi utilizator"
 
 #. type: SH
 #: nabla.1:3
+#, no-wrap
 msgid "NAME"
 msgstr "NUME"
 
@@ -38,6 +55,7 @@ msgstr "nabla - găsește cea mai lungă subsecvență comună a două fișiere"
 
 #. type: SH
 #: nabla.1:5
+#, no-wrap
 msgid "SYNOPSIS"
 msgstr "REZUMAT"
 
@@ -48,226 +66,377 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
+#, no-wrap
 msgid "DESCRIPTION"
 msgstr "DESCRIERE"
 
 #. type: Plain text
 #: nabla.1:21
-msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
-msgstr "B<nabla> calculează cea mai lungă subsecvență comună (LCS) a fișierelor I<file1> și I<file2>.  În mod implicit, afișează diferențele lor ca o secvență de editări.  Cu opțiunea B<-C> afișează în schimb secvența înregistrărilor comune (potrivite).  Doar lungimea, adică numărul de perechi potrivite conținute în LCS, este afișată dacă este specificată opțiunea B<-l>."
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as a sequence of edits.  "
+"Given the B<-C> option it prints the sequence of common (matching) records.  "
+"Only the length, i.e., the number of matching pairs contained in the LCS, is "
+"printed if the B<-l> option is specified."
+msgstr ""
+"B<nabla> calculează cea mai lungă subsecvență comună (LCS) a fișierelor "
+"I<file1> și I<file2>.  În mod implicit, afișează diferențele lor ca o "
+"secvență de editări.  Cu opțiunea B<-C> afișează în schimb secvența "
+"înregistrărilor comune (potrivite).  Doar lungimea, adică numărul de perechi "
+"potrivite conținute în LCS, este afișată dacă este specificată opțiunea B<-"
+"l>."
 
 #. type: Plain text
 #: nabla.1:23
-msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
-msgstr "În formatul de ieșire implicit, secvențial, diferențele sunt precedate de linii de antet, după cum urmează:"
+msgid ""
+"In the default, sequential output format, differences are preceded by header "
+"lines, as follows:"
+msgstr ""
+"În formatul de ieșire implicit, secvențial, diferențele sunt precedate de "
+"linii de antet, după cum urmează:"
 
 #. type: Plain text
 #: nabla.1:29
-msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
-msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (înregistrări prezente doar în I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (înregistrări prezente doar în I<file2>)\n"
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (înregistrări prezente doar în I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (înregistrări prezente doar în I<file2>)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
-msgstr "unde I<n> este numărul de ordine al diferenței bazat pe 1, iar I<[begin:end]> este intervalul semi-deschis al înregistrărilor implicate.  Dacă este specificată opțiunea B<-v>, sunt raportate metrici suplimentare de performanță, cum ar fi:"
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the semi-"
+"open range of records involved.  If the B<-v> option is specified, "
+"additional performance metrics are reported, such as:"
+msgstr ""
+"unde I<n> este numărul de ordine al diferenței bazat pe 1, iar "
+"I<[begin:end]> este intervalul semi-deschis al înregistrărilor implicate.  "
+"Dacă este specificată opțiunea B<-v>, sunt raportate metrici suplimentare de "
+"performanță, cum ar fi:"
 
 #. type: Plain text
 #: nabla.1:42
+#, no-wrap
 msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 
 #. type: Plain text
 #: nabla.1:46
-msgid "The two input files are read, and compared in one of three processing modes:"
-msgstr "Cele două fișiere de intrare sunt citite și comparate într-unul dintre cele trei moduri de procesare:"
+msgid ""
+"The two input files are read, and compared in one of three processing modes:"
+msgstr ""
+"Cele două fișiere de intrare sunt citite și comparate într-unul dintre cele "
+"trei moduri de procesare:"
 
 #. type: TP
 #: nabla.1:46
+#, no-wrap
 msgid "B<record>"
 msgstr "B<record>"
 
 #. type: Plain text
 #: nabla.1:49
 msgid "(the default) input files are processed as a sequence of records;"
-msgstr "(implicit) fișierele de intrare sunt procesate ca o secvență de înregistrări;"
+msgstr ""
+"(implicit) fișierele de intrare sunt procesate ca o secvență de înregistrări;"
 
 #. type: TP
 #: nabla.1:49
+#, no-wrap
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
 #: nabla.1:53
-msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
-msgstr "(B<-T>)  întregul fișier este procesat ca o secvență de puncte de cod Unicode;"
+msgid ""
+"(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr ""
+"(B<-T>)  întregul fișier este procesat ca o secvență de puncte de cod "
+"Unicode;"
 
 #. type: TP
 #: nabla.1:53
+#, no-wrap
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
 #: nabla.1:57
-msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
-msgstr "(B<-w>)  fiecare cuvânt separat prin spațiu alb este procesat ca o singură înregistrare."
+msgid ""
+"(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgstr ""
+"(B<-w>)  fiecare cuvânt separat prin spațiu alb este procesat ca o singură "
+"înregistrare."
 
 #. type: Plain text
 #: nabla.1:61
-msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
-msgstr "Opțiunea B<-A> selectează trimiterea automată sau unul dintre cei patru algoritmi LCS, după cum urmează:"
+msgid ""
+"The B<-A> option selects automatic dispatch, or one of four LCS algorithms, "
+"as follows:"
+msgstr ""
+"Opțiunea B<-A> selectează trimiterea automată sau unul dintre cei patru "
+"algoritmi LCS, după cum urmează:"
 
 #. type: TP
 #: nabla.1:61
+#, no-wrap
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
 #: nabla.1:65
-msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
-msgstr "Automat (implicit): o euristică ce selectează cel mai eficient algoritm de comparare pe baza distanței de editare, a numărului de potriviri și a dimensiunii alfabetului celor două intrări."
+msgid ""
+"Automatic (the default): A heuristic which selects the most efficient "
+"comparison algorithm based on the edit distance, match count, and alphabet "
+"size of the two inputs."
+msgstr ""
+"Automat (implicit): o euristică ce selectează cel mai eficient algoritm de "
+"comparare pe baza distanței de editare, a numărului de potriviri și a "
+"dimensiunii alfabetului celor două intrări."
 
 #. type: TP
 #: nabla.1:65 nabla.1:373
+#, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
 #: nabla.1:72
-msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): algoritmul de distanță de editare minimă O(ND) (B<N> suma celor două lungimi de intrare, I<D> distanța de editare); cel mai rapid pe intrări aproape identice."
+msgid ""
+"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr ""
+"Myers (1986): algoritmul de distanță de editare minimă O(ND) (B<N> suma "
+"celor două lungimi de intrare, I<D> distanța de editare); cel mai rapid pe "
+"intrări aproape identice."
 
 #. type: TP
 #: nabla.1:72 nabla.1:383
+#, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
 #: nabla.1:76
-msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
-msgstr "Hunt-Szymanski (1977): actualizarea pragurilor candidate LCS peste listele de potriviri în timp O((r+n) log n), unde r este numărul de potriviri."
+msgid ""
+"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"in O((r+n) log n) time, where r is the number of matches."
+msgstr ""
+"Hunt-Szymanski (1977): actualizarea pragurilor candidate LCS peste listele "
+"de potriviri în timp O((r+n) log n), unde r este numărul de potriviri."
 
 #. type: TP
 #: nabla.1:76 nabla.1:388
+#, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
 #: nabla.1:80
-msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
-msgstr "RickSpace (Rick 2000): contururi înainte/înapoi plus recursivitate Hirschberg în spațiu O(ns)."
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
+"in O(ns) space."
+msgstr ""
+"RickSpace (Rick 2000): contururi înainte/înapoi plus recursivitate "
+"Hirschberg în spațiu O(ns)."
 
 #. type: TP
 #: nabla.1:80 nabla.1:393
+#, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
 #. type: Plain text
 #: nabla.1:83
 msgid "RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space."
-msgstr "RickTime (Rick 1995): o singură parcurgere pe diagonală în spațiu O(ns + d)."
+msgstr ""
+"RickTime (Rick 1995): o singură parcurgere pe diagonală în spațiu O(ns + d)."
 
 #. type: Plain text
 #: nabla.1:87
-msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
-msgstr "Trimiterea automată selectează Myers când distanța de editare este mică, Hunt-Szymanski când potrivirile sunt rare, RickTime când înregistrarea potrivirilor sale încape în memoria disponibilă, iar altfel RickSpace."
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"will fit in available memory, and RickSpace otherwise."
+msgstr ""
+"Trimiterea automată selectează Myers când distanța de editare este mică, "
+"Hunt-Szymanski când potrivirile sunt rare, RickTime când înregistrarea "
+"potrivirilor sale încape în memoria disponibilă, iar altfel RickSpace."
 
 #. type: SH
 #: nabla.1:87
+#, no-wrap
 msgid "VARIANTS"
 msgstr "VARIANTE"
 
 #. type: TP
 #: nabla.1:88
+#, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
 #: nabla.1:93
-msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
-msgstr "Varianta implicită de poziție pe 32 de biți gestionează intrări de până la 4 GB în lungime, ceea ce include genomul uman (\\[ti]3,1 miliarde), și stochează fiecare poziție în 4 octeți pentru o localitate de cache maximă."
+msgid ""
+"The default 32-bit position variant handles inputs up to 4GB in length, "
+"which includes the human genome (\\[ti]3.1 billion), storing each position "
+"in 4 bytes for maximum cache locality."
+msgstr ""
+"Varianta implicită de poziție pe 32 de biți gestionează intrări de până la 4 "
+"GB în lungime, ceea ce include genomul uman (\\[ti]3,1 miliarde), și "
+"stochează fiecare poziție în 4 octeți pentru o localitate de cache maximă."
 
 #. type: TP
 #: nabla.1:93
+#, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
 #: nabla.1:97
-msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
-msgstr "O variantă de poziție pe 64 de biți care se folosește atunci când lungimea uneia sau a ambelor intrări depășește limita de 32 de biți (4 GB) a lui nabla."
+msgid ""
+"A 64-bit position variant to be used when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr ""
+"O variantă de poziție pe 64 de biți care se folosește atunci când lungimea "
+"uneia sau a ambelor intrări depășește limita de 32 de biți (4 GB) a lui "
+"nabla."
 
 #. type: Plain text
 #: nabla.1:107
-msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
-msgstr "Ambele variante acceptă aceleași opțiuni și produc rezultate identice pentru intrările care încap în intervalul de 32 de biți.  La compilarea din sursă, comanda implicită B<make -C cli> produce B<nabla>, iar B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produce B<nabla64>."
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr ""
+"Ambele variante acceptă aceleași opțiuni și produc rezultate identice pentru "
+"intrările care încap în intervalul de 32 de biți.  La compilarea din sursă, "
+"comanda implicită B<make -C cli> produce B<nabla>, iar B<make -C cli "
+"LENGTH_SIZE=64 BUILD_DIR=build64> produce B<nabla64>."
 
 #. type: SH
 #: nabla.1:107
+#, no-wrap
 msgid "OPTIONS"
 msgstr "OPȚIUNI"
 
 #. type: TP
 #: nabla.1:108
+#, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
 #: nabla.1:122
-msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
-msgstr "Stabilește contextul dinaintea și de după fiecare diferență la I<affix> linii, prescurtare pentru specificarea atât a lui B<-p>, cât și a lui B<-s> cu aceeași valoare.  Cu B<-u>, aceasta reproduce opțiunea B<-U> a B<diff>(1)."
+msgid ""
+"Set the context before and after each difference to I<affix> lines, "
+"shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
+"u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr ""
+"Stabilește contextul dinaintea și de după fiecare diferență la I<affix> "
+"linii, prescurtare pentru specificarea atât a lui B<-p>, cât și a lui B<-s> "
+"cu aceeași valoare.  Cu B<-u>, aceasta reproduce opțiunea B<-U> a B<diff>(1)."
 
 #. type: TP
 #: nabla.1:122
+#, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
 #: nabla.1:139
-msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
-msgstr "Specifică algoritmul LCS: B<a> automat (implicit), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) sau B<t> RickTime (1995).  Se poate specifica fie B<-Ad>, fie B<-A d>."
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Either B<-Ad> or B<-A d> can be specified."
+msgstr ""
+"Specifică algoritmul LCS: B<a> automat (implicit), B<d> Myers (1986), B<m> "
+"Hunt-Szymanski (1977), B<s> RickSpace (2000) sau B<t> RickTime (1995).  Se "
+"poate specifica fie B<-Ad>, fie B<-A d>."
 
 #. type: TP
 #: nabla.1:139
+#, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:143
-msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
-msgstr "Ignoră spațiul alb: restrânge șirurile de spațiu alb la spații unice înainte de comparare.  Restaurează apoi intervalele la pozițiile lor originale pentru raportare."
+msgid ""
+"Ignore whitespace: Collapse whitespace runs to single spaces before the "
+"comparison.  Restore spans to their original positions for reporting "
+"afterwards."
+msgstr ""
+"Ignoră spațiul alb: restrânge șirurile de spațiu alb la spații unice înainte "
+"de comparare.  Restaurează apoi intervalele la pozițiile lor originale "
+"pentru raportare."
 
 #. type: TP
 #: nabla.1:143
+#, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
 #: nabla.1:146
-msgid "Print the (the common, matching record) correspondence instead of differences."
-msgstr "Afișează corespondența (înregistrările comune, potrivite) în locul diferențelor."
+msgid ""
+"Print the (the common, matching record) correspondence instead of "
+"differences."
+msgstr ""
+"Afișează corespondența (înregistrările comune, potrivite) în locul "
+"diferențelor."
 
 #. type: TP
 #: nabla.1:146
+#, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
 #: nabla.1:161
-msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
-msgstr "Interpretează fișierele de intrare ca FASTA, analizând anteturile FASTA, dacă sunt prezente.  Implică B<-T>.  Se folosește doar o singură înregistrare FASTA din fiecare fișier (fie prima, fie înregistrarea selectată de I<record_id> specificat prin B<-q> pentru fișierul de interogare sau prin B<-r> pentru fișierul de referință).  Orice alte înregistrări FASTA vor fi ignorate.  Când nu se dă niciun I<record_id> pentru un fișier, fiecare înregistrare ignorată a acelui fișier este raportată cu un avertisment."
+msgid ""
+"Interpret the input files as FASTA, parsing FASTA headers if present.  "
+"Implies B<-T>.  Only one FASTA record of each file is used (either the "
+"first, or the record selected by the I<record_id> specified via B<-q> for "
+"the query file, or via B<-r> for the reference file).  Any other FASTA "
+"records will be ignored.  When no I<record_id> is given for a file, each "
+"ignored record of that file is reported with a warning."
+msgstr ""
+"Interpretează fișierele de intrare ca FASTA, analizând anteturile FASTA, "
+"dacă sunt prezente.  Implică B<-T>.  Se folosește doar o singură "
+"înregistrare FASTA din fiecare fișier (fie prima, fie înregistrarea "
+"selectată de I<record_id> specificat prin B<-q> pentru fișierul de "
+"interogare sau prin B<-r> pentru fișierul de referință).  Orice alte "
+"înregistrări FASTA vor fi ignorate.  Când nu se dă niciun I<record_id> "
+"pentru un fișier, fiecare înregistrare ignorată a acelui fișier este "
+"raportată cu un avertisment."
 
 #. type: TP
 #: nabla.1:161
+#, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
 #: nabla.1:172
-msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
-msgstr "Emite șirul de aliniere CIGAR (cu goluri); file1 este I<reference>, iar file2 este I<query.> Incompatibil cu B<-C>, B<-u> sau B<-y>."
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
+"file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr ""
+"Emite șirul de aliniere CIGAR (cu goluri); file1 este I<reference>, iar "
+"file2 este I<query.> Incompatibil cu B<-C>, B<-u> sau B<-y>."
 
 #. type: TP
 #: nabla.1:172
+#, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
@@ -278,161 +447,279 @@ msgstr "Afișează un rezumat al utilizării; și iese."
 
 #. type: TP
 #: nabla.1:175
+#, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
 #: nabla.1:178
-msgid "Print host information: hostname, locale, processor, and memory; and exit."
-msgstr "Afișează informații despre gazdă: numele gazdei, localizarea, procesorul și memoria; și iese."
+msgid ""
+"Print host information: hostname, locale, processor, and memory; and exit."
+msgstr ""
+"Afișează informații despre gazdă: numele gazdei, localizarea, procesorul și "
+"memoria; și iese."
 
 #. type: TP
 #: nabla.1:178
+#, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
 #: nabla.1:181
 msgid "Ignore case when comparing elements of the input sequences."
-msgstr "Ignoră diferența dintre majuscule și minuscule la compararea elementelor secvențelor de intrare."
+msgstr ""
+"Ignoră diferența dintre majuscule și minuscule la compararea elementelor "
+"secvențelor de intrare."
 
 #. type: TP
 #: nabla.1:181
+#, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
 #: nabla.1:186
-msgid "Coalesce nearby differences that lie within I<join> elements of each other."
-msgstr "Unește diferențele apropiate care se află la cel mult I<join> elemente una de alta."
+msgid ""
+"Coalesce nearby differences that lie within I<join> elements of each other."
+msgstr ""
+"Unește diferențele apropiate care se află la cel mult I<join> elemente una "
+"de alta."
 
 #. type: TP
 #: nabla.1:186
+#, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
 #: nabla.1:189
-msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
-msgstr "Raportează doar lungimea LCS.  Omite reconstrucția și formatarea diferențelor."
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
+msgstr ""
+"Raportează doar lungimea LCS.  Omite reconstrucția și formatarea "
+"diferențelor."
 
 #. type: TP
 #: nabla.1:189
+#, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
 #: nabla.1:196
-msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Afișează I<prefix> linii de context înaintea fiecărei diferențe.  Vezi B<-a> pentru a seta prefixul și sufixul deodată."
+msgid ""
+"Print I<prefix> lines of context before each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Afișează I<prefix> linii de context înaintea fiecărei diferențe.  Vezi B<-a> "
+"pentru a seta prefixul și sufixul deodată."
 
 #. type: TP
 #: nabla.1:196
+#, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
 #: nabla.1:200
-msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
-msgstr "Desenează o bară pe eroarea standard pentru a monitoriza progresul în timp ce LCS este calculat.  Bara de progres este afișată doar atunci când eroarea standard este un terminal."
+msgid ""
+"Draw a bar to standard error to monitor progress while the LCS is being "
+"computed.  The progress bar is shown only when standard error is a terminal."
+msgstr ""
+"Desenează o bară pe eroarea standard pentru a monitoriza progresul în timp "
+"ce LCS este calculat.  Bara de progres este afișată doar atunci când eroarea "
+"standard este un terminal."
 
 #. type: TP
 #: nabla.1:200
+#, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:213
-msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
-msgstr "Selectează o anumită înregistrare FASTA a lui I<file2> care să fie folosită ca I<query>; implică B<-F>.  Un I<record_id> denumește o înregistrare FASTA, așa cum este descris mai jos.  Dacă opțiunea B<-q> nu este specificată, prima înregistrare a lui file2 va fi folosită implicit."
+msgid ""
+"Select a specific FASTA record of I<file2> to be used as the I<query>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-q> option is not specified, the first record of file2 will be used by "
+"default."
+msgstr ""
+"Selectează o anumită înregistrare FASTA a lui I<file2> care să fie folosită "
+"ca I<query>; implică B<-F>.  Un I<record_id> denumește o înregistrare FASTA, "
+"așa cum este descris mai jos.  Dacă opțiunea B<-q> nu este specificată, "
+"prima înregistrare a lui file2 va fi folosită implicit."
 
 #. type: TP
 #: nabla.1:213
+#, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
 #: nabla.1:226
-msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "Tratează argumentele de linie de comandă I<file1> și I<file2> ca șiruri literale, nu ca nume de fișiere; implică B<-T>.  Incompatibil cu B<-F>, B<-q> și B<-r>."
+msgid ""
+"Treats the I<file1> and I<file2> command line arguments as literal strings "
+"rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
+"and B<-r>."
+msgstr ""
+"Tratează argumentele de linie de comandă I<file1> și I<file2> ca șiruri "
+"literale, nu ca nume de fișiere; implică B<-T>.  Incompatibil cu B<-F>, B<-"
+"q> și B<-r>."
 
 #. type: TP
 #: nabla.1:226
+#, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:239
-msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
-msgstr "Selectează o anumită înregistrare FASTA a lui I<file1> care să fie folosită ca I<reference>; implică B<-F>.  Un I<record_id> denumește o înregistrare FASTA, așa cum este descris mai jos.  Dacă opțiunea B<-r> nu este specificată, prima înregistrare a lui file1 va fi folosită implicit."
+msgid ""
+"Select a specific FASTA record of I<file1> to be used as the I<reference>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-r> option is not specified, the first record of file1 will be used by "
+"default."
+msgstr ""
+"Selectează o anumită înregistrare FASTA a lui I<file1> care să fie folosită "
+"ca I<reference>; implică B<-F>.  Un I<record_id> denumește o înregistrare "
+"FASTA, așa cum este descris mai jos.  Dacă opțiunea B<-r> nu este "
+"specificată, prima înregistrare a lui file1 va fi folosită implicit."
 
 #. type: Plain text
 #: nabla.1:245
-msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
-msgstr "Un I<record_id> FASTA identifică o înregistrare în unul dintre două moduri: dacă este un șir numeric, este interpretat ca index de înregistrare bazat pe 1.  Altfel va fi interpretat ca nume de înregistrare."
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr ""
+"Un I<record_id> FASTA identifică o înregistrare în unul dintre două moduri: "
+"dacă este un șir numeric, este interpretat ca index de înregistrare bazat pe "
+"1.  Altfel va fi interpretat ca nume de înregistrare."
 
 #. type: Plain text
 #: nabla.1:258
-msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
-msgstr "Numele de înregistrare pot fi precedate de un semn egal B<(=)> pentru a indica faptul că șirul următor trebuie interpretat ca nume de înregistrare, chiar dacă ar putea părea un șir numeric.  Astfel, o înregistrare al cărei nume este format doar din cifre se scrie B<-q> =42 sau B<-r> =42B<,> distinct de a 42-a înregistrare, B<-q> 42 sau B<-r> 42B<.>"
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr ""
+"Numele de înregistrare pot fi precedate de un semn egal B<(=)> pentru a "
+"indica faptul că șirul următor trebuie interpretat ca nume de înregistrare, "
+"chiar dacă ar putea părea un șir numeric.  Astfel, o înregistrare al cărei "
+"nume este format doar din cifre se scrie B<-q> =42 sau B<-r> =42B<,> "
+"distinct de a 42-a înregistrare, B<-q> 42 sau B<-r> 42B<.>"
 
 #. type: Plain text
 #: nabla.1:267
-msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
-msgstr "Un nume de înregistrare valid trebuie să fie o potrivire exactă, sensibilă la majuscule/minuscule, pe identificator, primul jeton delimitat de spațiu alb al liniei de definiție 'E<gt>' (defline).  Un I<record_id> care nu se potrivește cu nicio înregistrare este o eroare.  Cu B<-v>, numele fișierului, numele și descrierea înregistrărilor efectiv procesate sunt listate pe eroarea standard."
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr ""
+"Un nume de înregistrare valid trebuie să fie o potrivire exactă, sensibilă "
+"la majuscule/minuscule, pe identificator, primul jeton delimitat de spațiu "
+"alb al liniei de definiție 'E<gt>' (defline).  Un I<record_id> care nu se "
+"potrivește cu nicio înregistrare este o eroare.  Cu B<-v>, numele "
+"fișierului, numele și descrierea înregistrărilor efectiv procesate sunt "
+"listate pe eroarea standard."
 
 #. type: TP
 #: nabla.1:267
+#, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
 #: nabla.1:274
-msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Afișează I<suffix> linii de context după fiecare diferență.  Vezi B<-a> pentru a seta prefixul și sufixul deodată."
+msgid ""
+"Print I<suffix> lines of context after each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Afișează I<suffix> linii de context după fiecare diferență.  Vezi B<-a> "
+"pentru a seta prefixul și sufixul deodată."
 
 #. type: TP
 #: nabla.1:274
+#, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
 #: nabla.1:279
-msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
-msgstr "Stabilește dimensiunea tab-ului (implicit 8) folosită pentru a expanda caracterele de tabulare în ieșirea paralelă B<-y>."
+msgid ""
+"Set the (default 8) tab size used to expand tab characters in the parallel "
+"B<-y> output."
+msgstr ""
+"Stabilește dimensiunea tab-ului (implicit 8) folosită pentru a expanda "
+"caracterele de tabulare în ieșirea paralelă B<-y>."
 
 #. type: TP
 #: nabla.1:279
+#, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
 #: nabla.1:283
-msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
-msgstr "Compară întregul fișier în mod text, ca o secvență de puncte de cod Unicode, nu ca înregistrări linie cu linie."
+msgid ""
+"Compare the whole file in text mode, as a sequence of Unicode code points "
+"rather than line-by-line records."
+msgstr ""
+"Compară întregul fișier în mod text, ca o secvență de puncte de cod Unicode, "
+"nu ca înregistrări linie cu linie."
 
 #. type: TP
 #: nabla.1:283
+#, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
 #: nabla.1:310
-msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
-msgstr "Emite un patch diff unificat GNU al celor două fișiere (formatul Edit) în locul vizualizării implicite a diferențelor.  Liniile de context provin din B<-p> (prefix) și B<-s> (sufix), implicit 3 pentru oricare dintre ele care nu este dată explicit.  Diferențele aflate la cel mult I<prefix>+I<suffix> înregistrări una de alta sunt comasate într-un singur hunk; B<-j> extinde această distanță cu valoarea I<join>.  B<-u> este incompatibil cu B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> și B<-y>.  B<-u> nu acceptă modul cuvânt."
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
+"Differences within I<prefix>+I<suffix> records of each other are merged into "
+"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
+"u> does not support word mode."
+msgstr ""
+"Emite un patch diff unificat GNU al celor două fișiere (formatul Edit) în "
+"locul vizualizării implicite a diferențelor.  Liniile de context provin din "
+"B<-p> (prefix) și B<-s> (sufix), implicit 3 pentru oricare dintre ele care "
+"nu este dată explicit.  Diferențele aflate la cel mult I<prefix>+I<suffix> "
+"înregistrări una de alta sunt comasate într-un singur hunk; B<-j> extinde "
+"această distanță cu valoarea I<join>.  B<-u> este incompatibil cu B<-C>, B<-"
+"F>, B<-G>, B<-l>, B<-Q>, B<-T> și B<-y>.  B<-u> nu acceptă modul cuvânt."
 
 #. type: TP
 #: nabla.1:310
+#, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
 #: nabla.1:316
-msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
-msgstr "Activează ieșirea detaliată: afișează lungimea LCS, momentele de început și de sfârșit ale timpului de perete și un rezumat de cronometrare; implicit, sunt afișate doar diferențele.  Cu B<-F>, sunt raportate numele și descrierea înregistrărilor FASTA procesate."
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr ""
+"Activează ieșirea detaliată: afișează lungimea LCS, momentele de început și "
+"de sfârșit ale timpului de perete și un rezumat de cronometrare; implicit, "
+"sunt afișate doar diferențele.  Cu B<-F>, sunt raportate numele și "
+"descrierea înregistrărilor FASTA procesate."
 
 #. type: TP
 #: nabla.1:316
+#, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
@@ -443,66 +730,112 @@ msgstr "Afișează versiunea; și iese."
 
 #. type: TP
 #: nabla.1:319
+#, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
 #: nabla.1:322
-msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
-msgstr "Împarte fiecare linie în cuvinte separate prin spațiu alb; și compară întreaga secvență de cuvinte în modul înregistrare."
+msgid ""
+"Split every line into whitespace-delimited words; and compare the entire "
+"sequence of words in record mode."
+msgstr ""
+"Împarte fiecare linie în cuvinte separate prin spațiu alb; și compară "
+"întreaga secvență de cuvinte în modul înregistrare."
 
 #. type: TP
 #: nabla.1:322
+#, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
 #: nabla.1:330
-msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
-msgstr "Omite tăierea afixelor (Affix Trimming).  În mod implicit, nabla elimină afixele (atât prefixele, cât și sufixele) comune intrărilor.  Apoi determină LCS pe ceea ce rămâne între ele.  Afixele comune sunt apoi restaurate pentru a reconstrui rezultatul.  Opțiunea B<-X> poate fi folosită pentru a determina beneficiul de performanță al tăierii afixelor."
+msgid ""
+"Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
+"suffixes) common to the inputs.  It then determines the LCS on whatever "
+"remains in between.  Common affixes are then restored to reconstruct the "
+"result.  The B<-X> option can be used to determine the performance benefit "
+"of Affix Trimming."
+msgstr ""
+"Omite tăierea afixelor (Affix Trimming).  În mod implicit, nabla elimină "
+"afixele (atât prefixele, cât și sufixele) comune intrărilor.  Apoi determină "
+"LCS pe ceea ce rămâne între ele.  Afixele comune sunt apoi restaurate pentru "
+"a reconstrui rezultatul.  Opțiunea B<-X> poate fi folosită pentru a "
+"determina beneficiul de performanță al tăierii afixelor."
 
 #. type: TP
 #: nabla.1:330
+#, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
 #: nabla.1:334
-msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
-msgstr "Emite ieșire unul lângă altul (paralelă), într-un mod similar cu B<diff>(1)."
+msgid ""
+"Emit side-by-side (parallel) output, in a manner similar to that of "
+"B<diff>(1)."
+msgstr ""
+"Emite ieșire unul lângă altul (paralelă), într-un mod similar cu B<diff>(1)."
 
 #. type: TP
 #: nabla.1:334
+#, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
 #: nabla.1:340
-msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
-msgstr "Stabilește lățimea de conținut per latură folosită de formatul paralel B<-y> (implicit 80, minim 7).  Conținutul este trunchiat la această lățime, astfel încât linia totală de ieșire are 1 + 2 x lățime caractere."
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr ""
+"Stabilește lățimea de conținut per latură folosită de formatul paralel B<-y> "
+"(implicit 80, minim 7).  Conținutul este trunchiat la această lățime, astfel "
+"încât linia totală de ieșire are 1 + 2 x lățime caractere."
 
 #. type: Plain text
 #: nabla.1:348
-msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
-msgstr "Comutatoarele B<-h>, B<-H> și B<-V> sunt comutatoare de ieșire timpurie: fiecare afișează raportul său, apoi se termină fără a procesa fișierele de intrare."
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr ""
+"Comutatoarele B<-h>, B<-H> și B<-V> sunt comutatoare de ieșire timpurie: "
+"fiecare afișează raportul său, apoi se termină fără a procesa fișierele de "
+"intrare."
 
 #. type: Plain text
 #: nabla.1:353
-msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
-msgstr "O cratimă dublă B<--> poate fi folosită pentru a încheia opțiunile liniei de comandă.  Argumentele rămase sunt considerate operanzi, astfel încât un fișier al cărui nume începe cu o cratimă poate urma după cratima dublă."
+msgid ""
+"A double hyphen B<--> can be used to end command line options.  Remaining "
+"arguments are assumed to be operands, so a file whose name begins with a "
+"hyphen can follow a double hyphen."
+msgstr ""
+"O cratimă dublă B<--> poate fi folosită pentru a încheia opțiunile liniei de "
+"comandă.  Argumentele rămase sunt considerate operanzi, astfel încât un "
+"fișier al cărui nume începe cu o cratimă poate urma după cratima dublă."
 
 #. type: SH
 #: nabla.1:353
+#, no-wrap
 msgid "ALGORITHM"
 msgstr "ALGORITM"
 
 #. type: Plain text
 #: nabla.1:358
-msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
-msgstr "Opțiunea B<-A> alege între patru algoritmi, fiecare cel mai rapid în propriul său regim.  Trei proprietăți independente ale intrării decid ce regim se aplică:"
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr ""
+"Opțiunea B<-A> alege între patru algoritmi, fiecare cel mai rapid în "
+"propriul său regim.  Trei proprietăți independente ale intrării decid ce "
+"regim se aplică:"
 
 #. type: TP
 #: nabla.1:358
+#, no-wrap
 msgid "Edit distance"
 msgstr "Distanța de editare"
 
@@ -513,23 +846,31 @@ msgstr "I<D>: inserții plus ștergeri ale scriptului de editare minim."
 
 #. type: TP
 #: nabla.1:362
+#, no-wrap
 msgid "Match count"
 msgstr "Numărul de potriviri"
 
 #. type: Plain text
 #: nabla.1:367
-msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
-msgstr "I<r>: numărul perechilor de poziții potrivite; mic pentru potriviri rare, mare pentru alfabete mici."
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
+msgstr ""
+"I<r>: numărul perechilor de poziții potrivite; mic pentru potriviri rare, "
+"mare pentru alfabete mici."
 
 #. type: TP
 #: nabla.1:367
+#, no-wrap
 msgid "Alphabet size"
 msgstr "Dimensiunea alfabetului"
 
 #. type: Plain text
 #: nabla.1:371
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
-msgstr "I<s>: numărul de simboluri distincte, care dimensionează tabelele construite de Rick."
+msgstr ""
+"I<s>: numărul de simboluri distincte, care dimensionează tabelele construite "
+"de Rick."
 
 #. type: Plain text
 #: nabla.1:373
@@ -538,51 +879,86 @@ msgstr "Algoritmii și regimurile lor:"
 
 #. type: Plain text
 #: nabla.1:383
-msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
-msgstr "Myers (distanța de editare): cel mai rapid pe intrări aproape identice (I<D> mic).  Algoritmul de distanță de editare minimă O(ND) (B<N> suma celor două lungimi de intrare).  Istoricul său de reconstrucție crește cu pătratul lui I<D>, astfel încât este limitat de un buget bazat pe memorie."
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr ""
+"Myers (distanța de editare): cel mai rapid pe intrări aproape identice (I<D> "
+"mic).  Algoritmul de distanță de editare minimă O(ND) (B<N> suma celor două "
+"lungimi de intrare).  Istoricul său de reconstrucție crește cu pătratul lui "
+"I<D>, astfel încât este limitat de un buget bazat pe memorie."
 
 #. type: Plain text
 #: nabla.1:388
-msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
-msgstr "Hunt-Szymanski (potriviri): cel mai rapid atunci când potrivirile sunt rare (I<r> mic, alfabet mare), regimul pentru care este construit vectorul său de prag."
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr ""
+"Hunt-Szymanski (potriviri): cel mai rapid atunci când potrivirile sunt rare "
+"(I<r> mic, alfabet mare), regimul pentru care este construit vectorul său de "
+"prag."
 
 #. type: Plain text
 #: nabla.1:393
-msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
-msgstr "RickSpace (spațiu): soluția de rezervă cu memorie liniară; spațiu O(ns) prin recursivitate Hirschberg, astfel încât nu epuizează niciodată memoria și se finalizează atunci când niciun alt algoritm nu o face."
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr ""
+"RickSpace (spațiu): soluția de rezervă cu memorie liniară; spațiu O(ns) prin "
+"recursivitate Hirschberg, astfel încât nu epuizează niciodată memoria și se "
+"finalizează atunci când niciun alt algoritm nu o face."
 
 #. type: Plain text
 #: nabla.1:398
-msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
-msgstr "RickTime (timp): cel mai rapid atunci când potrivirile sunt dense (I<r> mare), când înregistrarea potrivirilor dominante încape în memorie."
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr ""
+"RickTime (timp): cel mai rapid atunci când potrivirile sunt dense (I<r> "
+"mare), când înregistrarea potrivirilor dominante încape în memorie."
 
 #. type: Plain text
 #: nabla.1:406
-msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
-msgstr "Trimiterea automată ( B<-Aa>, implicit) estimează I<D> și I<r> din numărătorile de simboluri și selectează în ordine:"
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr ""
+"Trimiterea automată ( B<-Aa>, implicit) estimează I<D> și I<r> din "
+"numărătorile de simboluri și selectează în ordine:"
 
 #. type: IP
 #: nabla.1:407
+#, no-wrap
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
 #: nabla.1:409
 msgid "Myers when the edit distance lower bound is at most 2000;"
-msgstr "Myers când limita inferioară a distanței de editare este cel mult 2000;"
+msgstr ""
+"Myers când limita inferioară a distanței de editare este cel mult 2000;"
 
 #. type: IP
 #: nabla.1:409
+#, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
 #: nabla.1:412
-msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
-msgstr "Hunt-Szymanski când numărul de potriviri este cel mult de 100 de ori lungimea intrării mai scurte (potriviri rare);"
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr ""
+"Hunt-Szymanski când numărul de potriviri este cel mult de 100 de ori "
+"lungimea intrării mai scurte (potriviri rare);"
 
 #. type: IP
 #: nabla.1:412
+#, no-wrap
 msgid "3."
 msgstr "3."
 
@@ -593,6 +969,7 @@ msgstr "RickTime când bugetul său de înregistrare acoperă intrarea mai scurt
 
 #. type: IP
 #: nabla.1:414
+#, no-wrap
 msgid "4."
 msgstr "4."
 
@@ -603,21 +980,37 @@ msgstr "RickSpace altfel."
 
 #. type: Plain text
 #: nabla.1:421
-msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
-msgstr "B<-v> raportează ce algoritm este selectat de trimiterea automată și explică motivul acestei selecții."
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
+msgstr ""
+"B<-v> raportează ce algoritm este selectat de trimiterea automată și explică "
+"motivul acestei selecții."
 
 #. type: Plain text
 #: nabla.1:429
-msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
-msgstr "Notă: fiecare algoritm este precedat de o trecere de tăiere a afixelor care elimină prefixele și sufixele comune.  Beneficiul crește odată cu fracția de afixe pentru fiecare algoritm: tăierea reduce lungimea intrării pentru Myers, numărul de potriviri pentru Hunt-Szymanski și tabelele de apariții pentru motoarele Rick.  Opțiunea B<-X> ocolește tăierea afixelor."
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-X> option bypasses Affix Trimming."
+msgstr ""
+"Notă: fiecare algoritm este precedat de o trecere de tăiere a afixelor care "
+"elimină prefixele și sufixele comune.  Beneficiul crește odată cu fracția de "
+"afixe pentru fiecare algoritm: tăierea reduce lungimea intrării pentru "
+"Myers, numărul de potriviri pentru Hunt-Szymanski și tabelele de apariții "
+"pentru motoarele Rick.  Opțiunea B<-X> ocolește tăierea afixelor."
 
 #. type: SH
 #: nabla.1:429
+#, no-wrap
 msgid "EXIT STATUS"
 msgstr "STARE DE IEȘIRE"
 
 #. type: TP
 #: nabla.1:430
+#, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
@@ -628,115 +1021,173 @@ msgstr "Succes (inclusiv B<-h>, B<-V> și B<-H>)."
 
 #. type: TP
 #: nabla.1:437
+#, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
 #: nabla.1:440
-msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
-msgstr "Eroare: o eșuare la analiza liniei de comandă, un fișier lipsă sau o eșuare a algoritmului."
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgstr ""
+"Eroare: o eșuare la analiza liniei de comandă, un fișier lipsă sau o eșuare "
+"a algoritmului."
 
 #. type: SH
 #: nabla.1:440
+#, no-wrap
 msgid "ENVIRONMENT"
 msgstr "MEDIU"
 
 #. type: Plain text
 #: nabla.1:453
-msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
-msgstr "Localizarea (în special B<LANG>, B<LC_ALL> și B<LC_NUMERIC>) controlează separatorul de mii folosit în numărătorile raportate și numele localizării afișat de B<-H>.  Pe un sistem a cărui localizare definește gruparea cifrelor, numărătorile sunt afișate cu separatoare de virgulă (de exemplu B<LCS Length = 4,591,960>); altfel sunt afișate negrupate."
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr ""
+"Localizarea (în special B<LANG>, B<LC_ALL> și B<LC_NUMERIC>) controlează "
+"separatorul de mii folosit în numărătorile raportate și numele localizării "
+"afișat de B<-H>.  Pe un sistem a cărui localizare definește gruparea "
+"cifrelor, numărătorile sunt afișate cu separatoare de virgulă (de exemplu "
+"B<LCS Length = 4,591,960>); altfel sunt afișate negrupate."
 
 #. type: SH
 #: nabla.1:453
+#, no-wrap
 msgid "NOTES"
 msgstr "NOTE"
 
 #. type: Plain text
 #: nabla.1:456
-msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
-msgstr "Codificarea intrării este detectată dintr-un marcaj de ordine a octeților (BOM); intrările UTF-8, UTF-16 și UTF-32 sunt decodificate în puncte de cod Unicode."
+msgid ""
+"Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
+"UTF-32 inputs are decoded to Unicode code points."
+msgstr ""
+"Codificarea intrării este detectată dintr-un marcaj de ordine a octeților "
+"(BOM); intrările UTF-8, UTF-16 și UTF-32 sunt decodificate în puncte de cod "
+"Unicode."
 
 #. type: SH
 #: nabla.1:456
+#, no-wrap
 msgid "EXAMPLES"
 msgstr "EXEMPLE"
 
 #. type: TP
 #: nabla.1:457
+#, no-wrap
 msgid "Compare two files line by line and show the differences:"
 msgstr "Compară două fișiere linie cu linie și afișează diferențele:"
 
 #. type: Plain text
 #: nabla.1:462
+#, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:464
+#, no-wrap
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "Compară unul lângă altul (ieșire paralelă) cu laturi de 40 de caractere și tab-uri de 2 spații:"
 
 #. type: Plain text
 #: nabla.1:469
+#, no-wrap
 msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:471
+#, no-wrap
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "Compară ca text (puncte de cod), insensibil la majuscule/minuscule, afișând doar lungimea:"
 
 #. type: Plain text
 #: nabla.1:476
+#, no-wrap
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
 #: nabla.1:478
+#, no-wrap
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "Compară un genom FASTA cu una dintre variantele sale înregistrate (înregistrarea numită \"100\"),"
 
 #. type: Plain text
 #: nabla.1:481
-msgid "using the linear-space algorithm and showing the matches:"
-msgstr "folosind algoritmul cu spațiu liniar și afișând potrivirile:"
+msgid ""
+"using the linear-space algorithm and writing the CIGAR alignment to a file:"
+msgstr "folosind algoritmul cu spațiu liniar și scriind alinierea CIGAR într-un fișier:"
 
 #. type: Plain text
 #: nabla.1:484
-msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+#, no-wrap
+msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
 #: nabla.1:486
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+#, fuzzy, no-wrap
+#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
 msgstr "Compară două înregistrări ale fișierului de variante, referința \"100\" versus interogarea \"1000\":"
 
 #. type: Plain text
-#: nabla.1:491
-msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+#: nabla.1:489
+msgid "writing the CIGAR alignment to a file:"
+msgstr "scriind alinierea CIGAR într-un fișier:"
+
+#. type: Plain text
+#: nabla.1:492
+#, no-wrap
+msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:493
+#: nabla.1:494
+#, no-wrap
 msgid "Compare two literal strings rather than files:"
 msgstr "Compară două șiruri literale în loc de fișiere:"
 
 #. type: Plain text
-#: nabla.1:498
+#: nabla.1:499
+#, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
+#. type: TP
+#: nabla.1:501
+#, no-wrap
+msgid "Compare two single-word literals (no quoting needed):"
+msgstr "Comparați două literale formate dintr-un singur cuvânt (nu este necesară citarea):"
+
+#. type: Plain text
+#: nabla.1:506
+#, no-wrap
+msgid "nabla -Q kindergarten interrogated\n"
+msgstr "nabla -Q kindergarten interrogated\n"
+
 #. type: SH
-#: nabla.1:500
+#: nabla.1:508
+#, no-wrap
 msgid "SEE ALSO"
 msgstr "VEZI ȘI"
 
 #. type: Plain text
-#: nabla.1:503
+#: nabla.1:511
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:508
-msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
-msgstr "Algoritmii LCS și limitele lor de performanță sunt descriși în I<LCS Algorithms.md> și I<LCS Performance.md> din documentația proiectului."
+#: nabla.1:516
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr ""
+"Algoritmii LCS și limitele lor de performanță sunt descriși în I<LCS "
+"Algorithms.md> și I<LCS Performance.md> din documentația proiectului."

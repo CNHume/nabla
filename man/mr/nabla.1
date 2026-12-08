@@ -326,17 +326,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 एका FASTA जीनोमची त्याच्या नोंदवलेल्या प्रकारांपैकी एकाशी (नोंदाचे नाव "100"),
-रेखीय\-जागा अल्गोरिदम वापरून आणि जुळण्या दाखवत तुलना करा:
+रेखीय\-जागा अल्गोरिदम वापरून आणि CIGAR संरेखन फाईलमध्ये लिहून:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-प्रकार फाइलच्या दोन नोंदांची तुलना करा, "100" संदर्भ विरुद्ध "1000" क्वेरी:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR संरेखन फाईलमध्ये लिहून:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -344,6 +345,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+दोन एक\-शब्द लिटरलची तुलना करा (अवतरण आवश्यक नाही):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "हे सुद्धा पहा"

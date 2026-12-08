@@ -254,17 +254,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 将 FASTA 基因组与其记录的一个变体进行比较（记录名为 "100"），
-使用线性空间算法并显示匹配：
+使用线性空间算法并将 CIGAR 比对结果写入文件：
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-比较变体文件的两条记录，"100" 参考与 "1000" 查询：
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+将 CIGAR 比对结果写入文件：
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -272,6 +273,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+比较两个单词字面量（无需加引号）：
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH 参见

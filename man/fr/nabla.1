@@ -360,18 +360,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Compare un génome FASTA avec l'une de ses variantes enregistrées (enregistrement nommé « 100 »),
-en utilisant l'algorithme à espace linéaire et en affichant les
-correspondances :
+en utilisant l'algorithme à espace linéaire et en écrivant l'alignement
+CIGAR dans un fichier :
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Compare deux enregistrements du fichier de variantes, la référence « 100 » contre la requête « 1000 » :
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+en écrivant l'alignement CIGAR dans un fichier :
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -379,6 +380,13 @@ Compare deux chaînes littérales plutôt que des fichiers :
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Comparez deux littéraux d'un seul mot (sans guillemets) :
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VOIR AUSSI"

@@ -255,17 +255,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 將 FASTA 基因組與其記錄的變體之一（記錄名稱為 "100"）進行比較，
-使用線性空間演算法並顯示匹配：
+使用線性空間演算法並將 CIGAR 比對結果寫入檔案：
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-比較變體檔案的兩筆記錄："100" 參考序列對 "1000" 查詢序列：
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+將 CIGAR 比對結果寫入檔案：
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -273,6 +274,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+比較兩個單字字面值（無需加引號）：
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH 參見

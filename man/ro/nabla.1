@@ -350,17 +350,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Compară un genom FASTA cu una dintre variantele sale înregistrate (înregistrarea numită "100"),
-folosind algoritmul cu spațiu liniar și afișând potrivirile:
+folosind algoritmul cu spațiu liniar și scriind alinierea CIGAR într\-un
+fișier:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Compară două înregistrări ale fișierului de variante, referința "100" versus interogarea "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+scriind alinierea CIGAR într\-un fișier:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -368,6 +370,13 @@ Compară două șiruri literale în loc de fișiere:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Comparați două literale formate dintr\-un singur cuvânt (nu este necesară citarea):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VEZI ȘI"

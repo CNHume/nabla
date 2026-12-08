@@ -75,20 +75,20 @@ from its predecessor by the unit step, so a snake is a chain whose consecutive
 pairs are adjacent.
 
 ```
-   e x p e r i m e n t a l
+   n i g h t i n g a l e s
   ┌────────────────────────┐
-i │//                      │
-m │  //                    │
-p │    //                  │  band ∝ D
-r │      //                │
-i │        //              │
-s │          //            │
-o │            //          │
+u │//                      │
+n │  //                    │
+i │    //                  │  band ∝ D
+m │      //                │
+a │        //              │
+g │          //            │
+i │            //          │
 n │              //        │
-m │                //      │
-e │                  //    │
-n │                    //  │
-t │                      //│
+a │                //      │
+b │                  //    │
+l │                    //  │
+e │                      //│
   └────────────────────────┘
 ```
 
@@ -108,26 +108,26 @@ Builds the match lists — for each position `i` of `A`, the sorted positions `j
 of `B` with the same symbol — then walks the `r` matches maintaining a threshold
 array `T[k]`, the smallest column at which a length-`k` subsequence has been
 seen.  Each match is examined once and either extends a chain or opens one, by
-binary search over `T`.  In the running example (`A = imprisonment`,
-`B = experimental`), the twelve matches form a forest; the LCS — the chain
-`priment` — is the strictly increasing curve that threads seven of them (●),
-while the remaining five (○) lie off it:
+binary search over `T`.  In the running example (`A = unimaginable`,
+`B = nightingales`), the fourteen matches form a forest; the LCS — the chain
+`niginale` — is the strictly increasing curve that threads eight of them (●),
+while the remaining six (○) lie off it:
 
 ```
-   e x p e r i m e n t a l
+   n i g h t i n g a l e s
   ┌────────────────────────┐
-i │          ○             │
-m │            ○           │
-p │    ●                   │
-r │        ●               │
-i │          ●             │
-s │                        │
-o │                        │
-n │                ○       │
-m │            ●           │
-e │○     ○       ●         │
-n │                ●       │
-t │                  ●     │
+u │                        │
+n │●           ○           │
+i │  ●       ○             │
+m │                        │
+a │                ○       │
+g │    ●         ○         │
+i │  ○       ●             │
+n │○           ●           │
+a │                ●       │
+b │                        │
+l │                  ●     │
+e │                    ●   │
   └────────────────────────┘
 ```
 
@@ -147,20 +147,20 @@ class is never revisited, capping each class's work at `~ n−p` steps — the
 source of the `p(n−p)` side of the bound.
 
 ```
-   e x p e r i m e n t a l
+   n i g h t i n g a l e s
   ┌────────────────────────┐
-i │╱                       │
-m │  ╱                     │
-p │    ╱                   │  one sweep
-r │      ╱                 │
-i │        ╱               │
-s │          ╱             │
-o │            ╱           │
+u │╱                       │
+n │  ╱                     │
+i │    ╱                   │  one sweep
+m │      ╱                 │
+a │        ╱               │
+g │          ╱             │
+i │            ╱           │
 n │              ╱         │
-m │                ╱       │
-e │                  ╱     │
-n │                    ╱   │
-t │                      ╱ │
+a │                ╱       │
+b │                  ╱     │
+l │                    ╱   │
+e │                      ╱ │
   └────────────────────────┘
 ```
 
@@ -177,20 +177,20 @@ crossing fixes an LCS element, and Hirschberg recursion splits the prefix and
 suffix around it.  Only the two newest contours of each direction are retained.
 
 ```
-   e x p e r i m e n t a l
+   n i g h t i n g a l e s
   ┌────────────────────────┐
-i │▶                       │
-m │  ▶                     │
-p │    ▶                   │
-r │      ▶                 │
-i │        ▶               │
-s │          ▶             │
-o │            ▶◀          │  ← midpoint
+u │▶                       │
+n │  ▶                     │
+i │    ▶                   │
+m │      ▶                 │
+a │        ▶               │
+g │          ▶             │
+i │            ▶◀          │  ← midpoint
 n │              ◀         │
-m │                ◀       │
-e │                  ◀     │
-n │                    ◀   │
-t │                      ◀ │
+a │                ◀       │
+b │                  ◀     │
+l │                    ◀   │
+e │                      ◀ │
   └────────────────────────┘
 ```
 

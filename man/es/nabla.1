@@ -354,17 +354,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Compara un genoma FASTA con una de sus variantes registradas (registro llamado "100"),
-usando el algoritmo de espacio lineal y mostrando las coincidencias:
+usando el algoritmo de espacio lineal y escribiendo el alineamiento CIGAR en
+un archivo:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Compara dos registros del archivo de variantes, la referencia "100" frente a la consulta "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+escribiendo el alineamiento CIGAR en un archivo:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -372,6 +374,13 @@ Compara dos cadenas literales en lugar de archivos:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Compare dos literales de una sola palabra (no se necesitan comillas):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VÉASE TAMBIÉN"

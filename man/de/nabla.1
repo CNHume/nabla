@@ -355,18 +355,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Vergleicht ein FASTA\-Genom mit einer seiner aufgezeichneten Varianten (Datensatz mit dem Namen "100"),
-unter Verwendung des Linear\-Speicher\-Algorithmus und mit Anzeige der
-Treffer:
+unter Verwendung des Linear\-Space\-Algorithmus und Schreiben des
+CIGAR\-Alignments in eine Datei:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Vergleicht zwei Datensätze der Variantendatei, die Referenz "100" gegen die Abfrage "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+Schreiben des CIGAR\-Alignments in eine Datei:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -374,6 +375,13 @@ Vergleicht zwei literale Zeichenketten statt Dateien:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Zwei Einzelwort\-Literale vergleichen (keine Anführungszeichen nötig):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "SIEHE AUCH"

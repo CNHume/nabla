@@ -2,32 +2,48 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-# 
+#
 msgid ""
-msgstr "Project-Id-Version: nabla 1.5.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: es\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr ""
+"Project-Id-Version: nabla 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "December 2026"
 msgstr "diciembre de 2026"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "nabla 1.5"
 msgstr "nabla 1.5"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "User Commands"
 msgstr "Comandos de usuario"
 
 #. type: SH
 #: nabla.1:3
+#, no-wrap
 msgid "NAME"
 msgstr "NOMBRE"
 
@@ -38,6 +54,7 @@ msgstr "nabla - halla la subsecuencia común más larga de dos archivos"
 
 #. type: SH
 #: nabla.1:5
+#, no-wrap
 msgid "SYNOPSIS"
 msgstr "SINOPSIS"
 
@@ -48,116 +65,191 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
+#, no-wrap
 msgid "DESCRIPTION"
 msgstr "DESCRIPCIÓN"
 
 #. type: Plain text
 #: nabla.1:21
-msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
-msgstr "B<nabla> calcula la subsecuencia común más larga (LCS) de I<file1> e I<file2>.  De forma predeterminada, imprime sus diferencias como una secuencia de ediciones.  Con la opción B<-C>, imprime la secuencia de registros comunes (coincidentes).  Solo se imprime la longitud, es decir, el número de pares coincidentes contenidos en la LCS, si se especifica la opción B<-l>."
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as a sequence of edits.  "
+"Given the B<-C> option it prints the sequence of common (matching) records.  "
+"Only the length, i.e., the number of matching pairs contained in the LCS, is "
+"printed if the B<-l> option is specified."
+msgstr ""
+"B<nabla> calcula la subsecuencia común más larga (LCS) de I<file1> e "
+"I<file2>.  De forma predeterminada, imprime sus diferencias como una "
+"secuencia de ediciones.  Con la opción B<-C>, imprime la secuencia de "
+"registros comunes (coincidentes).  Solo se imprime la longitud, es decir, el "
+"número de pares coincidentes contenidos en la LCS, si se especifica la "
+"opción B<-l>."
 
 #. type: Plain text
 #: nabla.1:23
-msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
-msgstr "En el formato de salida secuencial predeterminado, las diferencias van precedidas de líneas de cabecera, de la siguiente manera:"
+msgid ""
+"In the default, sequential output format, differences are preceded by header "
+"lines, as follows:"
+msgstr ""
+"En el formato de salida secuencial predeterminado, las diferencias van "
+"precedidas de líneas de cabecera, de la siguiente manera:"
 
 #. type: Plain text
 #: nabla.1:29
-msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
-msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (registros presentes solo en I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (registros presentes solo en I<file2>)\n"
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (registros presentes solo en I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (registros presentes solo en I<file2>)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
-msgstr "donde I<n> es el número de diferencia en base uno e I<[begin:end]> el rango semiabierto de registros implicados.  Si se especifica la opción B<-v>, se notifican métricas de rendimiento adicionales, tales como:"
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the semi-"
+"open range of records involved.  If the B<-v> option is specified, "
+"additional performance metrics are reported, such as:"
+msgstr ""
+"donde I<n> es el número de diferencia en base uno e I<[begin:end]> el rango "
+"semiabierto de registros implicados.  Si se especifica la opción B<-v>, se "
+"notifican métricas de rendimiento adicionales, tales como:"
 
 #. type: Plain text
 #: nabla.1:42
+#, no-wrap
 msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 
 #. type: Plain text
 #: nabla.1:46
-msgid "The two input files are read, and compared in one of three processing modes:"
-msgstr "Los dos archivos de entrada se leen y se comparan en uno de tres modos de procesamiento:"
+msgid ""
+"The two input files are read, and compared in one of three processing modes:"
+msgstr ""
+"Los dos archivos de entrada se leen y se comparan en uno de tres modos de "
+"procesamiento:"
 
 #. type: TP
 #: nabla.1:46
+#, no-wrap
 msgid "B<record>"
 msgstr "B<record>"
 
 #. type: Plain text
 #: nabla.1:49
 msgid "(the default) input files are processed as a sequence of records;"
-msgstr "(el predeterminado) los archivos de entrada se procesan como una secuencia de registros;"
+msgstr ""
+"(el predeterminado) los archivos de entrada se procesan como una secuencia "
+"de registros;"
 
 #. type: TP
 #: nabla.1:49
+#, no-wrap
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
 #: nabla.1:53
-msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
-msgstr "(B<-T>)  el archivo completo se procesa como una secuencia de puntos de código Unicode;"
+msgid ""
+"(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr ""
+"(B<-T>)  el archivo completo se procesa como una secuencia de puntos de "
+"código Unicode;"
 
 #. type: TP
 #: nabla.1:53
+#, no-wrap
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
 #: nabla.1:57
-msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
-msgstr "(B<-w>)  cada palabra delimitada por espacios en blanco se procesa como un único registro."
+msgid ""
+"(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgstr ""
+"(B<-w>)  cada palabra delimitada por espacios en blanco se procesa como un "
+"único registro."
 
 #. type: Plain text
 #: nabla.1:61
-msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
-msgstr "La opción B<-A> selecciona el despacho automático, o uno de los cuatro algoritmos de LCS, de la siguiente manera:"
+msgid ""
+"The B<-A> option selects automatic dispatch, or one of four LCS algorithms, "
+"as follows:"
+msgstr ""
+"La opción B<-A> selecciona el despacho automático, o uno de los cuatro "
+"algoritmos de LCS, de la siguiente manera:"
 
 #. type: TP
 #: nabla.1:61
+#, no-wrap
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
 #: nabla.1:65
-msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
-msgstr "Automático (el predeterminado): una heurística que selecciona el algoritmo de comparación más eficiente en función de la distancia de edición, el número de coincidencias y el tamaño del alfabeto de las dos entradas."
+msgid ""
+"Automatic (the default): A heuristic which selects the most efficient "
+"comparison algorithm based on the edit distance, match count, and alphabet "
+"size of the two inputs."
+msgstr ""
+"Automático (el predeterminado): una heurística que selecciona el algoritmo "
+"de comparación más eficiente en función de la distancia de edición, el "
+"número de coincidencias y el tamaño del alfabeto de las dos entradas."
 
 #. type: TP
 #: nabla.1:65 nabla.1:373
+#, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
 #: nabla.1:72
-msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): el algoritmo de distancia de edición mínima O(ND) (B<N> la suma de las dos longitudes de entrada, I<D> la distancia de edición); el más rápido con entradas casi idénticas."
+msgid ""
+"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr ""
+"Myers (1986): el algoritmo de distancia de edición mínima O(ND) (B<N> la "
+"suma de las dos longitudes de entrada, I<D> la distancia de edición); el más "
+"rápido con entradas casi idénticas."
 
 #. type: TP
 #: nabla.1:72 nabla.1:383
+#, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
 #: nabla.1:76
-msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
-msgstr "Hunt-Szymanski (1977): actualización de los umbrales LCS candidatos sobre las listas de coincidencias en tiempo O((r+n) log n), donde r es el número de coincidencias."
+msgid ""
+"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"in O((r+n) log n) time, where r is the number of matches."
+msgstr ""
+"Hunt-Szymanski (1977): actualización de los umbrales LCS candidatos sobre "
+"las listas de coincidencias en tiempo O((r+n) log n), donde r es el número "
+"de coincidencias."
 
 #. type: TP
 #: nabla.1:76 nabla.1:388
+#, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
 #: nabla.1:80
-msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
-msgstr "RickSpace (Rick 2000): contornos hacia delante y hacia atrás más recursión de Hirschberg en espacio O(ns)."
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
+"in O(ns) space."
+msgstr ""
+"RickSpace (Rick 2000): contornos hacia delante y hacia atrás más recursión "
+"de Hirschberg en espacio O(ns)."
 
 #. type: TP
 #: nabla.1:80 nabla.1:393
+#, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
@@ -168,106 +260,181 @@ msgstr "RickTime (Rick 1995): un barrido diagonal único en espacio O(ns + d)."
 
 #. type: Plain text
 #: nabla.1:87
-msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
-msgstr "El despacho automático selecciona Myers cuando la distancia de edición es pequeña, Hunt-Szymanski cuando las coincidencias son dispersas, RickTime cuando su registro de coincidencias cabe en la memoria disponible y RickSpace en caso contrario."
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"will fit in available memory, and RickSpace otherwise."
+msgstr ""
+"El despacho automático selecciona Myers cuando la distancia de edición es "
+"pequeña, Hunt-Szymanski cuando las coincidencias son dispersas, RickTime "
+"cuando su registro de coincidencias cabe en la memoria disponible y "
+"RickSpace en caso contrario."
 
 #. type: SH
 #: nabla.1:87
+#, no-wrap
 msgid "VARIANTS"
 msgstr "VARIANTES"
 
 #. type: TP
 #: nabla.1:88
+#, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
 #: nabla.1:93
-msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
-msgstr "La variante predeterminada de posiciones de 32 bits maneja entradas de hasta 4 GB de longitud, lo que incluye el genoma humano (\\[ti]3.100 millones), almacenando cada posición en 4 bytes para una localidad de caché máxima."
+msgid ""
+"The default 32-bit position variant handles inputs up to 4GB in length, "
+"which includes the human genome (\\[ti]3.1 billion), storing each position "
+"in 4 bytes for maximum cache locality."
+msgstr ""
+"La variante predeterminada de posiciones de 32 bits maneja entradas de hasta "
+"4 GB de longitud, lo que incluye el genoma humano (\\[ti]3.100 millones), "
+"almacenando cada posición en 4 bytes para una localidad de caché máxima."
 
 #. type: TP
 #: nabla.1:93
+#, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
 #: nabla.1:97
-msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
-msgstr "Una variante de posiciones de 64 bits que debe usarse cuando la longitud de una o ambas entradas supera el límite de 32 bits (4 GB) de nabla."
+msgid ""
+"A 64-bit position variant to be used when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr ""
+"Una variante de posiciones de 64 bits que debe usarse cuando la longitud de "
+"una o ambas entradas supera el límite de 32 bits (4 GB) de nabla."
 
 #. type: Plain text
 #: nabla.1:107
-msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
-msgstr "Ambas variantes aceptan las mismas opciones y producen resultados idénticos para entradas que caben en el rango de 32 bits. Al compilar desde el código fuente, el B<make -C cli> predeterminado produce B<nabla>, y B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produce B<nabla64>."
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr ""
+"Ambas variantes aceptan las mismas opciones y producen resultados idénticos "
+"para entradas que caben en el rango de 32 bits. Al compilar desde el código "
+"fuente, el B<make -C cli> predeterminado produce B<nabla>, y B<make -C cli "
+"LENGTH_SIZE=64 BUILD_DIR=build64> produce B<nabla64>."
 
 #. type: SH
 #: nabla.1:107
+#, no-wrap
 msgid "OPTIONS"
 msgstr "OPCIONES"
 
 #. type: TP
 #: nabla.1:108
+#, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
 #: nabla.1:122
-msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
-msgstr "Establece el contexto antes y después de cada diferencia en I<affix> líneas, una forma abreviada de especificar B<-p> y B<-s> con el mismo valor.  Con B<-u>, esto reproduce la opción B<-U> de B<diff>(1)."
+msgid ""
+"Set the context before and after each difference to I<affix> lines, "
+"shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
+"u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr ""
+"Establece el contexto antes y después de cada diferencia en I<affix> líneas, "
+"una forma abreviada de especificar B<-p> y B<-s> con el mismo valor.  Con B<-"
+"u>, esto reproduce la opción B<-U> de B<diff>(1)."
 
 #. type: TP
 #: nabla.1:122
+#, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
 #: nabla.1:139
-msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
-msgstr "Especifica el algoritmo de LCS: B<a> Automático (el predeterminado), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) o B<t> RickTime (1995).  Puede especificarse B<-Ad> o B<-A d>."
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Either B<-Ad> or B<-A d> can be specified."
+msgstr ""
+"Especifica el algoritmo de LCS: B<a> Automático (el predeterminado), B<d> "
+"Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) o B<t> "
+"RickTime (1995).  Puede especificarse B<-Ad> o B<-A d>."
 
 #. type: TP
 #: nabla.1:139
+#, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:143
-msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
-msgstr "Ignorar los espacios en blanco: contraer las series de espacios en blanco a espacios únicos antes de la comparación.  Restaurar los tramos a sus posiciones originales para la notificación posterior."
+msgid ""
+"Ignore whitespace: Collapse whitespace runs to single spaces before the "
+"comparison.  Restore spans to their original positions for reporting "
+"afterwards."
+msgstr ""
+"Ignorar los espacios en blanco: contraer las series de espacios en blanco a "
+"espacios únicos antes de la comparación.  Restaurar los tramos a sus "
+"posiciones originales para la notificación posterior."
 
 #. type: TP
 #: nabla.1:143
+#, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
 #: nabla.1:146
-msgid "Print the (the common, matching record) correspondence instead of differences."
-msgstr "Imprime la correspondencia (los registros comunes, coincidentes) en lugar de las diferencias."
+msgid ""
+"Print the (the common, matching record) correspondence instead of "
+"differences."
+msgstr ""
+"Imprime la correspondencia (los registros comunes, coincidentes) en lugar de "
+"las diferencias."
 
 #. type: TP
 #: nabla.1:146
+#, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
 #: nabla.1:161
-msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
-msgstr "Interpreta los archivos de entrada como FASTA, analizando las cabeceras FASTA si están presentes.  Implica B<-T>.  Solo se usa un registro FASTA de cada archivo (o el primero, o el registro seleccionado por el I<record_id> especificado mediante B<-q> para el archivo de consulta, o mediante B<-r> para el archivo de referencia).  Cualquier otro registro FASTA se ignorará.  Cuando no se da un I<record_id> para un archivo, cada registro ignorado de ese archivo se notifica con una advertencia."
+msgid ""
+"Interpret the input files as FASTA, parsing FASTA headers if present.  "
+"Implies B<-T>.  Only one FASTA record of each file is used (either the "
+"first, or the record selected by the I<record_id> specified via B<-q> for "
+"the query file, or via B<-r> for the reference file).  Any other FASTA "
+"records will be ignored.  When no I<record_id> is given for a file, each "
+"ignored record of that file is reported with a warning."
+msgstr ""
+"Interpreta los archivos de entrada como FASTA, analizando las cabeceras "
+"FASTA si están presentes.  Implica B<-T>.  Solo se usa un registro FASTA de "
+"cada archivo (o el primero, o el registro seleccionado por el I<record_id> "
+"especificado mediante B<-q> para el archivo de consulta, o mediante B<-r> "
+"para el archivo de referencia).  Cualquier otro registro FASTA se ignorará.  "
+"Cuando no se da un I<record_id> para un archivo, cada registro ignorado de "
+"ese archivo se notifica con una advertencia."
 
 #. type: TP
 #: nabla.1:161
+#, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
 #: nabla.1:172
-msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
-msgstr "Emite la cadena de alineamiento CIGAR (con huecos); file1 es la I<referencia> y file2 la I<consulta.> Incompatible con B<-C>, B<-u> o B<-y>."
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
+"file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr ""
+"Emite la cadena de alineamiento CIGAR (con huecos); file1 es la "
+"I<referencia> y file2 la I<consulta.> Incompatible con B<-C>, B<-u> o B<-y>."
 
 #. type: TP
 #: nabla.1:172
+#, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
@@ -278,161 +445,280 @@ msgstr "Imprime una sinopsis de uso y termina."
 
 #. type: TP
 #: nabla.1:175
+#, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
 #: nabla.1:178
-msgid "Print host information: hostname, locale, processor, and memory; and exit."
-msgstr "Imprime la información del equipo: nombre de host, configuración regional, procesador y memoria; y termina."
+msgid ""
+"Print host information: hostname, locale, processor, and memory; and exit."
+msgstr ""
+"Imprime la información del equipo: nombre de host, configuración regional, "
+"procesador y memoria; y termina."
 
 #. type: TP
 #: nabla.1:178
+#, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
 #: nabla.1:181
 msgid "Ignore case when comparing elements of the input sequences."
-msgstr "Ignora las mayúsculas y minúsculas al comparar los elementos de las secuencias de entrada."
+msgstr ""
+"Ignora las mayúsculas y minúsculas al comparar los elementos de las "
+"secuencias de entrada."
 
 #. type: TP
 #: nabla.1:181
+#, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
 #: nabla.1:186
-msgid "Coalesce nearby differences that lie within I<join> elements of each other."
-msgstr "Fusiona las diferencias cercanas que se encuentran a I<join> elementos entre sí."
+msgid ""
+"Coalesce nearby differences that lie within I<join> elements of each other."
+msgstr ""
+"Fusiona las diferencias cercanas que se encuentran a I<join> elementos entre "
+"sí."
 
 #. type: TP
 #: nabla.1:186
+#, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
 #: nabla.1:189
-msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
-msgstr "Informa solo de la longitud de la LCS. Omite la reconstrucción y el formato de las diferencias."
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
+msgstr ""
+"Informa solo de la longitud de la LCS. Omite la reconstrucción y el formato "
+"de las diferencias."
 
 #. type: TP
 #: nabla.1:189
+#, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
 #: nabla.1:196
-msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Imprime I<prefix> líneas de contexto antes de cada diferencia.  Véase B<-a> para establecer el prefijo y el sufijo a la vez."
+msgid ""
+"Print I<prefix> lines of context before each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Imprime I<prefix> líneas de contexto antes de cada diferencia.  Véase B<-a> "
+"para establecer el prefijo y el sufijo a la vez."
 
 #. type: TP
 #: nabla.1:196
+#, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
 #: nabla.1:200
-msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
-msgstr "Dibuja una barra en la salida de error estándar para supervisar el progreso mientras se calcula la LCS.  La barra de progreso se muestra solo cuando la salida de error estándar es un terminal."
+msgid ""
+"Draw a bar to standard error to monitor progress while the LCS is being "
+"computed.  The progress bar is shown only when standard error is a terminal."
+msgstr ""
+"Dibuja una barra en la salida de error estándar para supervisar el progreso "
+"mientras se calcula la LCS.  La barra de progreso se muestra solo cuando la "
+"salida de error estándar es un terminal."
 
 #. type: TP
 #: nabla.1:200
+#, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:213
-msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
-msgstr "Selecciona un registro FASTA específico de I<file2> para usarlo como I<consulta>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, como se describe a continuación.  Si no se especifica la opción B<-q>, se usará de forma predeterminada el primer registro de file2."
+msgid ""
+"Select a specific FASTA record of I<file2> to be used as the I<query>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-q> option is not specified, the first record of file2 will be used by "
+"default."
+msgstr ""
+"Selecciona un registro FASTA específico de I<file2> para usarlo como "
+"I<consulta>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, como "
+"se describe a continuación.  Si no se especifica la opción B<-q>, se usará "
+"de forma predeterminada el primer registro de file2."
 
 #. type: TP
 #: nabla.1:213
+#, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
 #: nabla.1:226
-msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "Trata los argumentos de línea de comandos I<file1> e I<file2> como cadenas literales en lugar de nombres de archivo; implica B<-T>.  Incompatible con B<-F>, B<-q> y B<-r>."
+msgid ""
+"Treats the I<file1> and I<file2> command line arguments as literal strings "
+"rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
+"and B<-r>."
+msgstr ""
+"Trata los argumentos de línea de comandos I<file1> e I<file2> como cadenas "
+"literales en lugar de nombres de archivo; implica B<-T>.  Incompatible con "
+"B<-F>, B<-q> y B<-r>."
 
 #. type: TP
 #: nabla.1:226
+#, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:239
-msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
-msgstr "Selecciona un registro FASTA específico de I<file1> para usarlo como I<referencia>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, como se describe a continuación.  Si no se especifica la opción B<-r>, se usará de forma predeterminada el primer registro de file1."
+msgid ""
+"Select a specific FASTA record of I<file1> to be used as the I<reference>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-r> option is not specified, the first record of file1 will be used by "
+"default."
+msgstr ""
+"Selecciona un registro FASTA específico de I<file1> para usarlo como "
+"I<referencia>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, "
+"como se describe a continuación.  Si no se especifica la opción B<-r>, se "
+"usará de forma predeterminada el primer registro de file1."
 
 #. type: Plain text
 #: nabla.1:245
-msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
-msgstr "Un I<record_id> de FASTA identifica un registro de una de dos maneras: si es una cadena numérica, se interpreta como un índice de registro en base uno. En caso contrario, se interpretará como un nombre de registro."
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr ""
+"Un I<record_id> de FASTA identifica un registro de una de dos maneras: si es "
+"una cadena numérica, se interpreta como un índice de registro en base uno. "
+"En caso contrario, se interpretará como un nombre de registro."
 
 #. type: Plain text
 #: nabla.1:258
-msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
-msgstr "Los nombres de registro pueden ir precedidos de un signo igual B<(=)> para indicar que la cadena siguiente debe interpretarse como un nombre de registro, aunque parezca ser una cadena numérica. Así, un registro cuyo nombre sean todo dígitos se escribe B<-q> =42 o B<-r> =42B<,>, distinto del registro número 42, B<-q> 42 o B<-r> 42B<.>"
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr ""
+"Los nombres de registro pueden ir precedidos de un signo igual B<(=)> para "
+"indicar que la cadena siguiente debe interpretarse como un nombre de "
+"registro, aunque parezca ser una cadena numérica. Así, un registro cuyo "
+"nombre sean todo dígitos se escribe B<-q> =42 o B<-r> =42B<,>, distinto del "
+"registro número 42, B<-q> 42 o B<-r> 42B<.>"
 
 #. type: Plain text
 #: nabla.1:267
-msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
-msgstr "Un nombre de registro válido debe ser una coincidencia exacta y que distingue mayúsculas de minúsculas sobre el identificador, el primer elemento delimitado por espacios en blanco de la línea de definición 'E<gt>' (defline). Un I<record_id> que no coincide con ningún registro es un error. Con B<-v>, el nombre de archivo, el nombre y la descripción de los registros realmente procesados se listan en la salida de error estándar."
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr ""
+"Un nombre de registro válido debe ser una coincidencia exacta y que "
+"distingue mayúsculas de minúsculas sobre el identificador, el primer "
+"elemento delimitado por espacios en blanco de la línea de definición 'E<gt>' "
+"(defline). Un I<record_id> que no coincide con ningún registro es un error. "
+"Con B<-v>, el nombre de archivo, el nombre y la descripción de los registros "
+"realmente procesados se listan en la salida de error estándar."
 
 #. type: TP
 #: nabla.1:267
+#, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
 #: nabla.1:274
-msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Imprime I<suffix> líneas de contexto después de cada diferencia.  Véase B<-a> para establecer el prefijo y el sufijo a la vez."
+msgid ""
+"Print I<suffix> lines of context after each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Imprime I<suffix> líneas de contexto después de cada diferencia.  Véase B<-"
+"a> para establecer el prefijo y el sufijo a la vez."
 
 #. type: TP
 #: nabla.1:274
+#, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
 #: nabla.1:279
-msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
-msgstr "Establece el tamaño de tabulación (predeterminado 8) usado para expandir los caracteres de tabulación en la salida paralela B<-y>."
+msgid ""
+"Set the (default 8) tab size used to expand tab characters in the parallel "
+"B<-y> output."
+msgstr ""
+"Establece el tamaño de tabulación (predeterminado 8) usado para expandir los "
+"caracteres de tabulación en la salida paralela B<-y>."
 
 #. type: TP
 #: nabla.1:279
+#, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
 #: nabla.1:283
-msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
-msgstr "Compara el archivo completo en modo texto, como una secuencia de puntos de código Unicode en lugar de registros línea a línea."
+msgid ""
+"Compare the whole file in text mode, as a sequence of Unicode code points "
+"rather than line-by-line records."
+msgstr ""
+"Compara el archivo completo en modo texto, como una secuencia de puntos de "
+"código Unicode en lugar de registros línea a línea."
 
 #. type: TP
 #: nabla.1:283
+#, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
 #: nabla.1:310
-msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
-msgstr "Emite un parche diff unificado de GNU de los dos archivos (el formato Edit) en lugar de la vista de diferencias predeterminada.  Las líneas de contexto provienen de B<-p> (prefijo) y B<-s> (sufijo), con el valor predeterminado 3 para el que no se dé explícitamente.  Las diferencias que se encuentran a I<prefix>+I<suffix> registros entre sí se fusionan en un único hunk; B<-j> amplía esta distancia con su valor I<join>.  B<-u> es incompatible con B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> y B<-y>.  B<-u> no admite el modo de palabras."
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
+"Differences within I<prefix>+I<suffix> records of each other are merged into "
+"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
+"u> does not support word mode."
+msgstr ""
+"Emite un parche diff unificado de GNU de los dos archivos (el formato Edit) "
+"en lugar de la vista de diferencias predeterminada.  Las líneas de contexto "
+"provienen de B<-p> (prefijo) y B<-s> (sufijo), con el valor predeterminado 3 "
+"para el que no se dé explícitamente.  Las diferencias que se encuentran a "
+"I<prefix>+I<suffix> registros entre sí se fusionan en un único hunk; B<-j> "
+"amplía esta distancia con su valor I<join>.  B<-u> es incompatible con B<-"
+"C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> y B<-y>.  B<-u> no admite el modo de "
+"palabras."
 
 #. type: TP
 #: nabla.1:310
+#, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
 #: nabla.1:316
-msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
-msgstr "Habilita la salida detallada: imprime la longitud de la LCS, los tiempos de reloj de pared de inicio y fin, y un resumen de tiempos; de forma predeterminada, solo se muestran las diferencias. Con B<-F>, se notifican el nombre y la descripción de los registros FASTA procesados."
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr ""
+"Habilita la salida detallada: imprime la longitud de la LCS, los tiempos de "
+"reloj de pared de inicio y fin, y un resumen de tiempos; de forma "
+"predeterminada, solo se muestran las diferencias. Con B<-F>, se notifican el "
+"nombre y la descripción de los registros FASTA procesados."
 
 #. type: TP
 #: nabla.1:316
+#, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
@@ -443,66 +729,113 @@ msgstr "Imprime la versión y termina."
 
 #. type: TP
 #: nabla.1:319
+#, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
 #: nabla.1:322
-msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
-msgstr "Divide cada línea en palabras delimitadas por espacios en blanco; y compara la secuencia completa de palabras en modo registro."
+msgid ""
+"Split every line into whitespace-delimited words; and compare the entire "
+"sequence of words in record mode."
+msgstr ""
+"Divide cada línea en palabras delimitadas por espacios en blanco; y compara "
+"la secuencia completa de palabras en modo registro."
 
 #. type: TP
 #: nabla.1:322
+#, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
 #: nabla.1:330
-msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
-msgstr "Omitir el recorte de afijos.  De forma predeterminada, nabla elimina los afijos (tanto prefijos como sufijos) comunes a las entradas.  A continuación, determina la LCS sobre lo que queda en medio.  Los afijos comunes se restauran después para reconstruir el resultado.  La opción B<-X> puede usarse para determinar el beneficio de rendimiento del recorte de afijos."
+msgid ""
+"Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
+"suffixes) common to the inputs.  It then determines the LCS on whatever "
+"remains in between.  Common affixes are then restored to reconstruct the "
+"result.  The B<-X> option can be used to determine the performance benefit "
+"of Affix Trimming."
+msgstr ""
+"Omitir el recorte de afijos.  De forma predeterminada, nabla elimina los "
+"afijos (tanto prefijos como sufijos) comunes a las entradas.  A "
+"continuación, determina la LCS sobre lo que queda en medio.  Los afijos "
+"comunes se restauran después para reconstruir el resultado.  La opción B<-X> "
+"puede usarse para determinar el beneficio de rendimiento del recorte de "
+"afijos."
 
 #. type: TP
 #: nabla.1:330
+#, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
 #: nabla.1:334
-msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
-msgstr "Emite una salida lado a lado (paralela), de manera similar a B<diff>(1)."
+msgid ""
+"Emit side-by-side (parallel) output, in a manner similar to that of "
+"B<diff>(1)."
+msgstr ""
+"Emite una salida lado a lado (paralela), de manera similar a B<diff>(1)."
 
 #. type: TP
 #: nabla.1:334
+#, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
 #: nabla.1:340
-msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
-msgstr "Establece el ancho de contenido por lado usado por el formato paralelo B<-y> (predeterminado 80, mínimo 7). El contenido se trunca a este ancho, de modo que la línea de salida total tiene 1 + 2 x width caracteres."
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr ""
+"Establece el ancho de contenido por lado usado por el formato paralelo B<-y> "
+"(predeterminado 80, mínimo 7). El contenido se trunca a este ancho, de modo "
+"que la línea de salida total tiene 1 + 2 x width caracteres."
 
 #. type: Plain text
 #: nabla.1:348
-msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
-msgstr "Los modificadores B<-h>, B<-H> y B<-V> son modificadores de salida anticipada: cada uno imprime su informe y luego termina sin procesar los archivos de entrada."
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr ""
+"Los modificadores B<-h>, B<-H> y B<-V> son modificadores de salida "
+"anticipada: cada uno imprime su informe y luego termina sin procesar los "
+"archivos de entrada."
 
 #. type: Plain text
 #: nabla.1:353
-msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
-msgstr "Un guion doble B<--> puede usarse para terminar las opciones de la línea de comandos.  Los argumentos restantes se consideran operandos, de modo que un archivo cuyo nombre comienza con un guion puede seguir a un guion doble."
+msgid ""
+"A double hyphen B<--> can be used to end command line options.  Remaining "
+"arguments are assumed to be operands, so a file whose name begins with a "
+"hyphen can follow a double hyphen."
+msgstr ""
+"Un guion doble B<--> puede usarse para terminar las opciones de la línea de "
+"comandos.  Los argumentos restantes se consideran operandos, de modo que un "
+"archivo cuyo nombre comienza con un guion puede seguir a un guion doble."
 
 #. type: SH
 #: nabla.1:353
+#, no-wrap
 msgid "ALGORITHM"
 msgstr "ALGORITMO"
 
 #. type: Plain text
 #: nabla.1:358
-msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
-msgstr "La opción B<-A> elige entre cuatro algoritmos, cada uno el más rápido en su propio régimen. Tres propiedades independientes de la entrada deciden qué régimen se aplica:"
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr ""
+"La opción B<-A> elige entre cuatro algoritmos, cada uno el más rápido en su "
+"propio régimen. Tres propiedades independientes de la entrada deciden qué "
+"régimen se aplica:"
 
 #. type: TP
 #: nabla.1:358
+#, no-wrap
 msgid "Edit distance"
 msgstr "Distancia de edición"
 
@@ -513,23 +846,31 @@ msgstr "I<D>: inserciones más eliminaciones del guion de edición mínimo."
 
 #. type: TP
 #: nabla.1:362
+#, no-wrap
 msgid "Match count"
 msgstr "Número de coincidencias"
 
 #. type: Plain text
 #: nabla.1:367
-msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
-msgstr "I<r>: el número de pares de posiciones coincidentes; bajo para coincidencias dispersas, alto para alfabetos pequeños."
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
+msgstr ""
+"I<r>: el número de pares de posiciones coincidentes; bajo para coincidencias "
+"dispersas, alto para alfabetos pequeños."
 
 #. type: TP
 #: nabla.1:367
+#, no-wrap
 msgid "Alphabet size"
 msgstr "Tamaño del alfabeto"
 
 #. type: Plain text
 #: nabla.1:371
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
-msgstr "I<s>: número de símbolos distintos, que dimensiona las tablas que construyen los motores Rick."
+msgstr ""
+"I<s>: número de símbolos distintos, que dimensiona las tablas que construyen "
+"los motores Rick."
 
 #. type: Plain text
 #: nabla.1:373
@@ -538,51 +879,87 @@ msgstr "Los algoritmos y sus regímenes:"
 
 #. type: Plain text
 #: nabla.1:383
-msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
-msgstr "Myers (distancia de edición): el más rápido con entradas casi idénticas (I<D> pequeño).  El algoritmo de distancia de edición mínima O(ND) (B<N> la suma de las dos longitudes de entrada).  Su historial de reconstrucción crece con el cuadrado de I<D>, por lo que está limitado por un presupuesto basado en la memoria."
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr ""
+"Myers (distancia de edición): el más rápido con entradas casi idénticas "
+"(I<D> pequeño).  El algoritmo de distancia de edición mínima O(ND) (B<N> la "
+"suma de las dos longitudes de entrada).  Su historial de reconstrucción "
+"crece con el cuadrado de I<D>, por lo que está limitado por un presupuesto "
+"basado en la memoria."
 
 #. type: Plain text
 #: nabla.1:388
-msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
-msgstr "Hunt-Szymanski (coincidencias): el más rápido cuando las coincidencias son dispersas (I<r> bajo, alfabeto grande), el régimen para el que está construida su matriz de umbrales."
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr ""
+"Hunt-Szymanski (coincidencias): el más rápido cuando las coincidencias son "
+"dispersas (I<r> bajo, alfabeto grande), el régimen para el que está "
+"construida su matriz de umbrales."
 
 #. type: Plain text
 #: nabla.1:393
-msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
-msgstr "RickSpace (espacio): la alternativa de memoria lineal; espacio O(ns) mediante recursión de Hirschberg, de modo que nunca agota la memoria y termina cuando ningún otro algoritmo lo hace."
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr ""
+"RickSpace (espacio): la alternativa de memoria lineal; espacio O(ns) "
+"mediante recursión de Hirschberg, de modo que nunca agota la memoria y "
+"termina cuando ningún otro algoritmo lo hace."
 
 #. type: Plain text
 #: nabla.1:398
-msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
-msgstr "RickTime (tiempo): el más rápido cuando las coincidencias son densas (I<r> alto), cuando su registro de coincidencias dominantes cabe en memoria."
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr ""
+"RickTime (tiempo): el más rápido cuando las coincidencias son densas (I<r> "
+"alto), cuando su registro de coincidencias dominantes cabe en memoria."
 
 #. type: Plain text
 #: nabla.1:406
-msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
-msgstr "El despacho automático ( B<-Aa>, el predeterminado) estima I<D> e I<r> a partir de los recuentos de símbolos y selecciona en orden:"
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr ""
+"El despacho automático ( B<-Aa>, el predeterminado) estima I<D> e I<r> a "
+"partir de los recuentos de símbolos y selecciona en orden:"
 
 #. type: IP
 #: nabla.1:407
+#, no-wrap
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
 #: nabla.1:409
 msgid "Myers when the edit distance lower bound is at most 2000;"
-msgstr "Myers cuando la cota inferior de la distancia de edición es como máximo 2000;"
+msgstr ""
+"Myers cuando la cota inferior de la distancia de edición es como máximo 2000;"
 
 #. type: IP
 #: nabla.1:409
+#, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
 #: nabla.1:412
-msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
-msgstr "Hunt-Szymanski cuando el número de coincidencias es como máximo 100 veces la longitud de la entrada más corta (coincidencias dispersas);"
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr ""
+"Hunt-Szymanski cuando el número de coincidencias es como máximo 100 veces la "
+"longitud de la entrada más corta (coincidencias dispersas);"
 
 #. type: IP
 #: nabla.1:412
+#, no-wrap
 msgid "3."
 msgstr "3."
 
@@ -593,6 +970,7 @@ msgstr "RickTime cuando su presupuesto de registro cubre la entrada más corta;"
 
 #. type: IP
 #: nabla.1:414
+#, no-wrap
 msgid "4."
 msgstr "4."
 
@@ -603,21 +981,38 @@ msgstr "RickSpace en caso contrario."
 
 #. type: Plain text
 #: nabla.1:421
-msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
-msgstr "B<-v> informa de qué algoritmo selecciona el despacho automático y explica el motivo de esa selección."
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
+msgstr ""
+"B<-v> informa de qué algoritmo selecciona el despacho automático y explica "
+"el motivo de esa selección."
 
 #. type: Plain text
 #: nabla.1:429
-msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
-msgstr "Nota: cada algoritmo va precedido de una pasada de recorte de afijos que elimina los prefijos y sufijos comunes.  El beneficio escala con la fracción de afijos para todos los algoritmos: el recorte reduce la longitud de entrada para Myers, el número de coincidencias para Hunt-Szymanski y las tablas de ocurrencias para los motores Rick.  La opción B<-X> omite el recorte de afijos."
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-X> option bypasses Affix Trimming."
+msgstr ""
+"Nota: cada algoritmo va precedido de una pasada de recorte de afijos que "
+"elimina los prefijos y sufijos comunes.  El beneficio escala con la fracción "
+"de afijos para todos los algoritmos: el recorte reduce la longitud de "
+"entrada para Myers, el número de coincidencias para Hunt-Szymanski y las "
+"tablas de ocurrencias para los motores Rick.  La opción B<-X> omite el "
+"recorte de afijos."
 
 #. type: SH
 #: nabla.1:429
+#, no-wrap
 msgid "EXIT STATUS"
 msgstr "ESTADO DE SALIDA"
 
 #. type: TP
 #: nabla.1:430
+#, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
@@ -628,115 +1023,174 @@ msgstr "Éxito (incluidos B<-h>, B<-V> y B<-H>)."
 
 #. type: TP
 #: nabla.1:437
+#, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
 #: nabla.1:440
-msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
-msgstr "Error: un fallo al analizar la línea de comandos, un archivo ausente o un fallo del algoritmo."
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgstr ""
+"Error: un fallo al analizar la línea de comandos, un archivo ausente o un "
+"fallo del algoritmo."
 
 #. type: SH
 #: nabla.1:440
+#, no-wrap
 msgid "ENVIRONMENT"
 msgstr "ENTORNO"
 
 #. type: Plain text
 #: nabla.1:453
-msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
-msgstr "La configuración regional (en particular B<LANG>, B<LC_ALL> y B<LC_NUMERIC>) controla el separador de millares usado en los recuentos notificados y el nombre de la configuración regional mostrado por B<-H>. En un sistema cuya configuración regional define la agrupación de dígitos, los recuentos se imprimen con separadores de coma (por ejemplo B<LCS Length = 4,591,960>); de lo contrario, se imprimen sin agrupar."
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr ""
+"La configuración regional (en particular B<LANG>, B<LC_ALL> y B<LC_NUMERIC>) "
+"controla el separador de millares usado en los recuentos notificados y el "
+"nombre de la configuración regional mostrado por B<-H>. En un sistema cuya "
+"configuración regional define la agrupación de dígitos, los recuentos se "
+"imprimen con separadores de coma (por ejemplo B<LCS Length = 4,591,960>); de "
+"lo contrario, se imprimen sin agrupar."
 
 #. type: SH
 #: nabla.1:453
+#, no-wrap
 msgid "NOTES"
 msgstr "NOTAS"
 
 #. type: Plain text
 #: nabla.1:456
-msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
-msgstr "La codificación de entrada se detecta a partir de una marca de orden de bytes (BOM); las entradas UTF-8, UTF-16 y UTF-32 se decodifican en puntos de código Unicode."
+msgid ""
+"Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
+"UTF-32 inputs are decoded to Unicode code points."
+msgstr ""
+"La codificación de entrada se detecta a partir de una marca de orden de "
+"bytes (BOM); las entradas UTF-8, UTF-16 y UTF-32 se decodifican en puntos de "
+"código Unicode."
 
 #. type: SH
 #: nabla.1:456
+#, no-wrap
 msgid "EXAMPLES"
 msgstr "EJEMPLOS"
 
 #. type: TP
 #: nabla.1:457
+#, no-wrap
 msgid "Compare two files line by line and show the differences:"
 msgstr "Compara dos archivos línea por línea y muestra las diferencias:"
 
 #. type: Plain text
 #: nabla.1:462
+#, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:464
+#, no-wrap
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "Compara lado a lado (salida paralela) con lados de 40 caracteres y tabulaciones de 2 espacios:"
 
 #. type: Plain text
 #: nabla.1:469
+#, no-wrap
 msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:471
+#, no-wrap
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "Compara como texto (puntos de código), sin distinguir mayúsculas de minúsculas, mostrando solo la longitud:"
 
 #. type: Plain text
 #: nabla.1:476
+#, no-wrap
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
 #: nabla.1:478
+#, no-wrap
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "Compara un genoma FASTA con una de sus variantes registradas (registro llamado \"100\"),"
 
 #. type: Plain text
 #: nabla.1:481
-msgid "using the linear-space algorithm and showing the matches:"
-msgstr "usando el algoritmo de espacio lineal y mostrando las coincidencias:"
+msgid ""
+"using the linear-space algorithm and writing the CIGAR alignment to a file:"
+msgstr "usando el algoritmo de espacio lineal y escribiendo el alineamiento CIGAR en un archivo:"
 
 #. type: Plain text
 #: nabla.1:484
-msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+#, no-wrap
+msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
 #: nabla.1:486
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+#, fuzzy, no-wrap
+#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
 msgstr "Compara dos registros del archivo de variantes, la referencia \"100\" frente a la consulta \"1000\":"
 
 #. type: Plain text
-#: nabla.1:491
-msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+#: nabla.1:489
+msgid "writing the CIGAR alignment to a file:"
+msgstr "escribiendo el alineamiento CIGAR en un archivo:"
+
+#. type: Plain text
+#: nabla.1:492
+#, no-wrap
+msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:493
+#: nabla.1:494
+#, no-wrap
 msgid "Compare two literal strings rather than files:"
 msgstr "Compara dos cadenas literales en lugar de archivos:"
 
 #. type: Plain text
-#: nabla.1:498
+#: nabla.1:499
+#, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
+#. type: TP
+#: nabla.1:501
+#, no-wrap
+msgid "Compare two single-word literals (no quoting needed):"
+msgstr "Compare dos literales de una sola palabra (no se necesitan comillas):"
+
+#. type: Plain text
+#: nabla.1:506
+#, no-wrap
+msgid "nabla -Q kindergarten interrogated\n"
+msgstr "nabla -Q kindergarten interrogated\n"
+
 #. type: SH
-#: nabla.1:500
+#: nabla.1:508
+#, no-wrap
 msgid "SEE ALSO"
 msgstr "VÉASE TAMBIÉN"
 
 #. type: Plain text
-#: nabla.1:503
+#: nabla.1:511
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:508
-msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
-msgstr "Los algoritmos de LCS y sus límites de rendimiento se describen en I<LCS Algorithms.md> e I<LCS Performance.md> en la documentación del proyecto."
+#: nabla.1:516
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr ""
+"Los algoritmos de LCS y sus límites de rendimiento se describen en I<LCS "
+"Algorithms.md> e I<LCS Performance.md> en la documentación del proyecto."

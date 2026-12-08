@@ -2,32 +2,48 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-# 
+#
 msgid ""
-msgstr "Project-Id-Version: nabla 1.5.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr ""
+"Project-Id-Version: nabla 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "December 2026"
 msgstr "2026年12月"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "nabla 1.5"
 msgstr "nabla 1.5"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "User Commands"
 msgstr "ユーザーコマンド"
 
 #. type: SH
 #: nabla.1:3
+#, no-wrap
 msgid "NAME"
 msgstr "名前"
 
@@ -38,6 +54,7 @@ msgstr "nabla - 2つのファイルの最長共通部分列を求める"
 
 #. type: SH
 #: nabla.1:5
+#, no-wrap
 msgid "SYNOPSIS"
 msgstr "書式"
 
@@ -48,41 +65,73 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
+#, no-wrap
 msgid "DESCRIPTION"
 msgstr "説明"
 
 #. type: Plain text
 #: nabla.1:21
-msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
-msgstr "B<nabla> は I<file1> と I<file2> の最長共通部分列 (LCS) を計算します。デフォルトでは、差分を編集の並びとして出力します。B<-C> オプションを指定すると、共通する(一致する)レコードの並びを出力します。B<-l> オプションを指定すると、長さのみ、すなわち LCS に含まれる一致ペアの数だけが出力されます。"
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as a sequence of edits.  "
+"Given the B<-C> option it prints the sequence of common (matching) records.  "
+"Only the length, i.e., the number of matching pairs contained in the LCS, is "
+"printed if the B<-l> option is specified."
+msgstr ""
+"B<nabla> は I<file1> と I<file2> の最長共通部分列 (LCS) を計算します。デフォ"
+"ルトでは、差分を編集の並びとして出力します。B<-C> オプションを指定すると、共"
+"通する(一致する)レコードの並びを出力します。B<-l> オプションを指定すると、長"
+"さのみ、すなわち LCS に含まれる一致ペアの数だけが出力されます。"
 
 #. type: Plain text
 #: nabla.1:23
-msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
-msgstr "デフォルトの逐次出力形式では、各差分の前に以下のようなヘッダー行が付きます:"
+msgid ""
+"In the default, sequential output format, differences are preceded by header "
+"lines, as follows:"
+msgstr ""
+"デフォルトの逐次出力形式では、各差分の前に以下のようなヘッダー行が付きます:"
 
 #. type: Plain text
 #: nabla.1:29
-msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
-msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (I<file1> にのみ存在するレコード)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (I<file2> にのみ存在するレコード)\n"
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (I<file1> にのみ存在するレコード)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (I<file2> にのみ存在するレコード)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
-msgstr "ここで I<n> は1始まりの差分番号、I<[begin:end]> は対象となるレコードの半開区間です。B<-v> オプションを指定すると、以下のような追加の性能指標が報告されます:"
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the semi-"
+"open range of records involved.  If the B<-v> option is specified, "
+"additional performance metrics are reported, such as:"
+msgstr ""
+"ここで I<n> は1始まりの差分番号、I<[begin:end]> は対象となるレコードの半開区"
+"間です。B<-v> オプションを指定すると、以下のような追加の性能指標が報告されま"
+"す:"
 
 #. type: Plain text
 #: nabla.1:42
+#, no-wrap
 msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 
 #. type: Plain text
 #: nabla.1:46
-msgid "The two input files are read, and compared in one of three processing modes:"
-msgstr "2つの入力ファイルが読み込まれ、次の3つの処理モードのいずれかで比較されます:"
+msgid ""
+"The two input files are read, and compared in one of three processing modes:"
+msgstr ""
+"2つの入力ファイルが読み込まれ、次の3つの処理モードのいずれかで比較されます:"
 
 #. type: TP
 #: nabla.1:46
+#, no-wrap
 msgid "B<record>"
 msgstr "B<レコード>"
 
@@ -93,181 +142,284 @@ msgstr "(デフォルト) 入力ファイルはレコードの並びとして処
 
 #. type: TP
 #: nabla.1:49
+#, no-wrap
 msgid "B<text>"
 msgstr "B<テキスト>"
 
 #. type: Plain text
 #: nabla.1:53
-msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
-msgstr "(B<-T>)  ファイル全体が Unicode コードポイントの並びとして処理されます;"
+msgid ""
+"(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr ""
+"(B<-T>)  ファイル全体が Unicode コードポイントの並びとして処理されます;"
 
 #. type: TP
 #: nabla.1:53
+#, no-wrap
 msgid "B<word>"
 msgstr "B<単語>"
 
 #. type: Plain text
 #: nabla.1:57
-msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgid ""
+"(B<-w>)  Each whitespace-delimited word is processed as a single record."
 msgstr "(B<-w>)  空白で区切られた各単語が1つのレコードとして処理されます。"
 
 #. type: Plain text
 #: nabla.1:61
-msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
-msgstr "B<-A> オプションは、次のように自動選択、または4つの LCS アルゴリズムのいずれかを指定します:"
+msgid ""
+"The B<-A> option selects automatic dispatch, or one of four LCS algorithms, "
+"as follows:"
+msgstr ""
+"B<-A> オプションは、次のように自動選択、または4つの LCS アルゴリズムのいずれ"
+"かを指定します:"
 
 #. type: TP
 #: nabla.1:61
+#, no-wrap
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
 #: nabla.1:65
-msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
-msgstr "自動(デフォルト): 2つの入力の編集距離、マッチ数、アルファベットサイズに基づいて、最も効率的な比較アルゴリズムを選択するヒューリスティックです。"
+msgid ""
+"Automatic (the default): A heuristic which selects the most efficient "
+"comparison algorithm based on the edit distance, match count, and alphabet "
+"size of the two inputs."
+msgstr ""
+"自動(デフォルト): 2つの入力の編集距離、マッチ数、アルファベットサイズに基づい"
+"て、最も効率的な比較アルゴリズムを選択するヒューリスティックです。"
 
 #. type: TP
 #: nabla.1:65 nabla.1:373
+#, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
 #: nabla.1:72
-msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): O(ND) の最小編集距離アルゴリズム(B<N> は2つの入力長の合計、I<D> は編集距離)。ほぼ同一の入力に対して最速です。"
+msgid ""
+"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr ""
+"Myers (1986): O(ND) の最小編集距離アルゴリズム(B<N> は2つの入力長の合計、"
+"I<D> は編集距離)。ほぼ同一の入力に対して最速です。"
 
 #. type: TP
 #: nabla.1:72 nabla.1:383
+#, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
 #: nabla.1:76
-msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
-msgstr "Hunt-Szymanski (1977): マッチリスト上の候補 LCS しきい値の更新を O((r+n) log n) 時間で行います。ここで r はマッチの数です。"
+msgid ""
+"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"in O((r+n) log n) time, where r is the number of matches."
+msgstr ""
+"Hunt-Szymanski (1977): マッチリスト上の候補 LCS しきい値の更新を O((r+n) log "
+"n) 時間で行います。ここで r はマッチの数です。"
 
 #. type: TP
 #: nabla.1:76 nabla.1:388
+#, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
 #: nabla.1:80
-msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
-msgstr "RickSpace (Rick 2000): 前進/後退コンターと Hirschberg 再帰を組み合わせ、空間計算量は O(ns) です。"
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
+"in O(ns) space."
+msgstr ""
+"RickSpace (Rick 2000): 前進/後退コンターと Hirschberg 再帰を組み合わせ、空間"
+"計算量は O(ns) です。"
 
 #. type: TP
 #: nabla.1:80 nabla.1:393
+#, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
 #. type: Plain text
 #: nabla.1:83
 msgid "RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space."
-msgstr "RickTime (Rick 1995): 単一の対角スイープで、空間計算量は O(ns + d) です。"
+msgstr ""
+"RickTime (Rick 1995): 単一の対角スイープで、空間計算量は O(ns + d) です。"
 
 #. type: Plain text
 #: nabla.1:87
-msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
-msgstr "自動選択では、編集距離が小さい場合は Myers、マッチが疎の場合は Hunt-Szymanski、マッチ記録が利用可能なメモリに収まる場合は RickTime、それ以外の場合は RickSpace を選択します。"
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"will fit in available memory, and RickSpace otherwise."
+msgstr ""
+"自動選択では、編集距離が小さい場合は Myers、マッチが疎の場合は Hunt-"
+"Szymanski、マッチ記録が利用可能なメモリに収まる場合は RickTime、それ以外の場"
+"合は RickSpace を選択します。"
 
 #. type: SH
 #: nabla.1:87
+#, no-wrap
 msgid "VARIANTS"
 msgstr "バリアント"
 
 #. type: TP
 #: nabla.1:88
+#, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
 #: nabla.1:93
-msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
-msgstr "デフォルトの32ビット位置バリアントは、長さ最大 4GB の入力を処理できます。これにはヒトゲノム(\\[ti]31億)が含まれます。各位置を4バイトで格納し、キャッシュ局所性を最大化します。"
+msgid ""
+"The default 32-bit position variant handles inputs up to 4GB in length, "
+"which includes the human genome (\\[ti]3.1 billion), storing each position "
+"in 4 bytes for maximum cache locality."
+msgstr ""
+"デフォルトの32ビット位置バリアントは、長さ最大 4GB の入力を処理できます。これ"
+"にはヒトゲノム(\\[ti]31億)が含まれます。各位置を4バイトで格納し、キャッシュ局"
+"所性を最大化します。"
 
 #. type: TP
 #: nabla.1:93
+#, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
 #: nabla.1:97
-msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
-msgstr "64ビット位置バリアント。一方または両方の入力の長さが nabla の32ビット(4GB)制限を超える場合に使用します。"
+msgid ""
+"A 64-bit position variant to be used when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr ""
+"64ビット位置バリアント。一方または両方の入力の長さが nabla の32ビット(4GB)制"
+"限を超える場合に使用します。"
 
 #. type: Plain text
 #: nabla.1:107
-msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
-msgstr "どちらのバリアントも同じオプションを受け付け、32ビット範囲に収まる入力に対しては同一の結果を生成します。ソースからビルドする場合、デフォルトの B<make -C cli> は B<nabla> を生成し、B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> は B<nabla64> を生成します。"
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr ""
+"どちらのバリアントも同じオプションを受け付け、32ビット範囲に収まる入力に対し"
+"ては同一の結果を生成します。ソースからビルドする場合、デフォルトの B<make -C "
+"cli> は B<nabla> を生成し、B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> "
+"は B<nabla64> を生成します。"
 
 #. type: SH
 #: nabla.1:107
+#, no-wrap
 msgid "OPTIONS"
 msgstr "オプション"
 
 #. type: TP
 #: nabla.1:108
+#, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
 #: nabla.1:122
-msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
-msgstr "各差分の前後のコンテキストを I<affix> 行に設定します。これは B<-p> と B<-s> の両方に同じ値を指定する省略形です。B<-u> と併用すると、B<diff>(1) の B<-U> オプションを再現します。"
+msgid ""
+"Set the context before and after each difference to I<affix> lines, "
+"shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
+"u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr ""
+"各差分の前後のコンテキストを I<affix> 行に設定します。これは B<-p> と B<-s> "
+"の両方に同じ値を指定する省略形です。B<-u> と併用すると、B<diff>(1) の B<-U> "
+"オプションを再現します。"
 
 #. type: TP
 #: nabla.1:122
+#, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
 #: nabla.1:139
-msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
-msgstr "LCS アルゴリズムを指定します: B<a> 自動(デフォルト)、B<d> Myers (1986)、B<m> Hunt-Szymanski (1977)、B<s> RickSpace (2000)、B<t> RickTime (1995)。B<-Ad> または B<-A d> のいずれかの形式で指定できます。"
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Either B<-Ad> or B<-A d> can be specified."
+msgstr ""
+"LCS アルゴリズムを指定します: B<a> 自動(デフォルト)、B<d> Myers (1986)、B<m> "
+"Hunt-Szymanski (1977)、B<s> RickSpace (2000)、B<t> RickTime (1995)。B<-Ad> ま"
+"たは B<-A d> のいずれかの形式で指定できます。"
 
 #. type: TP
 #: nabla.1:139
+#, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:143
-msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
-msgstr "空白を無視します: 比較前に連続する空白を1つのスペースにまとめます。報告の際は、その範囲を元の位置に復元します。"
+msgid ""
+"Ignore whitespace: Collapse whitespace runs to single spaces before the "
+"comparison.  Restore spans to their original positions for reporting "
+"afterwards."
+msgstr ""
+"空白を無視します: 比較前に連続する空白を1つのスペースにまとめます。報告の際"
+"は、その範囲を元の位置に復元します。"
 
 #. type: TP
 #: nabla.1:143
+#, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
 #: nabla.1:146
-msgid "Print the (the common, matching record) correspondence instead of differences."
+msgid ""
+"Print the (the common, matching record) correspondence instead of "
+"differences."
 msgstr "差分の代わりに、(共通する、一致するレコードの)対応関係を出力します。"
 
 #. type: TP
 #: nabla.1:146
+#, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
 #: nabla.1:161
-msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
-msgstr "入力ファイルを FASTA として解釈し、FASTA ヘッダーがあれば解析します。B<-T> を暗黙に指定します。各ファイルの FASTA レコードは1つだけ使用されます(最初のレコード、またはクエリファイルについては B<-q>、リファレンスファイルについては B<-r> で指定された I<record_id> によって選択されたレコード)。それ以外の FASTA レコードはすべて無視されます。ファイルに I<record_id> が指定されていない場合、そのファイルで無視された各レコードは警告付きで報告されます。"
+msgid ""
+"Interpret the input files as FASTA, parsing FASTA headers if present.  "
+"Implies B<-T>.  Only one FASTA record of each file is used (either the "
+"first, or the record selected by the I<record_id> specified via B<-q> for "
+"the query file, or via B<-r> for the reference file).  Any other FASTA "
+"records will be ignored.  When no I<record_id> is given for a file, each "
+"ignored record of that file is reported with a warning."
+msgstr ""
+"入力ファイルを FASTA として解釈し、FASTA ヘッダーがあれば解析します。B<-T> を"
+"暗黙に指定します。各ファイルの FASTA レコードは1つだけ使用されます(最初のレ"
+"コード、またはクエリファイルについては B<-q>、リファレンスファイルについては "
+"B<-r> で指定された I<record_id> によって選択されたレコード)。それ以外の "
+"FASTA レコードはすべて無視されます。ファイルに I<record_id> が指定されていな"
+"い場合、そのファイルで無視された各レコードは警告付きで報告されます。"
 
 #. type: TP
 #: nabla.1:161
+#, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
 #: nabla.1:172
-msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
-msgstr "(ギャップ付きの) CIGAR アラインメント文字列を出力します。file1 が I<reference>、file2 が I<query.> になります。B<-C>、B<-u>、B<-y> とは互換性がありません。"
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
+"file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr ""
+"(ギャップ付きの) CIGAR アラインメント文字列を出力します。file1 が "
+"I<reference>、file2 が I<query.> になります。B<-C>、B<-u>、B<-y> とは互換性が"
+"ありません。"
 
 #. type: TP
 #: nabla.1:172
+#, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
@@ -278,16 +430,20 @@ msgstr "使用法の概要を出力して終了します。"
 
 #. type: TP
 #: nabla.1:175
+#, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
 #: nabla.1:178
-msgid "Print host information: hostname, locale, processor, and memory; and exit."
-msgstr "ホスト情報(ホスト名、ロケール、プロセッサ、メモリ)を出力して終了します。"
+msgid ""
+"Print host information: hostname, locale, processor, and memory; and exit."
+msgstr ""
+"ホスト情報(ホスト名、ロケール、プロセッサ、メモリ)を出力して終了します。"
 
 #. type: TP
 #: nabla.1:178
+#, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
@@ -298,141 +454,243 @@ msgstr "入力シーケンスの要素を比較する際に、大文字小文字
 
 #. type: TP
 #: nabla.1:181
+#, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
 #: nabla.1:186
-msgid "Coalesce nearby differences that lie within I<join> elements of each other."
+msgid ""
+"Coalesce nearby differences that lie within I<join> elements of each other."
 msgstr "互いに I<join> 要素以内の距離にある近傍の差分をまとめます。"
 
 #. type: TP
 #: nabla.1:186
+#, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
 #: nabla.1:189
-msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
 msgstr "LCS の長さのみを報告します。差分の再構成と整形をスキップします。"
 
 #. type: TP
 #: nabla.1:189
+#, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
 #: nabla.1:196
-msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "各差分の前に I<prefix> 行のコンテキストを出力します。接頭辞と接尾辞を一度に設定するには B<-a> を参照してください。"
+msgid ""
+"Print I<prefix> lines of context before each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"各差分の前に I<prefix> 行のコンテキストを出力します。接頭辞と接尾辞を一度に設"
+"定するには B<-a> を参照してください。"
 
 #. type: TP
 #: nabla.1:196
+#, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
 #: nabla.1:200
-msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
-msgstr "LCS の計算中に標準エラーへバーを描画して進捗を監視します。プログレスバーは標準エラーが端末の場合にのみ表示されます。"
+msgid ""
+"Draw a bar to standard error to monitor progress while the LCS is being "
+"computed.  The progress bar is shown only when standard error is a terminal."
+msgstr ""
+"LCS の計算中に標準エラーへバーを描画して進捗を監視します。プログレスバーは標"
+"準エラーが端末の場合にのみ表示されます。"
 
 #. type: TP
 #: nabla.1:200
+#, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:213
-msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
-msgstr "I<query> として使用する I<file2> の特定の FASTA レコードを選択します。B<-F> を暗黙に指定します。I<record_id> は後述のように FASTA レコードを指名します。B<-q> オプションが指定されない場合、デフォルトで file2 の最初のレコードが使用されます。"
+msgid ""
+"Select a specific FASTA record of I<file2> to be used as the I<query>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-q> option is not specified, the first record of file2 will be used by "
+"default."
+msgstr ""
+"I<query> として使用する I<file2> の特定の FASTA レコードを選択します。B<-F> "
+"を暗黙に指定します。I<record_id> は後述のように FASTA レコードを指名します。"
+"B<-q> オプションが指定されない場合、デフォルトで file2 の最初のレコードが使用"
+"されます。"
 
 #. type: TP
 #: nabla.1:213
+#, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
 #: nabla.1:226
-msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "I<file1> と I<file2> のコマンドライン引数をファイル名ではなくリテラル文字列として扱います。B<-T> を暗黙に指定します。B<-F>、B<-q>、B<-r> とは互換性がありません。"
+msgid ""
+"Treats the I<file1> and I<file2> command line arguments as literal strings "
+"rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
+"and B<-r>."
+msgstr ""
+"I<file1> と I<file2> のコマンドライン引数をファイル名ではなくリテラル文字列と"
+"して扱います。B<-T> を暗黙に指定します。B<-F>、B<-q>、B<-r> とは互換性があり"
+"ません。"
 
 #. type: TP
 #: nabla.1:226
+#, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:239
-msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
-msgstr "I<reference> として使用する I<file1> の特定の FASTA レコードを選択します。B<-F> を暗黙に指定します。I<record_id> は後述のように FASTA レコードを指名します。B<-r> オプションが指定されない場合、デフォルトで file1 の最初のレコードが使用されます。"
+msgid ""
+"Select a specific FASTA record of I<file1> to be used as the I<reference>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-r> option is not specified, the first record of file1 will be used by "
+"default."
+msgstr ""
+"I<reference> として使用する I<file1> の特定の FASTA レコードを選択します。B<-"
+"F> を暗黙に指定します。I<record_id> は後述のように FASTA レコードを指名しま"
+"す。B<-r> オプションが指定されない場合、デフォルトで file1 の最初のレコードが"
+"使用されます。"
 
 #. type: Plain text
 #: nabla.1:245
-msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
-msgstr "FASTA の I<record_id> は、次の2つの方法のいずれかでレコードを識別します。数値文字列の場合は、1始まりのレコード番号として解釈されます。それ以外の場合は、レコード名として解釈されます。"
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr ""
+"FASTA の I<record_id> は、次の2つの方法のいずれかでレコードを識別します。数値"
+"文字列の場合は、1始まりのレコード番号として解釈されます。それ以外の場合は、レ"
+"コード名として解釈されます。"
 
 #. type: Plain text
 #: nabla.1:258
-msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
-msgstr "レコード名の前には等号 B<(=)> を付けることができ、後続の文字列が数値文字列に見える場合でもレコード名として解釈することを示します。したがって、名前がすべて数字のレコードは B<-q> =42 または B<-r> =42B<,> と書き、42番目のレコードである B<-q> 42 または B<-r> 42B<.> と区別します。"
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr ""
+"レコード名の前には等号 B<(=)> を付けることができ、後続の文字列が数値文字列に"
+"見える場合でもレコード名として解釈することを示します。したがって、名前がすべ"
+"て数字のレコードは B<-q> =42 または B<-r> =42B<,> と書き、42番目のレコードで"
+"ある B<-q> 42 または B<-r> 42B<.> と区別します。"
 
 #. type: Plain text
 #: nabla.1:267
-msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
-msgstr "有効なレコード名は、識別子('E<gt>' 定義行 (defline) の最初の空白区切りトークン)と、大文字小文字を区別して完全に一致しなければなりません。どのレコードにも一致しない I<record_id> はエラーです。B<-v> を指定すると、実際に処理されたレコードのファイル名、名前、説明が標準エラーに一覧表示されます。"
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr ""
+"有効なレコード名は、識別子('E<gt>' 定義行 (defline) の最初の空白区切りトーク"
+"ン)と、大文字小文字を区別して完全に一致しなければなりません。どのレコードにも"
+"一致しない I<record_id> はエラーです。B<-v> を指定すると、実際に処理されたレ"
+"コードのファイル名、名前、説明が標準エラーに一覧表示されます。"
 
 #. type: TP
 #: nabla.1:267
+#, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
 #: nabla.1:274
-msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "各差分の後に I<suffix> 行のコンテキストを出力します。接頭辞と接尾辞を一度に設定するには B<-a> を参照してください。"
+msgid ""
+"Print I<suffix> lines of context after each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"各差分の後に I<suffix> 行のコンテキストを出力します。接頭辞と接尾辞を一度に設"
+"定するには B<-a> を参照してください。"
 
 #. type: TP
 #: nabla.1:274
+#, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
 #: nabla.1:279
-msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
-msgstr "並列 B<-y> 出力でタブ文字を展開する際に使用するタブサイズを設定します(デフォルトは 8)。"
+msgid ""
+"Set the (default 8) tab size used to expand tab characters in the parallel "
+"B<-y> output."
+msgstr ""
+"並列 B<-y> 出力でタブ文字を展開する際に使用するタブサイズを設定します(デフォ"
+"ルトは 8)。"
 
 #. type: TP
 #: nabla.1:279
+#, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
 #: nabla.1:283
-msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
-msgstr "テキストモードでファイル全体を、行単位のレコードではなく Unicode コードポイントの並びとして比較します。"
+msgid ""
+"Compare the whole file in text mode, as a sequence of Unicode code points "
+"rather than line-by-line records."
+msgstr ""
+"テキストモードでファイル全体を、行単位のレコードではなく Unicode コードポイン"
+"トの並びとして比較します。"
 
 #. type: TP
 #: nabla.1:283
+#, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
 #: nabla.1:310
-msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
-msgstr "デフォルトの差分表示の代わりに、2つのファイルの GNU unified diff パッチ(Edit 形式)を出力します。コンテキスト行は B<-p>(接頭辞)と B<-s>(接尾辞)から取得され、明示的に指定されなかったほうはデフォルトで 3 になります。互いに I<prefix>+I<suffix> レコード以内の距離にある差分は1つのハンクにまとめられます。B<-j> はこの距離を I<join> の値だけ拡張します。B<-u> は B<-C>、B<-F>、B<-G>、B<-l>、B<-Q>、B<-T>、B<-y> とは互換性がありません。B<-u> は単語モードをサポートしません。"
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
+"Differences within I<prefix>+I<suffix> records of each other are merged into "
+"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
+"u> does not support word mode."
+msgstr ""
+"デフォルトの差分表示の代わりに、2つのファイルの GNU unified diff パッチ(Edit "
+"形式)を出力します。コンテキスト行は B<-p>(接頭辞)と B<-s>(接尾辞)から取得さ"
+"れ、明示的に指定されなかったほうはデフォルトで 3 になります。互いに "
+"I<prefix>+I<suffix> レコード以内の距離にある差分は1つのハンクにまとめられま"
+"す。B<-j> はこの距離を I<join> の値だけ拡張します。B<-u> は B<-C>、B<-F>、B<-"
+"G>、B<-l>、B<-Q>、B<-T>、B<-y> とは互換性がありません。B<-u> は単語モードをサ"
+"ポートしません。"
 
 #. type: TP
 #: nabla.1:310
+#, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
 #: nabla.1:316
-msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
-msgstr "詳細出力を有効にします: LCS の長さ、開始時刻と終了時刻(ウォールクロック)、タイミング概要を出力します。デフォルトでは差分のみが表示されます。B<-F> を指定すると、処理された FASTA レコードの名前と説明が報告されます。"
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr ""
+"詳細出力を有効にします: LCS の長さ、開始時刻と終了時刻(ウォールクロック)、タ"
+"イミング概要を出力します。デフォルトでは差分のみが表示されます。B<-F> を指定"
+"すると、処理された FASTA レコードの名前と説明が報告されます。"
 
 #. type: TP
 #: nabla.1:316
+#, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
@@ -443,66 +701,109 @@ msgstr "バージョンを出力して終了します。"
 
 #. type: TP
 #: nabla.1:319
+#, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
 #: nabla.1:322
-msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
-msgstr "各行を空白で区切られた単語に分割し、レコードモードで単語の並び全体を比較します。"
+msgid ""
+"Split every line into whitespace-delimited words; and compare the entire "
+"sequence of words in record mode."
+msgstr ""
+"各行を空白で区切られた単語に分割し、レコードモードで単語の並び全体を比較しま"
+"す。"
 
 #. type: TP
 #: nabla.1:322
+#, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
 #: nabla.1:330
-msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
-msgstr "接辞トリミングをスキップします。デフォルトでは、nabla は入力に共通する接辞(接頭辞と接尾辞の両方)を取り除きます。その後、間に残った部分に対して LCS を決定します。共通の接辞は、結果を再構成するために復元されます。B<-X> オプションは、接辞トリミングによる性能上の利点を調べるために使用できます。"
+msgid ""
+"Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
+"suffixes) common to the inputs.  It then determines the LCS on whatever "
+"remains in between.  Common affixes are then restored to reconstruct the "
+"result.  The B<-X> option can be used to determine the performance benefit "
+"of Affix Trimming."
+msgstr ""
+"接辞トリミングをスキップします。デフォルトでは、nabla は入力に共通する接辞(接"
+"頭辞と接尾辞の両方)を取り除きます。その後、間に残った部分に対して LCS を決定"
+"します。共通の接辞は、結果を再構成するために復元されます。B<-X> オプション"
+"は、接辞トリミングによる性能上の利点を調べるために使用できます。"
 
 #. type: TP
 #: nabla.1:330
+#, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
 #: nabla.1:334
-msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
+msgid ""
+"Emit side-by-side (parallel) output, in a manner similar to that of "
+"B<diff>(1)."
 msgstr "B<diff>(1) と同様の方法で、サイドバイサイド(並列)出力を出力します。"
 
 #. type: TP
 #: nabla.1:334
+#, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
 #: nabla.1:340
-msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
-msgstr "並列の B<-y> 形式で使用する片側のコンテンツ幅を設定します(デフォルトは 80、最小は 7)。コンテンツはこの幅に切り詰められるため、出力行全体は 1 + 2 x width 文字になります。"
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr ""
+"並列の B<-y> 形式で使用する片側のコンテンツ幅を設定します(デフォルトは 80、最"
+"小は 7)。コンテンツはこの幅に切り詰められるため、出力行全体は 1 + 2 x width "
+"文字になります。"
 
 #. type: Plain text
 #: nabla.1:348
-msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
-msgstr "B<-h>、B<-H>、B<-V> スイッチは早期終了スイッチです。それぞれレポートを出力し、入力ファイルを処理せずに終了します。"
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr ""
+"B<-h>、B<-H>、B<-V> スイッチは早期終了スイッチです。それぞれレポートを出力"
+"し、入力ファイルを処理せずに終了します。"
 
 #. type: Plain text
 #: nabla.1:353
-msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
-msgstr "二重ハイフン B<--> はコマンドラインオプションの終わりを示すために使用できます。残りの引数はオペランドとみなされるため、名前がハイフンで始まるファイルも二重ハイフンの後に置くことができます。"
+msgid ""
+"A double hyphen B<--> can be used to end command line options.  Remaining "
+"arguments are assumed to be operands, so a file whose name begins with a "
+"hyphen can follow a double hyphen."
+msgstr ""
+"二重ハイフン B<--> はコマンドラインオプションの終わりを示すために使用できま"
+"す。残りの引数はオペランドとみなされるため、名前がハイフンで始まるファイルも"
+"二重ハイフンの後に置くことができます。"
 
 #. type: SH
 #: nabla.1:353
+#, no-wrap
 msgid "ALGORITHM"
 msgstr "アルゴリズム"
 
 #. type: Plain text
 #: nabla.1:358
-msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
-msgstr "B<-A> オプションは4つのアルゴリズムから選択します。それぞれ、特定の領域で最速です。どの領域が適用されるかは、入力の次の3つの独立した特性によって決まります:"
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr ""
+"B<-A> オプションは4つのアルゴリズムから選択します。それぞれ、特定の領域で最速"
+"です。どの領域が適用されるかは、入力の次の3つの独立した特性によって決まりま"
+"す:"
 
 #. type: TP
 #: nabla.1:358
+#, no-wrap
 msgid "Edit distance"
 msgstr "編集距離"
 
@@ -513,16 +814,22 @@ msgstr "I<D>: 最小編集スクリプトの挿入と削除の合計。"
 
 #. type: TP
 #: nabla.1:362
+#, no-wrap
 msgid "Match count"
 msgstr "マッチ数"
 
 #. type: Plain text
 #: nabla.1:367
-msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
-msgstr "I<r>: 一致した位置ペアの数。マッチが疎なら小さく、アルファベットが小さければ大きくなります。"
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
+msgstr ""
+"I<r>: 一致した位置ペアの数。マッチが疎なら小さく、アルファベットが小さければ"
+"大きくなります。"
 
 #. type: TP
 #: nabla.1:367
+#, no-wrap
 msgid "Alphabet size"
 msgstr "アルファベットサイズ"
 
@@ -538,31 +845,57 @@ msgstr "各アルゴリズムとその適用領域:"
 
 #. type: Plain text
 #: nabla.1:383
-msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
-msgstr "Myers(編集距離): ほぼ同一の入力(小さい I<D>)に対して最速です。O(ND) の最小編集距離アルゴリズム(B<N> は2つの入力長の合計)。その再構成履歴は I<D> の2乗に比例して増えるため、メモリベースの予算で制限されます。"
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr ""
+"Myers(編集距離): ほぼ同一の入力(小さい I<D>)に対して最速です。O(ND) の最小編"
+"集距離アルゴリズム(B<N> は2つの入力長の合計)。その再構成履歴は I<D> の2乗に比"
+"例して増えるため、メモリベースの予算で制限されます。"
 
 #. type: Plain text
 #: nabla.1:388
-msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
-msgstr "Hunt-Szymanski(マッチ): マッチが疎な場合(小さい I<r>、大きいアルファベット)に最速。閾値配列はこの領域向けに構築されます。"
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr ""
+"Hunt-Szymanski(マッチ): マッチが疎な場合(小さい I<r>、大きいアルファベット)に"
+"最速。閾値配列はこの領域向けに構築されます。"
 
 #. type: Plain text
 #: nabla.1:393
-msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
-msgstr "RickSpace(空間): 線形メモリのフォールバック。Hirschberg 再帰により空間計算量は O(ns) で、メモリを使い果たすことがなく、他のアルゴリズムが完了しない場合でも完了します。"
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr ""
+"RickSpace(空間): 線形メモリのフォールバック。Hirschberg 再帰により空間計算量"
+"は O(ns) で、メモリを使い果たすことがなく、他のアルゴリズムが完了しない場合で"
+"も完了します。"
 
 #. type: Plain text
 #: nabla.1:398
-msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
-msgstr "RickTime(時間): マッチが密な場合(大きい I<r>)に、支配的マッチの記録がメモリに収まるときに最速です。"
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr ""
+"RickTime(時間): マッチが密な場合(大きい I<r>)に、支配的マッチの記録がメモリに"
+"収まるときに最速です。"
 
 #. type: Plain text
 #: nabla.1:406
-msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
-msgstr "自動選択( B<-Aa>、デフォルト)は記号数から I<D> と I<r> を推定し、次の順序で選択します:"
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr ""
+"自動選択( B<-Aa>、デフォルト)は記号数から I<D> と I<r> を推定し、次の順序で選"
+"択します:"
 
 #. type: IP
 #: nabla.1:407
+#, no-wrap
 msgid "1."
 msgstr "1."
 
@@ -573,16 +906,21 @@ msgstr "編集距離の下限が 2000 以下の場合は Myers。"
 
 #. type: IP
 #: nabla.1:409
+#, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
 #: nabla.1:412
-msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
-msgstr "マッチ数が短い方の入力長の 100 倍以下の場合(疎なマッチ)は Hunt-Szymanski。"
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr ""
+"マッチ数が短い方の入力長の 100 倍以下の場合(疎なマッチ)は Hunt-Szymanski。"
 
 #. type: IP
 #: nabla.1:412
+#, no-wrap
 msgid "3."
 msgstr "3."
 
@@ -593,6 +931,7 @@ msgstr "記録バジェットが短い方の入力をカバーする場合は Ri
 
 #. type: IP
 #: nabla.1:414
+#, no-wrap
 msgid "4."
 msgstr "4."
 
@@ -603,21 +942,37 @@ msgstr "それ以外の場合は RickSpace。"
 
 #. type: Plain text
 #: nabla.1:421
-msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
-msgstr "B<-v> は自動選択によって選択されたアルゴリズムを報告し、その選択理由を説明します。"
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
+msgstr ""
+"B<-v> は自動選択によって選択されたアルゴリズムを報告し、その選択理由を説明し"
+"ます。"
 
 #. type: Plain text
 #: nabla.1:429
-msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
-msgstr "注意: 各アルゴリズムの前には、共通の接頭辞と接尾辞を取り除く接辞トリミングのパスが実行されます。どのアルゴリズムでも、その利点は接辞の割合に比例します。トリミングにより、Myers では入力長が、Hunt-Szymanski ではマッチ数が、Rick エンジンでは出現テーブルが縮小します。B<-X> オプションは接辞トリミングをバイパスします。"
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-X> option bypasses Affix Trimming."
+msgstr ""
+"注意: 各アルゴリズムの前には、共通の接頭辞と接尾辞を取り除く接辞トリミングの"
+"パスが実行されます。どのアルゴリズムでも、その利点は接辞の割合に比例します。"
+"トリミングにより、Myers では入力長が、Hunt-Szymanski ではマッチ数が、Rick エ"
+"ンジンでは出現テーブルが縮小します。B<-X> オプションは接辞トリミングをバイパ"
+"スします。"
 
 #. type: SH
 #: nabla.1:429
+#, no-wrap
 msgid "EXIT STATUS"
 msgstr "終了ステータス"
 
 #. type: TP
 #: nabla.1:430
+#, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
@@ -628,115 +983,172 @@ msgstr "成功(B<-h>、B<-V>、B<-H> を含む)。"
 
 #. type: TP
 #: nabla.1:437
+#, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
 #: nabla.1:440
-msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
-msgstr "エラー: コマンドラインの解析失敗、ファイルが見つからない、またはアルゴリズムの失敗。"
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgstr ""
+"エラー: コマンドラインの解析失敗、ファイルが見つからない、またはアルゴリズム"
+"の失敗。"
 
 #. type: SH
 #: nabla.1:440
+#, no-wrap
 msgid "ENVIRONMENT"
 msgstr "環境変数"
 
 #. type: Plain text
 #: nabla.1:453
-msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
-msgstr "ロケール(特に B<LANG>、B<LC_ALL>、B<LC_NUMERIC>)は、報告されるカウントに使われる桁区切り文字と、B<-H> で表示されるロケール名を制御します。ロケールが桁のグループ化を定義しているシステムでは、カウントはカンマ区切りで出力されます(例: B<LCS Length = 4,591,960>)。それ以外の場合は、グループ化されずに出力されます。"
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr ""
+"ロケール(特に B<LANG>、B<LC_ALL>、B<LC_NUMERIC>)は、報告されるカウントに使わ"
+"れる桁区切り文字と、B<-H> で表示されるロケール名を制御します。ロケールが桁の"
+"グループ化を定義しているシステムでは、カウントはカンマ区切りで出力されます"
+"(例: B<LCS Length = 4,591,960>)。それ以外の場合は、グループ化されずに出力され"
+"ます。"
 
 #. type: SH
 #: nabla.1:453
+#, no-wrap
 msgid "NOTES"
 msgstr "備考"
 
 #. type: Plain text
 #: nabla.1:456
-msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
-msgstr "入力のエンコーディングはバイトオーダーマーク (BOM) から検出されます。UTF-8、UTF-16、UTF-32 の入力は Unicode コードポイントにデコードされます。"
+msgid ""
+"Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
+"UTF-32 inputs are decoded to Unicode code points."
+msgstr ""
+"入力のエンコーディングはバイトオーダーマーク (BOM) から検出されます。UTF-8、"
+"UTF-16、UTF-32 の入力は Unicode コードポイントにデコードされます。"
 
 #. type: SH
 #: nabla.1:456
+#, no-wrap
 msgid "EXAMPLES"
 msgstr "例"
 
 #. type: TP
 #: nabla.1:457
+#, no-wrap
 msgid "Compare two files line by line and show the differences:"
 msgstr "2つのファイルを行単位で比較し、差分を表示します:"
 
 #. type: Plain text
 #: nabla.1:462
+#, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:464
+#, no-wrap
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "40文字幅の両側と2スペースのタブストップでサイドバイサイド(並列出力)比較します:"
 
 #. type: Plain text
 #: nabla.1:469
+#, no-wrap
 msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:471
+#, no-wrap
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "テキスト(コードポイント)として、大文字小文字を区別せずに比較し、長さのみを表示します:"
 
 #. type: Plain text
 #: nabla.1:476
+#, no-wrap
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
 #: nabla.1:478
+#, no-wrap
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "FASTA ゲノムを、記録されたバリアントの1つ(レコード名 \"100\")と比較します。"
 
 #. type: Plain text
 #: nabla.1:481
-msgid "using the linear-space algorithm and showing the matches:"
-msgstr "線形空間アルゴリズムを使用し、一致を表示します:"
+msgid ""
+"using the linear-space algorithm and writing the CIGAR alignment to a file:"
+msgstr "線形空間アルゴリズムを使用し、CIGAR アラインメントをファイルに書き込む:"
 
 #. type: Plain text
 #: nabla.1:484
-msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+#, no-wrap
+msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
 #: nabla.1:486
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+#, fuzzy, no-wrap
+#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
 msgstr "バリアントファイルの2つのレコード、リファレンス \"100\" とクエリ \"1000\" を比較します:"
 
 #. type: Plain text
-#: nabla.1:491
-msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+#: nabla.1:489
+msgid "writing the CIGAR alignment to a file:"
+msgstr "CIGAR アラインメントをファイルに書き込む:"
+
+#. type: Plain text
+#: nabla.1:492
+#, no-wrap
+msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:493
+#: nabla.1:494
+#, no-wrap
 msgid "Compare two literal strings rather than files:"
 msgstr "ファイルではなく2つのリテラル文字列を比較します:"
 
 #. type: Plain text
-#: nabla.1:498
+#: nabla.1:499
+#, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
+#. type: TP
+#: nabla.1:501
+#, no-wrap
+msgid "Compare two single-word literals (no quoting needed):"
+msgstr "2 つの単一語リテラルを比較する（引用符は不要）:"
+
+#. type: Plain text
+#: nabla.1:506
+#, no-wrap
+msgid "nabla -Q kindergarten interrogated\n"
+msgstr "nabla -Q kindergarten interrogated\n"
+
 #. type: SH
-#: nabla.1:500
+#: nabla.1:508
+#, no-wrap
 msgid "SEE ALSO"
 msgstr "関連項目"
 
 #. type: Plain text
-#: nabla.1:503
+#: nabla.1:511
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:508
-msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
-msgstr "LCS アルゴリズムとその性能限界については、プロジェクト文書の I<LCS Algorithms.md> と I<LCS Performance.md> に説明があります。"
+#: nabla.1:516
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr ""
+"LCS アルゴリズムとその性能限界については、プロジェクト文書の I<LCS "
+"Algorithms.md> と I<LCS Performance.md> に説明があります。"

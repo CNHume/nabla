@@ -334,17 +334,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Порівняти геном у FASTA з одним із його записаних варіантів (запис із назвою "100"),
-використовуючи алгоритм із лінійною пам'яттю та показуючи збіги:
+використовуючи алгоритм із лінійним використанням пам'яті та записуючи
+вирівнювання CIGAR у файл:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Порівняти два записи файлу варіантів, еталон "100" проти запиту "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+записуючи вирівнювання CIGAR у файл:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -352,6 +354,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Порівняйте два однослівні літерали (лапки не потрібні):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "ДИВ. ТАКОЖ"

@@ -269,17 +269,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 FASTA 게놈을 기록된 변이 중 하나(이름이 "100"인 레코드)와 비교하고,
-선형 공간 알고리즘을 사용하고 일치를 표시한다:
+선형 공간 알고리즘을 사용하고 CIGAR 정렬을 파일에 쓰기:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-변이 파일의 두 레코드, 즉 "100" 참조와 "1000" 쿼리를 비교한다:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR 정렬을 파일에 쓰기:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -287,6 +288,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+단일 단어 리터럴 두 개 비교(따옴표 불필요):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "같이 보기"

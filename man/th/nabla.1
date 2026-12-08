@@ -327,17 +327,18 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 เปรียบเทียบจีโนม FASTA กับหนึ่งในรุ่นย่อย (variant) ที่บันทึกไว้ (ระเบียนชื่อ "100"),
-โดยใช้อัลกอริทึมพื้นที่เชิงเส้นและแสดงการจับคู่:
+โดยใช้อัลกอริทึมแบบใช้พื้นที่เชิงเส้นและเขียนการจัดแนว CIGAR ลงในไฟล์:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-เปรียบเทียบสองระเบียนของไฟล์รุ่นย่อย โดยข้อมูลอ้างอิง "100" เทียบกับคิวรี "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+เขียนการจัดแนว CIGAR ลงในไฟล์:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -345,6 +346,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+เปรียบเทียบสองลิเทอรัลแบบคำเดียว (ไม่ต้องใส่เครื่องหมายคำพูด):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH ดูเพิ่มเติม

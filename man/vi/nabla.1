@@ -332,17 +332,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 So sánh một bộ gen FASTA với một trong các biến thể đã ghi của nó (bản ghi tên "100"),
-dùng thuật toán không gian tuyến tính và hiển thị các khớp:
+sử dụng thuật toán không gian tuyến tính và ghi kết quả căn chỉnh CIGAR vào
+một tệp:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-So sánh hai bản ghi của tệp biến thể, tham chiếu "100" so với truy vấn "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+ghi kết quả căn chỉnh CIGAR vào một tệp:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -350,6 +352,13 @@ So sánh hai chuỗi ký tự theo nghĩa đen thay vì các tệp:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+So sánh hai literal một từ (không cần dấu nháy):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "XEM THÊM"

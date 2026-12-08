@@ -335,17 +335,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Bandingkan genom FASTA dengan salah satu variannya yang terekam (rekaman bernama "100"),
-menggunakan algoritma ruang\-linier dan menampilkan kecocokannya:
+menggunakan algoritme ruang\-linear dan menuliskan penyejajaran CIGAR ke
+sebuah berkas:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Bandingkan dua rekaman dari berkas varian, referensi "100" lawan kueri "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+menuliskan penyejajaran CIGAR ke sebuah berkas:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -353,6 +355,13 @@ Bandingkan dua string literal alih\-alih berkas:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Bandingkan dua literal satu kata (tanpa perlu tanda kutip):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "LIHAT JUGA"

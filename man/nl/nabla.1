@@ -351,17 +351,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Vergelijk een FASTA\-genoom met een van de vastgelegde varianten (record met de naam "100"),
-met behulp van het lineaire\-geheugen\-algoritme en toon de overeenkomsten:
+met behulp van het lineaireruimte\-algoritme en het wegschrijven van de
+CIGAR\-alignment naar een bestand:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Vergelijk twee records van het variantenbestand, de referentie "100" tegenover de query "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+het wegschrijven van de CIGAR\-alignment naar een bestand:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -369,6 +371,13 @@ Vergelijk twee letterlijke strings in plaats van bestanden:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Vergelijk twee literals van één woord (geen aanhalingstekens nodig):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "ZIE OOK"

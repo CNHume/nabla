@@ -2,32 +2,48 @@
 # Copyright (C) 2026 Christopher N. Hume
 # This file is distributed under the same license as the nabla package.
 # Automatically generated, 2026.
-# 
+#
 msgid ""
-msgstr "Project-Id-Version: nabla 1.5.0\nReport-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\nPOT-Creation-Date: 2026-12-05 23:05-0800\nPO-Revision-Date: 2026-11-29 11:06-0800\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: cs\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+msgstr ""
+"Project-Id-Version: nabla 1.5.0\n"
+"Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
+"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"PO-Revision-Date: 2026-11-29 11:06-0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "NABLA"
 msgstr "NABLA"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "December 2026"
 msgstr "prosinec 2026"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "nabla 1.5"
 msgstr "nabla 1.5"
 
 #. type: TH
 #: nabla.1:2
+#, no-wrap
 msgid "User Commands"
 msgstr "Příkazy uživatele"
 
 #. type: SH
 #: nabla.1:3
+#, no-wrap
 msgid "NAME"
 msgstr "NÁZEV"
 
@@ -38,6 +54,7 @@ msgstr "nabla - najde nejdelší společnou podposloupnost dvou souborů"
 
 #. type: SH
 #: nabla.1:5
+#, no-wrap
 msgid "SYNOPSIS"
 msgstr "SOUHRN"
 
@@ -48,41 +65,76 @@ msgstr "B<nabla> [I<options>] [--] I<file1 file2>"
 
 #. type: SH
 #: nabla.1:9
+#, no-wrap
 msgid "DESCRIPTION"
 msgstr "POPIS"
 
 #. type: Plain text
 #: nabla.1:21
-msgid "B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and I<file2>.  By default, it prints their differences as a sequence of edits.  Given the B<-C> option it prints the sequence of common (matching) records.  Only the length, i.e., the number of matching pairs contained in the LCS, is printed if the B<-l> option is specified."
-msgstr "B<nabla> vypočítá nejdelší společnou podposloupnost (LCS) souborů I<file1> a I<file2>.  Ve výchozím nastavení vypisuje jejich rozdíly jako posloupnost editačních operací.  S přepínačem B<-C> místo toho vypisuje posloupnost společných (shodujících se) záznamů.  Je-li zadán přepínač B<-l>, je vypsána pouze délka, tj. počet shodných párů obsažených v LCS."
+msgid ""
+"B<nabla> computes the Longest Common Subsequence (LCS) of I<file1> and "
+"I<file2>.  By default, it prints their differences as a sequence of edits.  "
+"Given the B<-C> option it prints the sequence of common (matching) records.  "
+"Only the length, i.e., the number of matching pairs contained in the LCS, is "
+"printed if the B<-l> option is specified."
+msgstr ""
+"B<nabla> vypočítá nejdelší společnou podposloupnost (LCS) souborů I<file1> a "
+"I<file2>.  Ve výchozím nastavení vypisuje jejich rozdíly jako posloupnost "
+"editačních operací.  S přepínačem B<-C> místo toho vypisuje posloupnost "
+"společných (shodujících se) záznamů.  Je-li zadán přepínač B<-l>, je vypsána "
+"pouze délka, tj. počet shodných párů obsažených v LCS."
 
 #. type: Plain text
 #: nabla.1:23
-msgid "In the default, sequential output format, differences are preceded by header lines, as follows:"
-msgstr "Ve výchozím sekvenčním formátu výstupu jsou rozdíly uvozeny řádky záhlaví, a to následovně:"
+msgid ""
+"In the default, sequential output format, differences are preceded by header "
+"lines, as follows:"
+msgstr ""
+"Ve výchozím sekvenčním formátu výstupu jsou rozdíly uvozeny řádky záhlaví, a "
+"to následovně:"
 
 #. type: Plain text
 #: nabla.1:29
-msgid "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (records present only in I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (records present only in I<file2>)\n"
-msgstr "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (záznamy přítomné pouze v I<file1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (záznamy přítomné pouze v I<file2>)\n"
+#, no-wrap
+msgid ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (records present only in I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (records present only in I<file2>)\n"
+msgstr ""
+"B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<file1> [I<begin>:I<end>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n"
+"        (záznamy přítomné pouze v I<file1>)\n"
+"B<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<file2> [I<begin>:I<end>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n"
+"        (záznamy přítomné pouze v I<file2>)\n"
 
 #. type: Plain text
 #: nabla.1:39
-msgid "where I<n> is the one-based difference number and I<[begin:end]> the semi-open range of records involved.  If the B<-v> option is specified, additional performance metrics are reported, such as:"
-msgstr "kde I<n> je číslo rozdílu číslované od jedničky a I<[begin:end]> je polouzavřený rozsah zúčastněných záznamů.  Je-li zadán přepínač B<-v>, jsou hlášeny další výkonnostní metriky, jako například:"
+msgid ""
+"where I<n> is the one-based difference number and I<[begin:end]> the semi-"
+"open range of records involved.  If the B<-v> option is specified, "
+"additional performance metrics are reported, such as:"
+msgstr ""
+"kde I<n> je číslo rozdílu číslované od jedničky a I<[begin:end]> je "
+"polouzavřený rozsah zúčastněných záznamů.  Je-li zadán přepínač B<-v>, jsou "
+"hlášeny další výkonnostní metriky, jako například:"
 
 #. type: Plain text
 #: nabla.1:42
+#, no-wrap
 msgid "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 msgstr "I<RickSpace: 28 operations in 9 \\[u00B5]s @3.111 MHz>\n"
 
 #. type: Plain text
 #: nabla.1:46
-msgid "The two input files are read, and compared in one of three processing modes:"
-msgstr "Oba vstupní soubory jsou načteny a porovnány v jednom ze tří režimů zpracování:"
+msgid ""
+"The two input files are read, and compared in one of three processing modes:"
+msgstr ""
+"Oba vstupní soubory jsou načteny a porovnány v jednom ze tří režimů "
+"zpracování:"
 
 #. type: TP
 #: nabla.1:46
+#, no-wrap
 msgid "B<record>"
 msgstr "B<record>"
 
@@ -93,71 +145,105 @@ msgstr "(výchozí) vstupní soubory jsou zpracovány jako posloupnost záznamů
 
 #. type: TP
 #: nabla.1:49
+#, no-wrap
 msgid "B<text>"
 msgstr "B<text>"
 
 #. type: Plain text
 #: nabla.1:53
-msgid "(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
-msgstr "(B<-T>)  celý soubor je zpracován jako posloupnost kódových bodů Unicode;"
+msgid ""
+"(B<-T>)  the whole file is processed as a sequence of Unicode code points;"
+msgstr ""
+"(B<-T>)  celý soubor je zpracován jako posloupnost kódových bodů Unicode;"
 
 #. type: TP
 #: nabla.1:53
+#, no-wrap
 msgid "B<word>"
 msgstr "B<word>"
 
 #. type: Plain text
 #: nabla.1:57
-msgid "(B<-w>)  Each whitespace-delimited word is processed as a single record."
-msgstr "(B<-w>)  každé slovo oddělené bílými znaky je zpracováno jako jeden záznam."
+msgid ""
+"(B<-w>)  Each whitespace-delimited word is processed as a single record."
+msgstr ""
+"(B<-w>)  každé slovo oddělené bílými znaky je zpracováno jako jeden záznam."
 
 #. type: Plain text
 #: nabla.1:61
-msgid "The B<-A> option selects automatic dispatch, or one of four LCS algorithms, as follows:"
-msgstr "Přepínač B<-A> vybírá automatickou volbu, případně jeden ze čtyř algoritmů LCS, a to následovně:"
+msgid ""
+"The B<-A> option selects automatic dispatch, or one of four LCS algorithms, "
+"as follows:"
+msgstr ""
+"Přepínač B<-A> vybírá automatickou volbu, případně jeden ze čtyř algoritmů "
+"LCS, a to následovně:"
 
 #. type: TP
 #: nabla.1:61
+#, no-wrap
 msgid "B<a>"
 msgstr "B<a>"
 
 #. type: Plain text
 #: nabla.1:65
-msgid "Automatic (the default): A heuristic which selects the most efficient comparison algorithm based on the edit distance, match count, and alphabet size of the two inputs."
-msgstr "Automaticky (výchozí): heuristika, která vybírá nejúčinnější porovnávací algoritmus na základě editační vzdálenosti, počtu shod a velikosti abecedy obou vstupů."
+msgid ""
+"Automatic (the default): A heuristic which selects the most efficient "
+"comparison algorithm based on the edit distance, match count, and alphabet "
+"size of the two inputs."
+msgstr ""
+"Automaticky (výchozí): heuristika, která vybírá nejúčinnější porovnávací "
+"algoritmus na základě editační vzdálenosti, počtu shod a velikosti abecedy "
+"obou vstupů."
 
 #. type: TP
 #: nabla.1:65 nabla.1:373
+#, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
 
 #. type: Plain text
 #: nabla.1:72
-msgid "Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths, I<D> the edit distance); fastest on near-identical input."
-msgstr "Myers (1986): algoritmus minimální editační vzdálenosti O(ND) (B<N> je součet délek obou vstupů, I<D> je editační vzdálenost); nejrychlejší pro téměř shodný vstup."
+msgid ""
+"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
+"two input lengths, I<D> the edit distance); fastest on near-identical input."
+msgstr ""
+"Myers (1986): algoritmus minimální editační vzdálenosti O(ND) (B<N> je "
+"součet délek obou vstupů, I<D> je editační vzdálenost); nejrychlejší pro "
+"téměř shodný vstup."
 
 #. type: TP
 #: nabla.1:72 nabla.1:383
+#, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
 
 #. type: Plain text
 #: nabla.1:76
-msgid "Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists in O((r+n) log n) time, where r is the number of matches."
-msgstr "Hunt-Szymanski (1977): aktualizace kandidátních prahů LCS nad seznamy shod v čase O((r+n) log n), kde r je počet shod."
+msgid ""
+"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"in O((r+n) log n) time, where r is the number of matches."
+msgstr ""
+"Hunt-Szymanski (1977): aktualizace kandidátních prahů LCS nad seznamy shod v "
+"čase O((r+n) log n), kde r je počet shod."
 
 #. type: TP
 #: nabla.1:76 nabla.1:388
+#, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
 
 #. type: Plain text
 #: nabla.1:80
-msgid "RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in O(ns) space."
-msgstr "RickSpace (Rick 2000): dopředné/zpětné kontury plus Hirschbergova rekurze v prostoru O(ns)."
+msgid ""
+"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
+"in O(ns) space."
+msgstr ""
+"RickSpace (Rick 2000): dopředné/zpětné kontury plus Hirschbergova rekurze v "
+"prostoru O(ns)."
 
 #. type: TP
 #: nabla.1:80 nabla.1:393
+#, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
@@ -168,106 +254,176 @@ msgstr "RickTime (Rick 1995): jediný diagonální průchod v prostoru O(ns + d)
 
 #. type: Plain text
 #: nabla.1:87
-msgid "Automatic dispatch selects Myers when the edit distance is small, Hunt-Szymanski when the matches are sparse, RickTime when its match recording will fit in available memory, and RickSpace otherwise."
-msgstr "Automatická volba zvolí Myers, je-li editační vzdálenost malá, Hunt-Szymanski, jsou-li shody řídké, RickTime, když se jeho záznam shod vejde do dostupné paměti, a jinak RickSpace."
+msgid ""
+"Automatic dispatch selects Myers when the edit distance is small, Hunt-"
+"Szymanski when the matches are sparse, RickTime when its match recording "
+"will fit in available memory, and RickSpace otherwise."
+msgstr ""
+"Automatická volba zvolí Myers, je-li editační vzdálenost malá, Hunt-"
+"Szymanski, jsou-li shody řídké, RickTime, když se jeho záznam shod vejde do "
+"dostupné paměti, a jinak RickSpace."
 
 #. type: SH
 #: nabla.1:87
+#, no-wrap
 msgid "VARIANTS"
 msgstr "VARIANTY"
 
 #. type: TP
 #: nabla.1:88
+#, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
 #: nabla.1:93
-msgid "The default 32-bit position variant handles inputs up to 4GB in length, which includes the human genome (\\[ti]3.1 billion), storing each position in 4 bytes for maximum cache locality."
-msgstr "Výchozí varianta s 32bitovými pozicemi zpracovává vstupy o délce až 4 GB, což zahrnuje lidský genom (\\[ti]3,1 miliardy), a ukládá každou pozici do 4 bajtů kvůli maximální lokalitě cache."
+msgid ""
+"The default 32-bit position variant handles inputs up to 4GB in length, "
+"which includes the human genome (\\[ti]3.1 billion), storing each position "
+"in 4 bytes for maximum cache locality."
+msgstr ""
+"Výchozí varianta s 32bitovými pozicemi zpracovává vstupy o délce až 4 GB, "
+"což zahrnuje lidský genom (\\[ti]3,1 miliardy), a ukládá každou pozici do 4 "
+"bajtů kvůli maximální lokalitě cache."
 
 #. type: TP
 #: nabla.1:93
+#, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
 #: nabla.1:97
-msgid "A 64-bit position variant to be used when the length of one or both inputs exceeds nabla's 32-bit (4GB) limit."
-msgstr "Varianta s 64bitovými pozicemi, která se použije, když délka jednoho nebo obou vstupů překročí 32bitový limit (4 GB) nástroje nabla."
+msgid ""
+"A 64-bit position variant to be used when the length of one or both inputs "
+"exceeds nabla's 32-bit (4GB) limit."
+msgstr ""
+"Varianta s 64bitovými pozicemi, která se použije, když délka jednoho nebo "
+"obou vstupů překročí 32bitový limit (4 GB) nástroje nabla."
 
 #. type: Plain text
 #: nabla.1:107
-msgid "Both variants accept the same options and produce identical results for inputs that fit the 32-bit range.  Building from source, the default B<make -C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produces B<nabla64>."
-msgstr "Obě varianty přijímají stejné přepínače a pro vstupy, které se vejdou do 32bitového rozsahu, dávají shodné výsledky.  Při sestavení ze zdrojových kódů výchozí B<make -C cli> vytvoří B<nabla> a B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> vytvoří B<nabla64>."
+msgid ""
+"Both variants accept the same options and produce identical results for "
+"inputs that fit the 32-bit range.  Building from source, the default B<make "
+"-C cli> produces B<nabla>, and B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> produces B<nabla64>."
+msgstr ""
+"Obě varianty přijímají stejné přepínače a pro vstupy, které se vejdou do "
+"32bitového rozsahu, dávají shodné výsledky.  Při sestavení ze zdrojových "
+"kódů výchozí B<make -C cli> vytvoří B<nabla> a B<make -C cli LENGTH_SIZE=64 "
+"BUILD_DIR=build64> vytvoří B<nabla64>."
 
 #. type: SH
 #: nabla.1:107
+#, no-wrap
 msgid "OPTIONS"
 msgstr "PŘEPÍNAČE"
 
 #. type: TP
 #: nabla.1:108
+#, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
 #: nabla.1:122
-msgid "Set the context before and after each difference to I<affix> lines, shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-u>, this reproduces the B<-U> option of B<diff>(1)."
-msgstr "Nastaví kontext před a za každým rozdílem na I<affix> řádků; jde o zkratku pro zadání B<-p> i B<-s> stejnou hodnotou.  S přepínačem B<-u> to reprodukuje přepínač B<-U> nástroje B<diff>(1)."
+msgid ""
+"Set the context before and after each difference to I<affix> lines, "
+"shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
+"u>, this reproduces the B<-U> option of B<diff>(1)."
+msgstr ""
+"Nastaví kontext před a za každým rozdílem na I<affix> řádků; jde o zkratku "
+"pro zadání B<-p> i B<-s> stejnou hodnotou.  S přepínačem B<-u> to "
+"reprodukuje přepínač B<-U> nástroje B<diff>(1)."
 
 #. type: TP
 #: nabla.1:122
+#, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
 #: nabla.1:139
-msgid "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  Either B<-Ad> or B<-A d> can be specified."
-msgstr "Určuje algoritmus LCS: B<a> Automaticky (výchozí), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) nebo B<t> RickTime (1995).  Lze zadat B<-Ad> nebo B<-A d>."
+msgid ""
+"Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
+"B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
+"Either B<-Ad> or B<-A d> can be specified."
+msgstr ""
+"Určuje algoritmus LCS: B<a> Automaticky (výchozí), B<d> Myers (1986), B<m> "
+"Hunt-Szymanski (1977), B<s> RickSpace (2000) nebo B<t> RickTime (1995).  Lze "
+"zadat B<-Ad> nebo B<-A d>."
 
 #. type: TP
 #: nabla.1:139
+#, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:143
-msgid "Ignore whitespace: Collapse whitespace runs to single spaces before the comparison.  Restore spans to their original positions for reporting afterwards."
-msgstr "Ignorovat bílé znaky: Před porovnáním sbalí běhy bílých znaků do jediných mezer.  Poté obnoví rozsahy na jejich původní pozice pro účely hlášení."
+msgid ""
+"Ignore whitespace: Collapse whitespace runs to single spaces before the "
+"comparison.  Restore spans to their original positions for reporting "
+"afterwards."
+msgstr ""
+"Ignorovat bílé znaky: Před porovnáním sbalí běhy bílých znaků do jediných "
+"mezer.  Poté obnoví rozsahy na jejich původní pozice pro účely hlášení."
 
 #. type: TP
 #: nabla.1:143
+#, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
 #: nabla.1:146
-msgid "Print the (the common, matching record) correspondence instead of differences."
+msgid ""
+"Print the (the common, matching record) correspondence instead of "
+"differences."
 msgstr "Místo rozdílů vypíše korespondenci (společné, shodující se záznamy)."
 
 #. type: TP
 #: nabla.1:146
+#, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
 #: nabla.1:161
-msgid "Interpret the input files as FASTA, parsing FASTA headers if present.  Implies B<-T>.  Only one FASTA record of each file is used (either the first, or the record selected by the I<record_id> specified via B<-q> for the query file, or via B<-r> for the reference file).  Any other FASTA records will be ignored.  When no I<record_id> is given for a file, each ignored record of that file is reported with a warning."
-msgstr "Interpretuje vstupní soubory jako FASTA a zpracovává hlavičky FASTA, jsou-li přítomny.  Implikuje B<-T>.  Z každého souboru se použije pouze jeden záznam FASTA (buď první, nebo záznam vybraný pomocí I<record_id> zadaného přes B<-q> pro soubor dotazu, nebo přes B<-r> pro referenční soubor).  Všechny ostatní záznamy FASTA budou ignorovány.  Pokud pro soubor není zadáno žádné I<record_id>, je každý ignorovaný záznam daného souboru ohlášen s varováním."
+msgid ""
+"Interpret the input files as FASTA, parsing FASTA headers if present.  "
+"Implies B<-T>.  Only one FASTA record of each file is used (either the "
+"first, or the record selected by the I<record_id> specified via B<-q> for "
+"the query file, or via B<-r> for the reference file).  Any other FASTA "
+"records will be ignored.  When no I<record_id> is given for a file, each "
+"ignored record of that file is reported with a warning."
+msgstr ""
+"Interpretuje vstupní soubory jako FASTA a zpracovává hlavičky FASTA, jsou-li "
+"přítomny.  Implikuje B<-T>.  Z každého souboru se použije pouze jeden záznam "
+"FASTA (buď první, nebo záznam vybraný pomocí I<record_id> zadaného přes B<-"
+"q> pro soubor dotazu, nebo přes B<-r> pro referenční soubor).  Všechny "
+"ostatní záznamy FASTA budou ignorovány.  Pokud pro soubor není zadáno žádné "
+"I<record_id>, je každý ignorovaný záznam daného souboru ohlášen s varováním."
 
 #. type: TP
 #: nabla.1:161
+#, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
 #: nabla.1:172
-msgid "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
-msgstr "Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je I<reference> a file2 je I<query.> Nekompatibilní s B<-C>, B<-u> nebo B<-y>."
+msgid ""
+"Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
+"file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
+msgstr ""
+"Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je "
+"I<reference> a file2 je I<query.> Nekompatibilní s B<-C>, B<-u> nebo B<-y>."
 
 #. type: TP
 #: nabla.1:172
+#, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
@@ -278,16 +434,21 @@ msgstr "Vypíše souhrn použití; a skončí."
 
 #. type: TP
 #: nabla.1:175
+#, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
 #: nabla.1:178
-msgid "Print host information: hostname, locale, processor, and memory; and exit."
-msgstr "Vypíše informace o hostiteli: název hostitele, locale, procesor a paměť; a skončí."
+msgid ""
+"Print host information: hostname, locale, processor, and memory; and exit."
+msgstr ""
+"Vypíše informace o hostiteli: název hostitele, locale, procesor a paměť; a "
+"skončí."
 
 #. type: TP
 #: nabla.1:178
+#, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
@@ -298,141 +459,246 @@ msgstr "Při porovnávání prvků vstupních posloupností ignoruje velikost p�
 
 #. type: TP
 #: nabla.1:181
+#, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
 #: nabla.1:186
-msgid "Coalesce nearby differences that lie within I<join> elements of each other."
-msgstr "Sloučí blízké rozdíly, které jsou od sebe vzdáleny nejvýše I<join> prvků."
+msgid ""
+"Coalesce nearby differences that lie within I<join> elements of each other."
+msgstr ""
+"Sloučí blízké rozdíly, které jsou od sebe vzdáleny nejvýše I<join> prvků."
 
 #. type: TP
 #: nabla.1:186
+#, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
 #: nabla.1:189
-msgid "Report only the LCS length.  Skip reconstruction and formatting of the differences."
+msgid ""
+"Report only the LCS length.  Skip reconstruction and formatting of the "
+"differences."
 msgstr "Oznámí pouze délku LCS.  Přeskočí rekonstrukci a formátování rozdílů."
 
 #. type: TP
 #: nabla.1:189
+#, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
 #: nabla.1:196
-msgid "Print I<prefix> lines of context before each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Vypíše I<prefix> řádků kontextu před každým rozdílem.  Viz B<-a> pro nastavení prefixu i sufixu najednou."
+msgid ""
+"Print I<prefix> lines of context before each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Vypíše I<prefix> řádků kontextu před každým rozdílem.  Viz B<-a> pro "
+"nastavení prefixu i sufixu najednou."
 
 #. type: TP
 #: nabla.1:196
+#, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
 #: nabla.1:200
-msgid "Draw a bar to standard error to monitor progress while the LCS is being computed.  The progress bar is shown only when standard error is a terminal."
-msgstr "Během výpočtu LCS vykreslí na standardní chybový výstup ukazatel průběhu.  Ukazatel se zobrazí pouze tehdy, je-li standardní chybový výstup terminálem."
+msgid ""
+"Draw a bar to standard error to monitor progress while the LCS is being "
+"computed.  The progress bar is shown only when standard error is a terminal."
+msgstr ""
+"Během výpočtu LCS vykreslí na standardní chybový výstup ukazatel průběhu.  "
+"Ukazatel se zobrazí pouze tehdy, je-li standardní chybový výstup terminálem."
 
 #. type: TP
 #: nabla.1:200
+#, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:213
-msgid "Select a specific FASTA record of I<file2> to be used as the I<query>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-q> option is not specified, the first record of file2 will be used by default."
-msgstr "Vybere konkrétní záznam FASTA souboru I<file2>, který se použije jako I<query>; implikuje B<-F>.  I<record_id> pojmenovává záznam FASTA, jak je popsáno níže.  Pokud přepínač B<-q> není zadán, použije se ve výchozím nastavení první záznam souboru file2."
+msgid ""
+"Select a specific FASTA record of I<file2> to be used as the I<query>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-q> option is not specified, the first record of file2 will be used by "
+"default."
+msgstr ""
+"Vybere konkrétní záznam FASTA souboru I<file2>, který se použije jako "
+"I<query>; implikuje B<-F>.  I<record_id> pojmenovává záznam FASTA, jak je "
+"popsáno níže.  Pokud přepínač B<-q> není zadán, použije se ve výchozím "
+"nastavení první záznam souboru file2."
 
 #. type: TP
 #: nabla.1:213
+#, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
 #: nabla.1:226
-msgid "Treats the I<file1> and I<file2> command line arguments as literal strings rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, and B<-r>."
-msgstr "Považuje argumenty příkazového řádku I<file1> a I<file2> za literální řetězce, nikoli za názvy souborů; implikuje B<-T>.  Nekompatibilní s B<-F>, B<-q> a B<-r>."
+msgid ""
+"Treats the I<file1> and I<file2> command line arguments as literal strings "
+"rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
+"and B<-r>."
+msgstr ""
+"Považuje argumenty příkazového řádku I<file1> a I<file2> za literální "
+"řetězce, nikoli za názvy souborů; implikuje B<-T>.  Nekompatibilní s B<-F>, "
+"B<-q> a B<-r>."
 
 #. type: TP
 #: nabla.1:226
+#, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
 #: nabla.1:239
-msgid "Select a specific FASTA record of I<file1> to be used as the I<reference>; implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If the B<-r> option is not specified, the first record of file1 will be used by default."
-msgstr "Vybere konkrétní záznam FASTA souboru I<file1>, který se použije jako I<reference>; implikuje B<-F>.  I<record_id> pojmenovává záznam FASTA, jak je popsáno níže.  Pokud přepínač B<-r> není zadán, použije se ve výchozím nastavení první záznam souboru file1."
+msgid ""
+"Select a specific FASTA record of I<file1> to be used as the I<reference>; "
+"implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
+"the B<-r> option is not specified, the first record of file1 will be used by "
+"default."
+msgstr ""
+"Vybere konkrétní záznam FASTA souboru I<file1>, který se použije jako "
+"I<reference>; implikuje B<-F>.  I<record_id> pojmenovává záznam FASTA, jak "
+"je popsáno níže.  Pokud přepínač B<-r> není zadán, použije se ve výchozím "
+"nastavení první záznam souboru file1."
 
 #. type: Plain text
 #: nabla.1:245
-msgid "A FASTA I<record_id> identifies a record in one of two ways: If it is a numeric string, it is interpreted as a 1-based record index.  Otherwise it will be interpreted as a record name."
-msgstr "I<record_id> FASTA identifikuje záznam jedním ze dvou způsobů: Jedná-li se o číselný řetězec, je interpretován jako index záznamu číslovaný od jedničky.  Jinak je interpretován jako název záznamu."
+msgid ""
+"A FASTA I<record_id> identifies a record in one of two ways: If it is a "
+"numeric string, it is interpreted as a 1-based record index.  Otherwise it "
+"will be interpreted as a record name."
+msgstr ""
+"I<record_id> FASTA identifikuje záznam jedním ze dvou způsobů: Jedná-li se o "
+"číselný řetězec, je interpretován jako index záznamu číslovaný od jedničky.  "
+"Jinak je interpretován jako název záznamu."
 
 #. type: Plain text
 #: nabla.1:258
-msgid "Record names may be preceded by an equal sign B<(=)> to indicate that the subsequent string is to be interpreted as a record name, even if it may appear to be a numeric string.  So a record whose name is all digits is written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 or B<-r> 42B<.>"
-msgstr "Názvům záznamů může předcházet rovnítko B<(=)>, které signalizuje, že následující řetězec má být interpretován jako název záznamu, i když by se mohl jevit jako číselný řetězec.  Záznam, jehož název tvoří pouze číslice, se tedy zapisuje B<-q> =42 nebo B<-r> =42B<,> na rozdíl od 42. záznamu, B<-q> 42 nebo B<-r> 42B<.>"
+msgid ""
+"Record names may be preceded by an equal sign B<(=)> to indicate that the "
+"subsequent string is to be interpreted as a record name, even if it may "
+"appear to be a numeric string.  So a record whose name is all digits is "
+"written B<-q> =42 or B<-r> =42B<,> distinct from the 42nd record, B<-q> 42 "
+"or B<-r> 42B<.>"
+msgstr ""
+"Názvům záznamů může předcházet rovnítko B<(=)>, které signalizuje, že "
+"následující řetězec má být interpretován jako název záznamu, i když by se "
+"mohl jevit jako číselný řetězec.  Záznam, jehož název tvoří pouze číslice, "
+"se tedy zapisuje B<-q> =42 nebo B<-r> =42B<,> na rozdíl od 42. záznamu, B<-"
+"q> 42 nebo B<-r> 42B<.>"
 
 #. type: Plain text
 #: nabla.1:267
-msgid "A valid record name must be an exact, case-sensitive match on the identifier, the first whitespace-delimited token of the 'E<gt>' definition line (defline).  A I<record_id> that matches no record is an error.  Under B<-v>, the filename, name, and description of those records actually processed are listed to standard error."
-msgstr "Platný název záznamu musí být přesnou shodou rozlišující velikost písmen na identifikátoru, tj. prvním tokenu odděleném bílými znaky definičního řádku 'E<gt>' (defline).  I<record_id>, které neodpovídá žádnému záznamu, je chybou.  S přepínačem B<-v> se na standardní chybový výstup vypíší název souboru, název a popis skutečně zpracovaných záznamů."
+msgid ""
+"A valid record name must be an exact, case-sensitive match on the "
+"identifier, the first whitespace-delimited token of the 'E<gt>' definition "
+"line (defline).  A I<record_id> that matches no record is an error.  Under "
+"B<-v>, the filename, name, and description of those records actually "
+"processed are listed to standard error."
+msgstr ""
+"Platný název záznamu musí být přesnou shodou rozlišující velikost písmen na "
+"identifikátoru, tj. prvním tokenu odděleném bílými znaky definičního řádku "
+"'E<gt>' (defline).  I<record_id>, které neodpovídá žádnému záznamu, je "
+"chybou.  S přepínačem B<-v> se na standardní chybový výstup vypíší název "
+"souboru, název a popis skutečně zpracovaných záznamů."
 
 #. type: TP
 #: nabla.1:267
+#, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
 #: nabla.1:274
-msgid "Print I<suffix> lines of context after each difference.  See B<-a> to set both prefix and suffix at once."
-msgstr "Vypíše I<suffix> řádků kontextu za každým rozdílem.  Viz B<-a> pro nastavení prefixu i sufixu najednou."
+msgid ""
+"Print I<suffix> lines of context after each difference.  See B<-a> to set "
+"both prefix and suffix at once."
+msgstr ""
+"Vypíše I<suffix> řádků kontextu za každým rozdílem.  Viz B<-a> pro nastavení "
+"prefixu i sufixu najednou."
 
 #. type: TP
 #: nabla.1:274
+#, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
 #: nabla.1:279
-msgid "Set the (default 8) tab size used to expand tab characters in the parallel B<-y> output."
-msgstr "Nastaví velikost tabelátoru (výchozí 8) použitou k rozvinutí znaků tabelátoru v paralelním výstupu B<-y>."
+msgid ""
+"Set the (default 8) tab size used to expand tab characters in the parallel "
+"B<-y> output."
+msgstr ""
+"Nastaví velikost tabelátoru (výchozí 8) použitou k rozvinutí znaků "
+"tabelátoru v paralelním výstupu B<-y>."
 
 #. type: TP
 #: nabla.1:279
+#, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
 #: nabla.1:283
-msgid "Compare the whole file in text mode, as a sequence of Unicode code points rather than line-by-line records."
-msgstr "Porovná celý soubor v textovém režimu jako posloupnost kódových bodů Unicode, nikoli jako záznamy řádek po řádku."
+msgid ""
+"Compare the whole file in text mode, as a sequence of Unicode code points "
+"rather than line-by-line records."
+msgstr ""
+"Porovná celý soubor v textovém režimu jako posloupnost kódových bodů "
+"Unicode, nikoli jako záznamy řádek po řádku."
 
 #. type: TP
 #: nabla.1:283
+#, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
 #: nabla.1:310
-msgid "Emit a GNU unified diff patch of the two files (the Edit format) instead of the default differences view.  Context lines come from B<-p> (prefix) and B<-s> (suffix), defaulting to 3 for whichever is not given explicitly.  Differences within I<prefix>+I<suffix> records of each other are merged into a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-u> does not support word mode."
-msgstr "Místo výchozího zobrazení rozdílů vytvoří záplatu (patch) ve formátu GNU unified diff (formát Edit).  Kontextové řádky pocházejí z B<-p> (prefix) a B<-s> (sufix), přičemž ten, který není zadán výslovně, má výchozí hodnotu 3.  Rozdíly vzdálené od sebe nejvýše I<prefix>+I<suffix> záznamů jsou sloučeny do jediného hunku; B<-j> zvětší tuto vzdálenost o hodnotu I<join>.  B<-u> je nekompatibilní s B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> a B<-y>.  B<-u> nepodporuje režim slov."
+msgid ""
+"Emit a GNU unified diff patch of the two files (the Edit format) instead of "
+"the default differences view.  Context lines come from B<-p> (prefix) and B<-"
+"s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
+"Differences within I<prefix>+I<suffix> records of each other are merged into "
+"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
+"u> does not support word mode."
+msgstr ""
+"Místo výchozího zobrazení rozdílů vytvoří záplatu (patch) ve formátu GNU "
+"unified diff (formát Edit).  Kontextové řádky pocházejí z B<-p> (prefix) a "
+"B<-s> (sufix), přičemž ten, který není zadán výslovně, má výchozí hodnotu "
+"3.  Rozdíly vzdálené od sebe nejvýše I<prefix>+I<suffix> záznamů jsou "
+"sloučeny do jediného hunku; B<-j> zvětší tuto vzdálenost o hodnotu I<join>.  "
+"B<-u> je nekompatibilní s B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> a B<-y>.  "
+"B<-u> nepodporuje režim slov."
 
 #. type: TP
 #: nabla.1:310
+#, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
 #: nabla.1:316
-msgid "Enable verbose output: Print the LCS length, the start and finish wall-clock times, and a timing summary; by default, only the differences are shown.  With B<-F>, the name and description of processed FASTA records are reported."
-msgstr "Povolí podrobný výstup: Vypíše délku LCS, časy zahájení a ukončení podle nástěnných hodin a časový souhrn; ve výchozím nastavení se zobrazují pouze rozdíly.  S B<-F> se navíc ohlásí název a popis zpracovaných záznamů FASTA."
+msgid ""
+"Enable verbose output: Print the LCS length, the start and finish wall-clock "
+"times, and a timing summary; by default, only the differences are shown.  "
+"With B<-F>, the name and description of processed FASTA records are reported."
+msgstr ""
+"Povolí podrobný výstup: Vypíše délku LCS, časy zahájení a ukončení podle "
+"nástěnných hodin a časový souhrn; ve výchozím nastavení se zobrazují pouze "
+"rozdíly.  S B<-F> se navíc ohlásí název a popis zpracovaných záznamů FASTA."
 
 #. type: TP
 #: nabla.1:316
+#, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
@@ -443,66 +709,111 @@ msgstr "Vypíše verzi; a skončí."
 
 #. type: TP
 #: nabla.1:319
+#, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
 #: nabla.1:322
-msgid "Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode."
-msgstr "Rozdělí každý řádek na slova oddělená bílými znaky; a porovnává celou posloupnost slov v režimu záznamů."
+msgid ""
+"Split every line into whitespace-delimited words; and compare the entire "
+"sequence of words in record mode."
+msgstr ""
+"Rozdělí každý řádek na slova oddělená bílými znaky; a porovnává celou "
+"posloupnost slov v režimu záznamů."
 
 #. type: TP
 #: nabla.1:322
+#, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
 #: nabla.1:330
-msgid "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and suffixes) common to the inputs.  It then determines the LCS on whatever remains in between.  Common affixes are then restored to reconstruct the result.  The B<-X> option can be used to determine the performance benefit of Affix Trimming."
-msgstr "Přeskočit ořezávání afixů (Affix Trimming).  Ve výchozím nastavení nabla odstraní afixy (předpony i přípony) společné oběma vstupům.  Poté určí LCS na tom, co zůstane mezi nimi.  Společné afixy jsou následně obnoveny, aby rekonstruovaly výsledek.  Přepínač B<-X> lze použít ke zjištění výkonnostního přínosu ořezávání afixů."
+msgid ""
+"Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
+"suffixes) common to the inputs.  It then determines the LCS on whatever "
+"remains in between.  Common affixes are then restored to reconstruct the "
+"result.  The B<-X> option can be used to determine the performance benefit "
+"of Affix Trimming."
+msgstr ""
+"Přeskočit ořezávání afixů (Affix Trimming).  Ve výchozím nastavení nabla "
+"odstraní afixy (předpony i přípony) společné oběma vstupům.  Poté určí LCS "
+"na tom, co zůstane mezi nimi.  Společné afixy jsou následně obnoveny, aby "
+"rekonstruovaly výsledek.  Přepínač B<-X> lze použít ke zjištění "
+"výkonnostního přínosu ořezávání afixů."
 
 #. type: TP
 #: nabla.1:330
+#, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
 #: nabla.1:334
-msgid "Emit side-by-side (parallel) output, in a manner similar to that of B<diff>(1)."
-msgstr "Vytvoří výstup vedle sebe (paralelní), podobným způsobem jako B<diff>(1)."
+msgid ""
+"Emit side-by-side (parallel) output, in a manner similar to that of "
+"B<diff>(1)."
+msgstr ""
+"Vytvoří výstup vedle sebe (paralelní), podobným způsobem jako B<diff>(1)."
 
 #. type: TP
 #: nabla.1:334
+#, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
 #: nabla.1:340
-msgid "Set the per-side content width used by the parallel B<-y> format (default 80, minimum 7).  Content is truncated to this width, so the total output line is 1 + 2 x width characters."
-msgstr "Nastaví šířku obsahu na každé straně používanou paralelním formátem B<-y> (výchozí 80, minimum 7).  Obsah je na tuto šířku oříznut, takže celkový výstupní řádek má 1 + 2 × šířka znaků."
+msgid ""
+"Set the per-side content width used by the parallel B<-y> format (default "
+"80, minimum 7).  Content is truncated to this width, so the total output "
+"line is 1 + 2 x width characters."
+msgstr ""
+"Nastaví šířku obsahu na každé straně používanou paralelním formátem B<-y> "
+"(výchozí 80, minimum 7).  Obsah je na tuto šířku oříznut, takže celkový "
+"výstupní řádek má 1 + 2 × šířka znaků."
 
 #. type: Plain text
 #: nabla.1:348
-msgid "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each print their report, then terminate without processing input files."
-msgstr "Přepínače B<-h>, B<-H> a B<-V> jsou přepínače s předčasným ukončením: Každý z nich vypíše svůj výstup a poté skončí bez zpracování vstupních souborů."
+msgid ""
+"The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
+"print their report, then terminate without processing input files."
+msgstr ""
+"Přepínače B<-h>, B<-H> a B<-V> jsou přepínače s předčasným ukončením: Každý "
+"z nich vypíše svůj výstup a poté skončí bez zpracování vstupních souborů."
 
 #. type: Plain text
 #: nabla.1:353
-msgid "A double hyphen B<--> can be used to end command line options.  Remaining arguments are assumed to be operands, so a file whose name begins with a hyphen can follow a double hyphen."
-msgstr "Dvojitá pomlčka B<--> může ukončit přepínače příkazového řádku.  Zbývající argumenty se považují za operandy, takže za dvojitou pomlčkou může následovat soubor, jehož název začíná pomlčkou."
+msgid ""
+"A double hyphen B<--> can be used to end command line options.  Remaining "
+"arguments are assumed to be operands, so a file whose name begins with a "
+"hyphen can follow a double hyphen."
+msgstr ""
+"Dvojitá pomlčka B<--> může ukončit přepínače příkazového řádku.  Zbývající "
+"argumenty se považují za operandy, takže za dvojitou pomlčkou může "
+"následovat soubor, jehož název začíná pomlčkou."
 
 #. type: SH
 #: nabla.1:353
+#, no-wrap
 msgid "ALGORITHM"
 msgstr "ALGORITMUS"
 
 #. type: Plain text
 #: nabla.1:358
-msgid "The B<-A> option chooses among four algorithms, each fastest in its own regime.  Three independent properties of the input decide which regime applies:"
-msgstr "Přepínač B<-A> vybírá mezi čtyřmi algoritmy, z nichž každý je nejrychlejší ve svém vlastním režimu.  O tom, který režim se uplatní, rozhodují tři nezávislé vlastnosti vstupu:"
+msgid ""
+"The B<-A> option chooses among four algorithms, each fastest in its own "
+"regime.  Three independent properties of the input decide which regime "
+"applies:"
+msgstr ""
+"Přepínač B<-A> vybírá mezi čtyřmi algoritmy, z nichž každý je nejrychlejší "
+"ve svém vlastním režimu.  O tom, který režim se uplatní, rozhodují tři "
+"nezávislé vlastnosti vstupu:"
 
 #. type: TP
 #: nabla.1:358
+#, no-wrap
 msgid "Edit distance"
 msgstr "Editační vzdálenost"
 
@@ -513,23 +824,31 @@ msgstr "I<D>: vložení plus odstranění minimálního editačního skriptu."
 
 #. type: TP
 #: nabla.1:362
+#, no-wrap
 msgid "Match count"
 msgstr "Počet shod"
 
 #. type: Plain text
 #: nabla.1:367
-msgid "I<r>: the number of matched position pairs; low for sparse matches, high for small alphabets."
-msgstr "I<r>: počet shodných dvojic pozic; nízký pro řídké shody, vysoký pro malé abecedy."
+msgid ""
+"I<r>: the number of matched position pairs; low for sparse matches, high for "
+"small alphabets."
+msgstr ""
+"I<r>: počet shodných dvojic pozic; nízký pro řídké shody, vysoký pro malé "
+"abecedy."
 
 #. type: TP
 #: nabla.1:367
+#, no-wrap
 msgid "Alphabet size"
 msgstr "Velikost abecedy"
 
 #. type: Plain text
 #: nabla.1:371
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
-msgstr "I<s>: počet různých symbolů; určuje velikost tabulky, kterou algoritmus Rick sestavuje."
+msgstr ""
+"I<s>: počet různých symbolů; určuje velikost tabulky, kterou algoritmus Rick "
+"sestavuje."
 
 #. type: Plain text
 #: nabla.1:373
@@ -538,31 +857,58 @@ msgstr "Algoritmy a jejich režimy:"
 
 #. type: Plain text
 #: nabla.1:383
-msgid "Myers (edit distance): fastest on near-identical input (small I<D>).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two input lengths).  Its reconstruction history grows with the square of I<D>, so it is bounded by a memory-based budget."
-msgstr "Myers (editační vzdálenost): nejrychlejší pro téměř shodný vstup (malé I<D>).  Algoritmus minimální editační vzdálenosti O(ND) (B<N> je součet délek obou vstupů).  Jeho historie rekonstrukce roste s druhou mocninou I<D>, takže je omezena paměťovým rozpočtem."
+msgid ""
+"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
+"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
+"lengths).  Its reconstruction history grows with the square of I<D>, so it "
+"is bounded by a memory-based budget."
+msgstr ""
+"Myers (editační vzdálenost): nejrychlejší pro téměř shodný vstup (malé "
+"I<D>).  Algoritmus minimální editační vzdálenosti O(ND) (B<N> je součet "
+"délek obou vstupů).  Jeho historie rekonstrukce roste s druhou mocninou "
+"I<D>, takže je omezena paměťovým rozpočtem."
 
 #. type: Plain text
 #: nabla.1:388
-msgid "Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, large alphabet), the regime its threshold array is built for."
-msgstr "Hunt-Szymanski (shody): nejrychlejší, když jsou shody řídké (nízké I<r>, velká abeceda), což je režim, pro který je jeho prahové pole stavěno."
+msgid ""
+"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"large alphabet), the regime its threshold array is built for."
+msgstr ""
+"Hunt-Szymanski (shody): nejrychlejší, když jsou shody řídké (nízké I<r>, "
+"velká abeceda), což je režim, pro který je jeho prahové pole stavěno."
 
 #. type: Plain text
 #: nabla.1:393
-msgid "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg recursion, so it never exhausts memory and completes when no other algorithm does."
-msgstr "RickSpace (prostor): záložní řešení s lineární pamětí; prostor O(ns) prostřednictvím Hirschbergovy rekurze, takže nikdy nevyčerpá paměť a dokončí výpočet i tam, kde žádný jiný algoritmus nedokončí."
+msgid ""
+"RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
+"recursion, so it never exhausts memory and completes when no other algorithm "
+"does."
+msgstr ""
+"RickSpace (prostor): záložní řešení s lineární pamětí; prostor O(ns) "
+"prostřednictvím Hirschbergovy rekurze, takže nikdy nevyčerpá paměť a dokončí "
+"výpočet i tam, kde žádný jiný algoritmus nedokončí."
 
 #. type: Plain text
 #: nabla.1:398
-msgid "RickTime (time): fastest when the matches are dense (high I<r>), when its dominant-match recording fits in memory."
-msgstr "RickTime (čas): nejrychlejší, když jsou shody husté (vysoké I<r>) a když se jeho záznam dominantních shod vejde do paměti."
+msgid ""
+"RickTime (time): fastest when the matches are dense (high I<r>), when its "
+"dominant-match recording fits in memory."
+msgstr ""
+"RickTime (čas): nejrychlejší, když jsou shody husté (vysoké I<r>) a když se "
+"jeho záznam dominantních shod vejde do paměti."
 
 #. type: Plain text
 #: nabla.1:406
-msgid "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the symbol counts and selects in order:"
-msgstr "Automatická volba ( B<-Aa>, výchozí) odhadne I<D> a I<r> z počtů symbolů a vybírá v tomto pořadí:"
+msgid ""
+"Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
+"symbol counts and selects in order:"
+msgstr ""
+"Automatická volba ( B<-Aa>, výchozí) odhadne I<D> a I<r> z počtů symbolů a "
+"vybírá v tomto pořadí:"
 
 #. type: IP
 #: nabla.1:407
+#, no-wrap
 msgid "1."
 msgstr "1."
 
@@ -573,16 +919,22 @@ msgstr "Myers, je-li dolní mez editační vzdálenosti nejvýše 2000;"
 
 #. type: IP
 #: nabla.1:409
+#, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
 #: nabla.1:412
-msgid "Hunt-Szymanski when the match count is at most 100 times the shorter input length (sparse matches);"
-msgstr "Hunt-Szymanski, je-li počet shod nejvýše 100násobkem délky kratšího vstupu (řídké shody);"
+msgid ""
+"Hunt-Szymanski when the match count is at most 100 times the shorter input "
+"length (sparse matches);"
+msgstr ""
+"Hunt-Szymanski, je-li počet shod nejvýše 100násobkem délky kratšího vstupu "
+"(řídké shody);"
 
 #. type: IP
 #: nabla.1:412
+#, no-wrap
 msgid "3."
 msgstr "3."
 
@@ -593,6 +945,7 @@ msgstr "RickTime, když jeho záznamový rozpočet pokryje kratší vstup;"
 
 #. type: IP
 #: nabla.1:414
+#, no-wrap
 msgid "4."
 msgstr "4."
 
@@ -603,21 +956,37 @@ msgstr "jinak RickSpace."
 
 #. type: Plain text
 #: nabla.1:421
-msgid "B<-v> reports which algorithm is selected by automatic dispatch, and explains the reason for this selection."
-msgstr "B<-v> ohlásí, který algoritmus automatická volba zvolila, a vysvětlí důvod této volby."
+msgid ""
+"B<-v> reports which algorithm is selected by automatic dispatch, and "
+"explains the reason for this selection."
+msgstr ""
+"B<-v> ohlásí, který algoritmus automatická volba zvolila, a vysvětlí důvod "
+"této volby."
 
 #. type: Plain text
 #: nabla.1:429
-msgid "Note: Each algorithm is preceded by an Affix Trimming pass which strips common prefixes and suffixes.  The benefit scales with the affix fraction for every algorithm: the trim shrinks the input length for Myers, the match count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  The B<-X> option bypasses Affix Trimming."
-msgstr "Poznámka: Každému algoritmu předchází průchod ořezáváním afixů (Affix Trimming), který odstraní společné předpony a přípony.  Přínos roste s podílem afixů pro každý algoritmus: ořez zmenší délku vstupu pro Myers, počet shod pro Hunt-Szymanski a tabulky výskytů pro enginy Rick.  Přepínač B<-X> ořezávání afixů obejde."
+msgid ""
+"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
+"common prefixes and suffixes.  The benefit scales with the affix fraction "
+"for every algorithm: the trim shrinks the input length for Myers, the match "
+"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
+"The B<-X> option bypasses Affix Trimming."
+msgstr ""
+"Poznámka: Každému algoritmu předchází průchod ořezáváním afixů (Affix "
+"Trimming), který odstraní společné předpony a přípony.  Přínos roste s "
+"podílem afixů pro každý algoritmus: ořez zmenší délku vstupu pro Myers, "
+"počet shod pro Hunt-Szymanski a tabulky výskytů pro enginy Rick.  Přepínač "
+"B<-X> ořezávání afixů obejde."
 
 #. type: SH
 #: nabla.1:429
+#, no-wrap
 msgid "EXIT STATUS"
 msgstr "NÁVRATOVÝ KÓD"
 
 #. type: TP
 #: nabla.1:430
+#, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
@@ -628,115 +997,172 @@ msgstr "Úspěch (včetně B<-h>, B<-V> a B<-H>)."
 
 #. type: TP
 #: nabla.1:437
+#, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
 #: nabla.1:440
-msgid "Error: a command-line parse failure, a missing file, or an algorithm failure."
-msgstr "Chyba: selhání analýzy příkazového řádku, chybějící soubor nebo selhání algoritmu."
+msgid ""
+"Error: a command-line parse failure, a missing file, or an algorithm failure."
+msgstr ""
+"Chyba: selhání analýzy příkazového řádku, chybějící soubor nebo selhání "
+"algoritmu."
 
 #. type: SH
 #: nabla.1:440
+#, no-wrap
 msgid "ENVIRONMENT"
 msgstr "PROSTŘEDÍ"
 
 #. type: Plain text
 #: nabla.1:453
-msgid "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls the thousands separator used in the reported counts and the locale name shown by B<-H>.  On a system whose locale defines digit grouping, counts are printed with comma separators (for example B<LCS Length = 4,591,960>); otherwise they are printed ungrouped."
-msgstr "Locale (zejména B<LANG>, B<LC_ALL> a B<LC_NUMERIC>)  řídí oddělovač tisíců použitý v hlášených počtech a název locale zobrazovaný přepínačem B<-H>.  Na systému, jehož locale definuje seskupování číslic, se počty vypisují s oddělovači čárek (například B<LCS Length = 4,591,960>); jinak se vypisují bez seskupení."
+msgid ""
+"The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
+"the thousands separator used in the reported counts and the locale name "
+"shown by B<-H>.  On a system whose locale defines digit grouping, counts are "
+"printed with comma separators (for example B<LCS Length = 4,591,960>); "
+"otherwise they are printed ungrouped."
+msgstr ""
+"Locale (zejména B<LANG>, B<LC_ALL> a B<LC_NUMERIC>)  řídí oddělovač tisíců "
+"použitý v hlášených počtech a název locale zobrazovaný přepínačem B<-H>.  Na "
+"systému, jehož locale definuje seskupování číslic, se počty vypisují s "
+"oddělovači čárek (například B<LCS Length = 4,591,960>); jinak se vypisují "
+"bez seskupení."
 
 #. type: SH
 #: nabla.1:453
+#, no-wrap
 msgid "NOTES"
 msgstr "POZNÁMKY"
 
 #. type: Plain text
 #: nabla.1:456
-msgid "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and UTF-32 inputs are decoded to Unicode code points."
-msgstr "Vstupní kódování je detekováno podle značky pořadí bajtů (BOM); vstupy UTF-8, UTF-16 a UTF-32 jsou dekódovány na kódové body Unicode."
+msgid ""
+"Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
+"UTF-32 inputs are decoded to Unicode code points."
+msgstr ""
+"Vstupní kódování je detekováno podle značky pořadí bajtů (BOM); vstupy "
+"UTF-8, UTF-16 a UTF-32 jsou dekódovány na kódové body Unicode."
 
 #. type: SH
 #: nabla.1:456
+#, no-wrap
 msgid "EXAMPLES"
 msgstr "PŘÍKLADY"
 
 #. type: TP
 #: nabla.1:457
+#, no-wrap
 msgid "Compare two files line by line and show the differences:"
 msgstr "Porovná dva soubory řádek po řádku a zobrazí rozdíly:"
 
 #. type: Plain text
 #: nabla.1:462
+#, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:464
+#, no-wrap
 msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
 msgstr "Porovná vedle sebe (paralelní výstup) se stranami o 40 znacích a tabelátory o 2 mezerách:"
 
 #. type: Plain text
 #: nabla.1:469
+#, no-wrap
 msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
 #: nabla.1:471
+#, no-wrap
 msgid "Compare as text (code points), case-insensitively, showing only the length:"
 msgstr "Porovná jako text (kódové body) bez rozlišení velikosti písmen a zobrazí pouze délku:"
 
 #. type: Plain text
 #: nabla.1:476
+#, no-wrap
 msgid "nabla -i -l -T a.fa b.fa\n"
 msgstr "nabla -i -l -T a.fa b.fa\n"
 
 #. type: TP
 #: nabla.1:478
+#, no-wrap
 msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
 msgstr "Porovná genom FASTA s jednou z jeho zaznamenaných variant (záznam pojmenovaný \"100\"),"
 
 #. type: Plain text
 #: nabla.1:481
-msgid "using the linear-space algorithm and showing the matches:"
-msgstr "za použití algoritmu s lineární pamětí a se zobrazením shod:"
+msgid ""
+"using the linear-space algorithm and writing the CIGAR alignment to a file:"
+msgstr "s použitím algoritmu s lineární pamětí a se zápisem zarovnání CIGAR do souboru:"
 
 #. type: Plain text
 #: nabla.1:484
-msgid "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna\n"
+#, no-wrap
+msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
 #: nabla.1:486
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+#, fuzzy, no-wrap
+#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
+msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
 msgstr "Porovná dva záznamy souboru variant, referenci \"100\" proti dotazu \"1000\":"
 
 #. type: Plain text
-#: nabla.1:491
-msgid "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
-msgstr "nabla -As -C -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna\n"
+#: nabla.1:489
+msgid "writing the CIGAR alignment to a file:"
+msgstr "se zápisem zarovnání CIGAR do souboru:"
+
+#. type: Plain text
+#: nabla.1:492
+#, no-wrap
+msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:493
+#: nabla.1:494
+#, no-wrap
 msgid "Compare two literal strings rather than files:"
 msgstr "Porovná dva literální řetězce namísto souborů:"
 
 #. type: Plain text
-#: nabla.1:498
+#: nabla.1:499
+#, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
+#. type: TP
+#: nabla.1:501
+#, no-wrap
+msgid "Compare two single-word literals (no quoting needed):"
+msgstr "Porovnejte dva jednoslovné literály (uvozovky nejsou zapotřebí):"
+
+#. type: Plain text
+#: nabla.1:506
+#, no-wrap
+msgid "nabla -Q kindergarten interrogated\n"
+msgstr "nabla -Q kindergarten interrogated\n"
+
 #. type: SH
-#: nabla.1:500
+#: nabla.1:508
+#, no-wrap
 msgid "SEE ALSO"
 msgstr "VIZ TAKÉ"
 
 #. type: Plain text
-#: nabla.1:503
+#: nabla.1:511
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:508
-msgid "The LCS algorithms and their performance bounds are described in I<LCS Algorithms.md> and I<LCS Performance.md> in the project documentation."
-msgstr "Algoritmy LCS a jejich výkonnostní meze jsou popsány v I<LCS Algorithms.md> a I<LCS Performance.md> v projektové dokumentaci."
+#: nabla.1:516
+msgid ""
+"The LCS algorithms and their performance bounds are described in I<LCS "
+"Algorithms.md> and I<LCS Performance.md> in the project documentation."
+msgstr ""
+"Algoritmy LCS a jejich výkonnostní meze jsou popsány v I<LCS Algorithms.md> "
+"a I<LCS Performance.md> v projektové dokumentaci."

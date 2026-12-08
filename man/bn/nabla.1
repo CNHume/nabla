@@ -335,17 +335,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 একটি FASTA জিনোমকে এর লিপিবদ্ধ ভ্যারিয়েন্টগুলোর একটির সাথে তুলনা করুন (রেকর্ড নাম "100"),
-লিনিয়ার\-স্থান অ্যালগরিদম ব্যবহার করে এবং মিলগুলো দেখিয়ে:
+লিনিয়ার\-স্পেস অ্যালগরিদম ব্যবহার করে এবং CIGAR অ্যালাইনমেন্ট একটি ফাইলে
+লিখে:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-ভ্যারিয়েন্ট ফাইলের দুটি রেকর্ড তুলনা করুন, "100" রেফারেন্স বনাম "1000" কোয়েরি:
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+CIGAR অ্যালাইনমেন্ট একটি ফাইলে লিখে:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -353,6 +355,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+এক\-শব্দের দুটি লিটারেল তুলনা করুন (উদ্ধৃতি চিহ্নের প্রয়োজন নেই):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "আরও দেখুন"

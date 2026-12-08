@@ -342,17 +342,19 @@ nabla \-i \-l \-T a.fa b.fa
 .fi
 .TP 
 Сравнить геном FASTA с одним из его записанных вариантов (запись с именем "100"),
-используя алгоритм с линейной памятью и показывая совпадения:
+используя алгоритм с линейным расходом памяти и записывая выравнивание CIGAR
+в файл:
 .nf
 .RS
-nabla \-As \-C \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
-Сравнить две записи файла вариантов: эталон "100" и запрос "1000":
+Compare two records of the variants file, the "100" reference vs the "1000" query,
+записывая выравнивание CIGAR в файл:
 .nf
 .RS
-nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna
+nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
 .RE
 .fi
 .TP 
@@ -360,6 +362,13 @@ nabla \-As \-C \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_var
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.TP 
+Сравните два литерала из одного слова (кавычки не требуются):
+.nf
+.RS
+nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "СМ. ТАКЖЕ"
