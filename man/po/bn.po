@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.5.1\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-07 19:12-0800\n"
+"POT-Creation-Date: 2026-12-08 03:24-0800\n"
 "PO-Revision-Date: 2026-11-29 11:06-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -181,15 +181,15 @@ msgstr "B<a>"
 #. type: Plain text
 #: nabla.1:65
 msgid ""
-"Automatic (the default): A heuristic which selects the most efficient "
+"Automatic, the default: A heuristic that selects the most efficient "
 "comparison algorithm based on the edit distance, match count, and alphabet "
-"size of the two inputs."
+"size for the two inputs."
 msgstr ""
-"স্বয়ংক্রিয় (ডিফল্ট): একটি হিউরিস্টিক যা দুটি ইনপুটের সম্পাদনা দূরত্ব, মিল সংখ্যা এবং "
+"স্বয়ংক্রিয়, ডিফল্ট: একটি হিউরিস্টিক যা দুটি ইনপুটের সম্পাদনা দূরত্ব, মিল সংখ্যা এবং "
 "বর্ণমালার আকারের ভিত্তিতে সবচেয়ে দক্ষ তুলনা অ্যালগরিদম নির্বাচন করে।"
 
 #. type: TP
-#: nabla.1:65 nabla.1:373
+#: nabla.1:65 nabla.1:374
 #, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
@@ -197,14 +197,15 @@ msgstr "B<d>"
 #. type: Plain text
 #: nabla.1:72
 msgid ""
-"Myers (1986): the O(ND) minimal edit-distance algorithm (B<N> the sum of the "
-"two input lengths, I<D> the edit distance); fastest on near-identical input."
+"Myers (1986): The O(ND) minimum edit-distance algorithm (where N is the sum "
+"of the two input lengths, and I<D> is the edit distance); Fastest for near-"
+"identical inputs."
 msgstr ""
-"Myers (1986): O(ND) ন্যূনতম সম্পাদনা-দূরত্ব অ্যালগরিদম (B<N> দুটি ইনপুট দৈর্ঘ্যের "
-"যোগফল, I<D> সম্পাদনা দূরত্ব); প্রায়-অভিন্ন ইনপুটে সবচেয়ে দ্রুত।"
+"Myers (1986): O(ND) ন্যূনতম সম্পাদনা-দূরত্ব অ্যালগরিদম (N দুটি ইনপুট দৈর্ঘ্যের যোগফল, "
+"এবং I<D> সম্পাদনা দূরত্ব); প্রায়-অভিন্ন ইনপুটে সবচেয়ে দ্রুত।"
 
 #. type: TP
-#: nabla.1:72 nabla.1:383
+#: nabla.1:72 nabla.1:385
 #, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
@@ -212,14 +213,14 @@ msgstr "B<m>"
 #. type: Plain text
 #: nabla.1:76
 msgid ""
-"Hunt-Szymanski (1977): update of candidate LCS thresholds over match lists "
+"Hunt-Szymanski (1977): Update of candidate LCS thresholds over match lists "
 "in O((r+n) log n) time, where r is the number of matches."
 msgstr ""
 "Hunt-Szymanski (1977): মিল তালিকার উপর প্রার্থী LCS থ্রেশহোল্ডের হালনাগাদ "
 "O((r+n) log n) সময়ে, যেখানে r হলো মিলের সংখ্যা।"
 
 #. type: TP
-#: nabla.1:76 nabla.1:388
+#: nabla.1:76 nabla.1:390
 #, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
@@ -227,24 +228,28 @@ msgstr "B<s>"
 #. type: Plain text
 #: nabla.1:80
 msgid ""
-"RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion "
-"in O(ns) space."
+"RickSpace (Rick 2000): Forward/Backward contours plus Hirschberg recursion "
+"within O(ns) space."
 msgstr ""
 "RickSpace (Rick 2000): সম্মুখ/পশ্চাৎ কনট্যুর এবং Hirschberg রিকার্শন, O(ns) স্থানে।"
 
 #. type: TP
-#: nabla.1:80 nabla.1:393
+#: nabla.1:80 nabla.1:395
 #, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
 
 #. type: Plain text
-#: nabla.1:83
-msgid "RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space."
-msgstr "RickTime (Rick 1995): O(ns + d) স্থানে একটি একক তির্যক ঝাড়ু।"
+#: nabla.1:84
+msgid ""
+"RickTime (Rick 1995): A forward-only pass that finds the dominant matches of "
+"successive contours, in O(ns + d) space."
+msgstr ""
+"RickTime (Rick 1995): একটি কেবল-সম্মুখ পাস যা ধারাবাহিক কনট্যুরগুলোর প্রভাবশালী "
+"মিল খুঁজে বের করে, O(ns + d) স্থানে।"
 
 #. type: Plain text
-#: nabla.1:87
+#: nabla.1:88
 msgid ""
 "Automatic dispatch selects Myers when the edit distance is small, Hunt-"
 "Szymanski when the matches are sparse, RickTime when its match recording "
@@ -255,36 +260,36 @@ msgstr ""
 "RickSpace।"
 
 #. type: SH
-#: nabla.1:87
+#: nabla.1:88
 #, no-wrap
 msgid "VARIANTS"
 msgstr "সংস্করণ"
 
 #. type: TP
-#: nabla.1:88
+#: nabla.1:89
 #, no-wrap
 msgid "B<nabla>"
 msgstr "B<nabla>"
 
 #. type: Plain text
-#: nabla.1:93
+#: nabla.1:94
 msgid ""
 "The default 32-bit position variant handles inputs up to 4GB in length, "
-"which includes the human genome (\\[ti]3.1 billion), storing each position "
-"in 4 bytes for maximum cache locality."
+"including the \\[ti]3.1 billion base-pairs in the human genome, storing each "
+"position in 4 bytes to maximize cache locality."
 msgstr ""
-"ডিফল্ট 32-বিট অবস্থান সংস্করণ 4GB পর্যন্ত দৈর্ঘ্যের ইনপুট পরিচালনা করে, যার মধ্যে "
-"মানব জিনোম (\\[ti]3.1 বিলিয়ন) অন্তর্ভুক্ত, এবং সর্বাধিক ক্যাশ লোকালিটির জন্য প্রতিটি "
-"অবস্থান 4 বাইটে সংরক্ষণ করে।"
+"ডিফল্ট 32-বিট অবস্থান সংস্করণ 4GB পর্যন্ত দৈর্ঘ্যের ইনপুট পরিচালনা করে, মানব জিনোমের "
+"\\[ti]3.1 বিলিয়ন বেস-জোড়া সহ, এবং ক্যাশ লোকালিটি সর্বাধিক করতে প্রতিটি অবস্থান 4 "
+"বাইটে সংরক্ষণ করে।"
 
 #. type: TP
-#: nabla.1:93
+#: nabla.1:94
 #, no-wrap
 msgid "B<nabla64>"
 msgstr "B<nabla64>"
 
 #. type: Plain text
-#: nabla.1:97
+#: nabla.1:98
 msgid ""
 "A 64-bit position variant to be used when the length of one or both inputs "
 "exceeds nabla's 32-bit (4GB) limit."
@@ -293,7 +298,7 @@ msgstr ""
 "nabla-এর 32-বিট (4GB) সীমা অতিক্রম করে।"
 
 #. type: Plain text
-#: nabla.1:107
+#: nabla.1:108
 msgid ""
 "Both variants accept the same options and produce identical results for "
 "inputs that fit the 32-bit range.  Building from source, the default B<make "
@@ -305,19 +310,19 @@ msgstr ""
 "এবং B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> তৈরি করে B<nabla64>।"
 
 #. type: SH
-#: nabla.1:107
+#: nabla.1:108
 #, no-wrap
 msgid "OPTIONS"
 msgstr "বিকল্প"
 
 #. type: TP
-#: nabla.1:108
+#: nabla.1:109
 #, no-wrap
 msgid "B<-a>I< affix>"
 msgstr "B<-a>I< affix>"
 
 #. type: Plain text
-#: nabla.1:122
+#: nabla.1:123
 msgid ""
 "Set the context before and after each difference to I<affix> lines, "
 "shorthand for specifying both B<-p> and B<-s> with the same value.  With B<-"
@@ -328,13 +333,13 @@ msgstr ""
 "U> বিকল্পটির প্রতিরূপ তৈরি করে।"
 
 #. type: TP
-#: nabla.1:122
+#: nabla.1:123
 #, no-wrap
 msgid "B<-A>I< a|d|m|s|t>"
 msgstr "B<-A>I< a|d|m|s|t>"
 
 #. type: Plain text
-#: nabla.1:139
+#: nabla.1:140
 msgid ""
 "Specify the LCS algorithm: B<a> Automatic (the default), B<d> Myers (1986), "
 "B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000), or B<t> RickTime (1995).  "
@@ -345,13 +350,13 @@ msgstr ""
 "Ad> অথবা B<-A d> যেকোনোটি নির্দিষ্ট করা যায়।"
 
 #. type: TP
-#: nabla.1:139
+#: nabla.1:140
 #, no-wrap
 msgid "B<-b>"
 msgstr "B<-b>"
 
 #. type: Plain text
-#: nabla.1:143
+#: nabla.1:144
 msgid ""
 "Ignore whitespace: Collapse whitespace runs to single spaces before the "
 "comparison.  Restore spans to their original positions for reporting "
@@ -361,26 +366,26 @@ msgstr ""
 "করুন।  পরে রিপোর্ট করার জন্য স্প্যানগুলোকে তাদের মূল অবস্থানে পুনরুদ্ধার করুন।"
 
 #. type: TP
-#: nabla.1:143
+#: nabla.1:144
 #, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
-#: nabla.1:146
+#: nabla.1:147
 msgid ""
 "Print the (the common, matching record) correspondence instead of "
 "differences."
 msgstr "পার্থক্যগুলোর পরিবর্তে (সাধারণ, মিল রেকর্ডের) সঙ্গতি মুদ্রণ করুন।"
 
 #. type: TP
-#: nabla.1:146
+#: nabla.1:147
 #, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
-#: nabla.1:161
+#: nabla.1:162
 msgid ""
 "Interpret the input files as FASTA, parsing FASTA headers if present.  "
 "Implies B<-T>.  Only one FASTA record of each file is used (either the "
@@ -397,13 +402,13 @@ msgstr ""
 "উপেক্ষিত রেকর্ড একটি সতর্কবার্তাসহ রিপোর্ট করা হয়।"
 
 #. type: TP
-#: nabla.1:161
+#: nabla.1:162
 #, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
-#: nabla.1:172
+#: nabla.1:173
 msgid ""
 "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
 "file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
@@ -412,73 +417,76 @@ msgstr ""
 "হলো I<query.>  B<-C>, B<-u>, বা B<-y>-এর সাথে অসামঞ্জস্যপূর্ণ।"
 
 #. type: TP
-#: nabla.1:172
+#: nabla.1:173
 #, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
 #. type: Plain text
-#: nabla.1:175
-msgid "Print a usage synopsis; and exit."
-msgstr "একটি ব্যবহারের সারসংক্ষেপ মুদ্রণ করুন; এবং প্রস্থান করুন।"
+#: nabla.1:176
+msgid "Print the usage synopsis; then exit."
+msgstr "ব্যবহারের সারসংক্ষেপ মুদ্রণ করুন; তারপর প্রস্থান করুন।"
 
 #. type: TP
-#: nabla.1:175
+#: nabla.1:176
 #, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
-#: nabla.1:178
+#: nabla.1:179
 msgid ""
-"Print host information: hostname, locale, processor, and memory; and exit."
-msgstr "হোস্ট তথ্য মুদ্রণ করুন: হোস্টনাম, লোকেল, প্রসেসর, এবং মেমরি; এবং প্রস্থান করুন।"
+"Print information describing the host environment: hostname, locale, "
+"processor type, and memory; then exit."
+msgstr ""
+"হোস্ট পরিবেশ বর্ণনাকারী তথ্য মুদ্রণ করুন: হোস্টনাম, লোকেল, প্রসেসরের ধরন, এবং মেমরি; "
+"তারপর প্রস্থান করুন।"
 
 #. type: TP
-#: nabla.1:178
+#: nabla.1:179
 #, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
-#: nabla.1:181
+#: nabla.1:182
 msgid "Ignore case when comparing elements of the input sequences."
 msgstr ""
 "ইনপুট অনুক্রমের উপাদান তুলনা করার সময় বড়-ছোট হাতের অক্ষরের পার্থক্য উপেক্ষা করুন।"
 
 #. type: TP
-#: nabla.1:181
+#: nabla.1:182
 #, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
-#: nabla.1:186
+#: nabla.1:187
 msgid ""
 "Coalesce nearby differences that lie within I<join> elements of each other."
 msgstr "পরস্পরের I<join> উপাদানের মধ্যে অবস্থিত কাছাকাছি পার্থক্যগুলো একত্রিত করুন।"
 
 #. type: TP
-#: nabla.1:186
+#: nabla.1:187
 #, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
-#: nabla.1:189
+#: nabla.1:190
 msgid ""
 "Report only the LCS length.  Skip reconstruction and formatting of the "
 "differences."
 msgstr "শুধুমাত্র LCS দৈর্ঘ্য রিপোর্ট করুন।  পার্থক্যগুলোর পুনর্গঠন এবং ফরম্যাটিং বাদ দিন।"
 
 #. type: TP
-#: nabla.1:189
+#: nabla.1:190
 #, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
-#: nabla.1:196
+#: nabla.1:197
 msgid ""
 "Print I<prefix> lines of context before each difference.  See B<-a> to set "
 "both prefix and suffix at once."
@@ -487,13 +495,13 @@ msgstr ""
 "একসাথে সেট করতে B<-a> দেখুন।"
 
 #. type: TP
-#: nabla.1:196
+#: nabla.1:197
 #, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
-#: nabla.1:200
+#: nabla.1:201
 msgid ""
 "Draw a bar to standard error to monitor progress while the LCS is being "
 "computed.  The progress bar is shown only when standard error is a terminal."
@@ -502,13 +510,13 @@ msgstr ""
 "বারটি তখনই দেখানো হয় যখন স্ট্যান্ডার্ড এরর একটি টার্মিনাল হয়।"
 
 #. type: TP
-#: nabla.1:200
+#: nabla.1:201
 #, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:213
+#: nabla.1:214
 msgid ""
 "Select a specific FASTA record of I<file2> to be used as the I<query>; "
 "implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
@@ -521,13 +529,13 @@ msgstr ""
 "রেকর্ড ব্যবহৃত হবে।"
 
 #. type: TP
-#: nabla.1:213
+#: nabla.1:214
 #, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
-#: nabla.1:226
+#: nabla.1:227
 msgid ""
 "Treats the I<file1> and I<file2> command line arguments as literal strings "
 "rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
@@ -538,13 +546,13 @@ msgstr ""
 "অসামঞ্জস্যপূর্ণ।"
 
 #. type: TP
-#: nabla.1:226
+#: nabla.1:227
 #, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:239
+#: nabla.1:240
 msgid ""
 "Select a specific FASTA record of I<file1> to be used as the I<reference>; "
 "implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
@@ -557,7 +565,7 @@ msgstr ""
 "এর প্রথম রেকর্ড ব্যবহৃত হবে।"
 
 #. type: Plain text
-#: nabla.1:245
+#: nabla.1:246
 msgid ""
 "A FASTA I<record_id> identifies a record in one of two ways: If it is a "
 "numeric string, it is interpreted as a 1-based record index.  Otherwise it "
@@ -568,7 +576,7 @@ msgstr ""
 "অন্যথায় এটিকে একটি রেকর্ড নাম হিসেবে ব্যাখ্যা করা হবে।"
 
 #. type: Plain text
-#: nabla.1:258
+#: nabla.1:259
 msgid ""
 "Record names may be preceded by an equal sign B<(=)> to indicate that the "
 "subsequent string is to be interpreted as a record name, even if it may "
@@ -582,7 +590,7 @@ msgstr ""
 "অথবা B<-r> =42B<,> যা 42তম রেকর্ড B<-q> 42 অথবা B<-r> 42B<.> থেকে আলাদা।"
 
 #. type: Plain text
-#: nabla.1:267
+#: nabla.1:268
 msgid ""
 "A valid record name must be an exact, case-sensitive match on the "
 "identifier, the first whitespace-delimited token of the 'E<gt>' definition "
@@ -597,13 +605,13 @@ msgstr ""
 "হয়।"
 
 #. type: TP
-#: nabla.1:267
+#: nabla.1:268
 #, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
-#: nabla.1:274
+#: nabla.1:275
 msgid ""
 "Print I<suffix> lines of context after each difference.  See B<-a> to set "
 "both prefix and suffix at once."
@@ -612,7 +620,7 @@ msgstr ""
 "একসাথে সেট করতে B<-a> দেখুন।"
 
 #. type: TP
-#: nabla.1:274
+#: nabla.1:275
 #, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
@@ -620,11 +628,10 @@ msgstr "B<-t>I< tabsize>"
 #. type: Plain text
 #: nabla.1:279
 msgid ""
-"Set the (default 8) tab size used to expand tab characters in the parallel "
-"B<-y> output."
+"Set the (default 8) tab size used to expand tab characters in record mode "
+"output."
 msgstr ""
-"সমান্তরাল B<-y> আউটপুটে ট্যাব অক্ষর সম্প্রসারণে ব্যবহৃত ট্যাব আকার নির্ধারণ করুন (ডিফল্ট "
-"8)।"
+"রেকর্ড মোড আউটপুটে ট্যাব অক্ষর সম্প্রসারণে ব্যবহৃত ট্যাব আকার নির্ধারণ করুন (ডিফল্ট 8)।"
 
 #. type: TP
 #: nabla.1:279
@@ -654,7 +661,7 @@ msgid ""
 "the default differences view.  Context lines come from B<-p> (prefix) and B<-"
 "s> (suffix), defaulting to 3 for whichever is not given explicitly.  "
 "Differences within I<prefix>+I<suffix> records of each other are merged into "
-"a single hunk; B<-j> extends this distance by its I<join> value.  B<-u> is "
+"a single hunk; B<-j> increases this distance by its I<join> value.  B<-u> is "
 "incompatible with B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T>, and B<-y>.  B<-"
 "u> does not support word mode."
 msgstr ""
@@ -690,8 +697,8 @@ msgstr "B<-V>"
 
 #. type: Plain text
 #: nabla.1:319
-msgid "Print the version; and exit."
-msgstr "সংস্করণ মুদ্রণ করুন; এবং প্রস্থান করুন।"
+msgid "Print the version; then exit."
+msgstr "সংস্করণ মুদ্রণ করুন; তারপর প্রস্থান করুন।"
 
 #. type: TP
 #: nabla.1:319
@@ -748,18 +755,18 @@ msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
-#: nabla.1:340
+#: nabla.1:341
 msgid ""
 "Set the per-side content width used by the parallel B<-y> format (default "
 "80, minimum 7).  Content is truncated to this width, so the total output "
-"line is 1 + 2 x width characters."
+"line is 1 + 2 x width characters; implies B<-y>."
 msgstr ""
 "সমান্তরাল B<-y> ফরম্যাটে ব্যবহৃত প্রতি-পাশের বিষয়বস্তুর প্রস্থ নির্ধারণ করুন (ডিফল্ট 80, "
 "সর্বনিম্ন 7)।  বিষয়বস্তু এই প্রস্থে ছেঁটে ফেলা হয়, তাই মোট আউটপুট লাইন হয় 1 + 2 x "
-"width অক্ষর।"
+"width অক্ষর; বোঝায় B<-y>।"
 
 #. type: Plain text
-#: nabla.1:348
+#: nabla.1:349
 msgid ""
 "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
 "print their report, then terminate without processing input files."
@@ -768,7 +775,7 @@ msgstr ""
 "রিপোর্ট মুদ্রণ করে, তারপর ইনপুট ফাইল প্রক্রিয়া না করেই সমাপ্ত হয়।"
 
 #. type: Plain text
-#: nabla.1:353
+#: nabla.1:354
 msgid ""
 "A double hyphen B<--> can be used to end command line options.  Remaining "
 "arguments are assumed to be operands, so a file whose name begins with a "
@@ -779,13 +786,13 @@ msgstr ""
 "তা দ্বৈত হাইফেনের পরে আসতে পারে।"
 
 #. type: SH
-#: nabla.1:353
+#: nabla.1:354
 #, no-wrap
 msgid "ALGORITHM"
 msgstr "অ্যালগরিদম"
 
 #. type: Plain text
-#: nabla.1:358
+#: nabla.1:359
 msgid ""
 "The B<-A> option chooses among four algorithms, each fastest in its own "
 "regime.  Three independent properties of the input decide which regime "
@@ -795,24 +802,24 @@ msgstr ""
 "সবচেয়ে দ্রুত।  ইনপুটের তিনটি স্বাধীন বৈশিষ্ট্য নির্ধারণ করে কোন শাসন প্রযোজ্য:"
 
 #. type: TP
-#: nabla.1:358
+#: nabla.1:359
 #, no-wrap
 msgid "Edit distance"
 msgstr "সম্পাদনা দূরত্ব"
 
 #. type: Plain text
-#: nabla.1:362
+#: nabla.1:363
 msgid "I<D>: insertions plus deletions of the minimal edit script."
 msgstr "I<D>: ন্যূনতম সম্পাদনা স্ক্রিপ্টের সন্নিবেশ ও মুছে ফেলা।"
 
 #. type: TP
-#: nabla.1:362
+#: nabla.1:363
 #, no-wrap
 msgid "Match count"
 msgstr "মিল সংখ্যা"
 
 #. type: Plain text
-#: nabla.1:367
+#: nabla.1:368
 msgid ""
 "I<r>: the number of matched position pairs; low for sparse matches, high for "
 "small alphabets."
@@ -820,44 +827,45 @@ msgstr ""
 "I<r>: মিল হওয়া অবস্থান জোড়ার সংখ্যা; বিরল মিলের জন্য কম, ছোট বর্ণমালার জন্য বেশি।"
 
 #. type: TP
-#: nabla.1:367
+#: nabla.1:368
 #, no-wrap
 msgid "Alphabet size"
 msgstr "বর্ণমালার আকার"
 
 #. type: Plain text
-#: nabla.1:371
+#: nabla.1:372
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
 msgstr "I<s>: স্বতন্ত্র প্রতীকের সংখ্যা, যা Rick টেবিলের আকার নির্ধারণ করে।"
 
 #. type: Plain text
-#: nabla.1:373
+#: nabla.1:374
 msgid "The algorithms and their regimes:"
 msgstr "অ্যালগরিদমগুলো এবং তাদের শাসন:"
 
 #. type: Plain text
-#: nabla.1:383
+#: nabla.1:385
 msgid ""
-"Myers (edit distance): fastest on near-identical input (small I<D>).  The "
-"O(ND) minimal edit-distance algorithm (B<N> the sum of the two input "
-"lengths).  Its reconstruction history grows with the square of I<D>, so it "
-"is bounded by a memory-based budget."
+"Myers (edit distance); Fastest on near-identical input (where I<D> is "
+"small).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two "
+"input lengths).  Its reconstruction history grows with the square of I<D>, "
+"so it is bounded by a memory-based budget."
 msgstr ""
-"Myers (সম্পাদনা দূরত্ব): প্রায়-অভিন্ন ইনপুটে (ছোট I<D>) সবচেয়ে দ্রুত।  O(ND) ন্যূনতম "
-"সম্পাদনা-দূরত্ব অ্যালগরিদম (B<N> দুটি ইনপুট দৈর্ঘ্যের যোগফল)।  এর পুনর্গঠন ইতিহাস I<D>-"
-"এর বর্গের সাথে বৃদ্ধি পায়, তাই এটি একটি মেমরি-ভিত্তিক বাজেটে সীমাবদ্ধ থাকে।"
+"Myers (সম্পাদনা দূরত্ব); প্রায়-অভিন্ন ইনপুটে (যেখানে I<D> ছোট) সবচেয়ে দ্রুত।  O(ND) "
+"ন্যূনতম সম্পাদনা-দূরত্ব অ্যালগরিদম (B<N> দুটি ইনপুট দৈর্ঘ্যের যোগফল)।  এর পুনর্গঠন "
+"ইতিহাস I<D>-এর বর্গের সাথে বৃদ্ধি পায়, তাই এটি একটি মেমরি-ভিত্তিক বাজেটে সীমাবদ্ধ "
+"থাকে।"
 
 #. type: Plain text
-#: nabla.1:388
+#: nabla.1:390
 msgid ""
-"Hunt-Szymanski (matches): fastest when the matches are sparse (low I<r>, "
+"Hunt-Szymanski (matches); Fastest when the matches are sparse (low I<r>, "
 "large alphabet), the regime its threshold array is built for."
 msgstr ""
-"Hunt-Szymanski (মিল): সবচেয়ে দ্রুত যখন মিলগুলো বিরল (কম I<r>, বড় বর্ণমালা), যে "
+"Hunt-Szymanski (মিল); সবচেয়ে দ্রুত যখন মিলগুলো বিরল (কম I<r>, বড় বর্ণমালা), যে "
 "শাসনের জন্য এর থ্রেশহোল্ড অ্যারে তৈরি করা হয়।"
 
 #. type: Plain text
-#: nabla.1:393
+#: nabla.1:395
 msgid ""
 "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
 "recursion, so it never exhausts memory and completes when no other algorithm "
@@ -868,16 +876,16 @@ msgstr ""
 "পারলে সম্পন্ন করে।"
 
 #. type: Plain text
-#: nabla.1:398
+#: nabla.1:400
 msgid ""
-"RickTime (time): fastest when the matches are dense (high I<r>), when its "
-"dominant-match recording fits in memory."
+"RickTime (time); Fastest when the matches are dense (high I<r>), as long as "
+"its dominant-match recording fits in memory."
 msgstr ""
-"RickTime (সময়): সবচেয়ে দ্রুত যখন মিলগুলো ঘন (উচ্চ I<r>), যখন এর প্রভাবশালী-মিল "
+"RickTime (সময়); সবচেয়ে দ্রুত যখন মিলগুলো ঘন (উচ্চ I<r>), যতক্ষণ এর প্রভাবশালী-মিল "
 "রেকর্ডিং মেমরিতে ধরে।"
 
 #. type: Plain text
-#: nabla.1:406
+#: nabla.1:408
 msgid ""
 "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
 "symbol counts and selects in order:"
@@ -886,54 +894,55 @@ msgstr ""
 "এবং ক্রমানুসারে নির্বাচন করে:"
 
 #. type: IP
-#: nabla.1:407
+#: nabla.1:409
 #, no-wrap
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
-#: nabla.1:409
+#: nabla.1:411
 msgid "Myers when the edit distance lower bound is at most 2000;"
 msgstr "Myers যখন সম্পাদনা দূরত্বের নিম্ন সীমা সর্বাধিক 2000 হয়;"
 
 #. type: IP
-#: nabla.1:409
+#: nabla.1:411
 #, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
-#: nabla.1:412
+#: nabla.1:414
 msgid ""
 "Hunt-Szymanski when the match count is at most 100 times the shorter input "
-"length (sparse matches);"
+"length, i.e., when the matches are sparse;"
 msgstr ""
-"Hunt-Szymanski যখন মিল সংখ্যা সর্বাধিক ছোট ইনপুট দৈর্ঘ্যের 100 গুণ হয় (বিরল মিল);"
+"Hunt-Szymanski যখন মিল সংখ্যা সর্বাধিক ছোট ইনপুট দৈর্ঘ্যের 100 গুণ হয়, অর্থাৎ, যখন "
+"মিলগুলো বিরল;"
 
 #. type: IP
-#: nabla.1:412
+#: nabla.1:414
 #, no-wrap
 msgid "3."
 msgstr "3."
 
 #. type: Plain text
-#: nabla.1:414
-msgid "RickTime when its recording budget covers the shorter input;"
-msgstr "RickTime যখন এর রেকর্ডিং বাজেট ছোট ইনপুটটিকে কভার করে;"
+#: nabla.1:416
+msgid "RickTime when only the LCS length is wanted (-l);"
+msgstr "RickTime যখন কেবল LCS দৈর্ঘ্য চাওয়া হয় (-l);"
 
 #. type: IP
-#: nabla.1:414
+#: nabla.1:416
 #, no-wrap
 msgid "4."
 msgstr "4."
 
 #. type: Plain text
-#: nabla.1:416
-msgid "RickSpace otherwise."
-msgstr "অন্যথায় RickSpace।"
+#: nabla.1:418
+msgid "RickSpace otherwise, for reconstruction."
+msgstr "অন্যথায় RickSpace, পুনর্গঠনের জন্য।"
 
 #. type: Plain text
-#: nabla.1:421
+#: nabla.1:423
 msgid ""
 "B<-v> reports which algorithm is selected by automatic dispatch, and "
 "explains the reason for this selection."
@@ -942,45 +951,45 @@ msgstr ""
 "নির্বাচনের কারণ ব্যাখ্যা করে।"
 
 #. type: Plain text
-#: nabla.1:429
+#: nabla.1:432
 msgid ""
-"Note: Each algorithm is preceded by an Affix Trimming pass which strips "
-"common prefixes and suffixes.  The benefit scales with the affix fraction "
-"for every algorithm: the trim shrinks the input length for Myers, the match "
-"count for Hunt-Szymanski, and the occurrence tables for the Rick engines.  "
-"The B<-X> option bypasses Affix Trimming."
+"Note: Every algorithm is preceded by an Affix Trimming pass that strips "
+"common prefixes and suffixes.  The benefit scales in proportion to the "
+"length of the affix for every algorithm.  Trimming shrinks the input length "
+"for Myers, the match count for Hunt-Szymanski, and occurrence table sizes "
+"for the Rick engines.  The B<-X> option bypasses Affix Trimming."
 msgstr ""
 "দ্রষ্টব্য: প্রতিটি অ্যালগরিদমের আগে একটি Affix Trimming পাস চলে যা সাধারণ প্রিফিক্স "
-"এবং সাফিক্স সরিয়ে দেয়।  প্রতিটি অ্যালগরিদমের জন্য সুবিধাটি affix ভগ্নাংশের সাথে "
-"বৃদ্ধি পায়: ছাঁটাই Myers-এর জন্য ইনপুট দৈর্ঘ্য, Hunt-Szymanski-এর জন্য মিল সংখ্যা এবং "
-"Rick ইঞ্জিনগুলোর জন্য ঘটনা টেবিল সংকুচিত করে।  B<-X> বিকল্পটি Affix Trimming "
-"বাইপাস করে।"
+"এবং সাফিক্স সরিয়ে দেয়।  প্রতিটি অ্যালগরিদমের জন্য সুবিধাটি affix-এর দৈর্ঘ্যের "
+"সমানুপাতে বৃদ্ধি পায়।  ছাঁটাই Myers-এর জন্য ইনপুট দৈর্ঘ্য, Hunt-Szymanski-এর জন্য মিল "
+"সংখ্যা এবং Rick ইঞ্জিনগুলোর জন্য ঘটনা টেবিলের আকার সংকুচিত করে।  B<-X> বিকল্পটি "
+"Affix Trimming বাইপাস করে।"
 
 #. type: SH
-#: nabla.1:429
+#: nabla.1:432
 #, no-wrap
 msgid "EXIT STATUS"
 msgstr "প্রস্থান অবস্থা"
 
 #. type: TP
-#: nabla.1:430
+#: nabla.1:433
 #, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
 #. type: Plain text
-#: nabla.1:437
+#: nabla.1:440
 msgid "Success (including B<-h>, B<-V>, and B<-H>)."
 msgstr "সফল (B<-h>, B<-V>, এবং B<-H> সহ)।"
 
 #. type: TP
-#: nabla.1:437
+#: nabla.1:440
 #, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
-#: nabla.1:440
+#: nabla.1:443
 msgid ""
 "Error: a command-line parse failure, a missing file, or an algorithm failure."
 msgstr ""
@@ -988,13 +997,13 @@ msgstr ""
 "ব্যর্থতা।"
 
 #. type: SH
-#: nabla.1:440
+#: nabla.1:443
 #, no-wrap
 msgid "ENVIRONMENT"
 msgstr "পরিবেশ"
 
 #. type: Plain text
-#: nabla.1:453
+#: nabla.1:456
 msgid ""
 "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
 "the thousands separator used in the reported counts and the locale name "
@@ -1008,13 +1017,13 @@ msgstr ""
 "B<LCS Length = 4,591,960>); অন্যথায় সেগুলো গ্রুপবিহীন মুদ্রিত হয়।"
 
 #. type: SH
-#: nabla.1:453
+#: nabla.1:456
 #, no-wrap
 msgid "NOTES"
 msgstr "টীকা"
 
 #. type: Plain text
-#: nabla.1:456
+#: nabla.1:459
 msgid ""
 "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
 "UTF-32 inputs are decoded to Unicode code points."
@@ -1023,120 +1032,138 @@ msgstr ""
 "UTF-32 ইনপুট ইউনিকোড কোড পয়েন্টে ডিকোড করা হয়।"
 
 #. type: SH
-#: nabla.1:456
+#: nabla.1:459
 #, no-wrap
 msgid "EXAMPLES"
 msgstr "উদাহরণ"
 
 #. type: TP
-#: nabla.1:457
+#: nabla.1:460
 #, no-wrap
-msgid "Compare two files line by line and show the differences:"
-msgstr "দুটি ফাইল লাইন-বাই-লাইন তুলনা করুন এবং পার্থক্যগুলো দেখান:"
+msgid "Compare two files, showing their differences in the default, line-by-line (sequential) format:"
+msgstr "দুটি ফাইল তুলনা করুন, তাদের পার্থক্য ডিফল্ট, লাইন-বাই-লাইন (অনুক্রমিক) ফরম্যাটে দেখিয়ে:"
 
 #. type: Plain text
-#: nabla.1:462
+#: nabla.1:465
 #, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:464
+#: nabla.1:467
 #, no-wrap
-msgid "Compare side by side (parallel output) with 40-character sides and 2-space tab stops:"
-msgstr "পাশাপাশি (সমান্তরাল আউটপুট) তুলনা করুন 40-অক্ষরের পাশ এবং 2-স্পেস ট্যাব স্টপসহ:"
+msgid "Compare two files, ignoring case, showing their differences in the side-by-side (parallel) format with 40-character sides and a 2-space tab size:"
+msgstr "দুটি ফাইল তুলনা করুন, বড়-ছোট হাতের অক্ষর উপেক্ষা করে, তাদের পার্থক্য পাশাপাশি (সমান্তরাল) ফরম্যাটে 40-অক্ষরের পাশ এবং 2-স্পেস ট্যাব আকারসহ দেখিয়ে:"
 
 #. type: Plain text
-#: nabla.1:469
+#: nabla.1:472
 #, no-wrap
-msgid "nabla -y -Y 40 -t 2 old.txt new.txt\n"
-msgstr "nabla -y -Y 40 -t 2 old.txt new.txt\n"
+msgid "nabla -i -y -Y 40 -t 2 old.txt new.txt\n"
+msgstr "nabla -i -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:471
+#: nabla.1:474
 #, no-wrap
-msgid "Compare as text (code points), case-insensitively, showing only the length:"
-msgstr "টেক্সট (কোড পয়েন্ট) হিসেবে, বড়-ছোট হাতের অক্ষর সংবেদনশীল না হয়ে, শুধুমাত্র দৈর্ঘ্য দেখিয়ে তুলনা করুন:"
+msgid "Compare as text (code points), showing only the length:"
+msgstr "টেক্সট (কোড পয়েন্ট) হিসেবে, শুধুমাত্র দৈর্ঘ্য দেখিয়ে তুলনা করুন:"
 
 #. type: Plain text
-#: nabla.1:476
+#: nabla.1:479
 #, no-wrap
-msgid "nabla -i -l -T a.fa b.fa\n"
-msgstr "nabla -i -l -T a.fa b.fa\n"
+msgid "nabla -l -T a.fa b.fa\n"
+msgstr "nabla -l -T a.fa b.fa\n"
 
 #. type: TP
-#: nabla.1:478
-#, no-wrap
-msgid "Compare a FASTA genome with one of its recorded variants (record named \"100\"),"
-msgstr "একটি FASTA জিনোমকে এর লিপিবদ্ধ ভ্যারিয়েন্টগুলোর একটির সাথে তুলনা করুন (রেকর্ড নাম \"100\"),"
-
-#. type: Plain text
 #: nabla.1:481
-msgid ""
-"using the linear-space algorithm and writing the CIGAR alignment to a file:"
-msgstr "লিনিয়ার-স্পেস অ্যালগরিদম ব্যবহার করে এবং CIGAR অ্যালাইনমেন্ট একটি ফাইলে লিখে:"
+#, no-wrap
+msgid "Compare two FASTA .seq files:"
+msgstr "দুটি FASTA .seq ফাইল তুলনা করুন:"
 
 #. type: Plain text
-#: nabla.1:484
+#: nabla.1:486
 #, no-wrap
-msgid "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
-msgstr "nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgid "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
+msgstr "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
 
 #. type: TP
-#: nabla.1:486
-#, fuzzy, no-wrap
-#| msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query:"
-msgid "Compare two records of the variants file, the \"100\" reference vs the \"1000\" query,"
-msgstr "ভ্যারিয়েন্ট ফাইলের দুটি রেকর্ড তুলনা করুন, \"100\" রেফারেন্স বনাম \"1000\" কোয়েরি:"
+#: nabla.1:488
+#, no-wrap
+msgid "Compare one record from the variants .fna archive: the \"100\" reference vs a FASTA .seq query,"
+msgstr "ভ্যারিয়েন্ট .fna আর্কাইভের একটি রেকর্ড তুলনা করুন: \"100\" রেফারেন্স বনাম একটি FASTA .seq কোয়েরি,"
 
 #. type: Plain text
-#: nabla.1:489
+#: nabla.1:491
 msgid "writing the CIGAR alignment to a file:"
 msgstr "CIGAR অ্যালাইনমেন্ট একটি ফাইলে লিখে:"
 
 #. type: Plain text
-#: nabla.1:492
-#, no-wrap
-msgid "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
-msgstr "nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
-
-#. type: TP
 #: nabla.1:494
 #, no-wrap
-msgid "Compare two literal strings rather than files:"
-msgstr "ফাইলের পরিবর্তে দুটি আক্ষরিক স্ট্রিং তুলনা করুন:"
+msgid "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n"
+msgstr "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n"
+
+#. type: TP
+#: nabla.1:496
+#, no-wrap
+msgid "Compare two records of the variants .fna archive: the \"100\" reference vs the \"10000\" query,"
+msgstr "ভ্যারিয়েন্ট .fna আর্কাইভের দুটি রেকর্ড তুলনা করুন: \"100\" রেফারেন্স বনাম \"10000\" কোয়েরি,"
 
 #. type: Plain text
 #: nabla.1:499
+msgid "reporting progress and timing, writing the CIGAR alignment to a file:"
+msgstr "অগ্রগতি এবং সময় রিপোর্ট করে, CIGAR অ্যালাইনমেন্ট একটি ফাইলে লিখে:"
+
+#. type: Plain text
+#: nabla.1:502
+#, no-wrap
+msgid "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+msgstr "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
+
+#. type: Plain text
+#: nabla.1:508
+msgid ""
+"With -v, nabla reports the FASTA records read, the number of affix "
+"characters trimmed, the algorithm chosen by automatic dispatch and the "
+"reason why, the LCS length, and a timing summary."
+msgstr "-v সহ, nabla পঠিত FASTA রেকর্ড, ছাঁটা affix অক্ষরের সংখ্যা, স্বয়ংক্রিয় প্রেরণে নির্বাচিত অ্যালগরিদম এবং তার কারণ, LCS দৈর্ঘ্য, এবং একটি সময় সারাংশ রিপোর্ট করে।"
+
+#. type: TP
+#: nabla.1:508
+#, no-wrap
+msgid "Compare two single-word literals (rather than files):"
+msgstr "দুটি একক-শব্দ আক্ষরিক তুলনা করুন (ফাইলের পরিবর্তে):"
+
+#. type: Plain text
+#: nabla.1:513
+#, no-wrap
+msgid "nabla -Q interrogated kindergarten\n"
+msgstr "nabla -Q interrogated kindergarten\n"
+
+#. type: TP
+#: nabla.1:515
+#, no-wrap
+msgid "Compare two literal strings:"
+msgstr "দুটি আক্ষরিক স্ট্রিং তুলনা করুন:"
+
+#. type: Plain text
+#: nabla.1:520
 #, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
-#. type: TP
-#: nabla.1:501
-#, no-wrap
-msgid "Compare two single-word literals (no quoting needed):"
-msgstr "এক-শব্দের দুটি লিটারেল তুলনা করুন (উদ্ধৃতি চিহ্নের প্রয়োজন নেই):"
-
-#. type: Plain text
-#: nabla.1:506
-#, no-wrap
-msgid "nabla -Q kindergarten interrogated\n"
-msgstr "nabla -Q kindergarten interrogated\n"
-
 #. type: SH
-#: nabla.1:508
+#: nabla.1:522
 #, no-wrap
 msgid "SEE ALSO"
 msgstr "আরও দেখুন"
 
 #. type: Plain text
-#: nabla.1:511
+#: nabla.1:525
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:516
+#: nabla.1:530
 msgid ""
 "The LCS algorithms and their performance bounds are described in I<LCS "
 "Algorithms.md> and I<LCS Performance.md> in the project documentation."

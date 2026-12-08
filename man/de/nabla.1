@@ -54,14 +54,14 @@ Die Option \fB\-A\fP wählt die automatische Auswahl oder einen von vier
 LCS\-Algorithmen, wie folgt:
 .TP 
 \fBa\fP
-Automatisch (die Voreinstellung): eine Heuristik, die anhand der
-Editierdistanz, der Trefferzahl und der Alphabetgröße der beiden Eingaben
-den effizientesten Vergleichsalgorithmus auswählt.
+Automatisch, die Voreinstellung: eine Heuristik, die anhand der
+Editierdistanz, der Trefferzahl und der Alphabetgröße für die beiden
+Eingaben den effizientesten Vergleichsalgorithmus auswählt.
 .TP 
 \fBd\fP
-Myers (1986): der O(ND)\-Algorithmus für die minimale Editierdistanz (\fBN\fP
-die Summe der beiden Eingabelängen, \fID\fP die Editierdistanz); am schnellsten
-bei nahezu identischer Eingabe.
+Myers (1986): der O(ND)\-Algorithmus für die minimale Editierdistanz (wobei N
+die Summe der beiden Eingabelängen ist und \fID\fP die Editierdistanz ist); am
+schnellsten bei nahezu identischen Eingaben.
 .TP 
 \fBm\fP
 Hunt\-Szymanski (1977): Aktualisierung der LCS\-Schwellenwerte über
@@ -69,10 +69,11 @@ Trefferlisten in O((r+n) log n) Zeit, wobei r die Anzahl der Treffer ist.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000): Vorwärts\-/Rückwärts\-Konturen plus
-Hirschberg\-Rekursion in O(ns) Speicher.
+Hirschberg\-Rekursion innerhalb von O(ns) Speicher.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): ein einzelner Diagonallauf in O(ns + d) Speicher.
+RickTime (Rick 1995): ein reiner Vorwärtsdurchlauf, der die dominanten
+Treffer aufeinanderfolgender Konturen findet, in O(ns + d) Speicher.
 .PP
 Die automatische Auswahl wählt Myers, wenn die Editierdistanz klein ist,
 Hunt\-Szymanski, wenn die Treffer spärlich sind, RickTime, wenn seine
@@ -82,8 +83,9 @@ RickSpace.
 .TP 
 \fBnabla\fP
 Die standardmäßige 32\-Bit\-Positionsvariante verarbeitet Eingaben bis zu 4 GB
-Länge, was das menschliche Genom (\[ti]3,1 Milliarden) einschließt, und
-speichert jede Position in 4 Bytes für maximale Cache\-Lokalität.
+Länge, einschließlich der \[ti]3,1 Milliarden Basenpaare im menschlichen
+Genom, und speichert jede Position in 4 Bytes, um die Cache\-Lokalität zu
+maximieren.
 .TP 
 \fBnabla64\fP
 Eine 64\-Bit\-Positionsvariante, die zu verwenden ist, wenn die Länge einer
@@ -128,11 +130,11 @@ Gibt die (lückenhafte) CIGAR\-Alignment\-Zeichenkette aus; file1 ist die
 \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Gibt eine Kurzübersicht zur Verwendung aus und beendet das Programm.
+Gibt die Kurzübersicht zur Verwendung aus und beendet dann das Programm.
 .TP 
 \fB\-H\fP
-Gibt Informationen zum Rechner aus: Hostname, Locale, Prozessor und
-Speicher; und beendet das Programm.
+Gibt Informationen aus, die die Host\-Umgebung beschreiben: Hostname, Locale,
+Prozessortyp und Speicher; beendet dann das Programm.
 .TP 
 \fB\-i\fP
 Ignoriert beim Vergleich der Elemente der Eingabesequenzen die
@@ -197,7 +199,7 @@ Präfix und Suffix zugleich festzulegen.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Legt die Tabulatorgröße fest, die zum Expandieren von Tabulatorzeichen in
-der parallelen \fB\-y\fP\-Ausgabe verwendet wird (Voreinstellung 8).
+der Ausgabe im Datensatzmodus verwendet wird (Voreinstellung 8).
 .TP 
 \fB\-T\fP
 Vergleicht die ganze Datei im Textmodus als Folge von Unicode\-Codepoints
@@ -209,9 +211,9 @@ der standardmäßigen Unterschiedsansicht aus.  Kontextzeilen stammen aus
 \fB\-p\fP (Präfix) und \fB\-s\fP (Suffix), wobei für jede nicht explizit angegebene
 der Wert 3 verwendet wird.  Unterschiede, die innerhalb von
 \fIprefix\fP+\fIsuffix\fP Datensätzen voneinander liegen, werden zu einem einzigen
-Hunk zusammengeführt; \fB\-j\fP erweitert diese Distanz um seinen \fIjoin\fP\-Wert.
-\fB\-u\fP ist inkompatibel mit \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP und
-\fB\-y\fP.  \fB\-u\fP unterstützt den Wortmodus nicht.
+Hunk zusammengeführt; \fB\-j\fP vergrößert diese Distanz um seinen
+\fIjoin\fP\-Wert.  \fB\-u\fP ist inkompatibel mit \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP,
+\fB\-T\fP und \fB\-y\fP.  \fB\-u\fP unterstützt den Wortmodus nicht.
 .TP 
 \fB\-v\fP
 Aktiviert ausführliche Ausgabe: Gibt die LCS\-Länge, die Start\- und Endzeit
@@ -220,7 +222,7 @@ Unterschiede angezeigt.  Mit \fB\-F\fP werden Name und Beschreibung der
 verarbeiteten FASTA\-Datensätze gemeldet.
 .TP 
 \fB\-V\fP
-Gibt die Version aus und beendet das Programm.
+Gibt die Version aus und beendet dann das Programm.
 .TP 
 \fB\-w\fP
 Teilt jede Zeile in durch Leerraum getrennte Wörter auf und vergleicht die
@@ -241,7 +243,7 @@ Gibt nebeneinanderliegende (parallele) Ausgabe aus, ähnlich wie \fBdiff\fP(1).
 Legt die Inhaltsbreite pro Seite fest, die vom parallelen \fB\-y\fP\-Format
 verwendet wird (Voreinstellung 80, Minimum 7).  Der Inhalt wird auf diese
 Breite abgeschnitten, sodass die Ausgabezeile insgesamt 1 + 2 x Breite
-Zeichen lang ist.
+Zeichen lang ist; impliziert \fB\-y\fP.
 .PP
 Die Schalter \fB\-h\fP, \fB\-H\fP und \fB\-V\fP sind Schalter für vorzeitiges Beenden:
 Sie geben jeweils ihren Bericht aus und beenden das Programm dann, ohne
@@ -270,14 +272,14 @@ bestimmt.
 Die Algorithmen und ihre Bereiche:
 .TP 
 \fBd\fP
-Myers (Editierdistanz): am schnellsten bei nahezu identischer Eingabe
-(kleines \fID\fP).  Der O(ND)\-Algorithmus für die minimale Editierdistanz (\fBN\fP
-die Summe der beiden Eingabelängen).  Sein Rekonstruktionsverlauf wächst mit
-dem Quadrat von \fID\fP und wird daher durch ein speicherbasiertes Budget
-begrenzt.
+Myers (Editierdistanz); am schnellsten bei nahezu identischer Eingabe (wobei
+\fID\fP klein ist).  Der O(ND)\-Algorithmus für die minimale Editierdistanz
+(\fBN\fP die Summe der beiden Eingabelängen).  Sein Rekonstruktionsverlauf
+wächst mit dem Quadrat von \fID\fP und wird daher durch ein speicherbasiertes
+Budget begrenzt.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (Treffer): am schnellsten, wenn die Treffer spärlich sind
+Hunt\-Szymanski (Treffer); am schnellsten, wenn die Treffer spärlich sind
 (niedriges \fIr\fP, großes Alphabet), also in dem Bereich, für den sein
 Schwellenwert\-Array gebaut ist.
 .TP 
@@ -287,8 +289,8 @@ Speicher über Hirschberg\-Rekursion, sodass er nie den Speicher erschöpft und
 auch dann fertig wird, wenn kein anderer Algorithmus es tut.
 .TP 
 \fBt\fP
-RickTime (Zeit): am schnellsten, wenn die Treffer dicht sind (hohes \fIr\fP),
-also wenn seine Aufzeichnung dominanter Treffer in den Speicher passt.
+RickTime (Zeit); am schnellsten, wenn die Treffer dicht sind (hohes \fIr\fP),
+solange seine Aufzeichnung dominanter Treffer in den Speicher passt.
 .PP
 Die automatische Auswahl ( \fB\-Aa\fP, die Voreinstellung) schätzt \fID\fP und \fIr\fP
 aus den Symbolhäufigkeiten und wählt in dieser Reihenfolge:
@@ -297,11 +299,11 @@ aus den Symbolhäufigkeiten und wählt in dieser Reihenfolge:
 Myers, wenn die Untergrenze der Editierdistanz höchstens 2000 beträgt;
 .IP 2. 4
 Hunt\-Szymanski, wenn die Trefferzahl höchstens das 100\-Fache der kürzeren
-Eingabelänge beträgt (spärliche Treffer);
+Eingabelänge beträgt, d. h. wenn die Treffer spärlich sind;
 .IP 3. 4
-RickTime, wenn sein Aufzeichnungsbudget die kürzere Eingabe abdeckt;
+RickTime, wenn nur die LCS\-Länge gewünscht ist (\-l);
 .IP 4. 4
-andernfalls RickSpace.
+andernfalls RickSpace, für die Rekonstruktion.
 .RE
 .PP
 \fB\-v\fP meldet, welcher Algorithmus von der automatischen Auswahl gewählt
@@ -309,9 +311,10 @@ wurde, und erläutert den Grund für diese Auswahl.
 .PP
 Hinweis: Jedem Algorithmus geht ein Affix\-Kürzungs\-Durchlauf voraus, der
 gemeinsame Präfixe und Suffixe entfernt.  Der Nutzen skaliert bei jedem
-Algorithmus mit dem Affixanteil: Die Kürzung verringert die Eingabelänge bei
-Myers, die Trefferzahl bei Hunt\-Szymanski und die Vorkommenstabellen bei den
-Rick\-Maschinen.  Die Option \fB\-X\fP umgeht die Affix\-Kürzung.
+Algorithmus proportional zur Länge des Affixes.  Die Kürzung verringert die
+Eingabelänge bei Myers, die Trefferzahl bei Hunt\-Szymanski und die Größen
+der Vorkommenstabellen bei den Rick\-Maschinen.  Die Option \fB\-X\fP umgeht die
+Affix\-Kürzung.
 .SH EXIT\-STATUS
 .TP 
 \fB0\fP
@@ -333,55 +336,66 @@ erkannt; UTF\-8\-, UTF\-16\- und UTF\-32\-Eingaben werden in Unicode\-Codepoints
 dekodiert.
 .SH BEISPIELE
 .TP 
-Vergleicht zwei Dateien Zeile für Zeile und zeigt die Unterschiede an:
+Vergleicht zwei Dateien und zeigt ihre Unterschiede im standardmäßigen, zeilenweisen (sequenziellen) Format:
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Vergleicht nebeneinander (parallele Ausgabe) mit 40 Zeichen breiten Seiten und 2 Leerzeichen breiten Tabulatorstopps:
+Vergleicht zwei Dateien ohne Beachtung der Groß\-/Kleinschreibung und zeigt ihre Unterschiede im nebeneinanderliegenden (parallelen) Format mit 40 Zeichen breiten Seiten und einer Tabulatorgröße von 2 Leerzeichen:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Vergleicht als Text (Codepoints), ohne Beachtung der Groß\-/Kleinschreibung, und zeigt nur die Länge an:
+Vergleicht als Text (Codepoints) und zeigt nur die Länge an:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Vergleicht ein FASTA\-Genom mit einer seiner aufgezeichneten Varianten (Datensatz mit dem Namen "100"),
-unter Verwendung des Linear\-Space\-Algorithmus und Schreiben des
-CIGAR\-Alignments in eine Datei:
+Vergleicht zwei FASTA\-.seq\-Dateien:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Vergleicht einen Datensatz aus dem Varianten\-.fna\-Archiv: die Referenz "100" gegen eine FASTA\-.seq\-Abfrage,
 Schreiben des CIGAR\-Alignments in eine Datei:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Vergleicht zwei literale Zeichenketten statt Dateien:
+Vergleicht zwei Datensätze des Varianten\-.fna\-Archivs: die Referenz "100" gegen die Abfrage "10000",
+wobei Fortschritt und Zeitmessung gemeldet werden und das CIGAR\-Alignment in
+eine Datei geschrieben wird:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Mit \-v meldet nabla die gelesenen FASTA\-Datensätze, die Anzahl der gekürzten
+Affix\-Zeichen, den durch die automatische Auswahl gewählten Algorithmus und
+den Grund dafür, die LCS\-Länge sowie eine Zeitmessungs\-Zusammenfassung.
+.TP 
+Vergleicht zwei literale Einzelwörter (statt Dateien):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Vergleicht zwei literale Zeichenketten:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Zwei Einzelwort\-Literale vergleichen (keine Anführungszeichen nötig):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "SIEHE AUCH"

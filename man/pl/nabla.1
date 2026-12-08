@@ -53,17 +53,17 @@ Opcja \fB\-A\fP wybiera automatyczny przydział albo jeden z czterech algorytmó
 LCS, w następujący sposób:
 .TP 
 \fBa\fP
-Automatyczny (domyślny): heurystyka wybierająca najbardziej wydajny algorytm
+Automatyczny, domyślny: heurystyka wybierająca najbardziej wydajny algorytm
 porównywania na podstawie odległości edycyjnej, liczby dopasowań i rozmiaru
 alfabetu obu danych wejściowych.
 .TP 
 \fBd\fP
-Myers (1986): algorytm minimalnej odległości edycyjnej O(ND) (\fBN\fP to suma
-długości obu danych wejściowych, \fID\fP to odległość edycyjna); najszybszy dla
-niemal identycznych danych wejściowych.
+Myers (1986): algorytm minimalnej odległości edycyjnej O(ND) (gdzie N to
+suma długości obu danych wejściowych, a \fID\fP to odległość edycyjna);
+najszybszy dla niemal identycznych danych wejściowych.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): aktualizacja kandydackich progów LCS na listach
+Hunt\-Szymanski (1977): Aktualizacja kandydackich progów LCS na listach
 dopasowań w czasie O((r+n) log n), gdzie r to liczba dopasowań.
 .TP 
 \fBs\fP
@@ -71,8 +71,8 @@ RickSpace (Rick 2000): kontury w przód/w tył oraz rekurencja Hirschberga w
 pamięci O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): pojedyncze przemiatanie po przekątnej w pamięci O(ns +
-d).
+RickTime (Rick 1995): przebieg tylko do przodu, który znajduje dominujące
+dopasowania kolejnych konturów, w pamięci O(ns + d).
 .PP
 Automatyczny przydział wybiera Myersa, gdy odległość edycyjna jest mała,
 Hunt\-Szymanskiego, gdy dopasowania są rzadkie, RickTime, gdy zapis jego
@@ -81,8 +81,8 @@ dopasowań mieści się w dostępnej pamięci, a w przeciwnym razie RickSpace.
 .TP 
 \fBnabla\fP
 Domyślny wariant pozycji 32\-bitowych obsługuje dane wejściowe o długości do
-4 GB, co obejmuje genom człowieka (\[ti]3,1 miliarda), i przechowuje każdą
-pozycję w 4 bajtach dla maksymalnej lokalności pamięci podręcznej.
+4 GB, w tym \[ti]3,1 miliarda par zasad w genomie człowieka, przechowując
+każdą pozycję w 4 bajtach, aby zmaksymalizować lokalność pamięci podręcznej.
 .TP 
 \fBnabla64\fP
 Wariant pozycji 64\-bitowych do stosowania, gdy długość jednego lub obu
@@ -125,11 +125,11 @@ Emituje (z przerwami) ciąg wyrównania CIGAR; file1 to \fIreference\fP, a file2
 to \fIquery.\fP Niekompatybilne z \fB\-C\fP, \fB\-u\fP lub \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Wypisuje skróconą składnię; i kończy działanie.
+Wypisuje skróconą składnię; następnie kończy działanie.
 .TP 
 \fB\-H\fP
-Wypisuje informacje o hoście: nazwę hosta, ustawienia regionalne, procesor i
-pamięć; i kończy działanie.
+Wypisuje informacje opisujące środowisko hosta: nazwę hosta, ustawienia
+regionalne, typ procesora i pamięć; następnie kończy działanie.
 .TP 
 \fB\-i\fP
 Ignoruje wielkość liter podczas porównywania elementów sekwencji
@@ -190,7 +190,7 @@ ustawić jednocześnie prefiks i sufiks.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Ustawia rozmiar tabulacji (domyślnie 8) używany do rozwijania znaków
-tabulacji w równoległym wyjściu \fB\-y\fP.
+tabulacji w wyjściu w trybie rekordów.
 .TP 
 \fB\-T\fP
 Porównuje cały plik w trybie tekstowym, jako sekwencję punktów kodowych
@@ -212,7 +212,7 @@ tylko różnice. Przy \fB\-F\fP podawane są nazwa i opis przetworzonych rekord�
 FASTA.
 .TP 
 \fB\-V\fP
-Wypisuje wersję; i kończy działanie.
+Wypisuje wersję; następnie kończy działanie.
 .TP 
 \fB\-w\fP
 Dzieli każdy wiersz na słowa oddzielane białymi znakami; i porównuje całą
@@ -231,7 +231,8 @@ Emituje wyjście obok siebie (równoległe), w sposób podobny do \fBdiff\fP(1).
 \fB\-Y\fP\fI width\fP
 Ustawia szerokość treści na każdą stronę używaną przez równoległy format
 \fB\-y\fP (domyślnie 80, minimum 7). Treść jest obcinana do tej szerokości, więc
-łączna szerokość wiersza wyjściowego to 1 + 2 × width znaków.
+łączna szerokość wiersza wyjściowego to 1 + 2 × width znaków; implikuje
+\fB\-y\fP.
 .PP
 Przełączniki \fB\-h\fP, \fB\-H\fP i \fB\-V\fP są przełącznikami wczesnego zakończenia:
 każdy z nich wypisuje swój raport, a następnie kończy działanie bez
@@ -259,13 +260,14 @@ Ricka.
 Algorytmy i ich reżimy:
 .TP 
 \fBd\fP
-Myers (odległość edycyjna): najszybszy dla niemal identycznych danych
-wejściowych (małe \fID\fP).  Algorytm minimalnej odległości edycyjnej O(ND)
-(\fBN\fP to suma długości obu danych wejściowych).  Jego historia rekonstrukcji
-rośnie z kwadratem \fID\fP, więc jest ograniczona budżetem opartym na pamięci.
+Myers (odległość edycyjna); najszybszy dla niemal identycznych danych
+wejściowych (gdzie \fID\fP jest małe).  Algorytm minimalnej odległości
+edycyjnej O(ND) (\fBN\fP to suma długości obu danych wejściowych).  Jego
+historia rekonstrukcji rośnie z kwadratem \fID\fP, więc jest ograniczona
+budżetem opartym na pamięci.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (dopasowania): najszybszy, gdy dopasowania są rzadkie (niskie
+Hunt\-Szymanski (dopasowania); najszybszy, gdy dopasowania są rzadkie (niskie
 \fIr\fP, duży alfabet), czyli w reżimie, dla którego zbudowano jego tablicę
 progową.
 .TP 
@@ -275,7 +277,7 @@ rekurencji Hirschberga, więc nigdy nie wyczerpuje pamięci i kończy
 obliczenia tam, gdzie żaden inny algorytm nie jest w stanie.
 .TP 
 \fBt\fP
-RickTime (czas): najszybszy, gdy dopasowania są gęste (wysokie \fIr\fP), gdy
+RickTime (czas); najszybszy, gdy dopasowania są gęste (wysokie \fIr\fP), o ile
 zapis jego dominujących dopasowań mieści się w pamięci.
 .PP
 Automatyczny wybór ( \fB\-Aa\fP, domyślny) szacuje \fID\fP i \fIr\fP na podstawie
@@ -285,21 +287,21 @@ liczby symboli i wybiera w kolejności:
 Myers, gdy dolne ograniczenie odległości edycyjnej wynosi co najwyżej 2000;
 .IP 2. 4
 Hunt\-Szymanski, gdy liczba dopasowań wynosi co najwyżej 100 razy długość
-krótszego wejścia (rzadkie dopasowania);
+krótszego wejścia, tzn. gdy dopasowania są rzadkie;
 .IP 3. 4
-RickTime, gdy jego budżet zapisu obejmuje krótsze wejście;
+RickTime, gdy potrzebna jest tylko długość LCS (\-l);
 .IP 4. 4
-RickSpace w przeciwnym razie.
+RickSpace w przeciwnym razie, do rekonstrukcji.
 .RE
 .PP
 \fB\-v\fP podaje, który algorytm został wybrany automatycznie, i wyjaśnia powód
 tego wyboru.
 .PP
 Uwaga: każdy algorytm jest poprzedzony przebiegiem przycinania afiksów,
-który usuwa wspólne prefiksy i sufiksy.  Korzyść skaluje się z ułamkiem
-afiksów dla każdego algorytmu: przycięcie zmniejsza długość wejścia dla
-Myersa, liczbę dopasowań dla Hunt\-Szymanskiego oraz tabele wystąpień dla
-silników Ricka.  Opcja \fB\-X\fP pomija przycinanie afiksów.
+który usuwa wspólne prefiksy i sufiksy.  Korzyść skaluje się proporcjonalnie
+do długości afiksu dla każdego algorytmu.  Przycinanie zmniejsza długość
+wejścia dla Myersa, liczbę dopasowań dla Hunt\-Szymanskiego oraz rozmiary
+tabel wystąpień dla silników Ricka.  Opcja \fB\-X\fP pomija przycinanie afiksów.
 .SH "KOD WYJŚCIA"
 .TP 
 \fB0\fP
@@ -321,55 +323,65 @@ Kodowanie wejścia jest wykrywane na podstawie znacznika kolejności bajtów
 kodowych Unicode.
 .SH PRZYKŁADY
 .TP 
-Porównaj dwa pliki wiersz po wierszu i pokaż różnice:
+Porównaj dwa pliki, pokazując ich różnice w domyślnym formacie wiersz po wierszu (sekwencyjnym):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Porównaj obok siebie (wyjście równoległe) ze stronami o szerokości 40 znaków i tabulatorami co 2 spacje:
+Porównaj dwa pliki, ignorując wielkość liter, pokazując ich różnice w formacie obok siebie (równoległym) ze stronami o szerokości 40 znaków i rozmiarem tabulacji 2 spacje:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Porównaj jako tekst (punkty kodowe), bez rozróżniania wielkości liter, pokazując tylko długość:
+Porównaj jako tekst (punkty kodowe), pokazując tylko długość:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Porównaj genom FASTA z jednym z jego zapisanych wariantów (rekord o nazwie "100"),
-używając algorytmu o liniowej złożoności pamięciowej i zapisując dopasowanie
-CIGAR do pliku:
+Porównaj dwa pliki FASTA .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Porównaj jeden rekord z archiwum wariantów .fna: referencję "100" z zapytaniem FASTA .seq,
 zapisując dopasowanie CIGAR do pliku:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Porównaj dwa dosłowne ciągi znaków zamiast plików:
+Porównaj dwa rekordy z archiwum wariantów .fna: referencję "100" z zapytaniem "10000",
+raportując postęp i czasy, zapisując dopasowanie CIGAR do pliku:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Z opcją \-v nabla raportuje wczytane rekordy FASTA, liczbę przyciętych znaków
+afiksów, algorytm wybrany przez automatyczny dobór wraz z powodem, długość
+LCS oraz podsumowanie czasów.
+.TP 
+Porównaj dwa jednowyrazowe literały (zamiast plików):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Porównaj dwa dosłowne ciągi znaków:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Porównaj dwa jednowyrazowe literały (cudzysłowy nie są wymagane):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "ZOBACZ TAKŻE"

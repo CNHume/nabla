@@ -56,17 +56,17 @@ Opțiunea \fB\-A\fP selectează trimiterea automată sau unul dintre cei patru
 algoritmi LCS, după cum urmează:
 .TP 
 \fBa\fP
-Automat (implicit): o euristică ce selectează cel mai eficient algoritm de
+Automat, implicit: o euristică ce selectează cel mai eficient algoritm de
 comparare pe baza distanței de editare, a numărului de potriviri și a
 dimensiunii alfabetului celor două intrări.
 .TP 
 \fBd\fP
-Myers (1986): algoritmul de distanță de editare minimă O(ND) (\fBN\fP suma
-celor două lungimi de intrare, \fID\fP distanța de editare); cel mai rapid pe
-intrări aproape identice.
+Myers (1986): algoritmul de distanță de editare minimă O(ND) (unde N este
+suma celor două lungimi de intrare, iar \fID\fP este distanța de editare); cel
+mai rapid pe intrări aproape identice.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): actualizarea pragurilor candidate LCS peste listele
+Hunt\-Szymanski (1977): Actualizarea pragurilor candidate LCS peste listele
 de potriviri în timp O((r+n) log n), unde r este numărul de potriviri.
 .TP 
 \fBs\fP
@@ -74,7 +74,8 @@ RickSpace (Rick 2000): contururi înainte/înapoi plus recursivitate
 Hirschberg în spațiu O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): o singură parcurgere pe diagonală în spațiu O(ns + d).
+RickTime (Rick 1995): o parcurgere doar înainte care găsește potrivirile
+dominante ale contururilor succesive, în spațiu O(ns + d).
 .PP
 Trimiterea automată selectează Myers când distanța de editare este mică,
 Hunt\-Szymanski când potrivirile sunt rare, RickTime când înregistrarea
@@ -83,8 +84,9 @@ potrivirilor sale încape în memoria disponibilă, iar altfel RickSpace.
 .TP 
 \fBnabla\fP
 Varianta implicită de poziție pe 32 de biți gestionează intrări de până la 4
-GB în lungime, ceea ce include genomul uman (\[ti]3,1 miliarde), și
-stochează fiecare poziție în 4 octeți pentru o localitate de cache maximă.
+GB în lungime, incluzând \[ti]3,1 miliarde de perechi de baze din genomul
+uman, stocând fiecare poziție în 4 octeți pentru a maximiza localitatea
+cache\-ului.
 .TP 
 \fBnabla64\fP
 O variantă de poziție pe 64 de biți care se folosește atunci când lungimea
@@ -131,11 +133,11 @@ Emite șirul de aliniere CIGAR (cu goluri); file1 este \fIreference\fP, iar
 file2 este \fIquery.\fP Incompatibil cu \fB\-C\fP, \fB\-u\fP sau \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Afișează un rezumat al utilizării; și iese.
+Afișează rezumatul utilizării; apoi iese.
 .TP 
 \fB\-H\fP
-Afișează informații despre gazdă: numele gazdei, localizarea, procesorul și
-memoria; și iese.
+Afișează informații ce descriu mediul gazdei: numele gazdei, localizarea,
+tipul procesorului și memoria; apoi iese.
 .TP 
 \fB\-i\fP
 Ignoră diferența dintre majuscule și minuscule la compararea elementelor
@@ -198,7 +200,7 @@ pentru a seta prefixul și sufixul deodată.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Stabilește dimensiunea tab\-ului (implicit 8) folosită pentru a expanda
-caracterele de tabulare în ieșirea paralelă \fB\-y\fP.
+caracterele de tabulare în ieșirea în modul înregistrare.
 .TP 
 \fB\-T\fP
 Compară întregul fișier în mod text, ca o secvență de puncte de cod Unicode,
@@ -209,7 +211,7 @@ Emite un patch diff unificat GNU al celor două fișiere (formatul Edit) în
 locul vizualizării implicite a diferențelor.  Liniile de context provin din
 \fB\-p\fP (prefix) și \fB\-s\fP (sufix), implicit 3 pentru oricare dintre ele care
 nu este dată explicit.  Diferențele aflate la cel mult \fIprefix\fP+\fIsuffix\fP
-înregistrări una de alta sunt comasate într\-un singur hunk; \fB\-j\fP extinde
+înregistrări una de alta sunt comasate într\-un singur hunk; \fB\-j\fP mărește
 această distanță cu valoarea \fIjoin\fP.  \fB\-u\fP este incompatibil cu \fB\-C\fP,
 \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP și \fB\-y\fP.  \fB\-u\fP nu acceptă modul cuvânt.
 .TP 
@@ -220,7 +222,7 @@ sunt afișate doar diferențele.  Cu \fB\-F\fP, sunt raportate numele și
 descrierea înregistrărilor FASTA procesate.
 .TP 
 \fB\-V\fP
-Afișează versiunea; și iese.
+Afișează versiunea; apoi iese.
 .TP 
 \fB\-w\fP
 Împarte fiecare linie în cuvinte separate prin spațiu alb; și compară
@@ -239,7 +241,7 @@ Emite ieșire unul lângă altul (paralelă), într\-un mod similar cu \fBdiff\f
 \fB\-Y\fP\fI width\fP
 Stabilește lățimea de conținut per latură folosită de formatul paralel \fB\-y\fP
 (implicit 80, minim 7).  Conținutul este trunchiat la această lățime, astfel
-încât linia totală de ieșire are 1 + 2 x lățime caractere.
+încât linia totală de ieșire are 1 + 2 x lățime caractere; implică \fB\-y\fP.
 .PP
 Comutatoarele \fB\-h\fP, \fB\-H\fP și \fB\-V\fP sunt comutatoare de ieșire timpurie:
 fiecare afișează raportul său, apoi se termină fără a procesa fișierele de
@@ -267,13 +269,13 @@ de Rick.
 Algoritmii și regimurile lor:
 .TP 
 \fBd\fP
-Myers (distanța de editare): cel mai rapid pe intrări aproape identice (\fID\fP
-mic).  Algoritmul de distanță de editare minimă O(ND) (\fBN\fP suma celor două
-lungimi de intrare).  Istoricul său de reconstrucție crește cu pătratul lui
-\fID\fP, astfel încât este limitat de un buget bazat pe memorie.
+Myers (distanța de editare); cel mai rapid pe intrări aproape identice (unde
+\fID\fP este mic).  Algoritmul de distanță de editare minimă O(ND) (\fBN\fP suma
+celor două lungimi de intrare).  Istoricul său de reconstrucție crește cu
+pătratul lui \fID\fP, astfel încât este limitat de un buget bazat pe memorie.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (potriviri): cel mai rapid atunci când potrivirile sunt rare
+Hunt\-Szymanski (potriviri); cel mai rapid atunci când potrivirile sunt rare
 (\fIr\fP mic, alfabet mare), regimul pentru care este construit vectorul său de
 prag.
 .TP 
@@ -283,8 +285,9 @@ recursivitate Hirschberg, astfel încât nu epuizează niciodată memoria și se
 finalizează atunci când niciun alt algoritm nu o face.
 .TP 
 \fBt\fP
-RickTime (timp): cel mai rapid atunci când potrivirile sunt dense (\fIr\fP
-mare), când înregistrarea potrivirilor dominante încape în memorie.
+RickTime (timp); cel mai rapid atunci când potrivirile sunt dense (\fIr\fP
+mare), atâta timp cât înregistrarea potrivirilor dominante încape în
+memorie.
 .PP
 Trimiterea automată ( \fB\-Aa\fP, implicit) estimează \fID\fP și \fIr\fP din
 numărătorile de simboluri și selectează în ordine:
@@ -293,21 +296,22 @@ numărătorile de simboluri și selectează în ordine:
 Myers când limita inferioară a distanței de editare este cel mult 2000;
 .IP 2. 4
 Hunt\-Szymanski când numărul de potriviri este cel mult de 100 de ori
-lungimea intrării mai scurte (potriviri rare);
+lungimea intrării mai scurte, adică atunci când potrivirile sunt rare;
 .IP 3. 4
-RickTime când bugetul său de înregistrare acoperă intrarea mai scurtă;
+RickTime atunci când se dorește doar lungimea LCS (\-l);
 .IP 4. 4
-RickSpace altfel.
+RickSpace altfel, pentru reconstrucție.
 .RE
 .PP
 \fB\-v\fP raportează ce algoritm este selectat de trimiterea automată și explică
 motivul acestei selecții.
 .PP
 Notă: fiecare algoritm este precedat de o trecere de tăiere a afixelor care
-elimină prefixele și sufixele comune.  Beneficiul crește odată cu fracția de
-afixe pentru fiecare algoritm: tăierea reduce lungimea intrării pentru
-Myers, numărul de potriviri pentru Hunt\-Szymanski și tabelele de apariții
-pentru motoarele Rick.  Opțiunea \fB\-X\fP ocolește tăierea afixelor.
+elimină prefixele și sufixele comune.  Beneficiul crește proporțional cu
+lungimea afixului pentru fiecare algoritm.  Tăierea reduce lungimea intrării
+pentru Myers, numărul de potriviri pentru Hunt\-Szymanski și dimensiunile
+tabelelor de apariții pentru motoarele Rick.  Opțiunea \fB\-X\fP ocolește
+tăierea afixelor.
 .SH "STARE DE IEȘIRE"
 .TP 
 \fB0\fP
@@ -328,55 +332,65 @@ Codificarea intrării este detectată dintr\-un marcaj de ordine a octeților
 Unicode.
 .SH EXEMPLE
 .TP 
-Compară două fișiere linie cu linie și afișează diferențele:
+Compară două fișiere, afișând diferențele lor în formatul implicit, linie cu linie (secvențial):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Compară unul lângă altul (ieșire paralelă) cu laturi de 40 de caractere și tab\-uri de 2 spații:
+Compară două fișiere, ignorând diferența dintre majuscule și minuscule, afișând diferențele lor în formatul unul lângă altul (paralel) cu laturi de 40 de caractere și o dimensiune a tab\-ului de 2 spații:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Compară ca text (puncte de cod), insensibil la majuscule/minuscule, afișând doar lungimea:
+Compară ca text (puncte de cod), afișând doar lungimea:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compară un genom FASTA cu una dintre variantele sale înregistrate (înregistrarea numită "100"),
-folosind algoritmul cu spațiu liniar și scriind alinierea CIGAR într\-un
-fișier:
+Compară două fișiere FASTA .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Compară o înregistrare din arhiva de variante .fna: referința "100" versus o interogare FASTA .seq,
 scriind alinierea CIGAR într\-un fișier:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Compară două șiruri literale în loc de fișiere:
+Compară două înregistrări din arhiva de variante .fna: referința "100" versus interogarea "10000",
+raportând progresul și timpii, scriind alinierea CIGAR într\-un fișier:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Cu \-v, nabla raportează înregistrările FASTA citite, numărul de caractere de
+afix tăiate, algoritmul ales prin selecția automată și motivul, lungimea LCS
+și un rezumat al timpilor.
+.TP 
+Compară două literale de un singur cuvânt (în loc de fișiere):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Compară două șiruri literale:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Comparați două literale formate dintr\-un singur cuvânt (nu este necesară citarea):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VEZI ȘI"

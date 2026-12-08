@@ -50,14 +50,14 @@ açık aralığıdır.  \fB\-v\fP seçeneği belirtilirse aşağıdaki gibi ek p
 algoritmasından birini seçer:
 .TP 
 \fBa\fP
-Otomatik (varsayılan): düzenleme mesafesi, eşleşme sayısı ve iki girdinin
+Otomatik, varsayılan: düzenleme mesafesi, eşleşme sayısı ve iki girdinin
 alfabe boyutuna dayanarak en verimli karşılaştırma algoritmasını seçen bir
 sezgisel.
 .TP 
 \fBd\fP
-Myers (1986): O(ND) en küçük düzenleme mesafesi algoritması (\fBN\fP iki girdi
-uzunluğunun toplamı, \fID\fP düzenleme mesafesi); neredeyse aynı girdide en
-hızlıdır.
+Myers (1986): O(ND) en küçük düzenleme mesafesi algoritması (burada N iki
+girdi uzunluğunun toplamı, \fID\fP düzenleme mesafesidir); neredeyse aynı
+girdilerde en hızlıdır.
 .TP 
 \fBm\fP
 Hunt\-Szymanski (1977): eşleşme listeleri üzerinde aday LCS eşiklerinin
@@ -65,10 +65,11 @@ güncellenmesi, O((r+n) log n) süre; burada r eşleşme sayısıdır.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000): ileri/geri konturlar artı Hirschberg özyinelemesi,
-O(ns) alan.
+O(ns) alan içinde.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): tek bir köşegen taraması, O(ns + d) alan.
+RickTime (Rick 1995): ardışık konturların baskın eşleşmelerini bulan
+yalnızca ileri yönlü bir geçiş, O(ns + d) alan.
 .PP
 Otomatik gönderim, düzenleme mesafesi küçük olduğunda Myers'ı, eşleşmeler
 seyrek olduğunda Hunt\-Szymanski'yi, eşleşme kaydı kullanılabilir belleğe
@@ -76,9 +77,9 @@ sığdığında RickTime'ı ve bunun dışında RickSpace'i seçer.
 .SH ÇEŞİTLER
 .TP 
 \fBnabla\fP
-Varsayılan 32 bit konum çeşidi, uzunluğu 4GB'a kadar olan girdileri işler —
-buna insan genomu da dahildir (\[ti]3,1 milyar) — ve en yüksek önbellek
-yerelliği için her konumu 4 baytta saklar.
+Varsayılan 32 bit konum çeşidi, insan genomundaki \[ti]3,1 milyar baz çifti
+de dahil olmak üzere uzunluğu 4GB'a kadar olan girdileri işler ve önbellek
+yerelliğini en üst düzeye çıkarmak için her konumu 4 baytta saklar.
 .TP 
 \fBnabla64\fP
 Girdilerden birinin veya her ikisinin uzunluğu nabla'nın 32 bit (4GB)
@@ -121,8 +122,8 @@ dosyanın yok sayılan her kaydı bir uyarıyla bildirilir.
 Kullanım özetini yazdır ve çık.
 .TP 
 \fB\-H\fP
-Ana bilgisayar bilgilerini yazdır: ana bilgisayar adı, yerel ayar, işlemci
-ve bellek; ve çık.
+Ana bilgisayar ortamını açıklayan bilgileri yazdır: ana bilgisayar adı,
+yerel ayar, işlemci türü ve bellek; sonra çık.
 .TP 
 \fB\-i\fP
 Girdi dizilerinin öğelerini karşılaştırırken büyük/küçük harf duyarlılığını
@@ -181,8 +182,8 @@ Her farktan sonra \fIsuffix\fP satır bağlam yazdır.  Önek ve soneki aynı an
 ayarlamak için \fB\-a\fP seçeneğine bakın.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-Paralel \fB\-y\fP çıktısında sekme karakterlerini genişletmek için kullanılan
-sekme boyutunu ayarla (varsayılan 8).
+Kayıt kipi çıktısında sekme karakterlerini genişletmek için kullanılan sekme
+boyutunu ayarla (varsayılan 8).
 .TP 
 \fB\-T\fP
 Dosyanın tamamını metin kipinde, satır satır kayıtlar yerine bir Unicode kod
@@ -193,7 +194,7 @@ Varsayılan farklar görünümü yerine iki dosyanın GNU birleşik diff yaması
 (Düzenleme biçimi) yayınla.  Bağlam satırları \fB\-p\fP (önek) ve \fB\-s\fP (sonek)
 seçeneklerinden gelir; açıkça verilmeyen için varsayılan 3'tür.  Birbirine
 \fIprefix\fP+\fIsuffix\fP kayıt uzaklığında olan farklar tek bir yığında
-birleştirilir; \fB\-j\fP bu uzaklığı \fIjoin\fP değeri kadar genişletir.  \fB\-u\fP;
+birleştirilir; \fB\-j\fP bu uzaklığı \fIjoin\fP değeri kadar artırır.  \fB\-u\fP;
 \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP ve \fB\-y\fP ile uyumsuzdur.  \fB\-u\fP
 sözcük kipini desteklemez.
 .TP 
@@ -223,7 +224,7 @@ için kullanılabilir.
 \fB\-Y\fP\fI width\fP
 Paralel \fB\-y\fP biçimi tarafından kullanılan taraf başına içerik genişliğini
 ayarla (varsayılan 80, en az 7).  İçerik bu genişliğe kısaltılır, böylece
-toplam çıktı satırı 1 + 2 x genişlik karakter olur.
+toplam çıktı satırı 1 + 2 x genişlik karakter olur; \fB\-y\fP'yi ima eder.
 .PP
 \fB\-h\fP, \fB\-H\fP ve \fB\-V\fP anahtarları erken çıkış anahtarlarıdır: Her biri
 raporunu yazdırır, sonra girdi dosyalarını işlemeden sonlanır.
@@ -251,13 +252,13 @@ sayısı.
 Algoritmalar ve bölgeleri:
 .TP 
 \fBd\fP
-Myers (düzenleme mesafesi): neredeyse aynı girdide (küçük \fID\fP) en
+Myers (düzenleme mesafesi); neredeyse aynı girdide (burada \fID\fP küçüktür) en
 hızlıdır.  O(ND) en küçük düzenleme mesafesi algoritması (\fBN\fP iki girdi
 uzunluğunun toplamı).  Yeniden oluşturma geçmişi \fID\fP'nin karesiyle büyür,
 bu nedenle bellek tabanlı bir bütçeyle sınırlıdır.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (eşleşmeler): eşleşmeler seyrek olduğunda (düşük \fIr\fP, büyük
+Hunt\-Szymanski (eşleşmeler); eşleşmeler seyrek olduğunda (düşük \fIr\fP, büyük
 alfabe) en hızlıdır; eşik dizisi bu bölge için oluşturulmuştur.
 .TP 
 \fBs\fP
@@ -266,8 +267,8 @@ alan, böylece belleği asla tüketmez ve başka hiçbir algoritmanın
 tamamlayamadığı durumda tamamlar.
 .TP 
 \fBt\fP
-RickTime (süre): eşleşmeler yoğun olduğunda (yüksek \fIr\fP), baskın eşleşme
-kaydı belleğe sığdığında en hızlıdır.
+RickTime (süre); eşleşmeler yoğun olduğunda (yüksek \fIr\fP), baskın eşleşme
+kaydı belleğe sığdığı sürece en hızlıdır.
 .PP
 Otomatik gönderim (\fB\-Aa\fP, varsayılan), simge sayılarından \fID\fP ve \fIr\fP
 değerlerini tahmin eder ve sırayla seçim yapar:
@@ -275,22 +276,22 @@ değerlerini tahmin eder ve sırayla seçim yapar:
 .IP 1. 4
 Düzenleme mesafesi alt sınırı en çok 2000 olduğunda Myers;
 .IP 2. 4
-Eşleşme sayısı en çok kısa girdi uzunluğunun 100 katı olduğunda (seyrek
-eşleşmeler) Hunt\-Szymanski;
+Eşleşme sayısı en çok kısa girdi uzunluğunun 100 katı olduğunda, yani
+eşleşmeler seyrek olduğunda Hunt\-Szymanski;
 .IP 3. 4
-Kayıt bütçesi kısa girdiyi karşıladığında RickTime;
+Yalnızca LCS uzunluğu istendiğinde RickTime (\-l);
 .IP 4. 4
-Bunun dışında RickSpace.
+Bunun dışında RickSpace, yeniden oluşturma için.
 .RE
 .PP
 \fB\-v\fP, otomatik gönderim tarafından hangi algoritmanın seçildiğini bildirir
 ve bu seçimin nedenini açıklar.
 .PP
 Not: Her algoritmadan önce ortak önekleri ve sonekleri ayıklayan bir Ek
-Kırpma geçişi gelir.  Kazanç, her algoritma için ek oranıyla ölçeklenir:
-kırpma, Myers için girdi uzunluğunu, Hunt\-Szymanski için eşleşme sayısını ve
-Rick motorları için oluşum tablolarını küçültür.  \fB\-X\fP seçeneği Ek Kırpma
-işlemini atlar.
+Kırpma geçişi gelir.  Kazanç, her algoritma için ekin uzunluğuyla orantılı
+olarak ölçeklenir.  Kırpma, Myers için girdi uzunluğunu, Hunt\-Szymanski için
+eşleşme sayısını ve Rick motorları için oluşum tablosu boyutlarını
+küçültür.  \fB\-X\fP seçeneği Ek Kırpma işlemini atlar.
 .SH "ÇIKIŞ DURUMU"
 .TP 
 \fB0\fP
@@ -310,55 +311,65 @@ Girdi kodlaması bir bayt sırası işaretinden (BOM) algılanır; UTF\-8, UTF\-
 ve UTF\-32 girdileri Unicode kod noktalarına çözülür.
 .SH ÖRNEKLER
 .TP 
-İki dosyayı satır satır karşılaştır ve farkları göster:
+İki dosyayı karşılaştır ve farklarını varsayılan, satır satır (sıralı) biçimde göster:
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-40 karakterlik kenarlar ve 2 boşlukluk sekme duraklarıyla yan yana (paralel çıktı) karşılaştır:
+İki dosyayı, büyük/küçük harf ayrımını yok sayarak, 40 karakterlik kenarlar ve 2 boşlukluk sekme boyutuyla yan yana (paralel) biçimde farklarını göstererek karşılaştır:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Metin olarak (kod noktaları), büyük/küçük harf duyarsız biçimde, yalnızca uzunluğu göstererek karşılaştır:
+Metin olarak (kod noktaları), yalnızca uzunluğu göstererek karşılaştır:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Bir FASTA genomunu kayıtlı varyantlarından biriyle ("100" adlı kayıt) karşılaştır,
-doğrusal bellek algoritmasını kullanarak ve CIGAR hizalamasını bir dosyaya
-yazarak:
+İki FASTA .seq dosyasını karşılaştır:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Varyantlar .fna arşivinden bir kaydı karşılaştır: "100" referansı ile bir FASTA .seq sorgusu,
 CIGAR hizalamasını bir dosyaya yazarak:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Dosyalar yerine iki gerçek dizgiyi karşılaştır:
+Varyantlar .fna arşivinin iki kaydını karşılaştır: "100" referansı ile "10000" sorgusu,
+ilerlemeyi ve süreyi raporlayarak, CIGAR hizalamasını bir dosyaya yazarak:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+\-v ile nabla, okunan FASTA kayıtlarını, kırpılan ek karakterlerinin
+sayısını, otomatik seçimle seçilen algoritmayı ve nedenini, LCS uzunluğunu
+ve bir zamanlama özetini raporlar.
+.TP 
+İki tek sözcüklü değişmez değeri (dosyalar yerine) karşılaştır:
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+İki gerçek dizgiyi karşılaştır:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-İki tek sözcüklü değişmezi karşılaştırın (tırnak gerekmez):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "AYRICA BAKINIZ"

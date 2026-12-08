@@ -44,10 +44,10 @@ nabla \- 查找两个文件的最长公共子序列
 \fB\-A\fP 选项指定自动分派，或四种 LCS 算法之一，如下所示：
 .TP 
 \fBa\fP
-自动（默认）：一种启发式方法，根据两个输入的编辑距离、匹配数和字母表大小来选择最高效的比较算法。
+自动（即默认值）：一种启发式方法，根据两个输入的编辑距离、匹配数和字母表大小来选择最高效的比较算法。
 .TP 
 \fBd\fP
-Myers（1986 年）：O(ND) 最小编辑距离算法（\fBN\fP 为两个输入长度之和，\fID\fP 为编辑距离）；在几乎相同的输入上最快。
+Myers（1986 年）：O(ND) 最小编辑距离算法（其中 N 为两个输入长度之和，\fID\fP 为编辑距离）；对于几乎相同的输入最快。
 .TP 
 \fBm\fP
 Hunt\-Szymanski（1977 年）：在匹配列表上更新候选 LCS 阈值，时间复杂度为 O((r+n) log n)，其中 r 是匹配数。
@@ -56,14 +56,15 @@ Hunt\-Szymanski（1977 年）：在匹配列表上更新候选 LCS 阈值，时�
 RickSpace（Rick 2000 年）：前向/后向轮廓加上 Hirschberg 递归，空间复杂度为 O(ns)。
 .TP 
 \fBt\fP
-RickTime（Rick 1995 年）：单次对角线扫描，空间复杂度为 O(ns + d)。
+RickTime（Rick 1995 年）：一次仅向前遍历，找出相继轮廓的主导匹配，空间复杂度为 O(ns + d)。
 .PP
 自动分派在编辑距离较小时选择 Myers，在匹配稀疏时选择 Hunt\-Szymanski，在其匹配记录能装入可用内存时选择 RickTime，否则选择
 RickSpace。
 .SH 变体
 .TP 
 \fBnabla\fP
-默认的 32 位位置变体可处理长度最大为 4GB 的输入，其中包括人类基因组（\[ti]31 亿），并以每位置 4 字节存储以实现最大的缓存局部性。
+默认的 32 位位置变体可处理长度最大为 4GB 的输入，包括人类基因组中的 \[ti]31 亿个碱基对，并以每位置 4
+字节存储以实现最大的缓存局部性。
 .TP 
 \fBnabla64\fP
 64 位位置变体，当一个或两个输入的长度超过 nabla 的 32 位（4GB）上限时使用。
@@ -96,10 +97,10 @@ RickSpace（2000 年）或 \fBt\fP RickTime（1995 年）。可以指定 \fB\-Ad
 \fB\-y\fP 不兼容。
 .TP 
 \fB\-h\fP
-打印用法概要并退出。
+打印用法概要；然后退出。
 .TP 
 \fB\-H\fP
-打印主机信息：主机名、语言环境、处理器和内存，然后退出。
+打印描述主机环境的信息：主机名、语言环境、处理器类型和内存；然后退出。
 .TP 
 \fB\-i\fP
 比较输入序列的元素时忽略大小写。
@@ -140,7 +141,7 @@ FASTA \fIrecord_id\fP 以两种方式之一标识一条记录：如果它是数�
 在每个差异之后打印 \fIsuffix\fP 行上下文。要同时设置前缀和后缀，请参见 \fB\-a\fP。
 .TP 
 \fB\-t\fP\fI tabsize\fP
-设置并排 \fB\-y\fP 输出中用于展开制表符的制表符大小（默认 8）。
+设置记录模式输出中用于展开制表符的制表符大小（默认 8）。
 .TP 
 \fB\-T\fP
 在文本模式下将整个文件作为 Unicode 码点序列进行比较，而不是逐行记录。
@@ -148,7 +149,7 @@ FASTA \fIrecord_id\fP 以两种方式之一标识一条记录：如果它是数�
 \fB\-u\fP
 输出两个文件的 GNU 统一 diff 补丁（Edit 格式），而不是默认的差异视图。上下文行来自 \fB\-p\fP（前缀）和
 \fB\-s\fP（后缀），未显式给出的那一方默认为 3。彼此相距在 \fIprefix\fP+\fIsuffix\fP
-条记录以内的差异会被合并为单个代码块（hunk）；\fB\-j\fP 会将该距离再扩展 \fIjoin\fP 的值。\fB\-u\fP 与
+条记录以内的差异会被合并为单个代码块（hunk）；\fB\-j\fP 会将该距离再增加 \fIjoin\fP 的值。\fB\-u\fP 与
 \fB\-C\fP、\fB\-F\fP、\fB\-G\fP、\fB\-l\fP、\fB\-Q\fP、\fB\-T\fP 和 \fB\-y\fP 不兼容。\fB\-u\fP 不支持单词模式。
 .TP 
 \fB\-v\fP
@@ -156,7 +157,7 @@ FASTA \fIrecord_id\fP 以两种方式之一标识一条记录：如果它是数�
 记录的名称和描述。
 .TP 
 \fB\-V\fP
-打印版本并退出。
+打印版本；然后退出。
 .TP 
 \fB\-w\fP
 将每一行拆分为以空白分隔的词，并在记录模式下比较整个词序列。
@@ -169,7 +170,8 @@ FASTA \fIrecord_id\fP 以两种方式之一标识一条记录：如果它是数�
 以类似于 \fBdiff\fP(1) 的方式输出并排（平行）输出。
 .TP 
 \fB\-Y\fP\fI width\fP
-设置并排 \fB\-y\fP 格式所用的每侧内容宽度（默认 80，最小 7）。内容被截断到该宽度，因此总输出行为 1 + 2 x width 个字符。
+设置并排 \fB\-y\fP 格式所用的每侧内容宽度（默认 80，最小 7）。内容被截断到该宽度，因此总输出行为 1 + 2 x width 个字符；这意味着
+\fB\-y\fP。
 .PP
 \fB\-h\fP、\fB\-H\fP 和 \fB\-V\fP 开关是提前退出的开关：它们各自打印其报告，然后终止而不处理输入文件。
 .PP
@@ -189,35 +191,35 @@ FASTA \fIrecord_id\fP 以两种方式之一标识一条记录：如果它是数�
 各算法及其适用范围：
 .TP 
 \fBd\fP
-Myers（编辑距离）：在几乎相同的输入（\fID\fP 较小）上最快。O(ND) 最小编辑距离算法（\fBN\fP 为两个输入长度之和）。它的重构历史随 \fID\fP
-的平方增长，因此受基于内存的预算所约束。
+Myers（编辑距离）；在几乎相同的输入（即 \fID\fP 较小）上最快。O(ND) 最小编辑距离算法（\fBN\fP 为两个输入长度之和）。它的重构历史随
+\fID\fP 的平方增长，因此受基于内存的预算所约束。
 .TP 
 \fBm\fP
-Hunt\-Szymanski（匹配）：在匹配稀疏（\fIr\fP 较小、字母表较大）时最快，这正是其阈值数组所针对的适用范围。
+Hunt\-Szymanski（匹配）；在匹配稀疏（\fIr\fP 较小、字母表较大）时最快，这正是其阈值数组所针对的适用范围。
 .TP 
 \fBs\fP
 RickSpace（空间）：线性内存的后备方案；通过 Hirschberg 递归实现 O(ns)
 空间，因此它绝不会耗尽内存，并在其他算法都无法完成时完成。
 .TP 
 \fBt\fP
-RickTime（时间）：在匹配密集（\fIr\fP 较大）、且其主匹配记录能装入内存时最快。
+RickTime（时间）；在匹配密集（\fIr\fP 较大）、只要其主匹配记录能装入内存时最快。
 .PP
 自动分派（\fB\-Aa\fP，默认方式）根据符号计数估算 \fID\fP 和 \fIr\fP，并按顺序选择：
 .RS
 .IP 1. 4
 当编辑距离下界至多为 2000 时选择 Myers；
 .IP 2. 4
-当匹配数至多为较短输入长度的 100 倍（匹配稀疏）时选择 Hunt\-Szymanski；
+当匹配数至多为较短输入长度的 100 倍，即匹配稀疏时选择 Hunt\-Szymanski；
 .IP 3. 4
-当其记录预算能覆盖较短输入时选择 RickTime；
+仅需 LCS 长度时（\-l）选择 RickTime；
 .IP 4. 4
-否则选择 RickSpace。
+否则选择 RickSpace，用于重构。
 .RE
 .PP
 \fB\-v\fP 报告自动分派选择了哪种算法，并解释这样选择的原因。
 .PP
-注意：每种算法之前都会先进行一次词缀修剪，以剥除共同的前缀和后缀。对于每种算法，收益都随词缀比例而增大：修剪会缩短 Myers 的输入长度、减少
-Hunt\-Szymanski 的匹配数，并缩小 Rick 引擎的出现表。\fB\-X\fP 选项会绕过词缀修剪。
+注意：每种算法之前都会先进行一次词缀修剪，以剥除共同的前缀和后缀。对于每种算法，收益都随词缀的长度成比例增大。修剪会缩短 Myers 的输入长度、减少
+Hunt\-Szymanski 的匹配数，并缩小 Rick 引擎的出现表大小。\fB\-X\fP 选项会绕过词缀修剪。
 .SH 退出状态
 .TP 
 \fB0\fP
@@ -232,54 +234,63 @@ Hunt\-Szymanski 的匹配数，并缩小 Rick 引擎的出现表。\fB\-X\fP 选
 输入编码从字节顺序标记（BOM）中检测；UTF\-8、UTF\-16 和 UTF\-32 输入会被解码为 Unicode 码点。
 .SH 示例
 .TP 
-逐行比较两个文件并显示差异：
+比较两个文件，以默认的逐行（顺序）格式显示它们的差异：
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-并排比较（平行输出），每侧 40 个字符，制表位为 2 个空格：
+比较两个文件，忽略大小写，以并排（平行）格式显示它们的差异，每侧 40 个字符，制表符大小为 2 个空格：
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-作为文本（码点）比较，不区分大小写，只显示长度：
+作为文本（码点）比较，只显示长度：
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-将 FASTA 基因组与其记录的一个变体进行比较（记录名为 "100"），
-使用线性空间算法并将 CIGAR 比对结果写入文件：
+比较两个 FASTA .seq 文件：
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+比较变体 .fna 归档中的一条记录："100" 参考与一个 FASTA .seq 查询，
 将 CIGAR 比对结果写入文件：
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-比较两个字面字符串而不是文件：
+比较变体 .fna 归档中的两条记录："100" 参考与 "10000" 查询，
+报告进度和耗时，并将 CIGAR 比对结果写入文件：
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+使用 \-v 时，nabla 会报告读取到的 FASTA 记录、修剪掉的词缀字符数、自动分派所选算法及其原因、LCS 长度，以及耗时汇总。
+.TP 
+比较两个单词字面量（而不是文件）：
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+比较两个字面字符串：
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-比较两个单词字面量（无需加引号）：
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH 参见

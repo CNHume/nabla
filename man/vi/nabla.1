@@ -51,26 +51,26 @@ Tùy chọn \fB\-A\fP chọn điều phối tự động, hoặc một trong b�
 như sau:
 .TP 
 \fBa\fP
-Tự động (mặc định): Một phương pháp heuristic chọn thuật toán so sánh hiệu
+Tự động, mặc định: Một phương pháp heuristic chọn thuật toán so sánh hiệu
 quả nhất dựa trên khoảng cách chỉnh sửa, số lượng khớp và kích thước bảng
 chữ cái của hai đầu vào.
 .TP 
 \fBd\fP
-Myers (1986): thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng
-độ dài của hai đầu vào, \fID\fP là khoảng cách chỉnh sửa); nhanh nhất trên đầu
-vào gần như giống hệt.
+Myers (1986): thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (trong đó N
+là tổng độ dài của hai đầu vào và \fID\fP là khoảng cách chỉnh sửa); nhanh nhất
+đối với các đầu vào gần như giống hệt.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): cập nhật các ngưỡng LCS ứng viên trên các danh sách
+Hunt\-Szymanski (1977): Cập nhật các ngưỡng LCS ứng viên trên các danh sách
 khớp trong thời gian O((r+n) log n), trong đó r là số lượng khớp.
 .TP 
 \fBs\fP
 RickSpace (Rick 2000): các đường bao tiến/lùi cộng với đệ quy Hirschberg
-trong không gian O(ns).
+trong phạm vi không gian O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): một lần quét đường chéo duy nhất trong không gian O(ns
-+ d).
+RickTime (Rick 1995): một lượt đi chỉ tiến về phía trước tìm các khớp trội
+của các đường bao kế tiếp nhau, trong không gian O(ns + d).
 .PP
 Điều phối tự động chọn Myers khi khoảng cách chỉnh sửa nhỏ, Hunt\-Szymanski
 khi các khớp thưa thớt, RickTime khi việc ghi khớp của nó vừa với bộ nhớ khả
@@ -79,8 +79,8 @@ dụng, và RickSpace trong các trường hợp còn lại.
 .TP 
 \fBnabla\fP
 Biến thể vị trí 32\-bit mặc định xử lý các đầu vào có độ dài lên tới 4GB, bao
-gồm cả bộ gen người (\[ti]3,1 tỷ), lưu mỗi vị trí trong 4 byte để tối đa hóa
-tính cục bộ của bộ nhớ đệm.
+gồm \[ti]3,1 tỷ cặp base trong bộ gen người, lưu mỗi vị trí trong 4 byte để
+tối đa hóa tính cục bộ của bộ nhớ đệm.
 .TP 
 \fBnabla64\fP
 Một biến thể vị trí 64\-bit được dùng khi độ dài của một hoặc cả hai đầu vào
@@ -122,11 +122,11 @@ Xuất chuỗi căn chỉnh CIGAR (có khoảng trống); file1 là \fItham chi�
 file2 là \fItruy vấn.\fP  Không tương thích với \fB\-C\fP, \fB\-u\fP hoặc \fB\-y\fP.
 .TP 
 \fB\-h\fP
-In phần tóm tắt cách dùng; và thoát.
+In phần tóm tắt cách dùng; sau đó thoát.
 .TP 
 \fB\-H\fP
-In thông tin máy chủ: tên máy chủ, ngôn ngữ địa phương, bộ xử lý và bộ nhớ;
-và thoát.
+In thông tin mô tả môi trường máy chủ: tên máy chủ, ngôn ngữ địa phương,
+loại bộ xử lý và bộ nhớ; sau đó thoát.
 .TP 
 \fB\-i\fP
 Bỏ qua phân biệt hoa thường khi so sánh các phần tử của các chuỗi đầu vào.
@@ -184,7 +184,7 @@ và hậu tố cùng lúc.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Đặt kích thước tab (mặc định 8) dùng để mở rộng các ký tự tab trong đầu ra
-song song \fB\-y\fP.
+chế độ bản ghi.
 .TP 
 \fB\-T\fP
 So sánh toàn bộ tệp ở chế độ văn bản, như một chuỗi các điểm mã Unicode thay
@@ -195,8 +195,8 @@ Xuất một bản vá diff hợp nhất kiểu GNU của hai tệp (định d�
 chế độ xem khác biệt mặc định.  Các dòng ngữ cảnh đến từ \fB\-p\fP (tiền tố) và
 \fB\-s\fP (hậu tố), mặc định là 3 cho cái nào không được chỉ định rõ.  Các khác
 biệt nằm trong phạm vi \fIprefix\fP+\fIsuffix\fP bản ghi của nhau được gộp thành
-một hunk duy nhất; \fB\-j\fP mở rộng khoảng cách này theo giá trị \fIjoin\fP của
-nó.  \fB\-u\fP không tương thích với \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP và
+một hunk duy nhất; \fB\-j\fP tăng khoảng cách này theo giá trị \fIjoin\fP của nó.
+\fB\-u\fP không tương thích với \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP và
 \fB\-y\fP.  \fB\-u\fP không hỗ trợ chế độ từ.
 .TP 
 \fB\-v\fP
@@ -206,7 +206,7 @@ kết thúc, và một bản tóm tắt định thời; theo mặc định, ch�
 báo cáo.
 .TP 
 \fB\-V\fP
-In phiên bản; và thoát.
+In phiên bản; sau đó thoát.
 .TP 
 \fB\-w\fP
 Tách mỗi dòng thành các từ được phân tách bởi khoảng trắng; và so sánh toàn
@@ -225,7 +225,7 @@ Xuất đầu ra cạnh nhau (song song), theo cách tương tự như \fBdiff\f
 \fB\-Y\fP\fI width\fP
 Đặt độ rộng nội dung mỗi bên được dùng bởi định dạng song song \fB\-y\fP (mặc
 định 80, tối thiểu 7).  Nội dung bị cắt bớt theo độ rộng này, vì vậy tổng
-dòng đầu ra dài 1 + 2 x width ký tự.
+dòng đầu ra dài 1 + 2 x width ký tự; đồng nghĩa với \fB\-y\fP.
 .PP
 Các công tắc \fB\-h\fP, \fB\-H\fP, và \fB\-V\fP là các công tắc thoát sớm: Mỗi cái in
 báo cáo của nó, rồi kết thúc mà không xử lý các tệp đầu vào.
@@ -252,13 +252,13 @@ mà Rick xây dựng.
 Các thuật toán và chế độ của chúng:
 .TP 
 \fBd\fP
-Myers (khoảng cách chỉnh sửa): nhanh nhất trên đầu vào gần như giống hệt
-(\fID\fP nhỏ).  Thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (\fBN\fP là tổng
-độ dài hai đầu vào).  Lịch sử tái tạo của nó tăng theo bình phương của \fID\fP,
-vì vậy nó bị giới hạn bởi một ngân sách dựa trên bộ nhớ.
+Myers (khoảng cách chỉnh sửa); nhanh nhất trên đầu vào gần như giống hệt
+(trong đó \fID\fP nhỏ).  Thuật toán khoảng cách chỉnh sửa tối thiểu O(ND) (\fBN\fP
+là tổng độ dài hai đầu vào).  Lịch sử tái tạo của nó tăng theo bình phương
+của \fID\fP, vì vậy nó bị giới hạn bởi một ngân sách dựa trên bộ nhớ.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (các khớp): nhanh nhất khi các khớp thưa thớt (\fIr\fP thấp,
+Hunt\-Szymanski (các khớp); nhanh nhất khi các khớp thưa thớt (\fIr\fP thấp,
 bảng chữ cái lớn), chế độ mà mảng ngưỡng của nó được xây dựng cho.
 .TP 
 \fBs\fP
@@ -267,8 +267,8 @@ O(ns) qua đệ quy Hirschberg, vì vậy nó không bao giờ cạn bộ nhớ 
 thành khi không thuật toán nào khác làm được.
 .TP 
 \fBt\fP
-RickTime (thời gian): nhanh nhất khi các khớp dày đặc (\fIr\fP cao), khi việc
-ghi khớp chiếm ưu thế của nó vừa trong bộ nhớ.
+RickTime (thời gian); nhanh nhất khi các khớp dày đặc (\fIr\fP cao), miễn là
+việc ghi khớp chiếm ưu thế của nó vừa trong bộ nhớ.
 .PP
 Điều phối tự động ( \fB\-Aa\fP, mặc định) ước lượng \fID\fP và \fIr\fP từ số lượng ký
 hiệu và chọn theo thứ tự:
@@ -276,22 +276,22 @@ hiệu và chọn theo thứ tự:
 .IP 1. 4
 Myers khi cận dưới của khoảng cách chỉnh sửa không quá 2000;
 .IP 2. 4
-Hunt\-Szymanski khi số lượng khớp tối đa bằng 100 lần độ dài đầu vào ngắn hơn
-(các khớp thưa thớt);
+Hunt\-Szymanski khi số lượng khớp tối đa bằng 100 lần độ dài đầu vào ngắn
+hơn, tức là khi các khớp thưa thớt;
 .IP 3. 4
-RickTime khi ngân sách ghi của nó bao phủ đầu vào ngắn hơn;
+RickTime khi chỉ muốn độ dài LCS (\-l);
 .IP 4. 4
-RickSpace trong các trường hợp còn lại.
+RickSpace trong các trường hợp còn lại, để tái tạo.
 .RE
 .PP
 \fB\-v\fP báo cáo thuật toán nào được chọn bởi điều phối tự động, và giải thích
 lý do cho lựa chọn này.
 .PP
 Lưu ý: Mỗi thuật toán được đặt trước bởi một lượt Cắt tỉa phụ tố loại bỏ các
-tiền tố và hậu tố chung.  Lợi ích tăng theo tỷ lệ phụ tố đối với mọi thuật
-toán: việc cắt tỉa thu nhỏ độ dài đầu vào đối với Myers, số lượng khớp đối
-với Hunt\-Szymanski, và các bảng xuất hiện đối với các động cơ Rick.  Tùy
-chọn \fB\-X\fP bỏ qua việc Cắt tỉa phụ tố.
+tiền tố và hậu tố chung.  Lợi ích tăng theo tỷ lệ với độ dài của phụ tố đối
+với mọi thuật toán.  Việc cắt tỉa thu nhỏ độ dài đầu vào đối với Myers, số
+lượng khớp đối với Hunt\-Szymanski, và kích thước các bảng xuất hiện đối với
+các động cơ Rick.  Tùy chọn \fB\-X\fP bỏ qua việc Cắt tỉa phụ tố.
 .SH "TRẠNG THÁI THOÁT"
 .TP 
 \fB0\fP
@@ -310,55 +310,65 @@ Mã hóa đầu vào được phát hiện từ dấu thứ tự byte (BOM); cá
 UTF\-16 và UTF\-32 được giải mã thành các điểm mã Unicode.
 .SH "VÍ DỤ"
 .TP 
-So sánh hai tệp theo từng dòng và hiển thị các khác biệt:
+So sánh hai tệp, hiển thị các khác biệt của chúng theo định dạng mặc định, từng dòng một (tuần tự):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-So sánh cạnh nhau (đầu ra song song) với các bên 40 ký tự và điểm dừng tab 2 khoảng trắng:
+So sánh hai tệp, bỏ qua phân biệt hoa thường, hiển thị các khác biệt của chúng theo định dạng cạnh nhau (song song) với các bên 40 ký tự và kích thước tab 2 khoảng trắng:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-So sánh dưới dạng văn bản (điểm mã), không phân biệt hoa thường, chỉ hiển thị độ dài:
+So sánh dưới dạng văn bản (điểm mã), chỉ hiển thị độ dài:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-So sánh một bộ gen FASTA với một trong các biến thể đã ghi của nó (bản ghi tên "100"),
-sử dụng thuật toán không gian tuyến tính và ghi kết quả căn chỉnh CIGAR vào
-một tệp:
+So sánh hai tệp FASTA .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+So sánh một bản ghi từ kho lưu trữ .fna biến thể: tham chiếu "100" so với một truy vấn FASTA .seq,
 ghi kết quả căn chỉnh CIGAR vào một tệp:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-So sánh hai chuỗi ký tự theo nghĩa đen thay vì các tệp:
+So sánh hai bản ghi của kho lưu trữ .fna biến thể: tham chiếu "100" so với truy vấn "10000",
+báo cáo tiến độ và thời gian, ghi kết quả căn chỉnh CIGAR vào một tệp:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Với \-v, nabla báo cáo các bản ghi FASTA đã đọc, số ký tự phụ tố đã cắt tỉa,
+thuật toán được chọn bởi điều phối tự động và lý do, độ dài LCS, và một bản
+tóm tắt thời gian.
+.TP 
+So sánh hai chuỗi nghĩa đen một từ (thay vì các tệp):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+So sánh hai chuỗi ký tự nghĩa đen:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-So sánh hai literal một từ (không cần dấu nháy):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "XEM THÊM"

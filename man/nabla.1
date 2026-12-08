@@ -60,26 +60,27 @@ The
 option selects automatic dispatch, or one of four LCS algorithms, as follows:
 .TP
 .B a
-Automatic (the default): A heuristic which selects the most efficient comparison algorithm
-based on the edit distance, match count, and alphabet size of the two inputs.
+Automatic, the default: A heuristic that selects the most efficient comparison algorithm
+based on the edit distance, match count, and alphabet size for the two inputs.
 .TP
 .B d
-Myers (1986): the O(ND) minimal edit-distance algorithm
-.RB ( N
-the sum of the two input lengths,
+Myers (1986): The O(ND) minimum edit-distance algorithm (where
+.RB N
+is the sum of the two input lengths, and
 .I D
-the edit distance); fastest on near-identical input.
+is the edit distance); Fastest for near-identical inputs.
 .TP
 .B m
-Hunt-Szymanski (1977): update of candidate LCS thresholds over match
+Hunt-Szymanski (1977): Update of candidate LCS thresholds over match
 lists in O((r+n) log n) time, where r is the number of matches.
 .TP
 .B s
-RickSpace (Rick 2000): forward/backward contours plus Hirschberg recursion in
-O(ns) space.
+RickSpace (Rick 2000): Forward/Backward contours plus Hirschberg recursion
+within O(ns) space.
 .TP
 .B t
-RickTime (Rick 1995): a single diagonal sweep in O(ns + d) space.
+RickTime (Rick 1995): A forward-only pass that finds the dominant matches of
+successive contours, in O(ns + d) space.
 .PP
 Automatic dispatch selects Myers when the edit distance is small,
 Hunt-Szymanski when the matches are sparse, RickTime when its match
@@ -87,9 +88,9 @@ recording will fit in available memory, and RickSpace otherwise.
 .SH VARIANTS
 .TP
 .B nabla
-The default 32-bit position variant handles inputs up to 4GB in length, which
-includes the human genome (\[ti]3.1 billion), storing each position in 4 bytes
-for maximum cache locality.
+The default 32-bit position variant handles inputs up to 4GB in length,
+including the \[ti]3.1 billion base-pairs in the human genome, storing
+each position in 4 bytes to maximize cache locality.
 .TP
 .B nabla64
 A 64-bit position variant to be used when the length of one or both inputs
@@ -171,10 +172,10 @@ or
 .BR -y .
 .TP
 .B -h
-Print a usage synopsis; and exit.
+Print the usage synopsis; then exit.
 .TP
 .B -H
-Print host information: hostname, locale, processor, and memory; and exit.
+Print information describing the host environment: hostname, locale, processor type, and memory; then exit.
 .TP
 .B -i
 Ignore case when comparing elements of the input sequences.
@@ -273,8 +274,7 @@ lines of context after each difference.  See
 to set both prefix and suffix at once.
 .TP
 .BI -t " tabsize"
-Set the (default 8) tab size used to expand tab characters in the parallel
-.BR -y
+Set the (default 8) tab size used to expand tab characters in record mode
 output.
 .TP
 .B -T
@@ -292,7 +292,7 @@ within
 .IR prefix + suffix
 records of each other are merged into a single hunk;
 .B -j
-extends this distance by its
+increases this distance by its
 .I join
 value.
 .B -u
@@ -315,7 +315,7 @@ times, and a timing summary; by default, only the differences are shown.  With
 the name and description of processed FASTA records are reported.
 .TP
 .B -V
-Print the version; and exit.
+Print the version; then exit.
 .TP
 .B -w
 Split every line into whitespace-delimited words; and compare the entire sequence of words in record mode.
@@ -336,7 +336,8 @@ Emit side-by-side (parallel) output, in a manner similar to that of
 Set the per-side content width used by the parallel
 .BR -y
 format (default 80, minimum 7).  Content is truncated to this width, so the
-total output line is 1 + 2 x width characters.
+total output line is 1 + 2 x width characters; implies
+.BR -y .
 .PP
 The
 .BR -h ,
@@ -372,8 +373,9 @@ number of distinct symbols, which sizes the Rick table builds.
 The algorithms and their regimes:
 .TP
 .B d
-Myers (edit distance): fastest on near-identical input (small
-.IR D ).
+Myers (edit distance); Fastest on near-identical input (where
+.IR D
+is small).
 The O(ND) minimal edit-distance algorithm
 .RB ( N
 the sum of the two input lengths).  Its reconstruction history grows
@@ -382,7 +384,7 @@ with the square of
 so it is bounded by a memory-based budget.
 .TP
 .B m
-Hunt-Szymanski (matches): fastest when the matches are sparse (low
+Hunt-Szymanski (matches); Fastest when the matches are sparse (low
 .IR r ,
 large alphabet), the regime its threshold array is built for.
 .TP
@@ -392,9 +394,9 @@ recursion, so it never exhausts memory and completes when no other
 algorithm does.
 .TP
 .B t
-RickTime (time): fastest when the matches are dense (high
+RickTime (time); Fastest when the matches are dense (high
 .IR r ),
-when its dominant-match recording fits in memory.
+as long as its dominant-match recording fits in memory.
 .PP
 Automatic dispatch (
 .BR -Aa ,
@@ -408,21 +410,22 @@ from the symbol counts and selects in order:
 Myers when the edit distance lower bound is at most 2000;
 .IP 2. 4
 Hunt-Szymanski when the match count is at most 100 times the shorter
-input length (sparse matches);
+input length, i.e., when the matches are sparse;
 .IP 3. 4
-RickTime when its recording budget covers the shorter input;
+RickTime when only the LCS length is wanted (-l);
 .IP 4. 4
-RickSpace otherwise.
+RickSpace otherwise, for reconstruction.
 .RE
 .PP
 .B -v
 reports which algorithm is selected by automatic dispatch, and explains
 the reason for this selection.
 .PP
-Note: Each algorithm is preceded by an Affix Trimming pass which strips
-common prefixes and suffixes.  The benefit scales with the affix fraction
-for every algorithm: the trim shrinks the input length for Myers, the match
-count for Hunt-Szymanski, and the occurrence tables for the Rick engines.
+Note: Every algorithm is preceded by an Affix Trimming pass that strips
+common prefixes and suffixes.  The benefit scales in proportion to the
+length of the affix for every algorithm.  Trimming shrinks the input length
+for Myers, the match count for Hunt-Szymanski, and occurrence table sizes
+for the Rick engines.
 The
 .B -X
 option bypasses Affix Trimming.
@@ -455,54 +458,65 @@ Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and
 UTF-32 inputs are decoded to Unicode code points.
 .SH EXAMPLES
 .TP
-Compare two files line by line and show the differences:
+Compare two files, showing their differences in the default, line-by-line (sequential) format:
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP
-Compare side by side (parallel output) with 40-character sides and 2-space tab stops:
+Compare two files, ignoring case, showing their differences in the side-by-side (parallel) format with 40-character sides and a 2-space tab size:
 .nf
 .RS
-nabla -y -Y 40 -t 2 old.txt new.txt
+nabla -i -y -Y 40 -t 2 old.txt new.txt
 .RE
 .fi
 .TP
-Compare as text (code points), case-insensitively, showing only the length:
+Compare as text (code points), showing only the length:
 .nf
 .RS
-nabla -i -l -T a.fa b.fa
+nabla -l -T a.fa b.fa
 .RE
 .fi
 .TP
-Compare a FASTA genome with one of its recorded variants (record named "100"),
-using the linear-space algorithm and writing the CIGAR alignment to a file:
+Compare two FASTA .seq files:
 .nf
 .RS
-nabla -As -G -F -q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Compare one record from the variants .fna archive: the "100" reference vs a FASTA .seq query,
 writing the CIGAR alignment to a file:
 .nf
 .RS
-nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP
-Compare two literal strings rather than files:
+Compare two records of the variants .fna archive: the "100" reference vs the "10000" query,
+reporting progress and timing, writing the CIGAR alignment to a file:
+.nf
+.RS
+nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+With -v, nabla reports the FASTA records read, the number of affix characters trimmed,
+the algorithm chosen by automatic dispatch and the reason why, the LCS length,
+and a timing summary.
+.TP
+Compare two single-word literals (rather than files):
+.nf
+.RS
+nabla -Q interrogated kindergarten
+.RE
+.fi
+.TP
+Compare two literal strings:
 .nf
 .RS
 nabla -Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP
-Compare two single-word literals (no quoting needed):
-.nf
-.RS
-nabla -Q kindergarten interrogated
 .RE
 .fi
 .SH SEE ALSO

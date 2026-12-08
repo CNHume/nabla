@@ -51,17 +51,17 @@ Opsi \fB\-A\fP memilih pengiriman otomatis, atau salah satu dari empat algoritma
 LCS, sebagai berikut:
 .TP 
 \fBa\fP
-Otomatis (bawaan): Heuristik yang memilih algoritma perbandingan paling
-efisien berdasarkan jarak edit, jumlah kecocokan, dan ukuran alfabet dari
+Otomatis, bawaan: Heuristik yang memilih algoritma perbandingan paling
+efisien berdasarkan jarak edit, jumlah kecocokan, dan ukuran alfabet untuk
 kedua masukan.
 .TP 
 \fBd\fP
-Myers (1986): algoritma jarak\-edit minimal O(ND) (\fBN\fP adalah jumlah dari
-dua panjang masukan, \fID\fP adalah jarak edit); tercepat pada masukan yang
-hampir identik.
+Myers (1986): algoritma jarak\-edit minimum O(ND) (dengan N adalah jumlah
+dari dua panjang masukan, dan \fID\fP adalah jarak edit); Tercepat untuk
+masukan yang hampir identik.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): pembaruan ambang LCS kandidat atas daftar kecocokan
+Hunt\-Szymanski (1977): Pembaruan ambang LCS kandidat atas daftar kecocokan
 dalam waktu O((r+n) log n), di mana r adalah jumlah kecocokan.
 .TP 
 \fBs\fP
@@ -69,7 +69,8 @@ RickSpace (Rick 2000): kontur maju/mundur plus rekursi Hirschberg dalam
 ruang O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): sapuan diagonal tunggal dalam ruang O(ns + d).
+RickTime (Rick 1995): lintasan maju saja yang menemukan kecocokan dominan
+dari kontur\-kontur berturut\-turut, dalam ruang O(ns + d).
 .PP
 Pengiriman otomatis memilih Myers ketika jarak editnya kecil, Hunt\-Szymanski
 ketika kecocokannya renggang, RickTime ketika perekaman kecocokannya muat di
@@ -77,9 +78,9 @@ memori yang tersedia, dan RickSpace untuk selainnya.
 .SH VARIAN
 .TP 
 \fBnabla\fP
-Varian posisi 32\-bit bawaan menangani masukan hingga panjang 4GB, yang
-mencakup genom manusia (\[ti]3,1 miliar), dengan menyimpan setiap posisi
-dalam 4 bita untuk lokalitas cache maksimal.
+Varian posisi 32\-bit bawaan menangani masukan hingga panjang 4GB, termasuk
+\[ti]3,1 miliar pasangan basa dalam genom manusia, dengan menyimpan setiap
+posisi dalam 4 bita untuk memaksimalkan lokalitas cache.
 .TP 
 \fBnabla64\fP
 Varian posisi 64\-bit yang digunakan ketika panjang salah satu atau kedua
@@ -122,10 +123,11 @@ Keluarkan string penjajaran CIGAR (bergap); file1 adalah \fIreferensi\fP dan
 file2 adalah \fIkueri.\fP Tidak kompatibel dengan \fB\-C\fP, \fB\-u\fP, atau \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Cetak ringkasan penggunaan; dan keluar.
+Cetak ringkasan penggunaan; lalu keluar.
 .TP 
 \fB\-H\fP
-Cetak informasi hos: nama hos, lokal, prosesor, dan memori; dan keluar.
+Cetak informasi yang menggambarkan lingkungan hos: nama hos, lokal, jenis
+prosesor, dan memori; lalu keluar.
 .TP 
 \fB\-i\fP
 Abaikan huruf besar/kecil saat membandingkan elemen urutan masukan.
@@ -186,7 +188,7 @@ menetapkan awalan dan akhiran sekaligus.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Atur ukuran tab (bawaan 8) yang digunakan untuk mengembangkan karakter tab
-pada keluaran paralel \fB\-y\fP.
+pada keluaran mode rekaman.
 .TP 
 \fB\-T\fP
 Bandingkan seluruh berkas dalam mode teks, sebagai urutan titik kode Unicode
@@ -197,7 +199,7 @@ Keluarkan patch diff terpadu GNU dari kedua berkas (format Edit) alih\-alih
 tampilan perbedaan bawaan.  Baris konteks berasal dari \fB\-p\fP (awalan) dan
 \fB\-s\fP (akhiran), dengan bawaan 3 untuk mana pun yang tidak diberikan secara
 eksplisit.  Perbedaan dalam jarak \fIprefix\fP+\fIsuffix\fP rekaman satu sama lain
-digabung menjadi satu hunk; \fB\-j\fP memperluas jarak ini sebesar nilai
+digabung menjadi satu hunk; \fB\-j\fP menambah jarak ini sebesar nilai
 \fIjoin\fP\-nya.  \fB\-u\fP tidak kompatibel dengan \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP,
 \fB\-Q\fP, \fB\-T\fP, dan \fB\-y\fP.  \fB\-u\fP tidak mendukung mode kata.
 .TP 
@@ -208,7 +210,7 @@ ditampilkan.  Dengan \fB\-F\fP, nama dan deskripsi rekaman FASTA yang diproses
 dilaporkan.
 .TP 
 \fB\-V\fP
-Cetak versi; dan keluar.
+Cetak versi; lalu keluar.
 .TP 
 \fB\-w\fP
 Pecah setiap baris menjadi kata\-kata yang dipisahkan spasi; dan bandingkan
@@ -228,7 +230,7 @@ Keluarkan keluaran berdampingan (paralel), dengan cara yang mirip dengan
 \fB\-Y\fP\fI width\fP
 Atur lebar konten per sisi yang digunakan oleh format paralel \fB\-y\fP (bawaan
 80, minimum 7).  Konten dipotong hingga lebar ini, sehingga total baris
-keluaran adalah 1 + 2 x lebar karakter.
+keluaran adalah 1 + 2 x lebar karakter; menyiratkan \fB\-y\fP.
 .PP
 Sakelar \fB\-h\fP, \fB\-H\fP, dan \fB\-V\fP adalah sakelar keluar\-dini: Masing\-masing
 mencetak laporannya, lalu berhenti tanpa memproses berkas masukan.
@@ -255,13 +257,13 @@ Rick.
 Algoritma dan rezimnya:
 .TP 
 \fBd\fP
-Myers (jarak edit): tercepat pada masukan yang hampir identik (\fID\fP kecil).
-Algoritma jarak\-edit minimal O(ND) (\fBN\fP adalah jumlah dari dua panjang
-masukan).  Riwayat rekonstruksinya tumbuh seiring kuadrat \fID\fP, sehingga ia
-dibatasi oleh anggaran berbasis memori.
+Myers (jarak edit); Tercepat pada masukan yang hampir identik (di mana \fID\fP
+kecil).  Algoritma jarak\-edit minimal O(ND) (\fBN\fP adalah jumlah dari dua
+panjang masukan).  Riwayat rekonstruksinya tumbuh seiring kuadrat \fID\fP,
+sehingga ia dibatasi oleh anggaran berbasis memori.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (kecocokan): tercepat ketika kecocokannya renggang (\fIr\fP
+Hunt\-Szymanski (kecocokan); Tercepat ketika kecocokannya renggang (\fIr\fP
 rendah, alfabet besar), rezim yang menjadi tujuan pembuatan larik ambangnya.
 .TP 
 \fBs\fP
@@ -270,7 +272,7 @@ Hirschberg, sehingga tidak pernah menghabiskan memori dan selesai ketika
 algoritma lain tidak bisa.
 .TP 
 \fBt\fP
-RickTime (waktu): tercepat ketika kecocokannya padat (\fIr\fP tinggi), ketika
+RickTime (waktu); Tercepat ketika kecocokannya padat (\fIr\fP tinggi), selama
 perekaman kecocokan dominannya muat di memori.
 .PP
 Pengiriman otomatis ( \fB\-Aa\fP, bawaan) memperkirakan \fID\fP dan \fIr\fP dari
@@ -280,21 +282,22 @@ hitungan simbol dan memilih secara berurutan:
 Myers ketika batas bawah jarak edit paling banyak 2000;
 .IP 2. 4
 Hunt\-Szymanski ketika jumlah kecocokan paling banyak 100 kali panjang
-masukan yang lebih pendek (kecocokan renggang);
+masukan yang lebih pendek, yaitu ketika kecocokannya renggang;
 .IP 3. 4
-RickTime ketika anggaran perekamannya mencakup masukan yang lebih pendek;
+RickTime ketika hanya panjang LCS yang diinginkan (\-l);
 .IP 4. 4
-RickSpace untuk selainnya.
+RickSpace untuk selainnya, untuk rekonstruksi.
 .RE
 .PP
 \fB\-v\fP melaporkan algoritma mana yang dipilih oleh pengiriman otomatis, dan
 menjelaskan alasan pemilihan tersebut.
 .PP
 Catatan: Setiap algoritma didahului oleh lintasan Pemangkasan Afiks yang
-membuang awalan dan akhiran yang umum.  Manfaatnya bertambah seiring fraksi
-afiks untuk setiap algoritma: pemangkasan mengecilkan panjang masukan untuk
-Myers, jumlah kecocokan untuk Hunt\-Szymanski, dan tabel kemunculan untuk
-mesin Rick.  Opsi \fB\-X\fP melewati Pemangkasan Afiks.
+membuang awalan dan akhiran yang umum.  Manfaatnya bertambah sebanding
+dengan panjang afiks untuk setiap algoritma.  Pemangkasan mengecilkan
+panjang masukan untuk Myers, jumlah kecocokan untuk Hunt\-Szymanski, dan
+ukuran tabel kemunculan untuk mesin Rick.  Opsi \fB\-X\fP melewati Pemangkasan
+Afiks.
 .SH "STATUS KELUAR"
 .TP 
 \fB0\fP
@@ -313,55 +316,66 @@ Pengodean masukan dideteksi dari tanda urutan bita (BOM); masukan UTF\-8,
 UTF\-16, dan UTF\-32 didekode menjadi titik kode Unicode.
 .SH CONTOH
 .TP 
-Bandingkan dua berkas baris demi baris dan tampilkan perbedaannya:
+Bandingkan dua berkas, menampilkan perbedaannya dalam format bawaan, baris demi baris (sekuensial):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Bandingkan berdampingan (keluaran paralel) dengan sisi 40 karakter dan perhentian tab 2 spasi:
+Bandingkan dua berkas, mengabaikan huruf besar/kecil, menampilkan perbedaannya dalam format berdampingan (paralel) dengan sisi 40 karakter dan ukuran tab 2 spasi:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Bandingkan sebagai teks (titik kode), secara tidak peka huruf besar/kecil, hanya menampilkan panjangnya:
+Bandingkan sebagai teks (titik kode), hanya menampilkan panjangnya:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Bandingkan genom FASTA dengan salah satu variannya yang terekam (rekaman bernama "100"),
-menggunakan algoritme ruang\-linear dan menuliskan penyejajaran CIGAR ke
-sebuah berkas:
+Bandingkan dua berkas FASTA .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Bandingkan satu rekaman dari arsip varian .fna: referensi "100" lawan kueri FASTA .seq,
 menuliskan penyejajaran CIGAR ke sebuah berkas:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Bandingkan dua string literal alih\-alih berkas:
+Bandingkan dua rekaman dari arsip varian .fna: referensi "100" lawan kueri "10000",
+melaporkan kemajuan dan waktu, menuliskan penyejajaran CIGAR ke sebuah
+berkas:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Dengan \-v, nabla melaporkan rekaman FASTA yang dibaca, jumlah karakter afiks
+yang dipangkas, algoritma yang dipilih oleh pemilihan otomatis dan
+alasannya, panjang LCS, serta ringkasan waktu.
+.TP 
+Bandingkan dua literal satu kata (alih\-alih berkas):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Bandingkan dua string literal:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Bandingkan dua literal satu kata (tanpa perlu tanda kutip):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "LIHAT JUGA"

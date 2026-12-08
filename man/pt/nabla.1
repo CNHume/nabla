@@ -55,17 +55,17 @@ A opção \fB\-A\fP seleciona o despacho automático, ou um dos quatro algoritmo
 de LCS, da seguinte forma:
 .TP 
 \fBa\fP
-Automático (o padrão): uma heurística que seleciona o algoritmo de
-comparação mais eficiente com base na distância de edição, na contagem de
+Automático, o padrão: uma heurística que seleciona o algoritmo de comparação
+mais eficiente com base na distância de edição, na contagem de
 correspondências e no tamanho do alfabeto das duas entradas.
 .TP 
 \fBd\fP
-Myers (1986): o algoritmo de distância de edição mínima O(ND) (\fBN\fP a soma
-dos dois comprimentos de entrada, \fID\fP a distância de edição); o mais rápido
-em entradas quase idênticas.
+Myers (1986): o algoritmo de distância de edição mínima O(ND) (onde N é a
+soma dos dois comprimentos de entrada e \fID\fP é a distância de edição); o
+mais rápido em entradas quase idênticas.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): atualização dos limiares LCS candidatos sobre as
+Hunt\-Szymanski (1977): Atualização dos limiares LCS candidatos sobre as
 listas de correspondências em tempo O((r+n) log n), onde r é o número de
 correspondências.
 .TP 
@@ -74,7 +74,8 @@ RickSpace (Rick 2000): contornos para frente/para trás mais recursão de
 Hirschberg em espaço O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): uma única varredura diagonal em espaço O(ns + d).
+RickTime (Rick 1995): uma passada somente para frente que encontra as
+correspondências dominantes de contornos sucessivos, em espaço O(ns + d).
 .PP
 O despacho automático seleciona Myers quando a distância de edição é
 pequena, Hunt\-Szymanski quando as correspondências são esparsas, RickTime
@@ -84,8 +85,9 @@ RickSpace caso contrário.
 .TP 
 \fBnabla\fP
 A variante de posição de 32 bits padrão lida com entradas de até 4 GB de
-comprimento, o que inclui o genoma humano (\[ti]3,1 bilhões), armazenando
-cada posição em 4 bytes para máxima localidade de cache.
+comprimento, incluindo os \[ti]3,1 bilhões de pares de bases no genoma
+humano, armazenando cada posição em 4 bytes para maximizar a localidade de
+cache.
 .TP 
 \fBnabla64\fP
 Uma variante de posição de 64 bits a ser usada quando o comprimento de uma
@@ -129,11 +131,11 @@ Emite a cadeia de alinhamento CIGAR (com lacunas); file1 é a \fIreferência\fP 
 file2, a \fIconsulta.\fP Incompatível com \fB\-C\fP, \fB\-u\fP ou \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Imprime uma sinopse de uso e sai.
+Imprime a sinopse de uso; em seguida, sai.
 .TP 
 \fB\-H\fP
-Imprime as informações do host: nome do host, localidade, processador e
-memória; e sai.
+Imprime as informações que descrevem o ambiente do host: nome do host,
+localidade, tipo de processador e memória; em seguida, sai.
 .TP 
 \fB\-i\fP
 Ignora maiúsculas e minúsculas ao comparar os elementos das sequências de
@@ -195,7 +197,7 @@ definir prefixo e sufixo de uma vez.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Define o tamanho da tabulação (padrão 8) usado para expandir caracteres de
-tabulação na saída paralela \fB\-y\fP.
+tabulação na saída em modo de registro.
 .TP 
 \fB\-T\fP
 Compara o arquivo inteiro em modo texto, como uma sequência de pontos de
@@ -206,7 +208,7 @@ Emite um patch diff unificado GNU dos dois arquivos (o formato Edit) em vez
 da visão padrão de diferenças.  As linhas de contexto vêm de \fB\-p\fP (prefixo)
 e \fB\-s\fP (sufixo), com padrão 3 para o que não for fornecido explicitamente.
 Diferenças dentro de \fIprefix\fP+\fIsuffix\fP registros umas das outras são
-mescladas em um único hunk; \fB\-j\fP estende essa distância pelo seu valor
+mescladas em um único hunk; \fB\-j\fP aumenta essa distância pelo seu valor
 \fIjoin\fP.  \fB\-u\fP é incompatível com \fB\-C\fP, \fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP
 e \fB\-y\fP.  \fB\-u\fP não suporta o modo palavra.
 .TP 
@@ -217,7 +219,7 @@ apenas as diferenças são exibidas. Com \fB\-F\fP, o nome e a descrição dos
 registros FASTA processados são relatados.
 .TP 
 \fB\-V\fP
-Imprime a versão e sai.
+Imprime a versão; em seguida, sai.
 .TP 
 \fB\-w\fP
 Divide cada linha em palavras delimitadas por espaço em branco; e compara a
@@ -236,7 +238,7 @@ Emite saída lado a lado (paralela), de modo semelhante a \fBdiff\fP(1).
 \fB\-Y\fP\fI width\fP
 Define a largura de conteúdo por lado usada pelo formato paralelo \fB\-y\fP
 (padrão 80, mínimo 7). O conteúdo é truncado para essa largura, portanto a
-linha de saída total tem 1 + 2 x largura caracteres.
+linha de saída total tem 1 + 2 x largura caracteres; implica \fB\-y\fP.
 .PP
 As opções \fB\-h\fP, \fB\-H\fP e \fB\-V\fP são opções de saída antecipada: cada uma
 imprime seu relatório e, em seguida, encerra sem processar os arquivos de
@@ -264,13 +266,14 @@ constrói.
 Os algoritmos e seus regimes:
 .TP 
 \fBd\fP
-Myers (distância de edição): o mais rápido em entradas quase idênticas (\fID\fP
-pequeno).  O algoritmo de distância de edição mínima O(ND) (\fBN\fP a soma dos
-dois comprimentos de entrada).  Seu histórico de reconstrução cresce com o
-quadrado de \fID\fP, portanto é limitado por um orçamento baseado em memória.
+Myers (distância de edição); o mais rápido em entradas quase idênticas (onde
+\fID\fP é pequeno).  O algoritmo de distância de edição mínima O(ND) (\fBN\fP a
+soma dos dois comprimentos de entrada).  Seu histórico de reconstrução
+cresce com o quadrado de \fID\fP, portanto é limitado por um orçamento baseado
+em memória.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (correspondências): o mais rápido quando as correspondências
+Hunt\-Szymanski (correspondências); o mais rápido quando as correspondências
 são esparsas (\fIr\fP baixo, alfabeto grande), o regime para o qual sua matriz
 de limiar é construída.
 .TP 
@@ -280,8 +283,8 @@ recursão de Hirschberg, portanto nunca esgota a memória e conclui quando
 nenhum outro algoritmo conclui.
 .TP 
 \fBt\fP
-RickTime (tempo): o mais rápido quando as correspondências são densas (\fIr\fP
-alto), quando o registro de correspondências dominantes cabe na memória.
+RickTime (tempo); o mais rápido quando as correspondências são densas (\fIr\fP
+alto), desde que o registro de correspondências dominantes caiba na memória.
 .PP
 O despacho automático ( \fB\-Aa\fP, o padrão) estima \fID\fP e \fIr\fP a partir das
 contagens de símbolos e seleciona na ordem:
@@ -290,22 +293,23 @@ contagens de símbolos e seleciona na ordem:
 Myers quando o limite inferior da distância de edição for no máximo 2000;
 .IP 2. 4
 Hunt\-Szymanski quando a contagem de correspondências for no máximo 100 vezes
-o comprimento da entrada mais curta (correspondências esparsas);
+o comprimento da entrada mais curta, ou seja, quando as correspondências são
+esparsas;
 .IP 3. 4
-RickTime quando seu orçamento de registro cobrir a entrada mais curta;
+RickTime quando se deseja apenas o comprimento do LCS (\-l);
 .IP 4. 4
-RickSpace caso contrário.
+RickSpace caso contrário, para reconstrução.
 .RE
 .PP
 \fB\-v\fP informa qual algoritmo é selecionado pelo despacho automático e
 explica o motivo dessa seleção.
 .PP
 Observação: cada algoritmo é precedido por uma passada de Aparo de Afixos
-que remove prefixos e sufixos comuns.  O benefício escala com a fração de
-afixos para cada algoritmo: o aparo reduz o comprimento da entrada para
-Myers, a contagem de correspondências para Hunt\-Szymanski e as tabelas de
-ocorrências para os mecanismos Rick.  A opção \fB\-X\fP ignora o Aparo de
-Afixos.
+que remove prefixos e sufixos comuns.  O benefício escala em proporção ao
+comprimento do afixo para cada algoritmo.  O aparo reduz o comprimento da
+entrada para Myers, a contagem de correspondências para Hunt\-Szymanski e os
+tamanhos das tabelas de ocorrências para os mecanismos Rick.  A opção \fB\-X\fP
+ignora o Aparo de Afixos.
 .SH "ESTADO DE SAÍDA"
 .TP 
 \fB0\fP
@@ -326,55 +330,65 @@ A codificação de entrada é detectada a partir de uma marca de ordem de bytes
 código Unicode.
 .SH EXEMPLOS
 .TP 
-Compara dois arquivos linha a linha e mostra as diferenças:
+Compara dois arquivos, mostrando suas diferenças no formato padrão, linha a linha (sequencial):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Compara lado a lado (saída paralela) com lados de 40 caracteres e paradas de tabulação de 2 espaços:
+Compara dois arquivos, ignorando maiúsculas e minúsculas, mostrando suas diferenças no formato lado a lado (paralelo) com lados de 40 caracteres e tamanho de tabulação de 2 espaços:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Compara como texto (pontos de código), sem diferenciar maiúsculas de minúsculas, mostrando apenas o comprimento:
+Compara como texto (pontos de código), mostrando apenas o comprimento:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compara um genoma FASTA com uma de suas variantes registradas (registro chamado "100"),
-usando o algoritmo de espaço linear e gravando o alinhamento CIGAR em um
-arquivo:
+Compara dois arquivos FASTA .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Compara um registro do arquivo de variantes .fna: a referência "100" versus uma consulta FASTA .seq,
 gravando o alinhamento CIGAR em um arquivo:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Compara duas cadeias literais em vez de arquivos:
+Compara dois registros do arquivo de variantes .fna: a referência "100" versus a consulta "10000",
+relatando o progresso e o tempo, gravando o alinhamento CIGAR em um arquivo:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Com \-v, o nabla informa os registros FASTA lidos, o número de caracteres de
+afixo aparados, o algoritmo escolhido pelo despacho automático e o motivo, o
+comprimento do LCS e um resumo de tempo.
+.TP 
+Compara dois literais de uma palavra (em vez de arquivos):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Compara duas cadeias literais:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Compare dois literais de uma única palavra (aspas não são necessárias):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VEJA TAMBÉM"

@@ -52,26 +52,27 @@ De optie \fB\-A\fP selecteert automatische toewijzing, of een van de vier
 LCS\-algoritmen, als volgt:
 .TP 
 \fBa\fP
-Automatisch (de standaard): een heuristiek die het meest efficiënte
+Automatisch, de standaard: een heuristiek die het meest efficiënte
 vergelijkingsalgoritme selecteert op basis van de bewerkingsafstand, het
-aantal overeenkomsten en de alfabetgrootte van de twee invoeren.
+aantal overeenkomsten en de alfabetgrootte voor de twee invoeren.
 .TP 
 \fBd\fP
-Myers (1986): het O(ND) minimale bewerkingsafstand\-algoritme (\fBN\fP de som
-van de twee invoerlengtes, \fID\fP de bewerkingsafstand); het snelst bij
-nagenoeg identieke invoer.
+Myers (1986): Het O(ND) minimale bewerkingsafstand\-algoritme (waarbij N de
+som van de twee invoerlengtes is, en \fID\fP de bewerkingsafstand is); het
+snelst bij nagenoeg identieke invoeren.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (1977): bijwerken van kandidaat\-LCS\-drempels over
+Hunt\-Szymanski (1977): Bijwerken van kandidaat\-LCS\-drempels over
 overeenkomstlijsten in O((r+n) log n) tijd, waarbij r het aantal
 overeenkomsten is.
 .TP 
 \fBs\fP
-RickSpace (Rick 2000): voorwaartse/achterwaartse contouren plus
-Hirschberg\-recursie in O(ns) geheugen.
+RickSpace (Rick 2000): Voorwaartse/Achterwaartse contouren plus
+Hirschberg\-recursie binnen O(ns) geheugen.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): een enkele diagonale doorloop in O(ns + d) geheugen.
+RickTime (Rick 1995): een uitsluitend voorwaartse doorgang die de dominante
+overeenkomsten van opeenvolgende contouren vindt, in O(ns + d) geheugen.
 .PP
 Automatische toewijzing selecteert Myers wanneer de bewerkingsafstand klein
 is, Hunt\-Szymanski wanneer de overeenkomsten dun gezaaid zijn, RickTime
@@ -80,9 +81,9 @@ anders RickSpace.
 .SH VARIANTEN
 .TP 
 \fBnabla\fP
-De standaard 32\-bits positievariant verwerkt invoer tot 4 GB lang, wat het
-menselijk genoom omvat (\[ti]3,1 miljard), en slaat elke positie op in 4
-bytes voor maximale cache\-lokaliteit.
+De standaard 32\-bits positievariant verwerkt invoer tot 4 GB lang, inclusief
+de \[ti]3,1 miljard basenparen in het menselijk genoom, en slaat elke
+positie op in 4 bytes om de cache\-lokaliteit te maximaliseren.
 .TP 
 \fBnabla64\fP
 Een 64\-bits positievariant die moet worden gebruikt wanneer de lengte van
@@ -126,11 +127,11 @@ Geef de (met gaps) CIGAR\-uitlijningsstring uit; file1 is de \fIreference\fP en
 file2 is de \fIquery.\fP Onverenigbaar met \fB\-C\fP, \fB\-u\fP of \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Druk een gebruiksoverzicht af; en sluit af.
+Druk het gebruiksoverzicht af; sluit dan af.
 .TP 
 \fB\-H\fP
-Druk hostinformatie af: hostnaam, locale, processor en geheugen; en sluit
-af.
+Druk informatie af die de hostomgeving beschrijft: hostnaam, locale,
+processortype en geheugen; sluit dan af.
 .TP 
 \fB\-i\fP
 Negeer het onderscheid tussen hoofdletters en kleine letters bij het
@@ -195,7 +196,7 @@ als suffix in één keer in te stellen.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Stel de (standaard 8) tabgrootte in die wordt gebruikt om tabtekens in de
-parallelle \fB\-y\fP uitvoer uit te breiden.
+recordmodus\-uitvoer uit te breiden.
 .TP 
 \fB\-T\fP
 Vergelijk het hele bestand in tekstmodus, als een reeks Unicode\-codepunten
@@ -217,7 +218,7 @@ verschillen getoond. Met \fB\-F\fP worden de naam en beschrijving van de
 verwerkte FASTA\-records gemeld.
 .TP 
 \fB\-V\fP
-Druk de versie af; en sluit af.
+Druk de versie af; sluit dan af.
 .TP 
 \fB\-w\fP
 Splits elke regel in door witruimte gescheiden woorden; en vergelijk de hele
@@ -238,7 +239,8 @@ vergelijkbaar is met \fBdiff\fP(1).
 \fB\-Y\fP\fI width\fP
 Stel de inhoudsbreedte per zijde in die wordt gebruikt door het parallelle
 \fB\-y\fP\-formaat (standaard 80, minimum 7). Inhoud wordt afgekapt tot deze
-breedte, zodat de totale uitvoerregel 1 + 2 x breedte tekens bedraagt.
+breedte, zodat de totale uitvoerregel 1 + 2 x breedte tekens bedraagt;
+impliceert \fB\-y\fP.
 .PP
 De schakelaars \fB\-h\fP, \fB\-H\fP en \fB\-V\fP zijn schakelaars met vroegtijdige
 afsluiting: ze drukken elk hun rapport af en beëindigen daarna zonder de
@@ -267,13 +269,14 @@ Rick\-tabellen.
 De algoritmen en hun regimes:
 .TP 
 \fBd\fP
-Myers (bewerkingsafstand): het snelst bij nagenoeg identieke invoer (kleine
-\fID\fP).  Het O(ND) minimale bewerkingsafstand\-algoritme (\fBN\fP de som van de
-twee invoerlengtes).  De reconstructiegeschiedenis groeit met het kwadraat
-van \fID\fP, en wordt daarom begrensd door een op geheugen gebaseerd budget.
+Myers (bewerkingsafstand); het snelst bij nagenoeg identieke invoer (waarbij
+\fID\fP klein is).  Het O(ND) minimale bewerkingsafstand\-algoritme (\fBN\fP de som
+van de twee invoerlengtes).  De reconstructiegeschiedenis groeit met het
+kwadraat van \fID\fP, en wordt daarom begrensd door een op geheugen gebaseerd
+budget.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (overeenkomsten): het snelst wanneer de overeenkomsten dun
+Hunt\-Szymanski (overeenkomsten); het snelst wanneer de overeenkomsten dun
 gezaaid zijn (lage \fIr\fP, groot alfabet), het regime waarvoor de drempelarray
 is gebouwd.
 .TP 
@@ -283,8 +286,8 @@ Hirschberg\-recursie, zodat deze nooit het geheugen uitput en voltooit
 wanneer geen ander algoritme dat doet.
 .TP 
 \fBt\fP
-RickTime (tijd): het snelst wanneer de overeenkomsten dicht zijn (hoge
-\fIr\fP), wanneer de dominante\-overeenkomstregistratie in het geheugen past.
+RickTime (tijd); het snelst wanneer de overeenkomsten dicht zijn (hoge
+\fIr\fP), zolang de dominante\-overeenkomstregistratie in het geheugen past.
 .PP
 Automatische selectie ( \fB\-Aa\fP, de standaard) schat \fID\fP en \fIr\fP uit de
 symboolaantallen en selecteert in volgorde:
@@ -293,11 +296,11 @@ symboolaantallen en selecteert in volgorde:
 Myers wanneer de ondergrens van de bewerkingsafstand hoogstens 2000 is;
 .IP 2. 4
 Hunt\-Szymanski wanneer het aantal overeenkomsten hoogstens 100 keer de
-kortere invoerlengte is (dun gezaaide overeenkomsten);
+kortere invoerlengte is, d.w.z. wanneer de overeenkomsten dun gezaaid zijn;
 .IP 3. 4
-RickTime wanneer het registratiebudget de kortere invoer dekt;
+RickTime wanneer alleen de LCS\-lengte gewenst is (\-l);
 .IP 4. 4
-Anders RickSpace.
+Anders RickSpace, voor reconstructie.
 .RE
 .PP
 \fB\-v\fP meldt welk algoritme door de automatische selectie wordt gekozen, en
@@ -305,10 +308,10 @@ legt de reden voor deze keuze uit.
 .PP
 Opmerking: elk algoritme wordt voorafgegaan door een Affix\-verwijderingsstap
 die gemeenschappelijke voor\- en achtervoegsels verwijdert.  Het voordeel
-schaalt voor elk algoritme met de affixfractie: de verwijdering verkleint de
-invoerlengte voor Myers, het aantal overeenkomsten voor Hunt\-Szymanski, en
-de voorkomentabellen voor de Rick\-motoren.  De optie \fB\-X\fP omzeilt
-Affix\-verwijdering.
+schaalt voor elk algoritme in verhouding tot de lengte van de affix: de
+verwijdering verkleint de invoerlengte voor Myers, het aantal overeenkomsten
+voor Hunt\-Szymanski, en de grootte van de voorkomentabellen voor de
+Rick\-motoren.  De optie \fB\-X\fP omzeilt Affix\-verwijdering.
 .SH AFSLUITSTATUS
 .TP 
 \fB0\fP
@@ -329,55 +332,66 @@ Invoercodering wordt gedetecteerd aan de hand van een byte\-order mark (BOM);
 UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar Unicode\-codepunten.
 .SH VOORBEELDEN
 .TP 
-Vergelijk twee bestanden regel voor regel en toon de verschillen:
+Vergelijk twee bestanden en toon hun verschillen in de standaard, regel\-voor\-regel (sequentiële) indeling:
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Vergelijk naast elkaar (parallelle uitvoer) met zijden van 40 tekens en tabstops van 2 spaties:
+Vergelijk twee bestanden, zonder hoofdlettergevoeligheid, en toon hun verschillen in de naast\-elkaar (parallelle) indeling met zijden van 40 tekens en een tabgrootte van 2 spaties:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Vergelijk als tekst (codepunten), niet hoofdlettergevoelig, en toon alleen de lengte:
+Vergelijk als tekst (codepunten) en toon alleen de lengte:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Vergelijk een FASTA\-genoom met een van de vastgelegde varianten (record met de naam "100"),
-met behulp van het lineaireruimte\-algoritme en het wegschrijven van de
-CIGAR\-alignment naar een bestand:
+Vergelijk twee FASTA .seq\-bestanden:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Vergelijk één record uit het varianten .fna\-archief: de referentie "100" tegenover een FASTA .seq\-query,
 het wegschrijven van de CIGAR\-alignment naar een bestand:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Vergelijk twee letterlijke strings in plaats van bestanden:
+Vergelijk twee records uit het varianten .fna\-archief: de referentie "100" tegenover de query "10000",
+met rapportage van voortgang en timing, het wegschrijven van de
+CIGAR\-alignment naar een bestand:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Met \-v rapporteert nabla de gelezen FASTA\-records, het aantal verwijderde
+affixtekens, het door automatische dispatch gekozen algoritme en de reden,
+de LCS\-lengte en een timingoverzicht.
+.TP 
+Vergelijk twee literals van één enkel woord in plaats van bestanden:
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Vergelijk twee letterlijke strings:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Vergelijk twee literals van één woord (geen aanhalingstekens nodig):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "ZIE OOK"

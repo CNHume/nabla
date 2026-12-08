@@ -45,11 +45,11 @@ nabla \- 두 파일의 최장 공통 부분 수열을 찾는다
 \fB\-A\fP 옵션은 다음과 같이 자동 선택 또는 네 가지 LCS 알고리즘 중 하나를 지정한다:
 .TP 
 \fBa\fP
-자동(기본값): 두 입력의 편집 거리, 일치 수, 알파벳 크기를 바탕으로 가장 효율적인 비교 알고리즘을 선택하는 휴리스틱이다.
+자동, 기본값: 두 입력의 편집 거리, 일치 수, 알파벳 크기를 바탕으로 가장 효율적인 비교 알고리즘을 선택하는 휴리스틱이다.
 .TP 
 \fBd\fP
-Myers (1986): O(ND) 최소 편집 거리 알고리즘(\fBN\fP은 두 입력 길이의 합, \fID\fP는 편집 거리); 거의 동일한
-입력에서 가장 빠르다.
+Myers (1986): O(ND) 최소 편집 거리 알고리즘(N은 두 입력 길이의 합, \fID\fP는 편집 거리); 거의 동일한 입력에 대해
+가장 빠르다.
 .TP 
 \fBm\fP
 Hunt\-Szymanski (1977): 일치 목록에 대한 후보 LCS 임계값 갱신을 O((r+n) log n) 시간에 수행한다. 여기서
@@ -59,15 +59,15 @@ r은 일치 수이다.
 RickSpace (Rick 2000): 전방/후방 윤곽선과 Hirschberg 재귀를 결합하며 O(ns) 공간을 사용한다.
 .TP 
 \fBt\fP
-RickTime (Rick 1995): 단일 대각선 스윕이며 O(ns + d) 공간을 사용한다.
+RickTime (Rick 1995): 연속적인 윤곽선의 우세 일치를 찾는 전방 전용 패스이며 O(ns + d) 공간을 사용한다.
 .PP
 자동 선택은 편집 거리가 작으면 Myers를, 일치가 희소하면 Hunt\-Szymanski를, 일치 기록이 가용 메모리에 맞으면
 RickTime을, 그 외에는 RickSpace를 선택한다.
 .SH 변형
 .TP 
 \fBnabla\fP
-기본 32비트 위치 변형은 최대 4GB 길이의 입력을 처리하며, 여기에는 인간 게놈(\[ti]31억)이 포함된다. 각 위치를 4바이트로
-저장하여 캐시 지역성을 극대화한다.
+기본 32비트 위치 변형은 최대 4GB 길이의 입력을 처리하며, 여기에는 인간 게놈의 \[ti]31억 염기쌍이 포함된다. 각 위치를
+4바이트로 저장하여 캐시 지역성을 극대화한다.
 .TP 
 \fBnabla64\fP
 64비트 위치 변형. 입력 중 하나 또는 둘 모두의 길이가 nabla의 32비트(4GB) 한계를 초과할 때 사용한다.
@@ -105,7 +105,7 @@ LCS 알고리즘을 지정한다: \fBa\fP 자동(기본값), \fBd\fP Myers (1986
 사용법 요약을 출력하고 종료한다.
 .TP 
 \fB\-H\fP
-호스트 정보(호스트 이름, 로케일, 프로세서, 메모리)를 출력하고 종료한다.
+호스트 환경을 설명하는 정보(호스트 이름, 로케일, 프로세서 종류, 메모리)를 출력하고 종료한다.
 .TP 
 \fB\-i\fP
 입력 시퀀스의 요소를 비교할 때 대소문자를 무시한다.
@@ -149,7 +149,7 @@ FASTA \fIrecord_id\fP는 두 가지 방식 중 하나로 레코드를 식별한�
 각 차이 뒤에 \fIsuffix\fP 줄의 문맥을 출력한다.  접두사와 접미사를 한 번에 설정하려면 \fB\-a\fP를 참조하라.
 .TP 
 \fB\-t\fP\fI tabsize\fP
-병렬 \fB\-y\fP 출력에서 탭 문자를 확장하는 데 사용할 탭 크기를 설정한다(기본값 8).
+레코드 모드 출력에서 탭 문자를 확장하는 데 사용할 탭 크기를 설정한다(기본값 8).
 .TP 
 \fB\-T\fP
 텍스트 모드에서 파일 전체를 줄 단위 레코드가 아니라 유니코드 코드 포인트의 나열로 비교한다.
@@ -181,7 +181,7 @@ FASTA \fIrecord_id\fP는 두 가지 방식 중 하나로 레코드를 식별한�
 .TP 
 \fB\-Y\fP\fI width\fP
 병렬 \fB\-y\fP 형식에서 사용할 각 면의 콘텐츠 너비를 설정한다(기본값 80, 최소 7).  콘텐츠는 이 너비로 잘리므로, 총 출력 줄은
-1 + 2 x width 문자이다.
+1 + 2 x width 문자이다. \fB\-y\fP를 암시한다.
 .PP
 \fB\-h\fP, \fB\-H\fP, \fB\-V\fP 스위치는 조기 종료 스위치이다: 각각 자체 보고를 출력한 후 입력 파일을 처리하지 않고 종료한다.
 .PP
@@ -203,36 +203,36 @@ FASTA \fIrecord_id\fP는 두 가지 방식 중 하나로 레코드를 식별한�
 알고리즘과 그 영역:
 .TP 
 \fBd\fP
-Myers(편집 거리): 거의 동일한 입력(작은 \fID\fP)에서 가장 빠르다.  O(ND) 최소 편집 거리 알고리즘(\fBN\fP은 두 입력
-길이의 합).  재구성 이력이 \fID\fP의 제곱으로 증가하므로, 메모리 기반 예산으로 제한된다.
+Myers(편집 거리); 거의 동일한 입력(\fID\fP가 작은 경우)에서 가장 빠르다.  O(ND) 최소 편집 거리 알고리즘(\fBN\fP은 두
+입력 길이의 합).  재구성 이력이 \fID\fP의 제곱으로 증가하므로, 메모리 기반 예산으로 제한된다.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (일치): 일치가 희소할 때(낮은 \fIr\fP, 큰 알파벳) 가장 빠르며, 이는 임계값 배열이 구축된 영역이다.
+Hunt\-Szymanski (일치); 일치가 희소할 때(낮은 \fIr\fP, 큰 알파벳) 가장 빠르며, 이는 임계값 배열이 구축된 영역이다.
 .TP 
 \fBs\fP
 RickSpace (공간): 선형 메모리 대안; Hirschberg 재귀를 통한 O(ns) 공간이므로 메모리를 결코 소진하지 않으며 다른
 알고리즘이 완료하지 못할 때 완료한다.
 .TP 
 \fBt\fP
-RickTime (시간): 일치가 조밀할 때(높은 \fIr\fP) 우세 일치 기록이 메모리에 맞을 때 가장 빠르다.
+RickTime (시간); 일치가 조밀할 때(높은 \fIr\fP) 우세 일치 기록이 메모리에 맞는 한 가장 빠르다.
 .PP
 자동 선택( \fB\-Aa\fP, 기본값)은 기호 수로부터 \fID\fP와 \fIr\fP을 추정하고 다음 순서로 선택한다:
 .RS
 .IP 1. 4
 편집 거리 하한이 최대 2000일 때 Myers;
 .IP 2. 4
-일치 수가 짧은 입력 길이의 최대 100배일 때 Hunt\-Szymanski(희소 일치);
+일치 수가 짧은 입력 길이의 최대 100배일 때, 즉 일치가 희소할 때 Hunt\-Szymanski;
 .IP 3. 4
-기록 예산이 짧은 입력을 커버할 때 RickTime;
+LCS 길이만 필요한 경우(\-l) RickTime;
 .IP 4. 4
-그 외에는 RickSpace.
+그 외에는 재구성을 위해 RickSpace.
 .RE
 .PP
 \fB\-v\fP는 자동 선택이 어떤 알고리즘을 선택했는지 보고하고, 그 선택의 이유를 설명한다.
 .PP
-참고: 각 알고리즘 앞에는 공통 접두사와 접미사를 제거하는 접사 다듬기 단계가 선행된다.  이점은 모든 알고리즘에서 접사 비율에
-비례한다. 다듬기는 Myers의 경우 입력 길이를, Hunt\-Szymanski의 경우 일치 수를, Rick 엔진의 경우 발생 테이블을
-줄인다.  \fB\-X\fP 옵션은 접사 다듬기를 우회한다.
+참고: 모든 알고리즘 앞에는 공통 접두사와 접미사를 제거하는 접사 다듬기 단계가 선행된다.  이점은 모든 알고리즘에서 접사의 길이에
+비례한다. 다듬기는 Myers의 경우 입력 길이를, Hunt\-Szymanski의 경우 일치 수를, Rick 엔진의 경우 발생 테이블
+크기를 줄인다.  \fB\-X\fP 옵션은 접사 다듬기를 우회한다.
 .SH "종료 상태"
 .TP 
 \fB0\fP
@@ -247,54 +247,64 @@ RickTime (시간): 일치가 조밀할 때(높은 \fIr\fP) 우세 일치 기록�
 입력 인코딩은 바이트 순서 표시(BOM)에서 감지된다. UTF\-8, UTF\-16, UTF\-32 입력은 유니코드 코드 포인트로 디코딩된다.
 .SH 예제
 .TP 
-두 파일을 줄 단위로 비교하고 차이를 표시한다:
+두 파일을 비교하여 기본값인 줄 단위(순차) 형식으로 차이를 표시한다:
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-40문자 폭과 2칸 탭 정지로 나란히(병렬 출력) 비교한다:
+두 파일을 대소문자를 무시하고 비교하여, 40문자 폭의 면과 2칸 탭 크기의 나란히(병렬) 형식으로 차이를 표시한다:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-텍스트(코드 포인트)로, 대소문자 구분 없이, 길이만 표시하며 비교한다:
+텍스트(코드 포인트)로, 길이만 표시하며 비교한다:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-FASTA 게놈을 기록된 변이 중 하나(이름이 "100"인 레코드)와 비교하고,
-선형 공간 알고리즘을 사용하고 CIGAR 정렬을 파일에 쓰기:
+두 개의 FASTA .seq 파일을 비교한다:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+변이 .fna 아카이브의 한 레코드를 비교한다: "100" 참조 대 FASTA .seq 쿼리,
 CIGAR 정렬을 파일에 쓰기:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-파일 대신 두 리터럴 문자열을 비교한다:
+변이 .fna 아카이브의 두 레코드를 비교한다: "100" 참조 대 "10000" 쿼리,
+진행률과 타이밍을 보고하면서 CIGAR 정렬을 파일에 쓰기:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+\-v를 사용하면 nabla가 읽은 FASTA 레코드, 잘라낸 접사 문자의 수, 자동 디스패치로 선택된 알고리즘과 그 이유, LCS 길이,
+그리고 타이밍 요약을 보고한다.
+.TP 
+파일 대신 두 단일 단어 리터럴을 비교한다:
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+두 리터럴 문자열을 비교한다:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-단일 단어 리터럴 두 개 비교(따옴표 불필요):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "같이 보기"

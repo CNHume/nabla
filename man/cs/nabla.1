@@ -51,14 +51,14 @@ Přepínač \fB\-A\fP vybírá automatickou volbu, případně jeden ze čtyř a
 LCS, a to následovně:
 .TP 
 \fBa\fP
-Automaticky (výchozí): heuristika, která vybírá nejúčinnější porovnávací
+Automaticky, výchozí: heuristika, která vybírá nejúčinnější porovnávací
 algoritmus na základě editační vzdálenosti, počtu shod a velikosti abecedy
 obou vstupů.
 .TP 
 \fBd\fP
-Myers (1986): algoritmus minimální editační vzdálenosti O(ND) (\fBN\fP je
-součet délek obou vstupů, \fID\fP je editační vzdálenost); nejrychlejší pro
-téměř shodný vstup.
+Myers (1986): algoritmus minimální editační vzdálenosti O(ND) (N je součet
+délek obou vstupů a \fID\fP je editační vzdálenost); nejrychlejší pro téměř
+shodné vstupy.
 .TP 
 \fBm\fP
 Hunt\-Szymanski (1977): aktualizace kandidátních prahů LCS nad seznamy shod v
@@ -69,7 +69,8 @@ RickSpace (Rick 2000): dopředné/zpětné kontury plus Hirschbergova rekurze v
 prostoru O(ns).
 .TP 
 \fBt\fP
-RickTime (Rick 1995): jediný diagonální průchod v prostoru O(ns + d).
+RickTime (Rick 1995): pouze dopředný průchod, který nachází dominantní shody
+postupných kontur, v prostoru O(ns + d).
 .PP
 Automatická volba zvolí Myers, je\-li editační vzdálenost malá,
 Hunt\-Szymanski, jsou\-li shody řídké, RickTime, když se jeho záznam shod
@@ -78,8 +79,8 @@ vejde do dostupné paměti, a jinak RickSpace.
 .TP 
 \fBnabla\fP
 Výchozí varianta s 32bitovými pozicemi zpracovává vstupy o délce až 4 GB,
-což zahrnuje lidský genom (\[ti]3,1 miliardy), a ukládá každou pozici do 4
-bajtů kvůli maximální lokalitě cache.
+včetně \[ti]3,1 miliardy párů bází v lidském genomu, a ukládá každou pozici
+do 4 bajtů, aby maximalizovala lokalitu cache.
 .TP 
 \fBnabla64\fP
 Varianta s 64bitovými pozicemi, která se použije, když délka jednoho nebo
@@ -120,11 +121,11 @@ Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je
 \fIreference\fP a file2 je \fIquery.\fP Nekompatibilní s \fB\-C\fP, \fB\-u\fP nebo \fB\-y\fP.
 .TP 
 \fB\-h\fP
-Vypíše souhrn použití; a skončí.
+Vypíše souhrn použití; potom skončí.
 .TP 
 \fB\-H\fP
-Vypíše informace o hostiteli: název hostitele, locale, procesor a paměť; a
-skončí.
+Vypíše informace popisující hostitelské prostředí: název hostitele, locale,
+typ procesoru a paměť; potom skončí.
 .TP 
 \fB\-i\fP
 Při porovnávání prvků vstupních posloupností ignoruje velikost písmen.
@@ -182,7 +183,7 @@ prefixu i sufixu najednou.
 .TP 
 \fB\-t\fP\fI tabsize\fP
 Nastaví velikost tabelátoru (výchozí 8) použitou k rozvinutí znaků
-tabelátoru v paralelním výstupu \fB\-y\fP.
+tabelátoru ve výstupu režimu záznamů.
 .TP 
 \fB\-T\fP
 Porovná celý soubor v textovém režimu jako posloupnost kódových bodů
@@ -203,7 +204,7 @@ nástěnných hodin a časový souhrn; ve výchozím nastavení se zobrazují po
 rozdíly.  S \fB\-F\fP se navíc ohlásí název a popis zpracovaných záznamů FASTA.
 .TP 
 \fB\-V\fP
-Vypíše verzi; a skončí.
+Vypíše verzi; potom skončí.
 .TP 
 \fB\-w\fP
 Rozdělí každý řádek na slova oddělená bílými znaky; a porovnává celou
@@ -222,7 +223,7 @@ Vytvoří výstup vedle sebe (paralelní), podobným způsobem jako \fBdiff\fP(1
 \fB\-Y\fP\fI width\fP
 Nastaví šířku obsahu na každé straně používanou paralelním formátem \fB\-y\fP
 (výchozí 80, minimum 7).  Obsah je na tuto šířku oříznut, takže celkový
-výstupní řádek má 1 + 2 × šířka znaků.
+výstupní řádek má 1 + 2 × šířka znaků; zahrnuje \fB\-y\fP.
 .PP
 Přepínače \fB\-h\fP, \fB\-H\fP a \fB\-V\fP jsou přepínače s předčasným ukončením: Každý
 z nich vypíše svůj výstup a poté skončí bez zpracování vstupních souborů.
@@ -249,13 +250,13 @@ sestavuje.
 Algoritmy a jejich režimy:
 .TP 
 \fBd\fP
-Myers (editační vzdálenost): nejrychlejší pro téměř shodný vstup (malé
-\fID\fP).  Algoritmus minimální editační vzdálenosti O(ND) (\fBN\fP je součet
+Myers (editační vzdálenost); nejrychlejší pro téměř shodný vstup (kde je
+\fID\fP malé).  Algoritmus minimální editační vzdálenosti O(ND) (\fBN\fP je součet
 délek obou vstupů).  Jeho historie rekonstrukce roste s druhou mocninou
 \fID\fP, takže je omezena paměťovým rozpočtem.
 .TP 
 \fBm\fP
-Hunt\-Szymanski (shody): nejrychlejší, když jsou shody řídké (nízké \fIr\fP,
+Hunt\-Szymanski (shody); nejrychlejší, když jsou shody řídké (nízké \fIr\fP,
 velká abeceda), což je režim, pro který je jeho prahové pole stavěno.
 .TP 
 \fBs\fP
@@ -264,7 +265,7 @@ prostřednictvím Hirschbergovy rekurze, takže nikdy nevyčerpá paměť a doko
 výpočet i tam, kde žádný jiný algoritmus nedokončí.
 .TP 
 \fBt\fP
-RickTime (čas): nejrychlejší, když jsou shody husté (vysoké \fIr\fP) a když se
+RickTime (čas); nejrychlejší, když jsou shody husté (vysoké \fIr\fP), dokud se
 jeho záznam dominantních shod vejde do paměti.
 .PP
 Automatická volba ( \fB\-Aa\fP, výchozí) odhadne \fID\fP a \fIr\fP z počtů symbolů a
@@ -273,22 +274,22 @@ vybírá v tomto pořadí:
 .IP 1. 4
 Myers, je\-li dolní mez editační vzdálenosti nejvýše 2000;
 .IP 2. 4
-Hunt\-Szymanski, je\-li počet shod nejvýše 100násobkem délky kratšího vstupu
-(řídké shody);
+Hunt\-Szymanski, je\-li počet shod nejvýše 100násobkem délky kratšího vstupu,
+tj. když jsou shody řídké;
 .IP 3. 4
-RickTime, když jeho záznamový rozpočet pokryje kratší vstup;
+RickTime, je\-li požadována pouze délka LCS (\-l);
 .IP 4. 4
-jinak RickSpace.
+jinak RickSpace, pro rekonstrukci.
 .RE
 .PP
 \fB\-v\fP ohlásí, který algoritmus automatická volba zvolila, a vysvětlí důvod
 této volby.
 .PP
 Poznámka: Každému algoritmu předchází průchod ořezáváním afixů (Affix
-Trimming), který odstraní společné předpony a přípony.  Přínos roste s
-podílem afixů pro každý algoritmus: ořez zmenší délku vstupu pro Myers,
-počet shod pro Hunt\-Szymanski a tabulky výskytů pro enginy Rick.  Přepínač
-\fB\-X\fP ořezávání afixů obejde.
+Trimming), který odstraní společné předpony a přípony.  Přínos roste úměrně
+délce afixu pro každý algoritmus.  Ořez zmenší délku vstupu pro Myers, počet
+shod pro Hunt\-Szymanski a velikosti tabulek výskytů pro enginy Rick.
+Přepínač \fB\-X\fP ořezávání afixů obejde.
 .SH "NÁVRATOVÝ KÓD"
 .TP 
 \fB0\fP
@@ -308,55 +309,65 @@ Vstupní kódování je detekováno podle značky pořadí bajtů (BOM); vstupy
 UTF\-8, UTF\-16 a UTF\-32 jsou dekódovány na kódové body Unicode.
 .SH PŘÍKLADY
 .TP 
-Porovná dva soubory řádek po řádku a zobrazí rozdíly:
+Porovná dva soubory a zobrazí jejich rozdíly ve výchozím formátu řádek po řádku (sekvenčním):
 .nf
 .RS
 nabla old.txt new.txt
 .RE
 .fi
 .TP 
-Porovná vedle sebe (paralelní výstup) se stranami o 40 znacích a tabelátory o 2 mezerách:
+Porovná dva soubory bez rozlišení velikosti písmen a zobrazí jejich rozdíly ve formátu vedle sebe (paralelním) se stranami o 40 znacích a velikostí tabelátoru 2 mezery:
 .nf
 .RS
-nabla \-y \-Y 40 \-t 2 old.txt new.txt
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
 .RE
 .fi
 .TP 
-Porovná jako text (kódové body) bez rozlišení velikosti písmen a zobrazí pouze délku:
+Porovná jako text (kódové body) a zobrazí pouze délku:
 .nf
 .RS
-nabla \-i \-l \-T a.fa b.fa
+nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Porovná genom FASTA s jednou z jeho zaznamenaných variant (záznam pojmenovaný "100"),
-s použitím algoritmu s lineární pamětí a se zápisem zarovnání CIGAR do
-souboru:
+Porovná dva FASTA soubory .seq:
 .nf
 .RS
-nabla \-As \-G \-F \-q =100 ecoli_mg1655.seq ecoli_mg1655_variants.fna > output.txt
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two records of the variants file, the "100" reference vs the "1000" query,
+Porovná jeden záznam z archivu variant .fna: referenci "100" proti FASTA dotazu .seq,
 se zápisem zarovnání CIGAR do souboru:
 .nf
 .RS
-nabla \-As \-G \-F \-r =100 \-q =1000 ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
 .RE
 .fi
 .TP 
-Porovná dva literální řetězce namísto souborů:
+Porovná dva záznamy z archivu variant .fna: referenci "100" proti dotazu "10000",
+s hlášením průběhu a časování a se zápisem zarovnání CIGAR do souboru:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+S přepínačem \-v nabla hlásí načtené FASTA záznamy, počet ořezaných znaků
+afixů, algoritmus zvolený automatickým výběrem a důvod, délku LCS a souhrn
+časování.
+.TP 
+Porovná dva jednoslovné literály (namísto souborů):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Porovná dva literální řetězce:
 .nf
 .RS
 nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
-.RE
-.fi
-.TP 
-Porovnejte dva jednoslovné literály (uvozovky nejsou zapotřebí):
-.nf
-.RS
-nabla \-Q kindergarten interrogated
 .RE
 .fi
 .SH "VIZ TAKÉ"
