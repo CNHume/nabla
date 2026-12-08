@@ -368,6 +368,9 @@ namespace cli {
               std::format(
                 "Invalid width: {}, minimum is {}",
                 width, MIN_PARALLEL_WIDTH));
+
+          format = Format::Parallel;    // -Y implies -y
+          isparallel = true;
           break;
 
         default:                        // switch unknown
