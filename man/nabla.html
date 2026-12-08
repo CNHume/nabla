@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Tue Dec  8 03:26:42 2026 -->
+<!-- CreationDate: Tue Dec  8 11:34:21 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -146,10 +146,10 @@ algorithms, as follows:</p>
 <td width="82%">
 
 
-<p style="margin-top: 1em">Automatic (the default): A
-heuristic which selects the most efficient comparison
+<p style="margin-top: 1em">Automatic, the default: A
+heuristic that selects the most efficient comparison
 algorithm based on the edit distance, match count, and
-alphabet size of the two inputs.</p></td></tr>
+alphabet size for the two inputs.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -160,9 +160,10 @@ alphabet size of the two inputs.</p></td></tr>
 <td width="82%">
 
 
-<p>Myers (1986): the O(ND) minimal edit-distance algorithm
-(<b>N</b> the sum of the two input lengths, <i>D</i> the
-edit distance); fastest on near-identical input.</p></td></tr>
+<p>Myers (1986): The O(ND) minimum edit-distance algorithm
+(where N is the sum of the two input lengths, and <i>D</i>
+is the edit distance); Fastest for near-identical
+inputs.</p> </td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -173,7 +174,7 @@ edit distance); fastest on near-identical input.</p></td></tr>
 <td width="82%">
 
 
-<p>Hunt-Szymanski (1977): update of candidate LCS
+<p>Hunt-Szymanski (1977): Update of candidate LCS
 thresholds over match lists in O((r+n) log n) time, where r
 is the number of matches.</p></td></tr>
 <tr valign="top" align="left">
@@ -186,8 +187,8 @@ is the number of matches.</p></td></tr>
 <td width="82%">
 
 
-<p>RickSpace (Rick 2000): forward/backward contours plus
-Hirschberg recursion in O(ns) space.</p></td></tr>
+<p>RickSpace (Rick 2000): Forward/Backward contours plus
+Hirschberg recursion within O(ns) space.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="1%">
@@ -198,8 +199,9 @@ Hirschberg recursion in O(ns) space.</p></td></tr>
 <td width="82%">
 
 
-<p>RickTime (Rick 1995): a single diagonal sweep in O(ns +
-d) space.</p></td></tr>
+<p>RickTime (Rick 1995): A forward-only pass that finds the
+dominant matches of successive contours, in O(ns + d)
+space.</p> </td></tr>
 </table>
 
 <p style="margin-left:9%; margin-top: 1em">Automatic
@@ -226,9 +228,9 @@ RickSpace otherwise.</p>
 
 
 <p style="margin-top: 1em">The default 32-bit position
-variant handles inputs up to 4GB in length, which includes
-the human genome (~3.1 billion), storing each position in 4
-bytes for maximum cache locality.</p></td></tr>
+variant handles inputs up to 4GB in length, including the
+~3.1 billion base-pairs in the human genome, storing each
+position in 4 bytes to maximize cache locality.</p></td></tr>
 </table>
 
 <p style="margin-left:9%;"><b>nabla64</b></p>
@@ -334,7 +336,7 @@ with <b>-C</b>, <b>-u</b>, or <b>-y</b>.</p></td></tr>
 <td width="82%">
 
 
-<p>Print a usage synopsis; and exit.</p></td></tr>
+<p>Print the usage synopsis; then exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -345,8 +347,8 @@ with <b>-C</b>, <b>-u</b>, or <b>-y</b>.</p></td></tr>
 <td width="82%">
 
 
-<p>Print host information: hostname, locale, processor, and
-memory; and exit.</p></td></tr>
+<p>Print information describing the host environment:
+hostname, locale, processor type, and memory; then exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -470,8 +472,7 @@ prefix and suffix at once.</p>
 <p style="margin-left:9%;"><b>-t</b> <i>tabsize</i></p>
 
 <p style="margin-left:18%;">Set the (default 8) tab size
-used to expand tab characters in the parallel <b>-y</b>
-output.</p>
+used to expand tab characters in record mode output.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -502,9 +503,9 @@ format) instead of the default differences view. Context
 lines come from <b>-p</b> (prefix) and <b>-s</b> (suffix),
 defaulting to 3 for whichever is not given explicitly.
 Differences within <i>prefix</i>+<i>suffix</i> records of
-each other are merged into a single hunk; <b>-j</b> extends
-this distance by its <i>join</i> value. <b>-u</b> is
-incompatible with <b>-C</b>, <b>-F</b>, <b>-G</b>,
+each other are merged into a single hunk; <b>-j</b>
+increases this distance by its <i>join</i> value. <b>-u</b>
+is incompatible with <b>-C</b>, <b>-F</b>, <b>-G</b>,
 <b>-l</b>, <b>-Q</b>, <b>-T</b>, and <b>-y</b>. <b>-u</b>
 does not support word mode.</p></td></tr>
 <tr valign="top" align="left">
@@ -532,7 +533,7 @@ reported.</p> </td></tr>
 <td width="82%">
 
 
-<p>Print the version; and exit.</p></td></tr>
+<p>Print the version; then exit.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -580,7 +581,7 @@ to that of <b>diff</b>(1).</p></td></tr>
 <p style="margin-left:18%;">Set the per-side content width
 used by the parallel <b>-y</b> format (default 80, minimum
 7). Content is truncated to this width, so the total output
-line is 1 + 2 x width characters.</p>
+line is 1 + 2 x width characters; implies <b>-y</b>.</p>
 
 <p style="margin-left:9%; margin-top: 1em">The <b>-h</b>,
 <b>-H</b>, and <b>-V</b> switches are early-exit switches:
@@ -632,9 +633,9 @@ and their regimes:</p>
 <td width="82%">
 
 
-<p>Myers (edit distance): fastest on near-identical input
-(small <i>D</i>). The O(ND) minimal edit-distance algorithm
-(<b>N</b> the sum of the two input lengths). Its
+<p>Myers (edit distance); Fastest on near-identical input
+(where <i>D</i> is small). The O(ND) minimal edit-distance
+algorithm (<b>N</b> the sum of the two input lengths). Its
 reconstruction history grows with the square of <i>D</i>, so
 it is bounded by a memory-based budget.</p></td></tr>
 <tr valign="top" align="left">
@@ -647,7 +648,7 @@ it is bounded by a memory-based budget.</p></td></tr>
 <td width="82%">
 
 
-<p>Hunt-Szymanski (matches): fastest when the matches are
+<p>Hunt-Szymanski (matches); Fastest when the matches are
 sparse (low <i>r</i>, large alphabet), the regime its
 threshold array is built for.</p></td></tr>
 <tr valign="top" align="left">
@@ -673,9 +674,9 @@ and completes when no other algorithm does.</p></td></tr>
 <td width="82%">
 
 
-<p>RickTime (time): fastest when the matches are dense
-(high <i>r</i>), when its dominant-match recording fits in
-memory.</p> </td></tr>
+<p>RickTime (time); Fastest when the matches are dense
+(high <i>r</i>), as long as its dominant-match recording
+fits in memory.</p></td></tr>
 </table>
 
 <p style="margin-left:9%; margin-top: 1em">Automatic
@@ -707,7 +708,8 @@ lower bound is at most 2000;</p></td></tr>
 
 
 <p>Hunt-Szymanski when the match count is at most 100 times
-the shorter input length (sparse matches);</p></td></tr>
+the shorter input length, i.e., when the matches are
+sparse;</p> </td></tr>
 <tr valign="top" align="left">
 <td width="18%"></td>
 <td width="3%">
@@ -718,8 +720,7 @@ the shorter input length (sparse matches);</p></td></tr>
 <td width="77%">
 
 
-<p>RickTime when its recording budget covers the shorter
-input;</p> </td></tr>
+<p>RickTime when only the LCS length is wanted (-l);</p></td></tr>
 <tr valign="top" align="left">
 <td width="18%"></td>
 <td width="3%">
@@ -730,20 +731,20 @@ input;</p> </td></tr>
 <td width="77%">
 
 
-<p>RickSpace otherwise.</p></td></tr>
+<p>RickSpace otherwise, for reconstruction.</p></td></tr>
 </table>
 
 <p style="margin-left:9%; margin-top: 1em"><b>-v</b>
 reports which algorithm is selected by automatic dispatch,
 and explains the reason for this selection.</p>
 
-<p style="margin-left:9%; margin-top: 1em">Note: Each
-algorithm is preceded by an Affix Trimming pass which strips
-common prefixes and suffixes. The benefit scales with the
-affix fraction for every algorithm: the trim shrinks the
-input length for Myers, the match count for Hunt-Szymanski,
-and the occurrence tables for the Rick engines. The
-<b>-X</b> option bypasses Affix Trimming.</p>
+<p style="margin-left:9%; margin-top: 1em">Note: Every
+algorithm is preceded by an Affix Trimming pass that strips
+common prefixes and suffixes. The benefit scales in
+proportion to the length of the affix for every algorithm.
+Trimming shrinks the input length for Myers, the match count
+for Hunt-Szymanski, and occurrence table sizes for the Rick
+engines. The <b>-X</b> option bypasses Affix Trimming.</p>
 
 <h2>EXIT STATUS
 <a name="EXIT STATUS"></a>
@@ -806,52 +807,63 @@ UTF-32 inputs are decoded to Unicode code points.</p>
 
 
 <p style="margin-left:9%; margin-top: 1em">Compare two
-files line by line and show the differences:</p>
+files, showing their differences in the default, <br>
+line-by-line (sequential) format:</p>
 
 <p style="margin-left:18%;">nabla old.txt new.txt</p>
 
-<p style="margin-left:9%;">Compare side by side (parallel
-output) with 40-character sides and <br>
-2-space tab stops:</p>
+<p style="margin-left:9%;">Compare two files, ignoring
+case, showing their differences in the <br>
+side-by-side (parallel) format with 40-character sides and a
+2-space <br>
+tab size:</p>
 
-<p style="margin-left:18%;">nabla -y -Y 40 -t 2 old.txt
+<p style="margin-left:18%;">nabla -i -y -Y 40 -t 2 old.txt
 new.txt</p>
 
 <p style="margin-left:9%;">Compare as text (code points),
-case-insensitively, showing only the <br>
-length:</p>
+showing only the length:</p>
 
-<p style="margin-left:18%;">nabla -i -l -T a.fa b.fa</p>
+<p style="margin-left:18%;">nabla -l -T a.fa b.fa</p>
 
-<p style="margin-left:9%;">Compare a FASTA genome with one
-of its recorded variants (record named <br>
-&quot;100&quot;),</p>
+<p style="margin-left:9%;">Compare two FASTA .seq
+files:</p>
 
-<p style="margin-left:18%;">using the linear-space
-algorithm and writing the CIGAR alignment to a file: <br>
-nabla -As -G -F -q =100 ecoli_mg1655.seq
-ecoli_mg1655_variants.fna &gt; output.txt</p>
+<p style="margin-left:18%;">nabla -F -G
+ecoli_mg1655_400K.seq ecoli_mg1655.seq</p>
 
-<p style="margin-left:9%;">Compare two records of the
-variants file, the &quot;100&quot; reference vs the <br>
-&quot;1000&quot; query,</p>
+<p style="margin-left:9%;">Compare one record from the
+variants .fna archive: the &quot;100&quot; reference <br>
+vs a FASTA .seq query,</p>
 
 <p style="margin-left:18%;">writing the CIGAR alignment to
 a file: <br>
-nabla -As -G -F -r =100 -q =1000 ecoli_mg1655_variants.fna
+nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq
+&gt; output.txt</p>
+
+<p style="margin-left:9%;">Compare two records of the
+variants .fna archive: the &quot;100&quot; reference <br>
+vs the &quot;10000&quot; query,</p>
+
+<p style="margin-left:18%;">reporting progress and timing,
+writing the CIGAR alignment to a file: <br>
+nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna
 ecoli_mg1655_variants.fna &gt; output.txt</p>
 
-<p style="margin-left:9%;">Compare two literal strings
-rather than files:</p>
+<p style="margin-left:9%; margin-top: 1em">With -v, nabla
+reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic
+dispatch and the reason why, the LCS length, and a timing
+summary. <br>
+Compare two single-word literals (rather than files):</p>
+
+<p style="margin-left:18%;">nabla -Q interrogated
+kindergarten</p>
+
+<p style="margin-left:9%;">Compare two literal strings:</p>
 
 <p style="margin-left:18%;">nabla -Q &quot;the quick sly
 fox jumped&quot; &quot;over the lazy brown dog&quot;</p>
-
-<p style="margin-left:9%;">Compare two single-word literals
-(no quoting needed):</p>
-
-<p style="margin-left:18%;">nabla -Q kindergarten
-interrogated</p>
 
 <h2>SEE ALSO
 <a name="SEE ALSO"></a>
