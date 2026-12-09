@@ -18,6 +18,7 @@
 #pragma once
 
 #include "lcs/LCS.h"
+#include "lcs/files/Encoding.h"
 #include "lcs/formatters/Format.h"
 
 #include <cstdint>                      // for uint32_t
@@ -46,6 +47,9 @@ namespace lcs::files {
     bool istext = false;
     bool isverbose = false;
     bool isword = false;
+
+    bool hasEncoding = false;           // -B explicit encoding supplied
+    Encoding::Kind encoding = Encoding::None;   // valid only when hasEncoding
 
     bool hasQueryId = false;
     std::string queryName;              // -q record name for query file (filename2)

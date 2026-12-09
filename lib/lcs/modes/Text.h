@@ -19,6 +19,7 @@
 #pragma once
 
 #include "lcs/LCS.h"
+#include "lcs/files/Encoding.h"
 #include "lcs/metrics/Progress.h"
 #include "lcs/metrics/Statistics.h"
 
@@ -58,7 +59,8 @@ namespace lcs::modes {
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
 
-    static std::u32string Read(const std::string& filename);
+    static std::u32string Read(const std::string& filename,
+      const files::Encoding::Kind* overrideKind = nullptr);
 
     //
     // String Methods compare individual Unicode code points rather than

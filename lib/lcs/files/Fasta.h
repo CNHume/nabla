@@ -17,6 +17,8 @@
 //
 #pragma once
 
+#include "lcs/files/Encoding.h"
+
 #include <cstdint>                      // for uint32_t
 #include <string>                       // for string, u32string
 #include <vector>                       // for vector
@@ -44,7 +46,7 @@ namespace lcs::files {
     };
 
     //
-    // Parse UTF-8 (or ANSI) FASTA bytes, moving them in; filename names the
+    // Parse UTF-8 (or no-BOM) FASTA bytes, moving them in; filename names the
     // source for reporting.  When recordIndex is non-zero it selects a 1-based
     // record; otherwise a non-empty recordName selects the first record with
     // that exact name.  With neither, the first record is used.
@@ -59,7 +61,8 @@ namespace lcs::files {
     //
     static Fasta Read(
       const std::string& filename,
-      const std::string& recordName = {}, std::uint32_t recordIndex = 0);
+      const std::string& recordName = {}, std::uint32_t recordIndex = 0,
+      const Encoding::Kind* overrideKind = nullptr);
 
     const std::string& Filename() const { return filename_; }
     const std::vector<Record>& Records() const { return records_; }

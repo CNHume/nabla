@@ -18,6 +18,7 @@
 #include "lcs/files/Encoding.h"
 #include "lcs/files/Normal.h"
 
+#include <cctype>                       // for tolower
 #include <cstdint>                      // for uint32_t
 #include <format>                       // for format
 #include <fstream>                      // for ifstream
@@ -44,7 +45,7 @@ tuple<Encoding::Kind, int> Encoding::GetEncoding(const string& buffer) {
     if (matched)
       return { encodings[index], (int)bom.size() };
   }
-  return { encodings.back(), 0 };       // ANSI: no BOM matched
+  return { encodings.back(), 0 };       // None: no BOM matched
 }
 
 bool Encoding::IsWide(Kind encoding) {
@@ -86,8 +87,8 @@ string Encoding::ToUtf8(const u32string& codePoints) {
 tuple<Encoding::Kind, int> Encoding::PeekEncoding(const string& filename) {
   ifstream input(filename, ios::binary);
   if (input.fail()) {
-    string msg(format("{} not found", filename));
-    throw runtime_error(msg);
+    auto message = std::format("{} not found", filename);
+    throw runtime_error(message);
   }
   char head[4] = {};
   input.read(head, 4);
@@ -96,8 +97,10 @@ tuple<Encoding::Kind, int> Encoding::PeekEncoding(const string& filename) {
 }
 
 vector<string> Encoding::ReadWide(
-  const string& filename, Kind encoding, bool isword) {
+  const string& filename, Kind encoding, bool isword, int bomLength) {
   string bytes = ReadBytes(filename);
+  if (bomLength > 0)
+    bytes.erase(0, (size_t)bomLength);
   auto codePoints = DecodeCodePoints(bytes, encoding);
   // Split the entire input into views of lines.  std::views::split appends
   // an empty trailing view when the input ends with '\n'; that one is dropped
@@ -146,13 +149,13 @@ string Encoding::ReadBytes(const string& filename) {
   // call.  This avoids the per-byte growth of the istreambuf_iterator.
   ifstream input(filename, ios::binary | ios::ate);
   if (input.fail()) {
-    string msg(format("{} not found", filename));
-    throw runtime_error(msg);
+    auto message = std::format("{} not found", filename);
+    throw runtime_error(message);
   }
   streamsize size = input.tellg();
   if (size < 0) {
-    string msg(format("{} is not seekable", filename));
-    throw runtime_error(msg);
+    auto message = std::format("{} is not seekable", filename);
+    throw runtime_error(message);
   }
   input.seekg(0, ios::beg);
 
@@ -169,11 +172,14 @@ u32string Encoding::DecodeCodePoints(
   auto bigEndian = encoding == UTF16_BE || encoding == UTF32_BE;
   auto width = is32 ? 4 : 2;
 
-  // Decode code units (skipping the BOM) into Unicode code points.  Code
-  // points are used internally rather than wchar_t, whose width differs
-  // between Windows (16-bit) and Linux (32-bit).
+  //
+  // Decode code units into Unicode code points.  Code points are used
+  // internally rather than wchar_t, whose width differs between Windows
+  // (16-bit) and Linux (32-bit).  The caller strips any BOM bytes first, so
+  // decoding starts at offset 0.
+  //
   vector<uint32_t> units;
-  for (size_t i = width; i + width <= bytes.size(); i += width) {
+  for (size_t i = 0; i + width <= bytes.size(); i += width) {
     uint32_t unit = 0;
     if (bigEndian)
       for (auto k = 0; k < width; k++)
@@ -220,9 +226,11 @@ u32string Encoding::DecodeUtf8(string_view bytes) {
   for (size_t i = 0; i < bytes.size();) {
     auto b0 = (unsigned char)bytes[i];
 
+    //
     // The lead byte gives the sequence length and payload bits; a length
     // of one covers ASCII, stray continuation bytes, and invalid lead
     // bytes, each of which is its own code point.
+    //
     size_t length = 1;
     uint32_t codePoint = b0;
     if (b0 >= 0xE0 && b0 < 0xF0) { length = 3; codePoint = b0 & 0x0Fu; }
@@ -235,8 +243,10 @@ u32string Encoding::DecodeUtf8(string_view bytes) {
       continue;
     }
 
+    //
     // Complete the code point from the continuation bytes; fall back to
     // a one-byte code point when the sequence is incomplete or malformed.
+    //
     auto valid = i + length <= bytes.size();
     for (size_t k = 1; valid && k < length; k++) {
       auto c = (unsigned char)bytes[i + k];
@@ -260,8 +270,10 @@ u32string Encoding::DecodeUtf8(string_view bytes) {
 }
 
 u32string Encoding::NormalizeCrlf(u32string codePoints) {
-  // Fast path: no CR at all, so there is no CRLF to normalize — return the
-  // input unchanged rather than copying it into a second buffer.
+  //
+  // Fast path: no CR at all, so there is no CRLF to normalize — return
+  // the input unchanged rather than copy it into a second buffer.
+  //
   if (codePoints.find(U'\r') == u32string::npos)
     return codePoints;
   u32string normalized;
@@ -305,5 +317,71 @@ const vector<Encoding::Kind> Encoding::encodings = {
   UTF16_LE,
   UTF16_BE,
   UTF8_BOM,
-  ANSI
+  None
 };
+
+//
+// FNV-1a hash of a normalized kind label, used to switch on a string.  The
+// case labels are compile-time constants; a collision would be a duplicate
+// case (a compile error), so the mapping is self-checking.
+//
+static constexpr uint32_t KindHash(string_view key) {
+  uint32_t hash = 2166136261u;
+  for (auto c : key)
+    hash = (hash ^ (uint32_t)(unsigned char)c) * 16777619u;
+  return hash;
+}
+
+Encoding::Kind Encoding::KindOf(const string& name) {
+  //
+  // Normalize the label: lowercase and drop separators (- _ . space tab) so
+  // "UTF-8", "utf_8", and "UTF8" all match.  Then map to a Kind.
+  //
+  string key;
+  key.reserve(name.size());
+  for (auto c : name) {
+    auto lc = (char)tolower((unsigned char)c);
+    switch (lc) {
+    case '-':
+    case '_':
+    case '.':
+    case ' ':
+    case '\t':
+      continue;                         // drop separators
+    default:
+      key.push_back(lc);
+    }
+  }
+
+  switch (KindHash(key)) {
+  case KindHash("none"): return None;
+  case KindHash("utf8"): return UTF8;
+  case KindHash("utf8bom"): return UTF8_BOM;
+  case KindHash("utf16be"): return UTF16_BE;
+  case KindHash("utf16le"): return UTF16_LE;
+  case KindHash("utf32be"): return UTF32_BE;
+  case KindHash("utf32le"): return UTF32_LE;
+  case KindHash("utf7"): return UTF7;
+  case KindHash("utf1"): return UTF1;
+  case KindHash("utfebcdic"): return UTF_EBCDIC;
+  case KindHash("scsu"): return SCSU;
+  case KindHash("bocu1"): return BOCU1;
+  case KindHash("gb18030"): return GB18030;
+  default:
+    auto message = format("unknown encoding kind: {}", name);
+    throw invalid_argument(message);
+  }
+}
+
+bool Encoding::IsSupported(Kind kind) {
+  switch (kind) {
+  case UTF8:
+  case UTF16_BE:
+  case UTF16_LE:
+  case UTF32_BE:
+  case UTF32_LE:
+    return true;
+  default:
+    return false;
+  }
+}

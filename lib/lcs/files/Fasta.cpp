@@ -183,9 +183,28 @@ namespace lcs::files {
   }
 
   Fasta Fasta::Read(
-    const string& filename, const string& recordName, uint32_t recordIndex) {
+    const string& filename, const string& recordName, uint32_t recordIndex,
+    const Encoding::Kind* overrideKind) {
     auto bytes = Encoding::ReadBytes(filename);
-    auto [encoding, bomLength] = Encoding::GetEncoding(bytes);
+
+    //
+    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // otherwise sniff the BOM.
+    //
+    auto encoding = Encoding::None;
+    auto bomLength = 0;
+    if (overrideKind != nullptr)
+      encoding = *overrideKind;
+    else {
+      auto [detected, length] = Encoding::GetEncoding(bytes);
+      encoding = detected;
+      bomLength = length;
+    }
+
+    // Strip any BOM bytes, then decode.  An explicit -B strips nothing.
+    if (bomLength > 0)
+      bytes.erase(0, (size_t)bomLength);
+
     if (Encoding::IsWide(encoding)) {
       //
       // Wide encodings (UTF-16/32) cannot be scanned as UTF-8 bytes: decode
@@ -194,9 +213,6 @@ namespace lcs::files {
       //
       auto codePoints = Encoding::DecodeCodePoints(bytes, encoding);
       bytes = Encoding::ToUtf8(codePoints);
-    }
-    else if (bomLength > 0) {
-      bytes.erase(0, (size_t)bomLength);
     }
     return Fasta(filename, std::move(bytes), recordName, recordIndex);
   }

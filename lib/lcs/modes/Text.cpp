@@ -410,18 +410,32 @@ namespace lcs::modes {
     return length;
   }
 
-  u32string Text::Read(const string& filename) {
+  u32string Text::Read(const string& filename, const Encoding::Kind* overrideKind) {
     auto bytes = Encoding::ReadBytes(filename);
-    auto [encoding, bomLength] = Encoding::GetEncoding(bytes);
+
+    //
+    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // otherwise sniff the BOM.
+    //
+    auto encoding = Encoding::None;
+    auto bomLength = 0;
+    if (overrideKind != nullptr)
+      encoding = *overrideKind;
+    else {
+      auto [detected, length] = Encoding::GetEncoding(bytes);
+      encoding = detected;
+      bomLength = length;
+    }
+
+    // Strip any BOM bytes, then decode.  An explicit -B strips nothing.
+    if (bomLength > 0)
+      bytes.erase(0, (size_t)bomLength);
 
     u32string codePoints;
     if (Encoding::IsWide(encoding))
       codePoints = Encoding::DecodeCodePoints(bytes, encoding);
-    else {
-      if (bomLength > 0)
-        bytes.erase(0, (size_t)bomLength);
+    else
       codePoints = Encoding::DecodeUtf8(bytes);
-    }
   #ifdef KEEP_CRLF
     //
     // Treat file as one long string without end-of-line normalization.

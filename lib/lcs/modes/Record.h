@@ -19,6 +19,7 @@
 #pragma once
 
 #include "lcs/LCS.h"
+#include "lcs/files/Encoding.h"
 #include "lcs/metrics/Progress.h"
 #include "lcs/metrics/Statistics.h"
 
@@ -69,7 +70,8 @@ namespace lcs::modes {
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
       bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
 
-    static RECORDS Read(const std::string& filename, bool isword);
+    static RECORDS Read(const std::string& filename, bool isword,
+      const files::Encoding::Kind* overrideKind = nullptr);
 
   protected:
     static std::uint64_t Match(

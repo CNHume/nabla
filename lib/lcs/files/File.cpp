@@ -55,6 +55,8 @@ Length File::Correspondence(
     statistics->label1 = label1;
     statistics->label2 = label2;
   }
+  const Encoding::Kind* overrideKind =
+    options.hasEncoding ? &options.encoding : nullptr;
   auto format = Formatter::Make(
     options.format, options.width);
   if (options.istext) {
@@ -66,9 +68,11 @@ Length File::Correspondence(
     }
     else if (options.isfasta) {
       Fasta fasta1 = Fasta::Read(
-        options.filename1, options.referenceName, options.referenceIndex);
+        options.filename1, options.referenceName, options.referenceIndex,
+        overrideKind);
       Fasta fasta2 = Fasta::Read(
-        options.filename2, options.queryName, options.queryIndex);
+        options.filename2, options.queryName, options.queryIndex,
+        overrideKind);
       label1 = fasta1.Label();
       label2 = fasta2.Label();
       if (statistics) {
@@ -87,8 +91,8 @@ Length File::Correspondence(
       s2 = fasta2.Sequence();
     }
     else {
-      s1 = Text::Read(options.filename1);
-      s2 = Text::Read(options.filename2);
+      s1 = Text::Read(options.filename1, overrideKind);
+      s2 = Text::Read(options.filename2, overrideKind);
     }
     length = Text::Correspondence(
       intervals, statistics, progress, s1, s2,
@@ -100,8 +104,8 @@ Length File::Correspondence(
         *format, *intervals, s1, s2, label1, label2);
   }
   else {
-    auto r1 = Record::Read(options.filename1, options.isword);
-    auto r2 = Record::Read(options.filename2, options.isword);
+    auto r1 = Record::Read(options.filename1, options.isword, overrideKind);
+    auto r2 = Record::Read(options.filename2, options.isword, overrideKind);
     length = Record::Correspondence(
       intervals, statistics, progress, r1, r2,
       options.algorithm, options.ignorecase, options.ignorespace,
@@ -128,6 +132,8 @@ Length File::Difference(
     statistics->label1 = label1;
     statistics->label2 = label2;
   }
+  const Encoding::Kind* overrideKind =
+    options.hasEncoding ? &options.encoding : nullptr;
   if (options.istext) {
     // Text mode
     auto format = Formatter::Make(
@@ -140,9 +146,11 @@ Length File::Difference(
     }
     else if (options.isfasta) {
       Fasta fasta1 = Fasta::Read(
-        options.filename1, options.referenceName, options.referenceIndex);
+        options.filename1, options.referenceName, options.referenceIndex,
+        overrideKind);
       Fasta fasta2 = Fasta::Read(
-        options.filename2, options.queryName, options.queryIndex);
+        options.filename2, options.queryName, options.queryIndex,
+        overrideKind);
       label1 = fasta1.Label();
       label2 = fasta2.Label();
       if (statistics) {
@@ -161,8 +169,8 @@ Length File::Difference(
       s2 = fasta2.Sequence();
     }
     else {
-      s1 = Text::Read(options.filename1);
-      s2 = Text::Read(options.filename2);
+      s1 = Text::Read(options.filename1, overrideKind);
+      s2 = Text::Read(options.filename2, overrideKind);
     }
     length = Text::Difference(
       intervals, statistics, progress, s1, s2,
@@ -175,8 +183,8 @@ Length File::Difference(
   }
   else {
     // Record mode
-    auto r1 = Record::Read(options.filename1, options.isword);
-    auto r2 = Record::Read(options.filename2, options.isword);
+    auto r1 = Record::Read(options.filename1, options.isword, overrideKind);
+    auto r2 = Record::Read(options.filename2, options.isword, overrideKind);
     if (options.format == Format::Edit) {
       auto format = Formatter::Make(
         options.format, options.width);

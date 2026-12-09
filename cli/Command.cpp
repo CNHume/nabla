@@ -41,10 +41,10 @@ using formatters::Format;
 
 namespace {
   constexpr const char* usageSynopsis =
-    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-C] [-F] [-G] [-h] [-H] [-i] "
-    "[-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] [-Q] [-r <record_id>] "
-    "[-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] [-w] [-X] [-y] [-Y <width>] "
-    "file1 file2";
+    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B <encoding>] [-C] [-F] "
+    "[-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
+    "[-Q] [-r <record_id>] [-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] "
+    "[-w] [-X] [-y] [-Y <width>] file1 file2";
 
   // -u default context
   constexpr uint32_t edit_context_affix = 3;
@@ -53,11 +53,7 @@ namespace {
 namespace cli {
 
   string Command::arg_msg(const string& s, const string& name) {
-    auto msg = string("Invalid ");
-    msg += name;
-    msg += ": ";
-    msg += s;
-    return msg;
+    return std::format("Invalid {}: {}", name, s);
   }
 
   uint32_t Command::parse_uint32(const char* s, const string& name) {
@@ -156,6 +152,28 @@ namespace cli {
           else
             ignorespace = true;
           break;
+
+        case 'B':                       // the encoding switch (explicit input encoding)
+        {
+          const char* name = nullptr;
+          if (len > 2)                  // whitespace optional
+            name = &token[2];
+          else if (n + 1 < argc)        // whitespace allowed
+            name = argv[++n];
+          else
+            usage = true;               // -B requires an encoding kind
+
+          if (name != nullptr) {
+            auto kind = files::Encoding::KindOf(name);
+            if (!files::Encoding::IsSupported(kind)) {
+              auto message = std::format("unsupported encoding kind: {}", name);
+              throw invalid_argument(message);
+            }
+            encoding = kind;
+            hasEncoding = true;
+          }
+        }
+        break;
 
         case 'C':                       // the correspondence switch
           if (len > 2)                  // superfluous value specified
@@ -363,11 +381,11 @@ namespace cli {
             usage = true;
 
           // require minimum parallel width
-          if (width < MIN_PARALLEL_WIDTH)
-            throw invalid_argument(
-              std::format(
-                "Invalid width: {}, minimum is {}",
-                width, MIN_PARALLEL_WIDTH));
+          if (width < MIN_PARALLEL_WIDTH) {
+            auto message = std::format(
+              "parallel width must be at least {}", MIN_PARALLEL_WIDTH);
+            throw invalid_argument(message);
+          }
 
           format = Format::Parallel;    // -Y implies -y
           isparallel = true;

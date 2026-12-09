@@ -395,17 +395,30 @@ namespace lcs::modes {
   //
   // RECORDS Reader
   //
-  Record::RECORDS Record::Read(const string& filename, bool isword) {
-    auto [encoding, bomLength] = Encoding::PeekEncoding(filename);
+  Record::RECORDS Record::Read(
+    const string& filename, bool isword, const Encoding::Kind* overrideKind) {
+    //
+    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // nullptr sniffs the BOM as usual.
+    //
+    auto encoding = Encoding::None;
+    auto bomLength = 0;
+    if (overrideKind != nullptr)
+      encoding = *overrideKind;
+    else {
+      auto [detected, length] = Encoding::PeekEncoding(filename);
+      encoding = detected;
+      bomLength = length;
+    }
 
     if (Encoding::IsWide(encoding))
-      return Encoding::ReadWide(filename, encoding, isword);
+      return Encoding::ReadWide(filename, encoding, isword, bomLength);
 
     ifstream input(filename, ios::binary);
 
     if (input.fail()) {
-      string msg(format("{} not found", filename));
-      throw runtime_error(msg);
+      auto message = format("{} not found", filename);
+      throw runtime_error(message);
     }
 
     RECORDS records;
