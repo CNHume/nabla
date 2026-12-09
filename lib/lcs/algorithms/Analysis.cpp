@@ -66,8 +66,8 @@ void Analysis::WarnMatchCount(uint64_t matches, uint64_t m, uint64_t n) {
   if (matches > threshold) {
     std::cerr << std::format(
       "Warning: Hunt-Szymanski will process {} matches over a {}x{} input, "
-      "which is pathological; consider -At (time) or -As (space)",
-      matches, m, n) << '\n';
+      "which is pathological; consider -At (time) or -As (space)\n",
+      matches, m, n);
   }
 }
 
@@ -77,8 +77,8 @@ void Analysis::WarnTableSize(
   if (bytes > tableByteBudget) {
     std::cerr << std::format(
       "Warning: {} occurrence tables need ~{} bytes for {} symbols over a {}x{} "
-      "input; consider -Am (matches) or -Ad (edit distance), which avoid dense tables",
-      algorithm, bytes, symbols, m, n) << '\n';
+      "input; consider -Am (matches) or -Ad (edit distance) to avoid dense tables\n",
+      algorithm, bytes, symbols, m, n);
   }
 }
 
@@ -97,10 +97,10 @@ uint64_t Analysis::RecordingBudget(uint64_t m, uint64_t n, uint64_t symbols) {
 
 void Analysis::WarnRecordingSize(uint64_t records, uint64_t recordBudget) {
   std::cerr << std::format(
-    "Warning: RickTime match recording needs ~{:.3f} GB, "
-    "exceeding the ~{:.3f} GB budget; use -As (RickSpace) for linear memory instead",
+    "Warning: RickTime match recording may require ~{:.3f} GB, "
+    "exceeding the ~{:.3f} GB budget; use -As (RickSpace) for linear memory instead\n",
     (double)(records * recordBytes) / (1ull << 30),
-    (double)(recordBudget * recordBytes) / (1ull << 30)) << '\n';
+    (double)(recordBudget * recordBytes) / (1ull << 30));
 }
 
 void Analysis::SuggestRickTime(
@@ -116,9 +116,9 @@ void Analysis::SuggestRickTime(
   if (candidates > RecordingBudget(shorter, longer, symbols))
     return;                             // -At would exhaust memory
   std::cerr << std::format(
-    "Note: near-identical input (LCS {} of {}); "
-    "-At (RickTime) would likely fit and run ~2.6x faster",
-    length, shorter) << '\n';
+    "Note: near-identical inputs (LCS {} of {}); "
+    "-At (RickTime) would likely fit and run ~2.6x faster\n",
+    length, shorter);
 }
 
 uint64_t Analysis::MyersBudget(uint64_t m, uint64_t n) {
@@ -135,7 +135,7 @@ uint64_t Analysis::MyersBudget(uint64_t m, uint64_t n) {
 
 void Analysis::WarnMyersDistance(uint64_t distance, uint64_t budget) {
   std::cerr << std::format(
-    "Warning: Myers edit distance {} exceeds the {} budget; "
-    "use -As (RickSpace) or -At (RickTime) instead",
-    distance, budget) << '\n';
+    "Warning: Myers edit distance {} exceeds its {} budget; "
+    "use -As (RickSpace) or -At (RickTime) instead\n",
+    distance, budget);
 }

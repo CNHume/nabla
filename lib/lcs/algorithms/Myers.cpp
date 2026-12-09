@@ -73,7 +73,8 @@ namespace lcs::algorithms {
     // -Aa dispatch uses this to test whether Myers is in its fast range.
     //
     template <typename Sequence>
-    int64_t ProbeDistanceCore(const Sequence& s1, const Sequence& s2, int64_t budget) {
+    int64_t ProbeDistanceCore(const Sequence& s1, const Sequence& s2,
+      int64_t budget) {
       auto m = (int64_t)s1.size();
       auto n = (int64_t)s2.size();
       int64_t x = 0;
@@ -88,11 +89,17 @@ namespace lcs::algorithms {
       for (int64_t d = 1; d <= budget; d++) {
         vector<Index> v((size_t)(2 * d + 1), 0);
         for (int64_t k = -d; k <= d; k += 2) {
-          if (k == -d || (k != d && prev[(size_t)(k - 1 + d - 1)] < prev[(size_t)(k + 1 + d - 1)])) {
-            x = prev[(size_t)(k + 1 + d - 1)];         // down move (insertion)
+          auto downMove = k == -d ||
+            (k != d &&
+             prev[(size_t)(k - 1 + d - 1)] <
+             prev[(size_t)(k + 1 + d - 1)]);
+          if (downMove) {
+            // down move (insertion)
+            x = prev[(size_t)(k + 1 + d - 1)];
           }
           else {
-            x = prev[(size_t)(k - 1 + d - 1)] + 1;     // right move (deletion)
+            // right move (deletion)
+            x = prev[(size_t)(k - 1 + d - 1)] + 1;
           }
           y = x - k;
           while (x < m && y < n && s1[(size_t)x] == s2[(size_t)y]) {
@@ -174,7 +181,11 @@ namespace lcs::algorithms {
         auto& prev = V[(size_t)(d - 1)];
         vector<Index> v((size_t)(2 * d + 1), 0);
         for (int64_t k = -d; k <= d; k += 2) {
-          if (k == -d || (k != d && prev[(size_t)(k - 1 + d - 1)] < prev[(size_t)(k + 1 + d - 1)])) {
+          auto downMove = k == -d ||
+            (k != d &&
+             prev[(size_t)(k - 1 + d - 1)] <
+             prev[(size_t)(k + 1 + d - 1)]);
+          if (downMove) {
             // down move (insertion)
             x = prev[(size_t)(k + 1 + d - 1)];
           }
@@ -209,8 +220,9 @@ namespace lcs::algorithms {
       }
 
       //
-      // Reconstruction: walk back from (m, n) across the stored frontiers.  Each
-      // depth's snake contributes a run of matched positions on its diagonal.
+      // Reconstruction: walk back from (m, n) across the stored frontiers.
+      // The snake at each depth contributes a run of matched positions on
+      // its diagonal.
       //
       vector<Match> matches;
       x = (int64_t)m;
@@ -219,7 +231,11 @@ namespace lcs::algorithms {
         int64_t k = x - y;
         auto& prev = V[(size_t)(d - 1)];
         int64_t prevK;
-        if (k == -d || (k != d && prev[(size_t)(k - 1 + d - 1)] < prev[(size_t)(k + 1 + d - 1)])) {
+        auto downMove = k == -d ||
+          (k != d &&
+           prev[(size_t)(k - 1 + d - 1)] <
+           prev[(size_t)(k + 1 + d - 1)]);
+        if (downMove) {
           // down move (insertion) from k + 1
           prevK = k + 1;
         }
@@ -269,12 +285,14 @@ namespace lcs::algorithms {
   }
 
   int64_t Myers::ProbeDistance(
-    const u32string& s1, const u32string& s2, int64_t budget) {
+    const u32string& s1, const u32string& s2,
+    int64_t budget) {
     return ProbeDistanceCore(s1, s2, budget);
   }
 
   int64_t Myers::ProbeDistance(
-    const vector<string>& r1, const vector<string>& r2, int64_t budget) {
+    const vector<string>& r1, const vector<string>& r2,
+    int64_t budget) {
     return ProbeDistanceCore(r1, r2, budget);
   }
 
