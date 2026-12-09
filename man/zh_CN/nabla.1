@@ -84,6 +84,19 @@ RickSpace（2000 年）或 \fBt\fP RickTime（1995 年）。可以指定 \fB\-Ad
 \fB\-b\fP
 忽略空白：比较前将连续的空白折叠为单个空格，报告时再将跨度恢复为其原始位置。
 .TP 
+\fB\-B\fP\fI encoding\fP
+指定输入编码，同时为两个输入禁用字节顺序标记（BOM）检测：不会剥离任何开头的
+BOM。名称不区分大小写，可使用连字符或下划线。当文本文件以作为真实内容的 BOM 类字节开头时，或对于没有 BOM 的 UTF\-16/UTF\-32
+文件，请使用此选项。支持的编码：
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 打印（公共的、匹配的记录的）对应关系，而不是差异。
 .TP 
@@ -231,7 +244,8 @@ Hunt\-Szymanski 的匹配数，并缩小 Rick 引擎的出现表大小。\fB\-X\
 语言环境（特别是 \fBLANG\fP、\fBLC_ALL\fP 和 \fBLC_NUMERIC\fP）控制所报告计数中使用的千位分隔符，以及 \fB\-H\fP
 显示的语言环境名称。在语言环境定义了数字分组的系统上，计数会以逗号分隔符打印（例如 \fBLCS Length = 4,591,960\fP）；否则会不分组地打印。
 .SH 注释
-输入编码从字节顺序标记（BOM）中检测；UTF\-8、UTF\-16 和 UTF\-32 输入会被解码为 Unicode 码点。
+输入编码从字节顺序标记（BOM）中检测；UTF\-8、UTF\-16 和 UTF\-32 输入会被解码为 Unicode 码点。 \fB\-B\fP
+选项会覆盖此检测，显式声明编码。
 .SH 示例
 .TP 
 比较两个文件，以默认的逐行（顺序）格式显示它们的差异：

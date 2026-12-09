@@ -109,6 +109,22 @@ Witruimte negeren: vouw reeksen witruimte vóór de vergelijking samen tot
 enkele spaties.  Herstel daarna de bereiken naar hun oorspronkelijke
 posities voor de rapportage.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Geeft de invoercodering op en schakelt de detectie van de byte\-order mark
+(BOM) voor beide invoeren uit: er wordt geen voorloop\-BOM verwijderd. De
+naam is niet hoofdlettergevoelig en kan koppeltekens of underscores
+gebruiken. Gebruik dit wanneer een tekstbestand begint met BOM\-achtige bytes
+die echte inhoud zijn, of voor UTF\-16/UTF\-32\-bestanden zonder
+BOM. Ondersteunde coderingen:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Druk de correspondentie (de gemeenschappelijke, overeenkomende records) af
 in plaats van de verschillen.
@@ -329,7 +345,9 @@ als scheidingsteken afgedrukt (bijvoorbeeld \fBLCS Length = 4,591,960\fP);
 anders worden ze zonder groepering afgedrukt.
 .SH OPMERKINGEN
 Invoercodering wordt gedetecteerd aan de hand van een byte\-order mark (BOM);
-UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar Unicode\-codepunten.
+UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar
+Unicode\-codepunten. De optie \fB\-B\fP overschrijft deze detectie en geeft de
+codering expliciet op.
 .SH VOORBEELDEN
 .TP 
 Vergelijk twee bestanden en toon hun verschillen in de standaard, regel\-voor\-regel (sequentiële) indeling:

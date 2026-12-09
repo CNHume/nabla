@@ -113,6 +113,22 @@ Ignorar los espacios en blanco: contraer las series de espacios en blanco a
 espacios únicos antes de la comparación.  Restaurar los tramos a sus
 posiciones originales para la notificación posterior.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Especifica la codificación de entrada, desactivando la detección de marca de
+orden de bytes (BOM) para ambas entradas: no se elimina ningún BOM
+inicial. El nombre no distingue entre mayúsculas y minúsculas y puede usar
+guiones o guiones bajos. Úselo cuando un archivo de texto comience con bytes
+similares a un BOM que sean contenido real, o para archivos UTF\-16/UTF\-32
+sin BOM. Codificaciones admitidas:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Imprime la correspondencia (los registros comunes, coincidentes) en lugar de
 las diferencias.
@@ -332,7 +348,8 @@ lo contrario, se imprimen sin agrupar.
 .SH NOTAS
 La codificación de entrada se detecta a partir de una marca de orden de
 bytes (BOM); las entradas UTF\-8, UTF\-16 y UTF\-32 se decodifican en puntos de
-código Unicode.
+código Unicode. La opción \fB\-B\fP anula esta detección, declarando la
+codificación explícitamente.
 .SH EJEMPLOS
 .TP 
 Compara dos archivos, mostrando sus diferencias en el formato predeterminado, línea por línea (secuencial):

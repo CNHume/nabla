@@ -111,6 +111,23 @@ Leerraum ignorieren: Leerraumfolgen werden vor dem Vergleich zu einzelnen
 Leerzeichen zusammengefasst.  Die Bereiche werden für die spätere Ausgabe
 wieder auf ihre ursprünglichen Positionen ausgedehnt.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Gibt die Eingabekodierung an und deaktiviert die Erkennung der
+Byte\-Reihenfolge\-Markierung (BOM) für beide Eingaben: Es wird kein führendes
+BOM entfernt. Der Name unterscheidet nicht zwischen Groß\- und
+Kleinschreibung und kann Bindestriche oder Unterstriche enthalten. Verwenden
+Sie dies, wenn eine Textdatei mit BOM\-ähnlichen Bytes beginnt, die echter
+Inhalt sind, oder für UTF\-16/UTF\-32\-Dateien ohne BOM. Unterstützte
+Kodierungen:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Gibt die Übereinstimmung (die gemeinsamen, übereinstimmenden Datensätze)
 anstelle der Unterschiede aus.
@@ -333,7 +350,8 @@ andernfalls werden sie ohne Gruppierung ausgegeben.
 .SH ANMERKUNGEN
 Die Eingabekodierung wird anhand einer Byte\-Reihenfolge\-Markierung (BOM)
 erkannt; UTF\-8\-, UTF\-16\- und UTF\-32\-Eingaben werden in Unicode\-Codepoints
-dekodiert.
+dekodiert. Die Option \fB\-B\fP setzt diese Erkennung außer Kraft und legt die
+Kodierung ausdrücklich fest.
 .SH BEISPIELE
 .TP 
 Vergleicht zwei Dateien und zeigt ihre Unterschiede im standardmäßigen, zeilenweisen (sequenziellen) Format:

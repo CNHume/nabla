@@ -114,6 +114,22 @@ Ignora gli spazi bianchi: comprime le sequenze di spazi bianchi in spazi
 singoli prima del confronto.  Ripristina gli intervalli alle loro posizioni
 originali per la successiva segnalazione.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Specifica la codifica dell'input, disabilitando il rilevamento della marca
+di ordine dei byte (BOM) per entrambi gli input: nessun BOM iniziale viene
+rimosso. Il nome non distingue tra maiuscole e minuscole e può usare
+trattini o trattini bassi. Usare questa opzione quando un file di testo
+inizia con byte simili a un BOM che sono contenuto reale, o per file
+UTF\-16/UTF\-32 senza BOM. Codifiche supportate:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Stampa la corrispondenza (i record comuni, corrispondenti) invece delle
 differenze.
@@ -333,7 +349,8 @@ raggruppamento.
 .SH NOTE
 La codifica dell'input viene rilevata da una marca di ordine dei byte (BOM);
 gli input UTF\-8, UTF\-16 e UTF\-32 vengono decodificati in punti di codice
-Unicode.
+Unicode. L'opzione \fB\-B\fP esegue l'override di questo rilevamento,
+dichiarando esplicitamente la codifica.
 .SH ESEMPI
 .TP 
 Confronta due file, mostrando le loro differenze nel formato predefinito, riga per riga (sequenziale):

@@ -105,6 +105,21 @@ zadat \fB\-Ad\fP nebo \fB\-A d\fP.
 Ignorovat bílé znaky: Před porovnáním sbalí běhy bílých znaků do jediných
 mezer.  Poté obnoví rozsahy na jejich původní pozice pro účely hlášení.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Určuje vstupní kódování a vypíná detekci značky pořadí bajtů (BOM) pro oba
+vstupy: žádné úvodní BOM se neodstraňuje. Název nerozlišuje velikost písmen
+a může používat spojovníky nebo podtržítka. Použijte to, když textový soubor
+začíná bajty podobnými BOM, které jsou skutečným obsahem, nebo pro soubory
+UTF\-16/UTF\-32 bez BOM. Podporovaná kódování:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Místo rozdílů vypíše korespondenci (společné, shodující se záznamy).
 .TP 
@@ -306,7 +321,8 @@ oddělovači čárek (například \fBLCS Length = 4,591,960\fP); jinak se vypisu
 bez seskupení.
 .SH POZNÁMKY
 Vstupní kódování je detekováno podle značky pořadí bajtů (BOM); vstupy
-UTF\-8, UTF\-16 a UTF\-32 jsou dekódovány na kódové body Unicode.
+UTF\-8, UTF\-16 a UTF\-32 jsou dekódovány na kódové body Unicode. Volba \fB\-B\fP
+tuto detekci přepíše a kódování explicitně určí.
 .SH PŘÍKLADY
 .TP 
 Porovná dva soubory a zobrazí jejich rozdíly ve výchozím formátu řádek po řádku (sekvenčním):

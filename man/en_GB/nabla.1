@@ -104,6 +104,21 @@ Ignore whitespace: Collapse whitespace runs to single spaces before the
 comparison.  Restore spans to their original positions for reporting
 afterwards.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Specify the input encoding, disabling byte\-order\-mark (BOM) detection for
+both inputs: no leading BOM is stripped.  The name is case\-insensitive and
+may use hyphens or underscores.  Use this when a text file begins with
+BOM\-like bytes that are real content, or for UTF\-16/UTF\-32 files without a
+BOM.  Supported encodings:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Print the (the common, matching record) correspondence instead of
 differences.
@@ -308,7 +323,8 @@ printed with comma separators (for example \fBLCS Length = 4,591,960\fP);
 otherwise they are printed ungrouped.
 .SH NOTES
 Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-B\fP option
+overrides this detection, declaring the encoding explicitly.
 .SH EXAMPLES
 .TP 
 Compare two files, showing their differences in the default, line\-by\-line (sequential) format:

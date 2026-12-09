@@ -114,6 +114,22 @@ Ignoră spațiul alb: restrânge șirurile de spațiu alb la spații unice înai
 de comparare.  Restaurează apoi intervalele la pozițiile lor originale
 pentru raportare.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Specifică codificarea intrării, dezactivând detectarea marcajului de ordine
+a octeților (BOM) pentru ambele intrări: nu se elimină niciun BOM
+inițial. Numele nu face distincție între majuscule și minuscule și poate
+folosi cratime sau liniuțe de subliniere. Folosiți aceasta când un fișier
+text începe cu octeți asemănători BOM care sunt conținut real, sau pentru
+fișiere UTF\-16/UTF\-32 fără BOM. Codificări acceptate:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Afișează corespondența (înregistrările comune, potrivite) în locul
 diferențelor.
@@ -329,7 +345,8 @@ cifrelor, numărătorile sunt afișate cu separatoare de virgulă (de exemplu
 .SH NOTE
 Codificarea intrării este detectată dintr\-un marcaj de ordine a octeților
 (BOM); intrările UTF\-8, UTF\-16 și UTF\-32 sunt decodificate în puncte de cod
-Unicode.
+Unicode. Opțiunea \fB\-B\fP anulează această detectare, declarând explicit
+codificarea.
 .SH EXEMPLE
 .TP 
 Compară două fișiere, afișând diferențele lor în formatul implicit, linie cu linie (secvențial):

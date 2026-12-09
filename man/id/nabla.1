@@ -106,6 +106,22 @@ Abaikan spasi: Ciutkan rentetan spasi menjadi spasi tunggal sebelum
 perbandingan.  Pulihkan rentang ke posisi aslinya untuk pelaporan
 sesudahnya.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Menentukan pengodean masukan, menonaktifkan deteksi tanda urutan bita (BOM)
+untuk kedua masukan: tidak ada BOM di awal yang dihilangkan. Namanya tidak
+peka huruf besar\-kecil dan dapat menggunakan tanda hubung atau garis
+bawah. Gunakan ini ketika berkas teks dimulai dengan bita mirip BOM yang
+merupakan isi sesungguhnya, atau untuk berkas UTF\-16/UTF\-32 tanpa
+BOM. Pengodean yang didukung:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Cetak korespondensi (rekaman umum, yang cocok) alih\-alih perbedaan.
 .TP 
@@ -313,7 +329,8 @@ yang ditampilkan oleh \fB\-H\fP.  Pada sistem yang lokalnya mendefinisikan
 pengelompokan digit, hitungan dicetak dengan pemisah koma (misalnya \fBLCS Length = 4,591,960\fP); selain itu hitungan dicetak tanpa pengelompokan.
 .SH CATATAN
 Pengodean masukan dideteksi dari tanda urutan bita (BOM); masukan UTF\-8,
-UTF\-16, dan UTF\-32 didekode menjadi titik kode Unicode.
+UTF\-16, dan UTF\-32 didekode menjadi titik kode Unicode. Opsi \fB\-B\fP
+menggantikan deteksi ini, menyatakan pengodean secara eksplisit.
 .SH CONTOH
 .TP 
 Bandingkan dua berkas, menampilkan perbedaannya dalam format bawaan, baris demi baris (sekuensial):

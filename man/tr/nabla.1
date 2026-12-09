@@ -103,6 +103,21 @@ LCS algoritmasını belirtin: \fBa\fP Otomatik (varsayılan), \fBd\fP Myers (198
 Boşlukları yok say: Karşılaştırmadan önce boşluk dizilerini tek boşluklara
 indirge.  Ardından raporlama için aralıkları özgün konumlarına geri getir.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Girdi kodlamasını belirtir ve her iki girdi için bayt sırası işareti (BOM)
+algılamasını devre dışı bırakır: baştaki hiçbir BOM kaldırılmaz. Ad,
+büyük/küçük harf duyarlı değildir ve tire veya alt çizgi kullanabilir. Bunu,
+bir metin dosyası gerçek içerik olan BOM benzeri baytlarla başladığında veya
+BOM'suz UTF\-16/UTF\-32 dosyaları için kullanın. Desteklenen kodlamalar:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Farklar yerine (ortak, eşleşen kayıt) karşılıklarını yazdır.
 .TP 
@@ -308,7 +323,8 @@ sayılar virgül ayraçlarıyla yazdırılır (örneğin \fBLCS Length = 4,591,9
 aksi takdirde gruplanmadan yazdırılır.
 .SH NOTLAR
 Girdi kodlaması bir bayt sırası işaretinden (BOM) algılanır; UTF\-8, UTF\-16
-ve UTF\-32 girdileri Unicode kod noktalarına çözülür.
+ve UTF\-32 girdileri Unicode kod noktalarına çözülür. \fB\-B\fP seçeneği bu
+algılamayı geçersiz kılarak kodlamayı açıkça bildirir.
 .SH ÖRNEKLER
 .TP 
 İki dosyayı karşılaştır ve farklarını varsayılan, satır satır (sıralı) biçimde göster:

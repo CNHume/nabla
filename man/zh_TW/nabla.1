@@ -84,6 +84,18 @@ RickSpace (2000) 或 \fBt\fP RickTime (1995)。可指定 \fB\-Ad\fP 或 \fB\-A d
 \fB\-b\fP
 忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始位置。
 .TP 
+\fB\-B\fP\fI encoding\fP
+指定輸入編碼，同時為兩個輸入停用位元組順序標記（BOM）偵測：不會移除任何開頭的 BOM。名稱不區分大小寫，可使用連字號或底線。當文字檔以作為實際內容的
+BOM 類位元組開頭時，或對於沒有 BOM 的 UTF\-16/UTF\-32 檔案，請使用此選項。支援的編碼：
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 列印（共同、匹配之記錄的）對應關係，而非差異。
 .TP 
@@ -231,7 +243,8 @@ RickTime（時間）；當匹配密集（\fIr\fP 較高）、只要其主導匹�
 地區設定（特別是 \fBLANG\fP、\fBLC_ALL\fP 與 \fBLC_NUMERIC\fP）控制報告計數時所用的千位分隔符號，以及 \fB\-H\fP
 所顯示的地區設定名稱。在定義了數字分組的地區設定之系統上，計數會以逗號分隔符列印（例如 \fBLCS Length = 4,591,960\fP）；否則會以未分組的形式列印。
 .SH 備註
-輸入編碼由位元組順序標記（BOM）偵測；UTF\-8、UTF\-16 及 UTF\-32 輸入會被解碼為 Unicode 碼點。
+輸入編碼由位元組順序標記（BOM）偵測；UTF\-8、UTF\-16 及 UTF\-32 輸入會被解碼為 Unicode 碼點。 \fB\-B\fP
+選項會覆寫此偵測，明確宣告編碼。
 .SH 範例
 .TP 
 比較兩個檔案，以預設的逐行（順序）格式顯示其差異：

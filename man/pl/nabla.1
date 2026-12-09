@@ -108,6 +108,22 @@ Ignoruj białe znaki: przed porównaniem zwija ciągi białych znaków do
 pojedynczych spacji.  Potem przywraca zakresy do ich pierwotnych pozycji na
 potrzeby raportowania.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Określa kodowanie wejścia, wyłączając wykrywanie znacznika kolejności bajtów
+(BOM) dla obu danych wejściowych: żaden wiodący BOM nie jest usuwany. Nazwa
+nie rozróżnia wielkości liter i może używać łączników lub podkreśleń. Użyj
+tego, gdy plik tekstowy zaczyna się od bajtów podobnych do BOM, które są
+rzeczywistą treścią, lub dla plików UTF\-16/UTF\-32 bez BOM. Obsługiwane
+kodowania:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 Wypisuje korespondencję (wspólne, dopasowane rekordy) zamiast różnic.
 .TP 
@@ -320,7 +336,8 @@ razie są wypisywane bez grupowania.
 .SH UWAGI
 Kodowanie wejścia jest wykrywane na podstawie znacznika kolejności bajtów
 (BOM); dane wejściowe UTF\-8, UTF\-16 i UTF\-32 są dekodowane do punktów
-kodowych Unicode.
+kodowych Unicode. Opcja \fB\-B\fP nadpisuje to wykrywanie, jawnie deklarując
+kodowanie.
 .SH PRZYKŁADY
 .TP 
 Porównaj dwa pliki, pokazując ich różnice w domyślnym formacie wiersz po wierszu (sekwencyjnym):

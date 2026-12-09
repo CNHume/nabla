@@ -106,6 +106,21 @@ Bỏ qua khoảng trắng: Thu gọn các chuỗi khoảng trắng liên tiếp 
 cách trước khi so sánh.  Khôi phục các khoảng về vị trí ban đầu của chúng để
 báo cáo sau đó.
 .TP 
+\fB\-B\fP\fI encoding\fP
+Chỉ định mã hóa đầu vào, tắt tính năng phát hiện dấu thứ tự byte (BOM) cho
+cả hai đầu vào: không có BOM dẫn đầu nào bị loại bỏ. Tên không phân biệt chữ
+hoa chữ thường và có thể dùng dấu gạch nối hoặc dấu gạch dưới. Dùng tùy chọn
+này khi một tệp văn bản bắt đầu bằng các byte giống BOM là nội dung thực,
+hoặc cho các tệp UTF\-16/UTF\-32 không có BOM. Các mã hóa được hỗ trợ:
+.nf
+Encoding    Byte order
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
 \fB\-C\fP
 In phần tương ứng (bản ghi chung, trùng khớp) thay vì các khác biệt.
 .TP 
@@ -307,7 +322,8 @@ tên ngôn ngữ địa phương được hiển thị bởi \fB\-H\fP.  Trên h
 tách (ví dụ \fBLCS Length = 4,591,960\fP); nếu không, chúng được in không nhóm.
 .SH "GHI CHÚ"
 Mã hóa đầu vào được phát hiện từ dấu thứ tự byte (BOM); các đầu vào UTF\-8,
-UTF\-16 và UTF\-32 được giải mã thành các điểm mã Unicode.
+UTF\-16 và UTF\-32 được giải mã thành các điểm mã Unicode. Tùy chọn \fB\-B\fP ghi
+đè việc phát hiện này, khai báo mã hóa một cách rõ ràng.
 .SH "VÍ DỤ"
 .TP 
 So sánh hai tệp, hiển thị các khác biệt của chúng theo định dạng mặc định, từng dòng một (tuần tự):
