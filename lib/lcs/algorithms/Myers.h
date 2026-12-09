@@ -65,7 +65,8 @@ namespace lcs::algorithms {
     // O(D^2) reconstruction history.
     //
     static std::int64_t ProbeDistance(
-      const std::u32string& s1, const std::u32string& s2, std::int64_t budget);
+      const std::u32string& s1, const std::u32string& s2,
+      std::int64_t budget);
     static std::int64_t ProbeDistance(
       const std::vector<std::string>& r1, const std::vector<std::string>& r2,
       std::int64_t budget);

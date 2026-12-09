@@ -247,13 +247,17 @@ namespace lcs::algorithms {
         int64_t prevY = prevX - prevK;
         int64_t startX = prevK == k + 1 ? prevX : prevX + 1;
         // Emit the snake high-to-low so the reverse() below yields ascending rows.
-        for (int64_t i = x - 1; i >= startX; i--)
-          matches.push_back({ .row = (Index)i, .column = (Index)(i - k) });
+        for (int64_t i = x - 1; i >= startX; i--) {
+          Match snake{ .row = (Index)i, .column = (Index)(i - k) };
+          matches.push_back(snake);
+        }
         x = prevX;
         y = prevY;
       }
-      for (int64_t i = x - 1; i >= 0; i--)
-        matches.push_back({ .row = (Index)i, .column = (Index)i });
+      for (int64_t i = x - 1; i >= 0; i--) {
+        Match prefix{ .row = (Index)i, .column = (Index)i };
+        matches.push_back(prefix);
+      }
 
       reverse(matches.begin(), matches.end());
 
