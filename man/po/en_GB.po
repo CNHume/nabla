@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: nabla 1.5.2\n"
+"Project-Id-Version: nabla 1.5.3\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
 "POT-Creation-Date: 2026-12-09 02:10-0800\n"
 "PO-Revision-Date: 2026-11-29 13:51-0800\n"
