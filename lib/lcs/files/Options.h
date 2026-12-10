@@ -49,7 +49,7 @@ namespace lcs::files {
     bool isword = false;
 
     bool hasEncoding = false;           // -B explicit encoding supplied
-    Encoding::Kind encoding = Encoding::None;   // valid only when hasEncoding
+    Encoding::Kind encoding = Encoding::None;
 
     bool hasQueryId = false;
     std::string queryName;              // -q record name for query file (filename2)

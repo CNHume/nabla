@@ -194,11 +194,10 @@ Length File::Difference(
       auto pmatches = intervals != nullptr ? &matches : nullptr;
       const bool merge = true;           // unified view
       length = Record::Difference(
-        pintervals, statistics, progress, r1, r2,
+        pintervals, statistics, progress, pmatches, r1, r2,
         options.algorithm, options.ignorecase, options.ignorespace,
         options.isjoin, options.isverbose, options.isaffix,
-        options.join, options.prefix, options.suffix,
-        pmatches, merge);
+        options.join, options.prefix, options.suffix, merge);
       if (intervals != nullptr) {
         auto editIntervals = Edit::BuildIntervals(
           matches, differences, options.prefix, options.suffix);
@@ -212,7 +211,7 @@ Length File::Difference(
       auto format = Formatter::Make(
         options.format, options.width);
       length = Record::Difference(
-        intervals, statistics, progress, r1, r2,
+        intervals, statistics, progress, nullptr, r1, r2,
         options.algorithm, options.ignorecase, options.ignorespace,
         options.isjoin, options.isverbose, options.isaffix,
         options.join, options.prefix, options.suffix);

@@ -166,7 +166,7 @@ namespace cli {
           if (name != nullptr) {
             auto kind = files::Encoding::KindOf(name);
             if (!files::Encoding::IsSupported(kind)) {
-              auto message = std::format("unsupported encoding kind: {}", name);
+              auto message = std::format("encoding not supported: {}", name);
               throw invalid_argument(message);
             }
             encoding = kind;

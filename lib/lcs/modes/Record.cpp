@@ -120,11 +120,12 @@ namespace lcs::modes {
 
   Length Record::Difference(
     shared_ptr<Delta>* differences,
-    Statistics* statistics, Progress* progress,
+    Statistics* statistics,
+    Progress* progress,
+    shared_ptr<Delta>* matches,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
     bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix,
-    shared_ptr<Delta>* matches, bool merge) {
+    uint32_t join, uint32_t prefix, uint32_t suffix, bool merge) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
