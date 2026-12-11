@@ -32,7 +32,7 @@ Switch the running example by editing `A`/`B` at the top of the script.
 Requires the TinyTeX install described below (or any TeX Live with `pgf`).
 
 ```sh
-PATH="$PWD/../../.texlive/bin/x86_64-linux:$PATH" latexmk -pdf -jobname=Announcement -interaction=nonstopmode main.tex
+PATH="$PWD/../../../.texlive/bin/x86_64-linux:$PATH" latexmk -pdf -jobname=Announcement -interaction=nonstopmode main.tex
 ```
 
 The surfaced output is `Announcement.pdf` (alongside this README).

@@ -21,7 +21,7 @@ build-*/
 # page in environments without apt/sudo.
 .build/
 
-# Local TeX install (TinyTeX under .texlive/) for Papers/Announcement; see the
+# Local TeX install (TinyTeX under .texlive/) for Doc/Papers/Announcement; see the
 # README there for the install command and package list.
 .texlive/
 

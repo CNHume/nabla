@@ -1,7 +1,7 @@
 # Benchmark Plan — nabla performance case
 
 Status: plan.  Companion to `Doc/LCS Performance.md` (existing synthetic
-crossover data) and the LaTeX scaffold in `Papers/Announcement/`.
+crossover data) and the LaTeX scaffold in `Doc/Papers/Announcement/`.
 
 ## 1. The claim to defend
 
