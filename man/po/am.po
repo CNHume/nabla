@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.5.3\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-11 01:18-0800\n"
+"POT-Creation-Date: 2026-12-11 01:50-0800\n"
 "PO-Revision-Date: 2026-11-29 11:06-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -184,7 +184,7 @@ msgstr ""
 "የማነጻጸሪያ አልጎሪዝም የሚመርጥ ሂዩሪስቲክ።"
 
 #. type: TP
-#: nabla.1:65 nabla.1:397
+#: nabla.1:65 nabla.1:396
 #, no-wrap
 msgid "B<d>"
 msgstr "B<d>"
@@ -200,7 +200,7 @@ msgstr ""
 "I<D> የአርትዖት ርቀት ነው)፤ ቅርብ-ተመሳሳይ ለሆኑ ግብዓቶች ፈጣኑ ነው።"
 
 #. type: TP
-#: nabla.1:72 nabla.1:408
+#: nabla.1:72 nabla.1:407
 #, no-wrap
 msgid "B<m>"
 msgstr "B<m>"
@@ -215,7 +215,7 @@ msgstr ""
 "ማዘመን፣ እዚህ r የመመሳሰሎች ብዛት ነው።"
 
 #. type: TP
-#: nabla.1:76 nabla.1:413
+#: nabla.1:76 nabla.1:412
 #, no-wrap
 msgid "B<s>"
 msgstr "B<s>"
@@ -229,7 +229,7 @@ msgstr ""
 "RickSpace (Rick 2000)፦ ወደፊት/ወደኋላ ቅርጾች እና የ Hirschberg ድግግሞሽ በ O(ns) ቦታ።"
 
 #. type: TP
-#: nabla.1:80 nabla.1:418
+#: nabla.1:80 nabla.1:417
 #, no-wrap
 msgid "B<t>"
 msgstr "B<t>"
@@ -372,36 +372,35 @@ msgid "B<-B>"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:152
+#: nabla.1:151
 msgid ""
 "Ignore all 25 Unicode White_Space code points.  Collapse runs to single "
-"spaces as with B<-b>, which this option implies.  Only effective for decoded "
-"(text, word, FASTA)  input; record (byte) input degrades to C-locale "
-"whitespace."
+"spaces as with B<-b>, which this option implies.  Requires text mode (-T, "
+"-F, or -Q)."
 msgstr ""
 
 #. type: TP
-#: nabla.1:152
+#: nabla.1:151
 #, no-wrap
 msgid "B<-C>"
 msgstr "B<-C>"
 
 #. type: Plain text
-#: nabla.1:155
+#: nabla.1:154
 msgid ""
 "Print the (the common, matching record) correspondence instead of "
 "differences."
 msgstr "ከልዩነቶቹ ይልቅ ተመሳሳይነቱን (የጋራውን፣ የሚመሳሰሉትን መዝገቦች) ያትም።"
 
 #. type: TP
-#: nabla.1:155
+#: nabla.1:154
 #, fuzzy, no-wrap
 #| msgid "B<-B>I< encoding>"
 msgid "B<-E>I< encoding>"
 msgstr "B<-B>I< encoding>"
 
 #. type: Plain text
-#: nabla.1:162
+#: nabla.1:161
 msgid ""
 "Specify the input encoding, disabling byte-order-mark (BOM) detection for "
 "both inputs: no leading BOM is stripped.  The name is case-insensitive and "
@@ -415,7 +414,7 @@ msgstr ""
 "ይህን ይጠቀሙ። የሚደገፉ ኢንኮዲንጎች፡"
 
 #. type: Plain text
-#: nabla.1:169
+#: nabla.1:168
 #, no-wrap
 msgid ""
 "Encoding    Byte order\n"
@@ -433,13 +432,13 @@ msgstr ""
 "UTF-32BE    big-endian\n"
 
 #. type: TP
-#: nabla.1:170
+#: nabla.1:169
 #, no-wrap
 msgid "B<-F>"
 msgstr "B<-F>"
 
 #. type: Plain text
-#: nabla.1:185
+#: nabla.1:184
 msgid ""
 "Interpret the input files as FASTA, parsing FASTA headers if present.  "
 "Implies B<-T>.  Only one FASTA record of each file is used (either the "
@@ -455,13 +454,13 @@ msgstr ""
 "መዝገብ በማስጠንቀቂያ ይገለጻል።"
 
 #. type: TP
-#: nabla.1:185
+#: nabla.1:184
 #, no-wrap
 msgid "B<-G>"
 msgstr "B<-G>"
 
 #. type: Plain text
-#: nabla.1:196
+#: nabla.1:195
 msgid ""
 "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and "
 "file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>."
@@ -470,24 +469,24 @@ msgstr ""
 "B<-C>፣ B<-u> ወይም B<-y> ጋር አይጣጣምም።"
 
 #. type: TP
-#: nabla.1:196
+#: nabla.1:195
 #, no-wrap
 msgid "B<-h>"
 msgstr "B<-h>"
 
 #. type: Plain text
-#: nabla.1:199
+#: nabla.1:198
 msgid "Print the usage synopsis; then exit."
 msgstr "የአጠቃቀም ማጠቃለያን አትም፤ ከዚያ ውጣ።"
 
 #. type: TP
-#: nabla.1:199
+#: nabla.1:198
 #, no-wrap
 msgid "B<-H>"
 msgstr "B<-H>"
 
 #. type: Plain text
-#: nabla.1:202
+#: nabla.1:201
 msgid ""
 "Print information describing the host environment: hostname, locale, "
 "processor type, and memory; then exit."
@@ -496,49 +495,49 @@ msgstr ""
 "ከዚያ ውጣ።"
 
 #. type: TP
-#: nabla.1:202
+#: nabla.1:201
 #, no-wrap
 msgid "B<-i>"
 msgstr "B<-i>"
 
 #. type: Plain text
-#: nabla.1:205
+#: nabla.1:204
 msgid "Ignore case when comparing elements of the input sequences."
 msgstr "የግብዓት ቅደም ተከተሎችን አካላት ሲያወዳድሩ የፊደል መጠንን ችላ በል።"
 
 #. type: TP
-#: nabla.1:205
+#: nabla.1:204
 #, no-wrap
 msgid "B<-j>I< join>"
 msgstr "B<-j>I< join>"
 
 #. type: Plain text
-#: nabla.1:210
+#: nabla.1:209
 msgid ""
 "Coalesce nearby differences that lie within I<join> elements of each other."
 msgstr "እርስ በእርሳቸው በ I<join> አካላት ርቀት ውስጥ ያሉ ቅርብ ልዩነቶችን ያዋህዳል።"
 
 #. type: TP
-#: nabla.1:210
+#: nabla.1:209
 #, no-wrap
 msgid "B<-l>"
 msgstr "B<-l>"
 
 #. type: Plain text
-#: nabla.1:213
+#: nabla.1:212
 msgid ""
 "Report only the LCS length.  Skip reconstruction and formatting of the "
 "differences."
 msgstr "የ LCS ርዝመትን ብቻ ሪፖርት አድርግ።  የልዩነቶቹን መልሶ መገንባት እና ቅርጸት መስጠት ይዝለል።"
 
 #. type: TP
-#: nabla.1:213
+#: nabla.1:212
 #, no-wrap
 msgid "B<-p>I< prefix>"
 msgstr "B<-p>I< prefix>"
 
 #. type: Plain text
-#: nabla.1:220
+#: nabla.1:219
 msgid ""
 "Print I<prefix> lines of context before each difference.  See B<-a> to set "
 "both prefix and suffix at once."
@@ -547,13 +546,13 @@ msgstr ""
 "ለማዘጋጀት B<-a>ን ይመልከቱ።"
 
 #. type: TP
-#: nabla.1:220
+#: nabla.1:219
 #, no-wrap
 msgid "B<-P>"
 msgstr "B<-P>"
 
 #. type: Plain text
-#: nabla.1:224
+#: nabla.1:223
 msgid ""
 "Draw a bar to standard error to monitor progress while the LCS is being "
 "computed.  The progress bar is shown only when standard error is a terminal."
@@ -562,13 +561,13 @@ msgstr ""
 "ስህተት ተርሚናል ሲሆን ብቻ ነው።"
 
 #. type: TP
-#: nabla.1:224
+#: nabla.1:223
 #, no-wrap
 msgid "B<-q>I< record_id>"
 msgstr "B<-q>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:237
+#: nabla.1:236
 msgid ""
 "Select a specific FASTA record of I<file2> to be used as the I<query>; "
 "implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
@@ -580,13 +579,13 @@ msgstr ""
 "file2 የመጀመሪያ መዝገብ በነባሪ ያገለግላል።"
 
 #. type: TP
-#: nabla.1:237
+#: nabla.1:236
 #, no-wrap
 msgid "B<-Q>"
 msgstr "B<-Q>"
 
 #. type: Plain text
-#: nabla.1:250
+#: nabla.1:249
 msgid ""
 "Treats the I<file1> and I<file2> command line arguments as literal strings "
 "rather than as filenames; implies B<-T>.  Incompatible with B<-F>, B<-q>, "
@@ -596,13 +595,13 @@ msgstr ""
 "ይይዛል፤ B<-T>ን ያመለክታል።  ከ B<-F>፣ B<-q> እና B<-r> ጋር አይጣጣምም።"
 
 #. type: TP
-#: nabla.1:250
+#: nabla.1:249
 #, no-wrap
 msgid "B<-r>I< record_id>"
 msgstr "B<-r>I< record_id>"
 
 #. type: Plain text
-#: nabla.1:263
+#: nabla.1:262
 msgid ""
 "Select a specific FASTA record of I<file1> to be used as the I<reference>; "
 "implies B<-F>.  A I<record_id> names a FASTA record, as detailed below.  If "
@@ -614,7 +613,7 @@ msgstr ""
 "file1 የመጀመሪያ መዝገብ በነባሪ ያገለግላል።"
 
 #. type: Plain text
-#: nabla.1:269
+#: nabla.1:268
 msgid ""
 "A FASTA I<record_id> identifies a record in one of two ways: If it is a "
 "numeric string, it is interpreted as a 1-based record index.  Otherwise it "
@@ -624,7 +623,7 @@ msgstr ""
 "የሚቆጠር የመዝገብ መረጃ ጠቋሚ ተደርጎ ይተረጎማል።  ካልሆነ ግን እንደ መዝገብ ስም ይተረጎማል።"
 
 #. type: Plain text
-#: nabla.1:282
+#: nabla.1:281
 msgid ""
 "Record names may be preceded by an equal sign B<(=)> to indicate that the "
 "subsequent string is to be interpreted as a record name, even if it may "
@@ -638,7 +637,7 @@ msgstr ""
 "42B<.>"
 
 #. type: Plain text
-#: nabla.1:291
+#: nabla.1:290
 msgid ""
 "A valid record name must be an exact, case-sensitive match on the "
 "identifier, the first whitespace-delimited token of the 'E<gt>' definition "
@@ -652,13 +651,13 @@ msgstr ""
 "መግለጫ ወደ መደበኛ ስህተት ይዘረዘራሉ።"
 
 #. type: TP
-#: nabla.1:291
+#: nabla.1:290
 #, no-wrap
 msgid "B<-s>I< suffix>"
 msgstr "B<-s>I< suffix>"
 
 #. type: Plain text
-#: nabla.1:298
+#: nabla.1:297
 msgid ""
 "Print I<suffix> lines of context after each difference.  See B<-a> to set "
 "both prefix and suffix at once."
@@ -667,26 +666,26 @@ msgstr ""
 "ለማዘጋጀት B<-a>ን ይመልከቱ።"
 
 #. type: TP
-#: nabla.1:298
+#: nabla.1:297
 #, no-wrap
 msgid "B<-t>I< tabsize>"
 msgstr "B<-t>I< tabsize>"
 
 #. type: Plain text
-#: nabla.1:302
+#: nabla.1:301
 msgid ""
 "Set the (default 8) tab size used to expand tab characters in record mode "
 "output."
 msgstr "በመዝገብ ሁነታ ውጤት ውስጥ የታብ ቁምፊዎችን ለማስፋት የሚያገለግለውን የታብ መጠን ያዘጋጃል (ነባሪ 8)።"
 
 #. type: TP
-#: nabla.1:302
+#: nabla.1:301
 #, no-wrap
 msgid "B<-T>"
 msgstr "B<-T>"
 
 #. type: Plain text
-#: nabla.1:306
+#: nabla.1:305
 msgid ""
 "Compare the whole file in text mode, as a sequence of Unicode code points "
 "rather than line-by-line records."
@@ -694,13 +693,13 @@ msgstr ""
 "ሙሉውን ፋይል በጽሑፍ ሁነታ፣ ከመስመር-በ-መስመር መዝገቦች ይልቅ እንደ የዩኒኮድ የኮድ ነጥቦች ቅደም ተከተል አወዳድር።"
 
 #. type: TP
-#: nabla.1:306
+#: nabla.1:305
 #, no-wrap
 msgid "B<-u>"
 msgstr "B<-u>"
 
 #. type: Plain text
-#: nabla.1:333
+#: nabla.1:332
 msgid ""
 "Emit a GNU unified diff patch of the two files (the Edit format) instead of "
 "the default differences view.  Context lines come from B<-p> (prefix) and B<-"
@@ -717,13 +716,13 @@ msgstr ""
 "l>፣ B<-Q>፣ B<-T> እና B<-y> ጋር አይጣጣምም።  B<-u> የቃል ሁነታን አይደግፍም።"
 
 #. type: TP
-#: nabla.1:333
+#: nabla.1:332
 #, no-wrap
 msgid "B<-v>"
 msgstr "B<-v>"
 
 #. type: Plain text
-#: nabla.1:339
+#: nabla.1:338
 msgid ""
 "Enable verbose output: Print the LCS length, the start and finish wall-clock "
 "times, and a timing summary; by default, only the differences are shown.  "
@@ -733,24 +732,24 @@ msgstr ""
 "ያትማል፤ በነባሪ ልዩነቶቹ ብቻ ይታያሉ።  በ B<-F>፣ የተሰሩት FASTA መዝገቦች ስም እና መግለጫ ሪፖርት ይደረጋሉ።"
 
 #. type: TP
-#: nabla.1:339
+#: nabla.1:338
 #, no-wrap
 msgid "B<-V>"
 msgstr "B<-V>"
 
 #. type: Plain text
-#: nabla.1:342
+#: nabla.1:341
 msgid "Print the version; then exit."
 msgstr "ስሪቱን አትም፤ ከዚያ ውጣ።"
 
 #. type: TP
-#: nabla.1:342
+#: nabla.1:341
 #, no-wrap
 msgid "B<-w>"
 msgstr "B<-w>"
 
 #. type: Plain text
-#: nabla.1:345
+#: nabla.1:344
 msgid ""
 "Split every line into whitespace-delimited words; and compare the entire "
 "sequence of words in record mode."
@@ -758,13 +757,13 @@ msgstr ""
 "እያንዳንዱን መስመር በባዶ ቦታ ወደ ተለያዩ ቃላት ከፍል፤ እና ሙሉውን የቃላት ቅደም ተከተል በመዝገብ ሁነታ አወዳድር።"
 
 #. type: TP
-#: nabla.1:345
+#: nabla.1:344
 #, no-wrap
 msgid "B<-X>"
 msgstr "B<-X>"
 
 #. type: Plain text
-#: nabla.1:353
+#: nabla.1:352
 msgid ""
 "Skip Affix Trimming.  By default, nabla strips affixes (both prefixes and "
 "suffixes) common to the inputs.  It then determines the LCS on whatever "
@@ -777,26 +776,26 @@ msgstr ""
 "ይመለሳሉ።  የ B<-X> አማራጭ የቅጥያ መቁረጥን የአፈጻጸም ጥቅም ለመወሰን ሊያገለግል ይችላል።"
 
 #. type: TP
-#: nabla.1:353
+#: nabla.1:352
 #, no-wrap
 msgid "B<-y>"
 msgstr "B<-y>"
 
 #. type: Plain text
-#: nabla.1:357
+#: nabla.1:356
 msgid ""
 "Emit side-by-side (parallel) output, in a manner similar to that of "
 "B<diff>(1)."
 msgstr "ከ B<diff>(1) ጋር በሚመሳሰል መንገድ ጎን ለጎን (ትይዩ) ውጤት ያወጣል።"
 
 #. type: TP
-#: nabla.1:357
+#: nabla.1:356
 #, no-wrap
 msgid "B<-Y>I< width>"
 msgstr "B<-Y>I< width>"
 
 #. type: Plain text
-#: nabla.1:364
+#: nabla.1:363
 msgid ""
 "Set the per-side content width used by the parallel B<-y> format (default "
 "80, minimum 7).  Content is truncated to this width, so the total output "
@@ -806,7 +805,7 @@ msgstr ""
 "እስከዚህ ስፋት ይቆረጣል፣ ስለዚህ አጠቃላይ የውጤት መስመር 1 + 2 x ስፋት ቁምፊዎች ነው፤ የ B<-y>ን ያመለክታል።"
 
 #. type: Plain text
-#: nabla.1:372
+#: nabla.1:371
 msgid ""
 "The B<-h>, B<-H>, and B<-V> switches are early-exit switches: They each "
 "print their report, then terminate without processing input files."
@@ -815,7 +814,7 @@ msgstr ""
 "የግብዓት ፋይሎችን ሳያሰሩ ያቋርጣሉ።"
 
 #. type: Plain text
-#: nabla.1:377
+#: nabla.1:376
 msgid ""
 "A double hyphen B<--> can be used to end command line options.  Remaining "
 "arguments are assumed to be operands, so a file whose name begins with a "
@@ -825,13 +824,13 @@ msgstr ""
 "ይቆጠራሉ፣ ስለዚህ ስሙ በሰረዝ የሚጀምር ፋይል ከድርብ ሰረዝ በኋላ ሊመጣ ይችላል።"
 
 #. type: SH
-#: nabla.1:377
+#: nabla.1:376
 #, no-wrap
 msgid "ALGORITHM"
 msgstr "አልጎሪዝም"
 
 #. type: Plain text
-#: nabla.1:382
+#: nabla.1:381
 msgid ""
 "The B<-A> option chooses among four algorithms, each fastest in its own "
 "regime.  Three independent properties of the input decide which regime "
@@ -841,47 +840,47 @@ msgstr ""
 "ባህሪያት የትኛው አገዛዝ እንደሚተገበር ይወስናሉ፦"
 
 #. type: TP
-#: nabla.1:382
+#: nabla.1:381
 #, no-wrap
 msgid "Edit distance"
 msgstr "የአርትዖት ርቀት"
 
 #. type: Plain text
-#: nabla.1:386
+#: nabla.1:385
 msgid "I<D>: insertions plus deletions of the minimal edit script."
 msgstr "I<D>፦ የአነስተኛው የአርትዖት ስክሪፕት ማስገቢያዎች እና መሰረዣዎች ድምር።"
 
 #. type: TP
-#: nabla.1:386
+#: nabla.1:385
 #, no-wrap
 msgid "Match count"
 msgstr "የመመሳሰል ብዛት"
 
 #. type: Plain text
-#: nabla.1:391
+#: nabla.1:390
 msgid ""
 "I<r>: the number of matched position pairs; low for sparse matches, high for "
 "small alphabets."
 msgstr "I<r>፦ የተመሳሰሉ የአቀማመጥ ጥንዶች ብዛት፤ ለአልፎ አልፎ መመሳሰሎች ዝቅተኛ፣ ለትንንሽ ፊደላት ከፍተኛ።"
 
 #. type: TP
-#: nabla.1:391
+#: nabla.1:390
 #, no-wrap
 msgid "Alphabet size"
 msgstr "የፊደል መጠን"
 
 #. type: Plain text
-#: nabla.1:395
+#: nabla.1:394
 msgid "I<s>: number of distinct symbols, which sizes the Rick table builds."
 msgstr "I<s>፦ የተለያዩ ምልክቶች ብዛት፣ ይህም የ Rick ሰንጠረዥ የሚገነባበትን መጠን ይወስናል።"
 
 #. type: Plain text
-#: nabla.1:397
+#: nabla.1:396
 msgid "The algorithms and their regimes:"
 msgstr "አልጎሪዝሞቹ እና አገዛዞቻቸው፦"
 
 #. type: Plain text
-#: nabla.1:408
+#: nabla.1:407
 msgid ""
 "Myers (edit distance); Fastest on near-identical input (where I<D> is "
 "small).  The O(ND) minimal edit-distance algorithm (B<N> the sum of the two "
@@ -893,7 +892,7 @@ msgstr ""
 "ካሬ ጋር ያድጋል፣ ስለዚህ በማህደረ ትውስታ-ተኮር በጀት ይገደባል።"
 
 #. type: Plain text
-#: nabla.1:413
+#: nabla.1:412
 msgid ""
 "Hunt-Szymanski (matches); Fastest when the matches are sparse (low I<r>, "
 "large alphabet), the regime its threshold array is built for."
@@ -902,7 +901,7 @@ msgstr ""
 "የገደብ ድርድሩ የተገነባለት አገዛዝ ነው።"
 
 #. type: Plain text
-#: nabla.1:418
+#: nabla.1:417
 msgid ""
 "RickSpace (space): the linear-memory fallback; O(ns) space via Hirschberg "
 "recursion, so it never exhausts memory and completes when no other algorithm "
@@ -912,7 +911,7 @@ msgstr ""
 "ትውስታን ፈጽሞ አያሟጥጥም እና ሌላ አልጎሪዝም ባልሰራበት ጊዜ ያጠናቅቃል።"
 
 #. type: Plain text
-#: nabla.1:423
+#: nabla.1:422
 msgid ""
 "RickTime (time); Fastest when the matches are dense (high I<r>), as long as "
 "its dominant-match recording fits in memory."
@@ -921,7 +920,7 @@ msgstr ""
 "ውስጥ እስከሚገባ ድረስ።"
 
 #. type: Plain text
-#: nabla.1:431
+#: nabla.1:430
 msgid ""
 "Automatic dispatch ( B<-Aa>, the default) estimates I<D> and I<r> from the "
 "symbol counts and selects in order:"
@@ -930,24 +929,24 @@ msgstr ""
 "ይመርጣል፦"
 
 #. type: IP
-#: nabla.1:432
+#: nabla.1:431
 #, no-wrap
 msgid "1."
 msgstr "1."
 
 #. type: Plain text
-#: nabla.1:434
+#: nabla.1:433
 msgid "Myers when the edit distance lower bound is at most 2000;"
 msgstr "የአርትዖት ርቀት የታችኛው ገደብ ቢበዛ 2000 ሲሆን Myers፤"
 
 #. type: IP
-#: nabla.1:434
+#: nabla.1:433
 #, no-wrap
 msgid "2."
 msgstr "2."
 
 #. type: Plain text
-#: nabla.1:437
+#: nabla.1:436
 msgid ""
 "Hunt-Szymanski when the match count is at most 100 times the shorter input "
 "length, i.e., when the matches are sparse;"
@@ -956,29 +955,29 @@ msgstr ""
 "አልፎ ሲሆኑ፤"
 
 #. type: IP
-#: nabla.1:437
+#: nabla.1:436
 #, no-wrap
 msgid "3."
 msgstr "3."
 
 #. type: Plain text
-#: nabla.1:439
+#: nabla.1:438
 msgid "RickTime when only the LCS length is wanted (-l);"
 msgstr "የ LCS ርዝመት ብቻ በሚፈለግበት ጊዜ RickTime (-l)፤"
 
 #. type: IP
-#: nabla.1:439
+#: nabla.1:438
 #, no-wrap
 msgid "4."
 msgstr "4."
 
 #. type: Plain text
-#: nabla.1:441
+#: nabla.1:440
 msgid "RickSpace otherwise, for reconstruction."
 msgstr "ካልሆነ RickSpace፣ ለመልሶ ግንባታ።"
 
 #. type: Plain text
-#: nabla.1:446
+#: nabla.1:445
 msgid ""
 "B<-v> reports which algorithm is selected by automatic dispatch, and "
 "explains the reason for this selection."
@@ -986,7 +985,7 @@ msgstr ""
 "B<-v> በአውቶማቲክ ምደባ የትኛው አልጎሪዝም እንደተመረጠ ሪፖርት ያደርጋል፣ እና የዚህን ምርጫ ምክንያት ያብራራል።"
 
 #. type: Plain text
-#: nabla.1:455
+#: nabla.1:454
 msgid ""
 "Note: Every algorithm is preceded by an Affix Trimming pass that strips "
 "common prefixes and suffixes.  The benefit scales in proportion to the "
@@ -1000,42 +999,42 @@ msgstr ""
 "ያሳንሳል።  የ B<-X> አማራጭ የቅጥያ መቁረጥን ያልፋል።"
 
 #. type: SH
-#: nabla.1:455
+#: nabla.1:454
 #, no-wrap
 msgid "EXIT STATUS"
 msgstr "የመውጫ ሁኔታ"
 
 #. type: TP
-#: nabla.1:456
+#: nabla.1:455
 #, no-wrap
 msgid "B<0>"
 msgstr "B<0>"
 
 #. type: Plain text
-#: nabla.1:463
+#: nabla.1:462
 msgid "Success (including B<-h>, B<-V>, and B<-H>)."
 msgstr "ስኬት (B<-h>፣ B<-V> እና B<-H>ን ጨምሮ)።"
 
 #. type: TP
-#: nabla.1:463
+#: nabla.1:462
 #, no-wrap
 msgid "B<1>"
 msgstr "B<1>"
 
 #. type: Plain text
-#: nabla.1:466
+#: nabla.1:465
 msgid ""
 "Error: a command-line parse failure, a missing file, or an algorithm failure."
 msgstr "ስህተት፦ የትዕዛዝ-መስመር የመተንተን ውድቀት፣ የጎደለ ፋይል፣ ወይም የአልጎሪዝም ውድቀት።"
 
 #. type: SH
-#: nabla.1:466
+#: nabla.1:465
 #, no-wrap
 msgid "ENVIRONMENT"
 msgstr "አካባቢ"
 
 #. type: Plain text
-#: nabla.1:479
+#: nabla.1:478
 msgid ""
 "The locale (in particular B<LANG>, B<LC_ALL>, and B<LC_NUMERIC>)  controls "
 "the thousands separator used in the reported counts and the locale name "
@@ -1049,13 +1048,13 @@ msgstr ""
 "ግን ያለ ቡድን ይታተማሉ።"
 
 #. type: SH
-#: nabla.1:479
+#: nabla.1:478
 #, no-wrap
 msgid "NOTES"
 msgstr "ማስታወሻ"
 
 #. type: Plain text
-#: nabla.1:484
+#: nabla.1:483
 #, fuzzy
 #| msgid ""
 #| "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, "
@@ -1070,95 +1069,95 @@ msgstr ""
 "ወደ የዩኒኮድ የኮድ ነጥቦች ይፈታሉ። B<-B> አማራጩ ይህን ማወቅ ይሻራል፣ ኢንኮዲንግን በግልጽ ያውጃል።"
 
 #. type: SH
-#: nabla.1:484
+#: nabla.1:483
 #, no-wrap
 msgid "EXAMPLES"
 msgstr "ምሳሌዎች"
 
 #. type: TP
-#: nabla.1:485
+#: nabla.1:484
 #, no-wrap
 msgid "Compare two files, showing their differences in the default, line-by-line (sequential) format:"
 msgstr "ሁለት ፋይሎችን አወዳድር፣ ልዩነቶቻቸውን በነባሪው፣ መስመር-በ-መስመር (ተከታታይ) ቅርጸት እያሳየ፦"
 
 #. type: Plain text
-#: nabla.1:490
+#: nabla.1:489
 #, no-wrap
 msgid "nabla old.txt new.txt\n"
 msgstr "nabla old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:492
+#: nabla.1:491
 #, no-wrap
 msgid "Compare two files, ignoring case, showing their differences in the side-by-side (parallel) format with 40-character sides and a 2-space tab size:"
 msgstr "ሁለት ፋይሎችን፣ የፊደል መጠንን ሳይለይ፣ ልዩነቶቻቸውን በጎን-ለ-ጎን (ትይዩ) ቅርጸት በ40-ቁምፊ ጎኖች እና በ2-ቦታ የታብ መጠን እያሳየ አወዳድር፦"
 
 #. type: Plain text
-#: nabla.1:497
+#: nabla.1:496
 #, no-wrap
 msgid "nabla -i -y -Y 40 -t 2 old.txt new.txt\n"
 msgstr "nabla -i -y -Y 40 -t 2 old.txt new.txt\n"
 
 #. type: TP
-#: nabla.1:499
+#: nabla.1:498
 #, no-wrap
 msgid "Compare as text (code points), showing only the length:"
 msgstr "እንደ ጽሑፍ (የኮድ ነጥቦች)፣ ርዝመቱን ብቻ እያሳየ አወዳድር፦"
 
 #. type: Plain text
-#: nabla.1:504
+#: nabla.1:503
 #, no-wrap
 msgid "nabla -l -T a.fa b.fa\n"
 msgstr "nabla -l -T a.fa b.fa\n"
 
 #. type: TP
-#: nabla.1:506
+#: nabla.1:505
 #, no-wrap
 msgid "Compare two FASTA .seq files:"
 msgstr "ሁለት የ FASTA .seq ፋይሎችን አወዳድር፦"
 
 #. type: Plain text
-#: nabla.1:511
+#: nabla.1:510
 #, no-wrap
 msgid "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
 msgstr "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
 
 #. type: TP
-#: nabla.1:513
+#: nabla.1:512
 #, no-wrap
 msgid "Compare one record from the variants .fna archive: the \"100\" reference vs a FASTA .seq query,"
 msgstr "ከልዩነቶቹ .fna ማህደር አንድ መዝገብ አወዳድር፦ የ\"100\" ማጣቀሻ ከ FASTA .seq ጥያቄ ጋር፣"
 
 #. type: Plain text
-#: nabla.1:516
+#: nabla.1:515
 msgid "writing the CIGAR alignment to a file:"
 msgstr "የCIGAR አሰላለፍን ወደ ፋይል በመጻፍ:"
 
 #. type: Plain text
-#: nabla.1:519
+#: nabla.1:518
 #, no-wrap
 msgid "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n"
 msgstr "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n"
 
 #. type: TP
-#: nabla.1:521
+#: nabla.1:520
 #, no-wrap
 msgid "Compare two records of the variants .fna archive: the \"100\" reference vs the \"10000\" query,"
 msgstr "ከልዩነቶቹ .fna ማህደር ሁለት መዝገቦች አወዳድር፦ የ\"100\" ማጣቀሻ ከ\"10000\" ጥያቄ ጋር፣"
 
 #. type: Plain text
-#: nabla.1:524
+#: nabla.1:523
 msgid "reporting progress and timing, writing the CIGAR alignment to a file:"
 msgstr "እድገትን እና ጊዜን እየዘገበ፣ የCIGAR አሰላለፍን ወደ ፋይል በመጻፍ:"
 
 #. type: Plain text
-#: nabla.1:527
+#: nabla.1:526
 #, no-wrap
 msgid "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 msgstr "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n"
 
 #. type: Plain text
-#: nabla.1:533
+#: nabla.1:532
 msgid ""
 "With -v, nabla reports the FASTA records read, the number of affix "
 "characters trimmed, the algorithm chosen by automatic dispatch and the "
@@ -1168,42 +1167,42 @@ msgstr ""
 "የተመረጠውን አልጎሪዝም እና ምክንያቱን፣ የ LCS ርዝመትን እና የጊዜ ማጠቃለያን ያሳውቃል።"
 
 #. type: TP
-#: nabla.1:533
+#: nabla.1:532
 #, no-wrap
 msgid "Compare two single-word literals (rather than files):"
 msgstr "ሁለት ነጠላ-ቃል ቀጥተኛ ቃላትን አወዳድር (ከፋይሎች ይልቅ)፦"
 
 #. type: Plain text
-#: nabla.1:538
+#: nabla.1:537
 #, no-wrap
 msgid "nabla -Q interrogated kindergarten\n"
 msgstr "nabla -Q interrogated kindergarten\n"
 
 #. type: TP
-#: nabla.1:540
+#: nabla.1:539
 #, no-wrap
 msgid "Compare two literal strings:"
 msgstr "ሁለት ቀጥተኛ ሕብረቁምፊዎችን አወዳድር፦"
 
 #. type: Plain text
-#: nabla.1:545
+#: nabla.1:544
 #, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 
 #. type: SH
-#: nabla.1:547
+#: nabla.1:546
 #, no-wrap
 msgid "SEE ALSO"
 msgstr "ደግሞ ይመልከቱ"
 
 #. type: Plain text
-#: nabla.1:550
+#: nabla.1:549
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr "B<diff>(1), B<cmp>(1)"
 
 #. type: Plain text
-#: nabla.1:556
+#: nabla.1:555
 msgid ""
 "The LCS algorithms and their performance bounds are described in I<LCS "
 "Algorithms.md> and I<LCS Performance.md> in the project documentation."
@@ -1212,7 +1211,7 @@ msgstr ""
 "I<LCS Performance.md> ተገልጸዋል።"
 
 #. type: Plain text
-#: nabla.1:561
+#: nabla.1:560
 msgid ""
 "The authoritative list of the 25 Unicode White_Space code points ignored by "
 "B<-B> is the White_Space property of the Unicode Character Database: E<.UR "

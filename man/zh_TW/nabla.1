@@ -89,9 +89,8 @@ afterwards.
 .TP 
 \fB\-B\fP
 Ignore all 25 Unicode White_Space code points.  Collapse runs to single
-spaces as with \fB\-b\fP, which this option implies.  Only effective for decoded
-(text, word, FASTA)  input; record (byte) input degrades to C\-locale
-whitespace.
+spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
+\-F, or \-Q).
 .TP 
 \fB\-C\fP
 列印（共同、匹配之記錄的）對應關係，而非差異。

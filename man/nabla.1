@@ -147,8 +147,7 @@ Restore spans to their original positions for reporting afterwards.
 Ignore all 25 Unicode White_Space code points.  Collapse runs to single spaces
 as with
 .BR -b ,
-which this option implies.  Only effective for decoded (text, word, FASTA)
-input; record (byte) input degrades to C-locale whitespace.
+which this option implies.  Requires text mode (-T, -F, or -Q).
 .TP
 .B -C
 Print the (the common, matching record) correspondence instead of differences.
