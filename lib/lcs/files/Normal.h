@@ -37,12 +37,12 @@ namespace lcs::files {
 
     // Code-point overloads used by modes::Text character comparison.
     static void Normalize(const std::u32string& input, std::u32string& output,
-      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false);
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicodews = false);
     static void NormalCase(std::u32string& input);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
-      bool ignoreunicode = false);
+      bool ignoreunicodews = false);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
-      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreunicode = false);
+      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreunicodews = false);
     static char32_t ToLower(char32_t c);
 
     //

@@ -40,7 +40,7 @@ namespace lcs::files {
     std::string filename2;              // a.k.a., query file
     bool ignorecase = false;
     bool ignorespace = false;
-    bool ignoreunicode = false;          // -B ignore Unicode White_Space (25)
+    bool ignoreunicodews = false;          // -B ignore Unicode White_Space (25)
     bool isaffix = false;               // pass common affixes into Compare()
     bool isfasta = false;
     bool isjoin = false;

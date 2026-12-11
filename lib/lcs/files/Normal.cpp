@@ -72,9 +72,9 @@ void Normal::NormalSpace(const string& input, string& output) {
 //
 
 void Normal::Normalize(const u32string& input, u32string& output,
-  bool ignorecase, bool ignorespace, bool ignoreunicode) {
-  if (ignorespace || ignoreunicode)
-    NormalSpace(input, output, ignoreunicode);
+  bool ignorecase, bool ignorespace, bool ignoreunicodews) {
+  if (ignorespace || ignoreunicodews)
+    NormalSpace(input, output, ignoreunicodews);
   else
     output = input;
 
@@ -139,14 +139,14 @@ void Normal::NormalCase(u32string& input) {
 }
 
 void Normal::NormalSpace(const u32string& input, u32string& output,
-  bool ignoreunicode) {
+  bool ignoreunicodews) {
   vector<Index> mapBegin, mapEnd;
-  NormalSpace(input, output, mapBegin, mapEnd, ignoreunicode);
+  NormalSpace(input, output, mapBegin, mapEnd, ignoreunicodews);
 }
 
 void Normal::NormalSpace(const u32string& input, u32string& output,
-  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreunicode) {
-  auto isSpace = ignoreunicode ? IsUnicodeSpace : IsCSpace;
+  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreunicodews) {
+  auto isSpace = ignoreunicodews ? IsUnicodeSpace : IsCSpace;
   // outer (right) trim
   size_t end = input.size();
   while (end > 0 && isSpace(input[end - 1]))

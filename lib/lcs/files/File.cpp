@@ -96,7 +96,7 @@ Length File::Correspondence(
     }
     length = Text::Correspondence(
       intervals, statistics, progress, s1, s2,
-      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicode,
+      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicodews,
       options.isjoin, options.isverbose, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
@@ -174,7 +174,7 @@ Length File::Difference(
     }
     length = Text::Difference(
       intervals, statistics, progress, s1, s2,
-      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicode,
+      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicodews,
       options.isjoin, options.isverbose, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
