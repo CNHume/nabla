@@ -431,6 +431,10 @@ namespace cli {
       throw invalid_argument(
         "-Q (quote) cannot be combined with -q <record_id>, -r <record_id>, or -F");
 
+    if (ignoreunicode && !istext)
+      throw invalid_argument(
+        "-B (ignore Unicode White_Space) requires text mode (-T, -F, or -Q)");
+
     // The output-format switches are mutually exclusive.
     if ((isgapped && isparallel) ||
         (isgapped && isunified) ||
