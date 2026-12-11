@@ -2,9 +2,11 @@
 
 *Working title — draft manuscript.  Christopher N. Hume.*
 
-> Status: Section 3 (Methods) is being drafted first.  Sections 1, 2, 4 and 5
-> are placeholders; the measured material they will draw on already exists in
-> `Doc/LCS Performance.md` and `Doc/LCS Overview.md`.
+> **Scratchpad.**  This file is the drafting layer.  The camera-ready version is
+> `Announcement/main.tex`, built to `Announcement/Announcement.pdf`.  §3 Methods
+> is maintained there; §§1, 2, 4 and 5 are drafted here first, then ported.
+> Supporting material: `Doc/LCS Performance.md`, `Doc/LCS Overview.md`,
+> `Announcement/Benchmark Plan.md`.
 
 ## 1. Introduction
 
@@ -74,22 +76,27 @@ neither `(i−1, j−1)` nor `(i+L, j+L)` lies in `M`.  Each element is obtained
 from its predecessor by the unit step, so a snake is a chain whose consecutive
 pairs are adjacent.
 
+In the running example the wavefront consumes the seven snake positions (●) for
+free along the diagonal; the twelve off-diagonal steps between them are the edit
+distance `D = m + n − 2p = 12`:
+
 ```
-   n i g h t i n g a l e s
-  ┌────────────────────────┐
-u │//                      │
-n │  //                    │
-i │    //                  │  band ∝ D
-m │      //                │
-a │        //              │
-g │          //            │
-i │            //          │
-n │              //        │
-a │                //      │
-b │                  //    │
-l │                    //  │
-e │                      //│
-  └────────────────────────┘
+A:  U N D E R E S T I M A T E
+B: ┌──────────────────────────┐
+A  │                          │
+D  │    ●                     │
+V  │                          │
+E  │      ●                   │
+R  │        ●                 │
+T  │              ●           │
+I  │                ●         │  D = 12
+S  │                          │
+E  │                          │
+M  │                  ●       │
+E  │                        ● │
+N  │                          │
+T  │                          │
+   └──────────────────────────┘
 ```
 
 - **Signature dependency: `D`.**  Time `O(ND)`, reconstruction history `O(D²)`,
@@ -108,27 +115,31 @@ Builds the match lists — for each position `i` of `A`, the sorted positions `j
 of `B` with the same symbol — then walks the `r` matches maintaining a threshold
 array `T[k]`, the smallest column at which a length-`k` subsequence has been
 seen.  Each match is examined once and either extends a chain or opens one, by
-binary search over `T`.  In the running example (`A = unimaginable`,
-`B = nightingales`), the fourteen matches form a forest; the LCS — the chain
-`niginale` — is the strictly increasing curve that threads eight of them (●),
-while the remaining six (○) lie off it:
+binary search over `T`.  In the running example (`A = UNDERESTIMATE`,
+`B = ADVERTISEMENT`), the twenty matches form a forest; the LCS — the chain
+`DERTIME` — is the strictly increasing curve that threads seven of them (●),
+while the remaining thirteen (○) lie off it:
 
 ```
-   n i g h t i n g a l e s
-  ┌────────────────────────┐
-u │                        │
-n │●           ○           │
-i │  ●       ○             │
-m │                        │
-a │                ○       │
-g │    ●         ○         │
-i │  ○       ●             │
-n │○           ●           │
-a │                ●       │
-b │                        │
-l │                  ●     │
-e │                    ●   │
-  └────────────────────────┘
+A: UNDERESTIMATE
+B: ADVERTISEMENT
+
+A:  U N D E R E S T I M A T E
+B: ┌──────────────────────────┐
+A  │                    ○     │
+D  │    ●                     │
+V  │                          │
+E  │      ●   ○             ○ │
+R  │        ●                 │
+T  │              ●       ○   │
+I  │                ●         │
+S  │            ○             │
+E  │      ○   ○             ○ │
+M  │                  ●       │
+E  │      ○   ○             ● │
+N  │  ○                       │
+T  │              ○       ○   │
+   └──────────────────────────┘
 ```
 
 - **Signature dependency: `r`.**  Time `O((r+n) log n)`, space `O(r)`.
@@ -147,22 +158,27 @@ threshold arrays (`rowThresh[k]` and `colThresh[k]`).  A completed class is
 never revisited, capping each class's work at `~ n−p` steps — the source of the
 `p(n−p)` side of the bound.
 
+The fourteen dominant matches (●) sit against the six non-dominant (○); the
+TikZ rendering hatches the odd-rank cells, so the antichain stripes alternate
+down the ranks:
+
 ```
-   n i g h t i n g a l e s
-  ┌────────────────────────┐
-u │╱                       │
-n │  ╱                     │
-i │    ╱                   │  one pass
-m │      ╱                 │
-a │        ╱               │
-g │          ╱             │
-i │            ╱           │
-n │              ╱         │
-a │                ╱       │
-b │                  ╱     │
-l │                    ╱   │
-e │                      ╱ │
-  └────────────────────────┘
+A:  U N D E R E S T I M A T E
+B: ┌──────────────────────────┐
+A  │                    ●     │
+D  │    ●                     │
+V  │                          │
+E  │      ●   ○             ○ │
+R  │        ●                 │
+T  │              ●       ○   │
+I  │                ●         │
+S  │            ●             │
+E  │      ○   ●             ● │
+M  │                  ●       │
+E  │      ○   ○             ● │
+N  │  ●                       │
+T  │              ●       ●   │
+   └──────────────────────────┘
 ```
 
 - **Signature dependencies: `s`, `p`, `d`** (dominant matches).  Time
@@ -177,22 +193,28 @@ Forward and backward contours advance toward each other until they cross; the
 crossing fixes an LCS element, and Hirschberg recursion splits the prefix and
 suffix around it.  Only the two newest contours of each direction are retained.
 
+Forward- and backward-dominant matches advance from opposite corners and cross
+on the LCS chain.  (● = the chain — the meet; ○ = forward-dominant off the
+chain; ◇ = backward-dominant only; blank = neither.  Draft — the crossing visual
+is still open in the TikZ figure.)
+
 ```
-   n i g h t i n g a l e s
-  ┌────────────────────────┐
-u │▶                       │
-n │  ▶                     │
-i │    ▶                   │
-m │      ▶                 │
-a │        ▶               │
-g │          ▶             │
-i │            ▶◀          │  ← midpoint
-n │              ◀         │
-a │                ◀       │
-b │                  ◀     │
-l │                    ◀   │
-e │                      ◀ │
-  └────────────────────────┘
+A:  U N D E R E S T I M A T E
+B: ┌──────────────────────────┐
+A  │                    ○     │
+D  │    ●                     │
+V  │                          │
+E  │      ●   ◇               │
+R  │        ●                 │
+T  │              ●       ◇   │
+I  │                ●         │
+S  │            ○             │
+E  │          ○             ○ │
+M  │                  ●       │
+E  │          ◇             ● │
+N  │  ○                       │
+T  │              ○       ○   │
+   └──────────────────────────┘
 ```
 
 - **Signature dependencies: `s`, `p`.**  Same time bound as RickTime, but space
@@ -230,7 +252,8 @@ selector only has to split them by phase and memory.
 
 ## 4. Results
 
-*Placeholder — the measured crossover tables live in `Doc/LCS Performance.md`.*
+*Placeholder — the benchmark plan is `Announcement/Benchmark Plan.md`; the
+measured crossover tables currently live in `Doc/LCS Performance.md`.*
 
 ## 5. Discussion
 
