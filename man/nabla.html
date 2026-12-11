@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Fri Dec 11 08:58:07 2026 -->
+<!-- CreationDate: Fri Dec 11 09:19:30 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -295,11 +295,7 @@ afterwards.</p> </td></tr>
 <td width="82%">
 
 
-<p>Ignore all 25 Unicode White_Space code points: the six
-C-locale whitespace characters, plus NEXT LINE, NO-BREAK
-SPACE, OGHAM SPACE MARK, EN QUAD through HAIR SPACE, LINE
-SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO-BREAK SPACE,
-MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE. Collapse
+<p>Ignore all 25 Unicode White_Space code points. Collapse
 runs to single spaces as with <b>-b</b>, which this option
 implies. Only effective for decoded (text, word, FASTA)
 input; record (byte) input degrades to C-locale
@@ -919,6 +915,12 @@ fox jumped&quot; &quot;over the lazy brown dog&quot;</p>
 algorithms and their performance bounds are described in
 <i>LCS Algorithms.md</i> and <i>LCS Performance.md</i> in
 the project documentation.</p>
+
+<p style="margin-left:9%; margin-top: 1em">The
+authoritative list of the 25 Unicode White_Space code points
+ignored by <b>-B</b> is the White_Space property of the
+Unicode Character Database:
+<a href="https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt">https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt</a></p>
 <hr>
 </body>
 </html>
