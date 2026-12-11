@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Wed Dec  9 10:18:04 2026 -->
+<!-- CreationDate: Fri Dec 11 08:18:21 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -280,12 +280,45 @@ d</b> can be specified.</p>
 <td width="82%">
 
 
-<p>Ignore whitespace: Collapse whitespace runs to single
-spaces before the comparison. Restore spans to their
-original positions for reporting afterwards.</p></td></tr>
+<p>Ignore C-locale whitespace (space, tab, line feed,
+vertical tab, form feed, and carriage return): Collapse
+whitespace runs to single spaces before the comparison.
+Restore spans to their original positions for reporting
+afterwards.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-B</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Ignore all 25 Unicode White_Space code points: the six
+C-locale whitespace characters, plus NEXT LINE, NO-BREAK
+SPACE, OGHAM SPACE MARK, EN QUAD through HAIR SPACE, LINE
+SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO-BREAK SPACE,
+MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE. Collapse
+runs to single spaces as with <b>-b</b>, which this option
+implies. Only effective for decoded (text, word, FASTA)
+input; record (byte) input degrades to C-locale
+whitespace.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="9%"></td>
+<td width="3%">
+
+
+<p><b>-C</b></p></td>
+<td width="6%"></td>
+<td width="82%">
+
+
+<p>Print the (the common, matching record) correspondence
+instead of differences.</p></td></tr>
 </table>
 
-<p style="margin-left:9%;"><b>-B</b> <i>encoding</i></p>
+<p style="margin-left:9%;"><b>-E</b> <i>encoding</i></p>
 
 <p style="margin-left:18%;">Specify the input encoding,
 disabling byte-order-mark (BOM) detection for both inputs:
@@ -302,18 +335,6 @@ UTF-32BE big-endian</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="9%"></td>
-<td width="3%">
-
-
-<p><b>-C</b></p></td>
-<td width="6%"></td>
-<td width="82%">
-
-
-<p>Print the (the common, matching record) correspondence
-instead of differences.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -819,7 +840,7 @@ printed with comma separators (for example <b>LCS Length =
 <p style="margin-left:9%; margin-top: 1em">Input encoding
 is detected from a byte-order mark (BOM); UTF-8, UTF-16, and
 UTF-32 inputs are decoded to Unicode code points. The
-<b>-B</b> option overrides this detection, declaring the
+<b>-E</b> option overrides this detection, declaring the
 encoding explicitly.</p>
 
 <h2>EXAMPLES
