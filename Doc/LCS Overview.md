@@ -140,7 +140,7 @@ A binary search optimization due to [Hunt and Szymanski 1977][^5] can be applied
     D = m + n − 2p is the edit distance
     M is the set of matches (i, j) such that A[i] = B[j]
     r is the match count of M (the number of matched position pairs)
-    η = r/(mn) is the match density of M — the matching efficiency — in the closed interval [0,1]
+    η = r/(mn) is the match density of M — the matching efficiency — on the closed interval [0,1]
     s is the magnitude of the alphabet Σ of distinct symbols in A + B
     d is the number of dominant matches
     n − p is the gap: the number of positions in B not on the LCS

@@ -21,6 +21,10 @@ build-*/
 # page in environments without apt/sudo.
 .build/
 
+# Local TeX install (TinyTeX under .texlive/) for Papers/Announcement; see the
+# README there for the install command and package list.
+.texlive/
+
 # OS and editor cruft
 .DS_Store
 Thumbs.db
@@ -33,3 +37,14 @@ Thumbs.db
 # Python bytecode cache
 __pycache__/
 *.pyc
+
+# LaTeX build intermediates (the surfaced Announcement.pdf is kept; these are not)
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc

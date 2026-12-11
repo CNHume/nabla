@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=0.34cm, y=-0.34cm]
+  % A-axis (columns) = UNDERESTIMATE
+  \foreach \i/\c in {0/U, 1/N, 2/D, 3/E, 4/R, 5/E, 6/S, 7/T, 8/I, 9/M, 10/A, 11/T, 12/E}
+    \node[font=\ttfamily\scriptsize] at (\i+0.5, -0.6) {\c};
+  % B-axis (rows) = ADVERTISEMENT
+  \foreach \j/\c in {0/A, 1/D, 2/V, 3/E, 4/R, 5/T, 6/I, 7/S, 8/E, 9/M, 10/E, 11/N, 12/T}
+    \node[font=\ttfamily\scriptsize, anchor=east] at (-0.6, \j+0.5) {\c};
+  % box
+  \draw[thick] (0,0) rectangle (13,13);
+  % marks
+  \fill[stripecell] (1,11) rectangle (2,12);
+  \fill[stripecell] (2,1) rectangle (3,2);
+  \fill[stripecell] (4,4) rectangle (5,5);
+  \fill[stripecell] (7,12) rectangle (8,13);
+  \fill[stripecell] (8,6) rectangle (9,7);
+  \fill[stripecell] (10,0) rectangle (11,1);
+  \fill[stripecell] (11,12) rectangle (12,13);
+  \fill[stripecell] (12,10) rectangle (13,11);
+  \node[fdot] at (10.5,0.5) {};
+  \node[fdot] at (2.5,1.5) {};
+  \node[fdot] at (3.5,3.5) {};
+  \node[hdot] at (5.5,3.5) {};
+  \node[hdot] at (12.5,3.5) {};
+  \node[fdot] at (4.5,4.5) {};
+  \node[fdot] at (7.5,5.5) {};
+  \node[hdot] at (11.5,5.5) {};
+  \node[fdot] at (8.5,6.5) {};
+  \node[fdot] at (6.5,7.5) {};
+  \node[hdot] at (3.5,8.5) {};
+  \node[fdot] at (5.5,8.5) {};
+  \node[fdot] at (12.5,8.5) {};
+  \node[fdot] at (9.5,9.5) {};
+  \node[hdot] at (3.5,10.5) {};
+  \node[hdot] at (5.5,10.5) {};
+  \node[fdot] at (12.5,10.5) {};
+  \node[fdot] at (1.5,11.5) {};
+  \node[fdot] at (7.5,12.5) {};
+  \node[fdot] at (11.5,12.5) {};
+\end{tikzpicture}

@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+
+\usepackage{preamble}
+
+\title{nabla: Automatic Algorithm Selection for the Longest Common Subsequence Problem at Genomic Scale}
+\author{Christopher N.\ Hume}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\emph{Placeholder.}  nabla is a C++20 command-line tool that solves the longest
+common subsequence (LCS) problem, dispatching at run time among four engines
+(Myers, Hunt--Szymanski, RickTime, RickSpace) so that no input ever runs a
+pathological algorithm.  This manuscript documents the partial-order (Dilworth)
+formulation that unifies the four engines, the difficulty metric $(D, r, s)$ that
+drives the dispatch, and the measured crossover behavior on synthetic and
+genomic-scale data.
+\end{abstract}
+
+\section{Introduction}
+\emph{Placeholder.}
+
+\section{Background and Related Work}
+\emph{Placeholder --- the chain/antichain lineage is documented in
+\texttt{Doc/LCS Overview.md}.}
+
+\section{Methods}
+
+\subsection{Notation and the Partial-Order Formulation}
+
+Let $A = A[0\ldots m-1]$ and $B = B[0\ldots n-1]$, $m \le n$, be sequences over
+an alphabet $\Sigma$ of $s$ distinct symbols.  A \emph{match} is an ordered pair
+$(i,j)$ with $A[i] = B[j]$; the match set is $M = \{(i,j) : A[i] = B[j]\}$, of
+size $r$.
+
+The non-strict \emph{product order} $(i_1,j_1) \le (i_2,j_2) \iff i_1 \le i_2
+\land j_1 \le j_2$ makes $M$ a poset.  Two matches are \emph{comparable} when one
+is $\le$ the other, and \emph{incomparable} otherwise (i.e.\ $i_1 < i_2$ and
+$j_2 < j_1$, or the reverse).  The strict order is $(i_1,j_1) < (i_2,j_2) \iff
+i_1 < i_2 \land j_1 < j_2$.
+
+A \emph{chain} is a subset of $M$ any two of whose elements are comparable; an
+\emph{antichain} is a subset any two of whose elements are incomparable.  A
+common subsequence of length $q$ is a chain of $q$ matches, so an LCS is a
+maximum chain, of cardinality $p$.  A chain can be visualized as a strictly
+increasing curve that passes through its matches $(i,j)$ in the $m \cdot n$
+coordinate space of $M[i,j]$.  By Dilworth's theorem~\cite{Dilworth1950}, $p$ is
+also the minimum number of antichains into which $M$ can be decomposed.
+
+Matches are classified by \emph{rank} --- the length of the longest chain ending
+at them.  The forward \emph{contour} $FC[k]$ is the antichain of rank-$k$ matches
+that are \emph{dominant}: minimal under $\le$ among the rank-$k$ matches (the
+meet/$\bigwedge$ of the contour).  Reverse contours $RC[k]$ are the symmetric
+(maximal) notion.  The LCS length $p$ is at once the number of non-empty contours
+and the length of a longest chain.
+
+\paragraph{Diagonals.}
+The \emph{offset} of a match is $\delta(i,j) = j - i$.  Matches of a common
+offset form a \emph{diagonal} $D_{\delta} = \{(i,j) \in M : j - i = \delta\}$.
+Because the offset is fixed, $i_1 < i_2$ forces $j_1 < j_2$ on $D_{\delta}$, so
+the product order is total there: every diagonal is a chain.  Two matches are
+\emph{adjacent} when one is the immediate successor of the other under the unit
+step $(+1,+1)$.
+
+\paragraph{Shape and difficulty.}
+An instance is described at two granularities.  Its \emph{shape} is $(m,n,s)$;
+its \emph{difficulty} is $(D,r,s)$, the pair $(D,r)$ being measured and $s$
+shared.  For a fixed shape the \emph{box} is the set of reachable difficulties,
+and a \emph{regime} is the region of the box over which one algorithm is
+fastest; \S\ref{sec:selection} partitions the box into four regimes by reading
+the difficulty.  These terms follow the glossary in \texttt{Doc/LCS Overview.md}.
+
+\subsection{The Four Algorithms}
+\label{sec:algorithms}
+
+The four engines traverse the same match poset but are each sensitive to a
+different quantity.  That sensitivity --- not the asymptotic bound alone --- is
+what the selector of \S\ref{sec:selection} exploits.
+
+\subsubsection{Myers (1986) --- the Edit-Distance Wavefront}
+\label{sec:myers}
+
+Myers~\cite{Myers1986} computes a shortest edit script (insertions $+$ deletions)
+between the two sequences.  The walk alternates \emph{off-diagonal steps} (an
+insertion or a deletion, one edit each) with \emph{snakes} (zero edits).
+
+A \emph{snake} is the chain-theoretic form of the free diagonal motion: a maximal
+contiguous sub-chain of a diagonal --- a set $\{(i,j), (i{+}1,j{+}1), \ldots,
+(i{+}L{-}1, j{+}L{-}1)\} \subseteq D_{\delta}$, $L \ge 1$, maximal in that neither
+$(i{-}1,j{-}1)$ nor $(i{+}L, j{+}L)$ lies in $M$.  Each element is obtained from
+its predecessor by the unit step, so a snake is a chain whose consecutive pairs
+are adjacent.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig_myers}
+  \caption{Myers: the seven snake positions ($\bullet$) the wavefront consumes
+  for free along the diagonal ($A = \texttt{UNDERESTIMATE}$, $B =
+  \texttt{ADVERTISEMENT}$).  The twelve off-diagonal steps between snakes are the
+  edit distance $D = m + n - 2p = 12$.}
+  \label{fig:myers}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Signature dependency: $D$.}  Time $O(ND)$, reconstruction history
+  $O(D^2)$, where $D = m + n - 2p$ is the edit distance --- the number of
+  off-diagonal steps, the snakes having consumed the $p$ matched positions for
+  free.
+\item \textbf{Fastest} when $D$ is small (near-identical); \textbf{degrades} to
+  quadratic time and memory as $D$ grows.
+\end{itemize}
+
+A snake is a \emph{chain} object --- the dense, local structure.  A contour is an
+\emph{antichain} object --- the sparse frontier.  Dilworth's theorem joins the
+two descriptions, and the two families of algorithms divide along it.
+
+\subsubsection{Hunt--Szymanski (1977) --- a Chain Through the Matches}
+\label{sec:hunt}
+
+Builds the match lists --- for each position $i$ of $A$, the sorted positions $j$
+of $B$ with the same symbol --- then walks the $r$ matches maintaining a
+threshold array $T[k]$, the smallest column at which a length-$k$ subsequence has
+been seen~\cite{HuntSzymanski1977}.  Each match is examined once and either
+extends a chain or opens one, by binary search over $T$.  In the running example
+($A = \texttt{UNDERESTIMATE}$, $B = \texttt{ADVERTISEMENT}$), the twenty matches
+form a forest; the LCS --- the chain \texttt{DERTIME} --- is the strictly
+increasing curve that threads seven of them ($\bullet$), while the remaining
+thirteen ($\circ$) lie off it:
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig_hs}
+  \caption{Hunt--Szymanski: the $r = 20$ matches; the chain ($\bullet$) threads the
+  seven LCS positions \texttt{DERTIME}, the remaining thirteen ($\circ$) lie off
+  it.}
+  \label{fig:hunt}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Signature dependency: $r$.}  Time $O((r+n)\log n)$, space $O(r)$.
+\item \textbf{Fastest} when matches are sparse (large alphabet, few matches);
+  \textbf{degrades} to worse than quadratic as matches densify ($r \approx n^2/s$
+  for uniform symbols).
+\end{itemize}
+
+$T[k]$ is the threshold-array form of the contour $FC[k]$'s dominant match, so
+Hunt--Szymanski is the first algorithm to trade the whole contour for its
+dominant elements alone.
+
+\subsubsection{RickTime (1995) --- One Forward Pass over the Contours}
+\label{sec:ricktime}
+
+A forward-only pass that finds the dominant matches of successive contours
+$FC[k]$: at diagonal $l$ it processes row $l$ and column $l$ together, with two
+threshold arrays (\texttt{rowThresh[k]} and \texttt{colThresh[k]})~\cite{Rick1995}.
+A completed class is never revisited, capping each class's work at $\sim n-p$
+steps --- the source of the $p(n-p)$ side of the bound.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig_ricktime}
+  \caption{RickTime: the fourteen dominant matches ($\bullet$) against the six
+  non-dominant ($\circ$); hatched cells mark odd rank, the antichain stripes.}
+  \label{fig:ricktime}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Signature dependencies: $s$, $p$, $d$} (dominant matches).  Time
+  $O(ns + \min\{pm,\ p(n-p)\})$, space $O(ns + d)$.
+\item \textbf{Fastest} at the dense, length-only \emph{find} --- the fastest find.
+  \textbf{Degrades} on divergent reconstruction, where recording the $d$ dominant
+  matches overflows its RAM budget.
+\end{itemize}
+
+\subsubsection{RickSpace (2000) --- Meet in the Middle, Then Split}
+\label{sec:rickspace}
+
+Forward and backward contours advance toward each other until they cross; the
+crossing fixes an LCS element, and Hirschberg recursion splits the prefix and
+suffix around it~\cite{Rick2000}.  Only the two newest contours of each direction
+are retained.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/fig_rickspace}
+  \caption{RickSpace (draft): forward-dominant ($\bullet$) and
+  backward-dominant ($\circ$) matches; the ringed chain is the LCS at the meet.}
+  \label{fig:rickspace}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Signature dependencies: $s$, $p$.}  Same time bound as RickTime, but
+  space $O(ns)$ --- linear, so it never exhausts memory.
+\item \textbf{The linear-space fallback}: chosen wherever RickTime degrades (dense
+  reconstruction); slightly slower than RickTime on the pure find.
+\end{itemize}
+
+\subsection{Automatic Selection}
+\label{sec:selection}
+
+\texttt{-Aa} reads the right metric in order, so it never runs a pathological
+algorithm:
+
+\begin{enumerate}
+\item \textbf{Myers probe} --- run Myers' length-only $D$-path sweep capped at
+  \texttt{EditThreshold} ($= 2000$).  If the sweep reaches the end within the cap
+  ($D \le 2000$), use Myers: the exact near-identical regime, not an estimate.
+\item \textbf{Sparse check} --- if the match count is low
+  ($r \le \texttt{SparseMatchCount} \cdot \min(m,n)$, with
+  \texttt{SparseMatchCount} $= 100$), use Hunt--Szymanski.
+\item \textbf{Dense, by phase} --- otherwise the matches are dense and the Rick
+  engines apply: \emph{length-only} ($\texttt{-l}$) routes to RickTime (the
+  fastest find, with a speculative fallback to RickSpace on recording overflow);
+  \emph{interval reconstruction} routes straight to RickSpace (linear space).
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The four engines and the quantity each is sensitive to.}
+  \begin{tabular}{lll}
+    \toprule
+    Algorithm & Reads & Signature dependency \\
+    \midrule
+    Myers & $D$ & edit distance \\
+    Hunt--Szymanski & $r$ & match count \\
+    RickTime & $s$, $p$, $d$ & alphabet + dominant matches \\
+    RickSpace & $s$, $p$ & alphabet + LCS length (never OOM) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Myers and Hunt--Szymanski are each governed by a single metric --- distance and
+match count --- so each degrades sharply when that metric turns unfavorable.  The
+two Rick engines trade that for a shared $O(ns)$ table cost, which keeps them
+bounded across the similarity spectrum; the selector only has to split them by
+phase and memory.
+
+\section{Results}
+\emph{Placeholder --- the measured crossover tables are planned in
+\texttt{Benchmark Plan.md} and currently sketched in
+\texttt{Doc/LCS Performance.md}.}
+
+\section{Discussion}
+\emph{Placeholder.}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
