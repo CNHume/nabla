@@ -56,17 +56,17 @@ namespace lcs::modes {
   uint64_t Text::Match(
     MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
     const u32string& s1, const u32string& s2,
-    bool ignorecase, bool ignorespace) {
+    bool ignorecase, bool ignorespace, bool ignoreunicode) {
     if (ExceedsIndex(s1.size()) || ExceedsIndex(s2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
     Index index = 0;
     u32string buffer;
-    Normal::Normalize(s2, buffer, ignorecase, ignorespace);
+    Normal::Normalize(s2, buffer, ignorecase, ignorespace, ignoreunicode);
     for (const auto& it : buffer)
       columnsMatchedByChar[it].push_back(index++);
 
-    Normal::Normalize(s1, buffer, ignorecase, ignorespace);
+    Normal::Normalize(s1, buffer, ignorecase, ignorespace, ignoreunicode);
     for (const auto& it : buffer) {
       auto& dq2 = columnsMatchedByChar[it];
       columnsMatchedByRow.push_back(&dq2);
@@ -81,7 +81,7 @@ namespace lcs::modes {
   Length Text::Correspondence(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
+    bool ignorecase, bool ignorespace, bool ignoreunicode, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -97,7 +97,7 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignorecase, ignorespace, isverbose);
+        ignorecase, ignorespace, ignoreunicode, isverbose);
 
     if (ignorespace) {
       //
@@ -107,12 +107,12 @@ namespace lcs::modes {
       //
       u32string t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
-      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1);
-      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2);
+      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreunicode);
+      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreunicode);
       auto length = compare(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignorecase, false, isverbose);
+        ignorecase, false, false, isverbose);
       auto size1 = t1.size();
       auto size2 = t2.size();
       Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -126,7 +126,7 @@ namespace lcs::modes {
     auto length = compare(
       intervals, statistics, progress,
       s1, s2, algorithm,
-      ignorecase, ignorespace, isverbose);
+      ignorecase, ignorespace, ignoreunicode, isverbose);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -138,7 +138,7 @@ namespace lcs::modes {
   Length Text::Difference(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
+    bool ignorecase, bool ignorespace, bool ignoreunicode, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -151,17 +151,17 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignorecase, ignorespace, isverbose);
+        ignorecase, ignorespace, ignoreunicode, isverbose);
 
     if (ignorespace) {
       u32string t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
-      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1);
-      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2);
+      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreunicode);
+      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreunicode);
       auto length = compare(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignorecase, false, isverbose);
+        ignorecase, false, false, isverbose);
       auto size1 = t1.size();
       auto size2 = t2.size();
       auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -175,7 +175,7 @@ namespace lcs::modes {
 
     auto length = compare(
       intervals, statistics, progress, s1, s2,
-      algorithm, ignorecase, ignorespace, isverbose);
+      algorithm, ignorecase, ignorespace, ignoreunicode, isverbose);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -187,7 +187,7 @@ namespace lcs::modes {
   Length Text::Compare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isverbose) {
+    bool ignorecase, bool ignorespace, bool ignoreunicode, bool isverbose) {
     if (isverbose)
       cerr << format("Started at {}\n", Duration::WallClock());
     Duration duration;                    // time the algorithm
@@ -259,8 +259,8 @@ namespace lcs::modes {
       // sweep.  Find() guards the D budget and aborts on a dissimilar input.
       //
       u32string ns1, ns2;
-      Normal::Normalize(s1, ns1, ignorecase, ignorespace);
-      Normal::Normalize(s2, ns2, ignorecase, ignorespace);
+      Normal::Normalize(s1, ns1, ignorecase, ignorespace, ignoreunicode);
+      Normal::Normalize(s2, ns2, ignorecase, ignorespace, ignoreunicode);
       length = Myers::Find(ppairs, statistics, ns1, ns2);
       break;
     }
@@ -268,7 +268,7 @@ namespace lcs::modes {
       CHAR_TO_INDEXES_MAP columnsMatchedByChar;
       MATCHES columnsMatchedByRow;        // holds references into columnsMatchedByChar
       auto count = Match(
-        columnsMatchedByRow, columnsMatchedByChar, s1, s2, ignorecase, ignorespace);
+        columnsMatchedByRow, columnsMatchedByChar, s1, s2, ignorecase, ignorespace, ignoreunicode);
       Analysis::WarnMatchCount(count, s1.size(), s2.size());
       length = HuntSzymanski::Find(ppairs, progress, columnsMatchedByRow);
       if (statistics) {
@@ -285,8 +285,8 @@ namespace lcs::modes {
       // whitespace collapse can change which is shorter.
       //
       u32string ns1, ns2;
-      Normal::Normalize(s1, ns1, ignorecase, ignorespace);
-      Normal::Normalize(s2, ns2, ignorecase, ignorespace);
+      Normal::Normalize(s1, ns1, ignorecase, ignorespace, ignoreunicode);
+      Normal::Normalize(s2, ns2, ignorecase, ignorespace, ignoreunicode);
       auto isswapped = ns2.size() < ns1.size();
       const auto& shorter = isswapped ? ns2 : ns1;
       const auto& longer = isswapped ? ns1 : ns2;
@@ -339,7 +339,7 @@ namespace lcs::modes {
   Length Text::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isverbose) {
+    bool ignorecase, bool ignorespace, bool ignoreunicode, bool isverbose) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the
@@ -397,7 +397,7 @@ namespace lcs::modes {
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignorecase, ignorespace, isverbose);
+      ignorecase, ignorespace, ignoreunicode, isverbose);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and
@@ -414,7 +414,7 @@ namespace lcs::modes {
     auto bytes = Encoding::ReadBytes(filename);
 
     //
-    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // An explicit -E kind bypasses BOM detection, so bomLength stays zero;
     // otherwise sniff the BOM.
     //
     auto encoding = Encoding::None;
@@ -427,7 +427,7 @@ namespace lcs::modes {
       bomLength = length;
     }
 
-    // Strip any BOM bytes, then decode.  An explicit -B strips nothing.
+    // Strip any BOM bytes, then decode.  An explicit -E strips nothing.
     if (bomLength > 0)
       bytes.erase(0, (size_t)bomLength);
 

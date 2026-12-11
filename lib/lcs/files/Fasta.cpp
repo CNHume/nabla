@@ -188,7 +188,7 @@ namespace lcs::files {
     auto bytes = Encoding::ReadBytes(filename);
 
     //
-    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // An explicit -E kind bypasses BOM detection, so bomLength stays zero;
     // otherwise sniff the BOM.
     //
     auto encoding = Encoding::None;
@@ -201,7 +201,7 @@ namespace lcs::files {
       bomLength = length;
     }
 
-    // Strip any BOM bytes, then decode.  An explicit -B strips nothing.
+    // Strip any BOM bytes, then decode.  An explicit -E strips nothing.
     if (bomLength > 0)
       bytes.erase(0, (size_t)bomLength);
 

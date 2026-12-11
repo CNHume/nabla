@@ -36,19 +36,19 @@ namespace lcs::modes {
     static Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false, bool isjoin = false, bool isverbose = false,
       bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     static Length Difference(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false, bool isjoin = false, bool isverbose = false,
       bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     static Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false, bool isverbose = false);
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
@@ -57,7 +57,7 @@ namespace lcs::modes {
     static Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false, bool isverbose = false);
 
     static std::u32string Read(const std::string& filename,
       const files::Encoding::Kind* overrideKind = nullptr);
@@ -73,7 +73,7 @@ namespace lcs::modes {
     static std::uint64_t Match(
       MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
       const std::u32string& s1, const std::u32string& s2,
-      bool ignorecase, bool ignorespace);
+      bool ignorecase, bool ignorespace, bool ignoreunicode);
 
   private:
     // Map normalized-space Delta intervals back to original-space spans.

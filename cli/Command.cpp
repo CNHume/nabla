@@ -41,7 +41,7 @@ using formatters::Format;
 
 namespace {
   constexpr const char* usageSynopsis =
-    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B <encoding>] [-C] [-F] "
+    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-C] [-E <encoding>] [-F] "
     "[-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
     "[-Q] [-r <record_id>] [-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] "
     "[-w] [-X] [-y] [-Y <width>] file1 file2";
@@ -153,7 +153,16 @@ namespace cli {
             ignorespace = true;
           break;
 
-        case 'B':                       // the encoding switch (explicit input encoding)
+        case 'B':                       // the ignore Unicode White_Space switch
+          if (len > 2)                  // superfluous value specified
+            usage = true;
+          else {
+            ignorespace = true;         // -B implies -b (Unicode White_Space ⊃ C)
+            ignoreunicode = true;
+          }
+          break;
+
+        case 'E':                       // the encoding switch (explicit input encoding)
         {
           const char* name = nullptr;
           if (len > 2)                  // whitespace optional
@@ -161,7 +170,7 @@ namespace cli {
           else if (n + 1 < argc)        // whitespace allowed
             name = argv[++n];
           else
-            usage = true;               // -B requires an encoding kind
+            usage = true;               // -E requires an encoding kind
 
           if (name != nullptr) {
             auto kind = files::Encoding::KindOf(name);

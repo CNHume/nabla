@@ -72,9 +72,9 @@ void Normal::NormalSpace(const string& input, string& output) {
 //
 
 void Normal::Normalize(const u32string& input, u32string& output,
-  bool ignorecase, bool ignorespace) {
-  if (ignorespace)
-    NormalSpace(input, output);
+  bool ignorecase, bool ignorespace, bool ignoreunicode) {
+  if (ignorespace || ignoreunicode)
+    NormalSpace(input, output, ignoreunicode);
   else
     output = input;
 
@@ -97,21 +97,35 @@ bool Normal::IsSpace(char32_t c) {
   return c == U' ' || (c >= U'\t' && c <= U'\r') || c == U'\u00A0';
 }
 
+bool Normal::IsCSpace(char32_t c) {
+  return c == U' ' || (c >= U'\t' && c <= U'\r');
+}
+
+bool Normal::IsUnicodeSpace(char32_t c) {
+  return IsCSpace(c)
+    || c == U'\u0085' || c == U'\u00A0' || c == U'\u1680'
+    || (c >= U'\u2000' && c <= U'\u200A')
+    || c == U'\u2028' || c == U'\u2029'
+    || c == U'\u202F' || c == U'\u205F' || c == U'\u3000';
+}
+
 void Normal::NormalCase(u32string& input) {
   for (auto& c : input)
     c = ToLower(c);
 }
 
-void Normal::NormalSpace(const u32string& input, u32string& output) {
+void Normal::NormalSpace(const u32string& input, u32string& output,
+  bool ignoreunicode) {
   vector<Index> mapBegin, mapEnd;
-  NormalSpace(input, output, mapBegin, mapEnd);
+  NormalSpace(input, output, mapBegin, mapEnd, ignoreunicode);
 }
 
 void Normal::NormalSpace(const u32string& input, u32string& output,
-  vector<Index>& mapBegin, vector<Index>& mapEnd) {
+  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreunicode) {
+  auto isSpace = ignoreunicode ? IsUnicodeSpace : IsCSpace;
   // outer (right) trim
   size_t end = input.size();
-  while (end > 0 && IsSpace(input[end - 1]))
+  while (end > 0 && isSpace(input[end - 1]))
     end--;
 
   output.clear();
@@ -123,11 +137,11 @@ void Normal::NormalSpace(const u32string& input, u32string& output,
 
   // Skip leading whitespace.
   size_t i = 0;
-  while (i < end && IsSpace(input[i]))
+  while (i < end && isSpace(input[i]))
     i++;
 
   while (i < end) {
-    if (!IsSpace(input[i])) {
+    if (!isSpace(input[i])) {
       output.push_back(input[i]);
       mapBegin.push_back((Index)i);
       mapEnd.push_back((Index)i + 1);
@@ -139,7 +153,7 @@ void Normal::NormalSpace(const u32string& input, u32string& output,
       // whose original span is the whole run [runStart, i).
       //
       auto runStart = i;
-      while (i < end && IsSpace(input[i]))
+      while (i < end && isSpace(input[i]))
         i++;
       output.push_back(U' ');
       mapBegin.push_back((Index)runStart);

@@ -31,15 +31,18 @@ namespace lcs::files {
       bool ignorecase = false, bool ignorespace = false);
     static void NormalCase(std::string& input);
     static void NormalSpace(const std::string& input, std::string& output);
-    static bool IsSpace(char32_t c);
+    static bool IsSpace(char32_t c);        // ASCII + NBSP (word splitting)
+    static bool IsCSpace(char32_t c);       // C locale: six ASCII whitespace
+    static bool IsUnicodeSpace(char32_t c); // all 25 Unicode White_Space points
 
     // Code-point overloads used by modes::Text character comparison.
     static void Normalize(const std::u32string& input, std::u32string& output,
-      bool ignorecase = false, bool ignorespace = false);
+      bool ignorecase = false, bool ignorespace = false, bool ignoreunicode = false);
     static void NormalCase(std::u32string& input);
-    static void NormalSpace(const std::u32string& input, std::u32string& output);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
-      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd);
+      bool ignoreunicode = false);
+    static void NormalSpace(const std::u32string& input, std::u32string& output,
+      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreunicode = false);
     static char32_t ToLower(char32_t c);
 
     //

@@ -399,7 +399,7 @@ namespace lcs::modes {
   Record::RECORDS Record::Read(
     const string& filename, bool isword, const Encoding::Kind* overrideKind) {
     //
-    // An explicit -B kind bypasses BOM detection, so bomLength stays zero;
+    // An explicit -E kind bypasses BOM detection, so bomLength stays zero;
     // nullptr sniffs the BOM as usual.
     //
     auto encoding = Encoding::None;
