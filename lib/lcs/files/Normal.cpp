@@ -105,25 +105,25 @@ bool Normal::IsCSpace(char32_t c) {
 // Unicode White_Space (White_Space=yes): the six C-locale whitespace
 // characters, plus the following 19 code points.
 //
-//   U+0085  NEXT LINE (NEL)
-//   U+00A0  NO-BREAK SPACE (NBSP)
-//   U+1680  OGHAM SPACE MARK
-//   U+2000  EN QUAD
-//   U+2001  EM QUAD
-//   U+2002  EN SPACE
-//   U+2003  EM SPACE
-//   U+2004  THREE-PER-EM SPACE
-//   U+2005  FOUR-PER-EM SPACE
-//   U+2006  SIX-PER-EM SPACE
-//   U+2007  FIGURE SPACE
-//   U+2008  PUNCTUATION SPACE
-//   U+2009  THIN SPACE
-//   U+200A  HAIR SPACE
-//   U+2028  LINE SEPARATOR
-//   U+2029  PARAGRAPH SEPARATOR
-//   U+202F  NARROW NO-BREAK SPACE (NNBSP)
-//   U+205F  MEDIUM MATHEMATICAL SPACE (MMSP)
-//   U+3000  IDEOGRAPHIC SPACE
+//   U+0085  Next Line (NEL)
+//   U+00A0  No-Break Space (NBSP)
+//   U+1680  Ogham Space Mark
+//   U+2000  En Quad
+//   U+2001  Em Quad
+//   U+2002  En Space
+//   U+2003  Em Space
+//   U+2004  Three-Per-Em Space
+//   U+2005  Four-Per-Em Space
+//   U+2006  Six-Per-Em Space
+//   U+2007  Figure Space
+//   U+2008  Punctuation Space
+//   U+2009  Thin Space
+//   U+200A  Hair Space
+//   U+2028  Line Separator
+//   U+2029  Paragraph Separator
+//   U+202F  Narrow No-Break Space (NNBSP)
+//   U+205F  Medium Mathematical Space (MMSP)
+//   U+3000  Ideographic Space
 //
 bool Normal::IsUnicodeSpace(char32_t c) {
   return IsCSpace(c)
