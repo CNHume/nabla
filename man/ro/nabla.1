@@ -116,12 +116,9 @@ comparison.  Restore spans to their original positions for reporting
 afterwards.
 .TP 
 \fB\-B\fP
-Ignore all 25 Unicode White_Space code points: the six C\-locale whitespace
-characters, plus NEXT LINE, NO\-BREAK SPACE, OGHAM SPACE MARK, EN QUAD
-through HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO\-BREAK
-SPACE, MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to
-single spaces as with \fB\-b\fP, which this option implies.  Only effective for
-decoded (text, word, FASTA)  input; record (byte) input degrades to C\-locale
+Ignore all 25 Unicode White_Space code points.  Collapse runs to single
+spaces as with \fB\-b\fP, which this option implies.  Only effective for decoded
+(text, word, FASTA)  input; record (byte) input degrades to C\-locale
 whitespace.
 .TP 
 \fB\-C\fP
@@ -423,3 +420,8 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 \fBdiff\fP(1), \fBcmp\fP(1)
 .PP
 Algoritmii LCS și limitele lor de performanță sunt descriși în \fILCS Algorithms.md\fP și \fILCS Performance.md\fP din documentația proiectului.
+.PP
+The authoritative list of the 25 Unicode White_Space code points ignored by
+\fB\-B\fP is the White_Space property of the Unicode Character Database:
+.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
+.UE

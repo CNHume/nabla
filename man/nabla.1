@@ -144,11 +144,8 @@ carriage return): Collapse whitespace runs to single spaces before the compariso
 Restore spans to their original positions for reporting afterwards.
 .TP
 .B -B
-Ignore all 25 Unicode White_Space code points: the six C-locale whitespace
-characters, plus NEXT LINE, NO-BREAK SPACE, OGHAM SPACE MARK, EN QUAD through
-HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO-BREAK SPACE, MEDIUM
-MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to single spaces as
-with
+Ignore all 25 Unicode White_Space code points.  Collapse runs to single spaces
+as with
 .BR -b ,
 which this option implies.  Only effective for decoded (text, word, FASTA)
 input; record (byte) input degrades to C-locale whitespace.
@@ -556,3 +553,9 @@ The LCS algorithms and their performance bounds are described in
 and
 .I "LCS Performance.md"
 in the project documentation.
+.PP
+The authoritative list of the 25 Unicode White_Space code points ignored by
+.B -B
+is the White_Space property of the Unicode Character Database:
+.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
+.UE
