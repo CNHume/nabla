@@ -108,11 +108,25 @@ RickSpace διαφορετικά.
 (1995).  Μπορεί να καθοριστεί είτε \fB\-Ad\fP είτε \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Αγνόηση κενών: Συμπτύσσει τις ακολουθίες κενών σε μεμονωμένα διαστήματα πριν
-από τη σύγκριση.  Αποκαθιστά τις εκτάσεις στις αρχικές τους θέσεις για την
-αναφορά στη συνέχεια.
+Ignore C\-locale whitespace (space, tab, line feed, vertical tab, form feed,
+and carriage return): Collapse whitespace runs to single spaces before the
+comparison.  Restore spans to their original positions for reporting
+afterwards.
 .TP 
-\fB\-B\fP\fI encoding\fP
+\fB\-B\fP
+Ignore all 25 Unicode White_Space code points: the six C\-locale whitespace
+characters, plus NEXT LINE, NO\-BREAK SPACE, OGHAM SPACE MARK, EN QUAD
+through HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO\-BREAK
+SPACE, MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to
+single spaces as with \fB\-b\fP, which this option implies.  Only effective for
+decoded (text, word, FASTA)  input; record (byte) input degrades to C\-locale
+whitespace.
+.TP 
+\fB\-C\fP
+Εκτυπώνει την αντιστοιχία (τις κοινές, αντιστοιχισμένες εγγραφές) αντί των
+διαφορών.
+.TP 
+\fB\-E\fP\fI encoding\fP
 Καθορίζει την κωδικοποίηση εισόδου, απενεργοποιώντας την ανίχνευση σημαδιού
 σειράς byte (BOM) και για τις δύο εισόδους: δεν αφαιρείται κανένα αρχικό
 BOM. Το όνομα δεν κάνει διάκριση πεζών\-κεφαλαίων και μπορεί να χρησιμοποιεί
@@ -127,10 +141,6 @@ UTF\-16BE    big\-endian
 UTF\-32LE    little\-endian
 UTF\-32BE    big\-endian
 .fi
-.TP 
-\fB\-C\fP
-Εκτυπώνει την αντιστοιχία (τις κοινές, αντιστοιχισμένες εγγραφές) αντί των
-διαφορών.
 .TP 
 \fB\-F\fP
 Ερμηνεύει τα αρχεία εισόδου ως FASTA, αναλύοντας τις επικεφαλίδες FASTA, εάν
@@ -345,10 +355,9 @@ Hunt\-Szymanski, και τα μεγέθη των πινάκων εμφανίσε
 Σε ένα σύστημα του οποίου οι τοπικές ρυθμίσεις ορίζουν ομαδοποίηση ψηφίων,
 οι καταμετρήσεις εκτυπώνονται με διαχωριστικά κόμματος (για παράδειγμα \fBLCS Length = 4,591,960\fP)· διαφορετικά εκτυπώνονται χωρίς ομαδοποίηση.
 .SH ΣΗΜΕΙΩΣΕΙΣ
-Η κωδικοποίηση εισόδου ανιχνεύεται από ένα σημάδι σειράς byte (BOM)· οι
-είσοδοι UTF\-8, UTF\-16 και UTF\-32 αποκωδικοποιούνται σε σημεία κώδικα
-Unicode. Η επιλογή \fB\-B\fP παρακάμπτει αυτή την ανίχνευση, δηλώνοντας ρητά την
-κωδικοποίηση.
+Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
+overrides this detection, declaring the encoding explicitly.
 .SH ΠΑΡΑΔΕΙΓΜΑΤΑ
 .TP 
 Συγκρίνει δύο αρχεία, εμφανίζοντας τις διαφορές τους στην προεπιλεγμένη, γραμμή προς γραμμή (ακολουθιακή) μορφή:

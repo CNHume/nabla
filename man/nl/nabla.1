@@ -105,11 +105,25 @@ Specificeer het LCS\-algoritme: \fBa\fP Automatisch (de standaard), \fBd\fP Myer
 (1995).  Zowel \fB\-Ad\fP als \fB\-A d\fP kan worden opgegeven.
 .TP 
 \fB\-b\fP
-Witruimte negeren: vouw reeksen witruimte vóór de vergelijking samen tot
-enkele spaties.  Herstel daarna de bereiken naar hun oorspronkelijke
-posities voor de rapportage.
+Ignore C\-locale whitespace (space, tab, line feed, vertical tab, form feed,
+and carriage return): Collapse whitespace runs to single spaces before the
+comparison.  Restore spans to their original positions for reporting
+afterwards.
 .TP 
-\fB\-B\fP\fI encoding\fP
+\fB\-B\fP
+Ignore all 25 Unicode White_Space code points: the six C\-locale whitespace
+characters, plus NEXT LINE, NO\-BREAK SPACE, OGHAM SPACE MARK, EN QUAD
+through HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO\-BREAK
+SPACE, MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to
+single spaces as with \fB\-b\fP, which this option implies.  Only effective for
+decoded (text, word, FASTA)  input; record (byte) input degrades to C\-locale
+whitespace.
+.TP 
+\fB\-C\fP
+Druk de correspondentie (de gemeenschappelijke, overeenkomende records) af
+in plaats van de verschillen.
+.TP 
+\fB\-E\fP\fI encoding\fP
 Geeft de invoercodering op en schakelt de detectie van de byte\-order mark
 (BOM) voor beide invoeren uit: er wordt geen voorloop\-BOM verwijderd. De
 naam is niet hoofdlettergevoelig en kan koppeltekens of underscores
@@ -124,10 +138,6 @@ UTF\-16BE    big\-endian
 UTF\-32LE    little\-endian
 UTF\-32BE    big\-endian
 .fi
-.TP 
-\fB\-C\fP
-Druk de correspondentie (de gemeenschappelijke, overeenkomende records) af
-in plaats van de verschillen.
 .TP 
 \fB\-F\fP
 Interpreteer de invoerbestanden als FASTA en parseer de FASTA\-headers indien
@@ -344,10 +354,9 @@ waarvan de locale cijfergroepering definieert, worden aantallen met komma's
 als scheidingsteken afgedrukt (bijvoorbeeld \fBLCS Length = 4,591,960\fP);
 anders worden ze zonder groepering afgedrukt.
 .SH OPMERKINGEN
-Invoercodering wordt gedetecteerd aan de hand van een byte\-order mark (BOM);
-UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar
-Unicode\-codepunten. De optie \fB\-B\fP overschrijft deze detectie en geeft de
-codering expliciet op.
+Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
+overrides this detection, declaring the encoding explicitly.
 .SH VOORBEELDEN
 .TP 
 Vergelijk twee bestanden en toon hun verschillen in de standaard, regel\-voor\-regel (sequentiële) indeling:

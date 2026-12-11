@@ -103,11 +103,24 @@ LCS অ্যালগরিদম নির্দিষ্ট করুন: \fB
 RickTime (1995)।  \fB\-Ad\fP অথবা \fB\-A d\fP যেকোনোটি নির্দিষ্ট করা যায়।
 .TP 
 \fB\-b\fP
-শূন্যস্থান উপেক্ষা করুন: তুলনার আগে শূন্যস্থানের ধারাবাহিক গুচ্ছগুলোকে একক
-স্পেসে সংকুচিত করুন।  পরে রিপোর্ট করার জন্য স্প্যানগুলোকে তাদের মূল অবস্থানে
-পুনরুদ্ধার করুন।
+Ignore C\-locale whitespace (space, tab, line feed, vertical tab, form feed,
+and carriage return): Collapse whitespace runs to single spaces before the
+comparison.  Restore spans to their original positions for reporting
+afterwards.
 .TP 
-\fB\-B\fP\fI encoding\fP
+\fB\-B\fP
+Ignore all 25 Unicode White_Space code points: the six C\-locale whitespace
+characters, plus NEXT LINE, NO\-BREAK SPACE, OGHAM SPACE MARK, EN QUAD
+through HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO\-BREAK
+SPACE, MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to
+single spaces as with \fB\-b\fP, which this option implies.  Only effective for
+decoded (text, word, FASTA)  input; record (byte) input degrades to C\-locale
+whitespace.
+.TP 
+\fB\-C\fP
+পার্থক্যগুলোর পরিবর্তে (সাধারণ, মিল রেকর্ডের) সঙ্গতি মুদ্রণ করুন।
+.TP 
+\fB\-E\fP\fI encoding\fP
 ইনপুট এনকোডিং নির্দিষ্ট করুন, উভয় ইনপুটের জন্য বাইট\-অর্ডার চিহ্ন (BOM)
 সনাক্তকরণ নিষ্ক্রিয় করে: কোনো অগ্রণী BOM অপসারণ করা হয় না। নামটি বড়\-ছোট
 হাতের অক্ষরে সংবেদনশীল নয় এবং হাইফেন বা আন্ডারস্কোর ব্যবহার করতে পারে। এটি
@@ -121,9 +134,6 @@ UTF\-16BE    big\-endian
 UTF\-32LE    little\-endian
 UTF\-32BE    big\-endian
 .fi
-.TP 
-\fB\-C\fP
-পার্থক্যগুলোর পরিবর্তে (সাধারণ, মিল রেকর্ডের) সঙ্গতি মুদ্রণ করুন।
 .TP 
 \fB\-F\fP
 ইনপুট ফাইলগুলোকে FASTA হিসেবে ব্যাখ্যা করুন, উপস্থিত থাকলে FASTA শিরোনাম
@@ -326,9 +336,9 @@ affix\-এর দৈর্ঘ্যের সমানুপাতে বৃদ�
 মুদ্রিত হয় (উদাহরণস্বরূপ \fBLCS Length = 4,591,960\fP); অন্যথায় সেগুলো
 গ্রুপবিহীন মুদ্রিত হয়।
 .SH টীকা
-ইনপুট এনকোডিং বাইট\-অর্ডার চিহ্ন (BOM) থেকে শনাক্ত করা হয়; UTF\-8, UTF\-16,
-এবং UTF\-32 ইনপুট ইউনিকোড কোড পয়েন্টে ডিকোড করা হয়। \fB\-B\fP বিকল্পটি এই
-সনাক্তকরণকে অগ্রাহ্য করে, এনকোডিং স্পষ্টভাবে ঘোষণা করে।
+Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
+overrides this detection, declaring the encoding explicitly.
 .SH উদাহরণ
 .TP 
 দুটি ফাইল তুলনা করুন, তাদের পার্থক্য ডিফল্ট, লাইন\-বাই\-লাইন (অনুক্রমিক) ফরম্যাটে দেখিয়ে:

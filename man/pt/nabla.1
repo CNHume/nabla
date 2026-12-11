@@ -109,11 +109,25 @@ Especifica o algoritmo de LCS: \fBa\fP Automático (o padrão), \fBd\fP Myers
 (1995).  Pode\-se especificar \fB\-Ad\fP ou \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignorar espaço em branco: reduzir as sequências de espaço em branco a
-espaços únicos antes da comparação.  Restaurar os intervalos às suas
-posições originais para a posterior relato.
+Ignore C\-locale whitespace (space, tab, line feed, vertical tab, form feed,
+and carriage return): Collapse whitespace runs to single spaces before the
+comparison.  Restore spans to their original positions for reporting
+afterwards.
 .TP 
-\fB\-B\fP\fI encoding\fP
+\fB\-B\fP
+Ignore all 25 Unicode White_Space code points: the six C\-locale whitespace
+characters, plus NEXT LINE, NO\-BREAK SPACE, OGHAM SPACE MARK, EN QUAD
+through HAIR SPACE, LINE SEPARATOR, PARAGRAPH SEPARATOR, NARROW NO\-BREAK
+SPACE, MEDIUM MATHEMATICAL SPACE, and IDEOGRAPHIC SPACE.  Collapse runs to
+single spaces as with \fB\-b\fP, which this option implies.  Only effective for
+decoded (text, word, FASTA)  input; record (byte) input degrades to C\-locale
+whitespace.
+.TP 
+\fB\-C\fP
+Imprime a correspondência (os registros comuns, coincidentes) em vez das
+diferenças.
+.TP 
+\fB\-E\fP\fI encoding\fP
 Especifica a codificação de entrada, desativando a detecção de marca de
 ordem de bytes (BOM) para ambas as entradas: nenhum BOM inicial é
 removido. O nome não diferencia maiúsculas de minúsculas e pode usar hífens
@@ -128,10 +142,6 @@ UTF\-16BE    big\-endian
 UTF\-32LE    little\-endian
 UTF\-32BE    big\-endian
 .fi
-.TP 
-\fB\-C\fP
-Imprime a correspondência (os registros comuns, coincidentes) em vez das
-diferenças.
 .TP 
 \fB\-F\fP
 Interpreta os arquivos de entrada como FASTA, analisando os cabeçalhos
@@ -341,10 +351,9 @@ exibido por \fB\-H\fP. Em um sistema cuja localidade define agrupamento de
 dígitos, as contagens são impressas com separadores de vírgula (por exemplo
 \fBLCS Length = 4,591,960\fP); caso contrário, são impressas sem agrupamento.
 .SH NOTAS
-A codificação de entrada é detectada a partir de uma marca de ordem de bytes
-(BOM); as entradas UTF\-8, UTF\-16 e UTF\-32 são decodificadas em pontos de
-código Unicode. A opção \fB\-B\fP substitui esta detecção, declarando a
-codificação explicitamente.
+Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
+overrides this detection, declaring the encoding explicitly.
 .SH EXEMPLOS
 .TP 
 Compara dois arquivos, mostrando suas diferenças no formato padrão, linha a linha (sequencial):
