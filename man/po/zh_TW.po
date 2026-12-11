@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.5.3\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-11 00:16-0800\n"
+"POT-Creation-Date: 2026-12-11 00:57-0800\n"
 "PO-Revision-Date: 2026-11-29 11:06-0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -30,8 +30,9 @@ msgstr "2026年12月"
 
 #. type: TH
 #: nabla.1:2
-#, no-wrap
-msgid "nabla 1.5"
+#, fuzzy, no-wrap
+#| msgid "nabla 1.5"
+msgid "nabla 1.6"
 msgstr "nabla 1.5"
 
 #. type: TH

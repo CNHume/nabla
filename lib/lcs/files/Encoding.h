@@ -32,7 +32,7 @@ namespace lcs::files {
   public:
     enum Kind {
       None,                             // no BOM detected; decode UTF-8 (was ANSI)
-      UTF8,                             // explicit UTF-8 directive (-B UTF8)
+      UTF8,                             // explicit UTF-8 directive (-E UTF8)
       UTF8_BOM, UTF16_BE, UTF16_LE, UTF32_BE, UTF32_LE,
       UTF7, UTF1, UTF_EBCDIC, SCSU, BOCU1, GB18030
     };
@@ -43,7 +43,7 @@ namespace lcs::files {
     //
     static Kind KindOf(const std::string& name);
     //
-    // True for any kind -B can request: UTF-8 or UTF-16/32 variants.
+    // True for any kind -E can request: UTF-8 or UTF-16/32 variants.
     // False for unused BOM's, or for detected kinds: None, UTF8_BOM.
     //
     static bool IsSupported(Kind kind);
