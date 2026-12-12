@@ -178,7 +178,8 @@ namespace lcs::modes {
 
     auto length = compare(
       intervals, statistics, progress, s1, s2,
-      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, isverbose);
+      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode,
+      isverbose);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -403,7 +404,8 @@ namespace lcs::modes {
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, isverbose);
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode,
+      isverbose);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and

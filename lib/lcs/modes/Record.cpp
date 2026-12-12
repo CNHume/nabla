@@ -92,7 +92,8 @@ namespace lcs::modes {
   Length Record::Correspondence(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool isjoin, bool isverbose, bool isaffix,
+    bool ignoreCase, bool ignoreSpaceStandard,
+    bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -104,12 +105,14 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignoreCase, ignoreSpaceStandard, isverbose);
+        ignoreCase, ignoreSpaceStandard,
+        isverbose);
 
     auto length = compare(
       intervals, statistics, progress,
       r1, r2, algorithm,
-      ignoreCase, ignoreSpaceStandard, isverbose);
+      ignoreCase, ignoreSpaceStandard,
+      isverbose);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -124,7 +127,8 @@ namespace lcs::modes {
     Progress* progress,
     shared_ptr<Delta>* matches,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool isjoin, bool isverbose, bool isaffix,
+    bool ignoreCase, bool ignoreSpaceStandard,
+    bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix, bool merge) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -136,7 +140,8 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignoreCase, ignoreSpaceStandard, isverbose);
+        ignoreCase, ignoreSpaceStandard,
+        isverbose);
 
     shared_ptr<Delta> localMatches;
     auto length = compare(
@@ -172,7 +177,8 @@ namespace lcs::modes {
   Length Record::Compare(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool isverbose) {
+    bool ignoreCase, bool ignoreSpaceStandard,
+    bool isverbose) {
     if (isverbose)
       cerr << format("Started at {}\n", Duration::WallClock());
     Duration duration;                    // time the algorithm
@@ -323,7 +329,8 @@ namespace lcs::modes {
   Length Record::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool isverbose) {
+    bool ignoreCase, bool ignoreSpaceStandard,
+    bool isverbose) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the

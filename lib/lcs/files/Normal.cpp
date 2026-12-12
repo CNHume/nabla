@@ -94,17 +94,6 @@ char32_t Normal::ToLower(char32_t c) {
 }
 
 //
-// IsSpace() is the word-splitting predicate used by Encoding::ReadWide() in
-// word mode (-w) to divide a decoded line into whitespace-delimited words.
-// It is a tokenization concern, distinct from the comparison-folding
-// predicates below; it adds No-Break Space (U+00A0) so a non-breaking space
-// also separates words.
-//
-bool Normal::IsSpace(char32_t c) {
-  return c == U' ' || (c >= U'\t' && c <= U'\r') || c == U'\u00A0';
-}
-
-//
 // IsCSpace() is the comparison-folding predicate for -b (ignoreSpaceStandard):
 // the six C-locale whitespace characters, the only whitespace the
 // byte-oriented record path can recognize.  NormalSpace() chooses it when
@@ -112,6 +101,17 @@ bool Normal::IsSpace(char32_t c) {
 //
 bool Normal::IsCSpace(char32_t c) {
   return c == U' ' || (c >= U'\t' && c <= U'\r');
+}
+
+//
+// IsSpace() is the word-splitting predicate used by Encoding::ReadWide() in
+// word mode (-w) to divide a decoded line into whitespace-delimited words.
+// It is a tokenization concern, distinct from the comparison-folding
+// predicates below.  It adds No-Break Space (U+00A0) so non-breaking space
+// also separates words.
+//
+bool Normal::IsSpace(char32_t c) {
+  return c == U'\u00A0' || IsCSpace(c);
 }
 
 //
