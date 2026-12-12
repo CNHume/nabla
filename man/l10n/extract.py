@@ -4,7 +4,7 @@
 This is the pilot extractor for the JSON-based localization design.  It reads
 the messages po4a already extracted into man/po/nabla.pot (which preserves the
 inline markup as B<...>/I<...> markers), assigns each a structural ROFF path,
-and emits the reference locale (en_US) records.
+and (re)writes the reference locale (en_US) records.
 
 The ROFF path is the address of a message in the man page's block nesting:
 
@@ -17,17 +17,24 @@ The ROFF path is the address of a message in the man page's block nesting:
 Only the description/heading/paragraph text is a message; a .TP tag (B<-b>)
 is structural code and never appears in the store, but a prose .TP tag (e.g.
 the EXAMPLE captions) is itself a message at path [..., "entry", key, "tag"].
+
+Re-extraction is change-aware: a path whose text is unchanged keeps its prior
+`updated` timestamp (so a translation stays current), while a changed or new
+path is stamped with the current time.  Non-reference records are preserved,
+so extraction never drops translations; status.py reports the drift they now
+have.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import re
-import subprocess
-from datetime import datetime, timezone
+
+from common import (AUTHOR, REFERENCE_LOCALE, STORE, fmt_path, path_key, pos,
+                    slugify, utcnow)
 
 POT = "man/po/nabla.pot"
-OUT = "man/l10n/messages.json"
 
 TH_FIELDS = ["name", "date", "source", "manual"]
 TH_LITERAL = {"name", "source"}
@@ -85,11 +92,6 @@ def parse_po(path: str) -> list[dict]:
     return entries
 
 
-def slugify(s: str) -> str:
-    """Lowercase and reduce non-alphanumerics to single hyphens."""
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-
-
 def extract_key(tag: str) -> str:
     """Return the stable key of a .TP tag.
 
@@ -101,14 +103,10 @@ def extract_key(tag: str) -> str:
     return m.group(1).lstrip("-") if m else slugify(tag)
 
 
-def _pos(type: str, name: str) -> dict:
-    return {"type": type, "name": name}
-
-
 def assign_paths(entries: list[dict]) -> list[dict]:
     records: list[dict] = []
-    section = "preamble"          # current .SH section key (lowercased)
-    pending_tp: str | None = None  # the key of the .TP tag awaiting its description
+    section = "preamble"           # current .SH section key (lowercased)
+    pending_tp: str | None = None  # the .TP tag key awaiting its description
     para = 0
     th_i = 0
 
@@ -118,12 +116,12 @@ def assign_paths(entries: list[dict]) -> list[dict]:
         if t == "TH":
             field = TH_FIELDS[min(th_i, len(TH_FIELDS) - 1)]
             th_i += 1
-            records.append(_rec([_pos("th", field)], field in TH_LITERAL, msgid))
+            records.append(_rec([pos("th", field)], field in TH_LITERAL, msgid))
         elif t == "SH":
             section = re.sub(r"\s+", "_", msgid.lower())
             para = 0
             pending_tp = None
-            records.append(_rec([_pos("section", section)], False, msgid))
+            records.append(_rec([pos("section", section)], False, msgid))
         elif t == "TP":
             pending_tp = extract_key(msgid)
             if not re.search(r"B<", msgid):
@@ -131,17 +129,17 @@ def assign_paths(entries: list[dict]) -> list[dict]:
                 # the description that follows it.  Code tags (B<...>) are
                 # structural and never enter the store.
                 records.append(_rec(
-                    [_pos("section", section), _pos("entry", pending_tp),
-                     _pos("tag", "text")],
+                    [pos("section", section), pos("entry", pending_tp),
+                     pos("tag", "text")],
                     False, msgid))
         elif t == "Plain text":
             if pending_tp is not None:
-                path = [_pos("section", section), _pos("entry", pending_tp)]
+                path = [pos("section", section), pos("entry", pending_tp)]
                 records.append(_rec(path, False, msgid))
                 pending_tp = None
             else:
                 para += 1
-                path = [_pos("section", section), _pos("paragraph", str(para))]
+                path = [pos("section", section), pos("paragraph", str(para))]
                 records.append(_rec(path, False, msgid))
     return records
 
@@ -150,26 +148,11 @@ def _rec(path: list[dict], literal: bool, message: str) -> dict:
     return {
         "id": {"path": path},
         "isLiteral": literal,
-        "locale": "en_US",
+        "locale": REFERENCE_LOCALE,
         "message": message,
-        "updated": REFERENCE_UPDATED,
-        "updatedBy": "cnhume",
+        "updated": "",              # filled in main() (change-aware)
+        "updatedBy": AUTHOR,
     }
-
-
-def reference_updated() -> str:
-    try:
-        out = subprocess.run(
-            ["git", "log", "-1", "--format=%cI", "--", "man/nabla.1"],
-            capture_output=True, text=True, check=True)
-        return out.stdout.strip()
-    except Exception:
-        return datetime.now(timezone.utc).isoformat()
-
-
-def path_key(path: list[dict]) -> tuple:
-    """A canonical, order-free key for a path, for uniqueness checks."""
-    return tuple((p["type"], p["name"]) for p in path)
 
 
 def check_unique(records: list[dict]) -> None:
@@ -184,30 +167,61 @@ def check_unique(records: list[dict]) -> None:
         seen[key] = r["message"]
 
 
-REFERENCE_UPDATED = reference_updated()
-
-
 def main() -> None:
+    old = json.load(open(STORE, encoding="utf-8")) if os.path.exists(STORE) else None
+    old_en = {}
+    old_locales = []
+    if old:
+        for r in old["messages"]:
+            if r["locale"] == REFERENCE_LOCALE:
+                old_en[path_key(r["id"]["path"])] = r
+            else:
+                old_locales.append(r)
+
     entries = parse_po(POT)
     records = assign_paths(entries)
     check_unique(records)
+
+    now = utcnow()
+    added = changed = unchanged = 0
+    for r in records:
+        key = path_key(r["id"]["path"])
+        prev = old_en.get(key)
+        if prev is None:
+            r["updated"] = now
+            added += 1
+        elif prev["message"] != r["message"]:
+            r["updated"] = now
+            changed += 1
+        else:
+            r["updated"] = prev["updated"]
+            r["updatedBy"] = prev.get("updatedBy", AUTHOR)
+            unchanged += 1
+
+    new_keys = {path_key(r["id"]["path"]) for r in records}
+    removed = [old_en[k]["id"]["path"] for k in old_en if k not in new_keys]
+
+    locales = sorted({REFERENCE_LOCALE} | {r["locale"] for r in old_locales})
     doc = {
         "schema": "nabla-l10n",
         "version": 1,
-        "referenceLocale": "en_US",
-        "locales": ["en_US"],
-        "messages": records,
+        "referenceLocale": REFERENCE_LOCALE,
+        "locales": locales,
+        "messages": records + old_locales,
     }
-    import os
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(STORE), exist_ok=True)
+    with open(STORE, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"wrote {len(records)} messages to {OUT}")
-    # summary of top-level path types
-    from collections import Counter
-    kinds = Counter(r["id"]["path"][0]["type"] for r in records)
-    print("top-level buckets:", dict(kinds))
+
+    print(f"en_US: {len(records)} messages "
+          f"({added} added, {changed} changed, {unchanged} unchanged, "
+          f"{len(removed)} removed)")
+    for p in sorted(removed, key=fmt_path):
+        print(f"  removed: {fmt_path(p)}")
+    if old_locales:
+        print(f"preserved {len(old_locales)} records in "
+              f"{', '.join(sorted({r['locale'] for r in old_locales}))}")
 
 
 if __name__ == "__main__":

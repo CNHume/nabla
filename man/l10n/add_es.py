@@ -4,9 +4,8 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
 
-STORE = "man/l10n/messages.json"
+from common import STORE, utcnow
 
 # en_US message -> es_ES message.  Keys are the exact reference strings (with
 # B<>/I<>/E<> markup preserved); literal messages are not listed (they copy).
@@ -242,7 +241,7 @@ ES: dict[str, str] = {
 
 def main() -> None:
     doc = json.load(open(STORE, encoding="utf-8"))
-    now = datetime.now(timezone.utc).isoformat()
+    now = utcnow()
     en = [r for r in doc["messages"] if r["locale"] == "en_US"]
     es = []
     missing = []
@@ -255,7 +254,7 @@ def main() -> None:
                 missing.append(r["message"][:60])
                 msg = r["message"]          # fall back to English if untranslated
         es.append(dict(r, locale="es_ES", message=msg, updated=now, updatedBy="agent"))
-    doc["messages"].extend(es)
+    doc["messages"] = [r for r in doc["messages"] if r["locale"] != "es_ES"] + es
     doc["locales"] = sorted(set(doc["locales"] + ["es_ES"]))
     json.dump(doc, open(STORE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     print(f"added {len(es)} es_ES records; total {len(doc['messages'])}")
