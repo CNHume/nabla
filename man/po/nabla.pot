@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-11 01:50-0800\n"
+"POT-Creation-Date: 2026-12-11 17:26-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -317,10 +317,10 @@ msgstr ""
 #. type: Plain text
 #: nabla.1:145
 msgid ""
-"Ignore C-locale whitespace (space, tab, line feed, vertical tab, form feed, "
-"and carriage return): Collapse whitespace runs to single spaces before the "
-"comparison.  Restore spans to their original positions for reporting "
-"afterwards."
+"Ignore standard (C-locale) whitespace: space, tab, line feed, vertical tab, "
+"form feed, and carriage return: Condense whitespace runs to single spaces "
+"before the comparison.  Restore spans to their original positions for "
+"reporting afterwards."
 msgstr ""
 
 #. type: TP
@@ -332,7 +332,7 @@ msgstr ""
 #. type: Plain text
 #: nabla.1:151
 msgid ""
-"Ignore all 25 Unicode White_Space code points.  Collapse runs to single "
+"Ignore the 25 Unicode White_Space code points.  Condense runs to single "
 "spaces as with B<-b>, which this option implies.  Requires text mode (-T, "
 "-F, or -Q)."
 msgstr ""
