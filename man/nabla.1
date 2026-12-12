@@ -139,12 +139,12 @@ or
 can be specified.
 .TP
 .B -b
-Ignore C-locale whitespace (space, tab, line feed, vertical tab, form feed, and
-carriage return): Collapse whitespace runs to single spaces before the comparison.
+Ignore standard (C-locale) whitespace: space, tab, line feed, vertical tab, form feed,
+and carriage return: Condense whitespace runs to single spaces before the comparison.
 Restore spans to their original positions for reporting afterwards.
 .TP
 .B -B
-Ignore all 25 Unicode White_Space code points.  Collapse runs to single spaces
+Ignore the 25 Unicode White_Space code points.  Condense runs to single spaces
 as with
 .BR -b ,
 which this option implies.  Requires text mode (-T, -F, or -Q).
