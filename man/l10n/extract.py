@@ -135,12 +135,12 @@ def assign_paths(entries: list[dict]) -> list[dict]:
         elif t == "Plain text":
             if pending_tp is not None:
                 path = [pos("section", section), pos("entry", pending_tp)]
-                records.append(_rec(path, False, msgid))
+                records.append(_rec(path, is_literal_text(msgid), msgid))
                 pending_tp = None
             else:
                 para += 1
                 path = [pos("section", section), pos("paragraph", str(para))]
-                records.append(_rec(path, False, msgid))
+                records.append(_rec(path, is_literal_text(msgid), msgid))
     return records
 
 
@@ -153,6 +153,12 @@ def _rec(path: list[dict], literal: bool, message: str) -> dict:
         "updated": "",              # filled in main() (change-aware)
         "updatedBy": AUTHOR,
     }
+
+
+def is_literal_text(message: str) -> bool:
+    """True when a Plain text message is a bare hyperlink (URL/email), which is
+    language-independent and must be copied, never translated."""
+    return bool(re.fullmatch(r"E<\.(?:UR|MT) [^>]*> E<\.(?:UE|ME)>", message))
 
 
 def check_unique(records: list[dict]) -> None:

@@ -2200,8 +2200,27 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database:",
+      "updated": "2026-12-12T16:27:20.851791+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "en_US",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:27:20.851791+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -4369,8 +4388,8 @@
       },
       "isLiteral": false,
       "locale": "en_GB",
-      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T05:47:23.034752+00:00",
+      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -6538,8 +6557,8 @@
       },
       "isLiteral": false,
       "locale": "es_ES",
-      "message": "La lista autorizada de los 25 puntos de código White_Space de Unicode que ignora B<-B> es la propiedad White_Space de la base de datos de caracteres Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T05:47:28.076596+00:00",
+      "message": "La lista autorizada de los 25 puntos de código White_Space de Unicode que ignora B<-B> es la propiedad White_Space de la base de datos de caracteres Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64113,8 +64132,8 @@
       },
       "isLiteral": false,
       "locale": "am",
-      "message": "በ B<-B> የሚታለፉት 25ቱ የዩኒኮድ White_Space ኮድ ነጥቦች ሥልጣናዊ ዝርዝር የዩኒኮድ የቁምፊ ዳታቤዝ White_Space ባሕርይ ነው፦ E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "በ B<-B> የሚታለፉት 25ቱ የዩኒኮድ White_Space ኮድ ነጥቦች ሥልጣናዊ ዝርዝር የዩኒኮድ የቁምፊ ዳታቤዝ White_Space ባሕርይ ነው፦",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64151,8 +64170,8 @@
       },
       "isLiteral": false,
       "locale": "ar",
-      "message": "القائمة المرجعية لنقاط ترميز Unicode White_Space الخمس والعشرين التي يتجاهلها B<-B> هي خاصية White_Space في قاعدة بيانات رموز يونيكود: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "القائمة المرجعية لنقاط ترميز Unicode White_Space الخمس والعشرين التي يتجاهلها B<-B> هي خاصية White_Space في قاعدة بيانات رموز يونيكود:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64189,8 +64208,8 @@
       },
       "isLiteral": false,
       "locale": "bn",
-      "message": "B<-B> দ্বারা উপেক্ষিত ২৫টি ইউনিকোড White_Space কোড পয়েন্টের প্রামাণিক তালিকা হলো ইউনিকোড ক্যারেক্টার ডেটাবেসের White_Space বৈশিষ্ট্য: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> দ্বারা উপেক্ষিত ২৫টি ইউনিকোড White_Space কোড পয়েন্টের প্রামাণিক তালিকা হলো ইউনিকোড ক্যারেক্টার ডেটাবেসের White_Space বৈশিষ্ট্য:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64227,8 +64246,8 @@
       },
       "isLiteral": false,
       "locale": "cs",
-      "message": "Závazným seznamem 25 kódových bodů Unicode White_Space ignorovaných volbou B<-B> je vlastnost White_Space v databázi znaků Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Závazným seznamem 25 kódových bodů Unicode White_Space ignorovaných volbou B<-B> je vlastnost White_Space v databázi znaků Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64265,8 +64284,8 @@
       },
       "isLiteral": false,
       "locale": "de",
-      "message": "Die maßgebliche Liste der 25 von B<-B> ignorierten Unicode White_Space-Codepunkte ist die White_Space-Eigenschaft der Unicode-Zeichendatenbank: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Die maßgebliche Liste der 25 von B<-B> ignorierten Unicode White_Space-Codepunkte ist die White_Space-Eigenschaft der Unicode-Zeichendatenbank:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64303,8 +64322,8 @@
       },
       "isLiteral": false,
       "locale": "el",
-      "message": "Η αυθεντική λίστα των 25 σημείων κώδικα Unicode White_Space που αγνοούνται από το B<-B> είναι η ιδιότητα White_Space της Βάσης Δεδομένων Χαρακτήρων Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Η αυθεντική λίστα των 25 σημείων κώδικα Unicode White_Space που αγνοούνται από το B<-B> είναι η ιδιότητα White_Space της Βάσης Δεδομένων Χαρακτήρων Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64341,8 +64360,8 @@
       },
       "isLiteral": false,
       "locale": "fa",
-      "message": "فهرست معتبر نقاط کد ۲۵گانهٔ Unicode White_Space که توسط B<-B> نادیده گرفته می‌شوند، ویژگی White_Space در پایگاه دادهٔ نویسه‌های Unicode است: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "فهرست معتبر نقاط کد ۲۵گانهٔ Unicode White_Space که توسط B<-B> نادیده گرفته می‌شوند، ویژگی White_Space در پایگاه دادهٔ نویسه‌های Unicode است:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64379,8 +64398,8 @@
       },
       "isLiteral": false,
       "locale": "fr",
-      "message": "La liste de référence des 25 points de code Unicode White_Space ignorés par B<-B> est la propriété White_Space de la base de données de caractères Unicode : E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "La liste de référence des 25 points de code Unicode White_Space ignorés par B<-B> est la propriété White_Space de la base de données de caractères Unicode :",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64417,8 +64436,8 @@
       },
       "isLiteral": false,
       "locale": "hi",
-      "message": "B<-B> द्वारा उपेक्षित 25 यूनिकोड White_Space कोड बिंदुओं की प्रामाणिक सूची यूनिकोड कैरेक्टर डेटाबेस की White_Space प्रॉपर्टी है: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> द्वारा उपेक्षित 25 यूनिकोड White_Space कोड बिंदुओं की प्रामाणिक सूची यूनिकोड कैरेक्टर डेटाबेस की White_Space प्रॉपर्टी है:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64455,8 +64474,8 @@
       },
       "isLiteral": false,
       "locale": "id",
-      "message": "Daftar otoritatif dari 25 titik kode Unicode White_Space yang diabaikan oleh B<-B> adalah properti White_Space pada Basis Data Karakter Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Daftar otoritatif dari 25 titik kode Unicode White_Space yang diabaikan oleh B<-B> adalah properti White_Space pada Basis Data Karakter Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64493,8 +64512,8 @@
       },
       "isLiteral": false,
       "locale": "it",
-      "message": "L'elenco autorevole dei 25 punti di codice Unicode White_Space ignorati da B<-B> è la proprietà White_Space del database dei caratteri Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "L'elenco autorevole dei 25 punti di codice Unicode White_Space ignorati da B<-B> è la proprietà White_Space del database dei caratteri Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64531,8 +64550,8 @@
       },
       "isLiteral": false,
       "locale": "ja",
-      "message": "B<-B> によって無視される 25 個の Unicode White_Space コードポイントの正式な一覧は、Unicode 文字データベースの White_Space プロパティです: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> によって無視される 25 個の Unicode White_Space コードポイントの正式な一覧は、Unicode 文字データベースの White_Space プロパティです:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64569,8 +64588,8 @@
       },
       "isLiteral": false,
       "locale": "ko",
-      "message": "B<-B>가 무시하는 25개 Unicode White_Space 코드 포인트의 공식 목록은 유니코드 문자 데이터베이스(Unicode Character Database)의 White_Space 속성입니다: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B>가 무시하는 25개 Unicode White_Space 코드 포인트의 공식 목록은 유니코드 문자 데이터베이스(Unicode Character Database)의 White_Space 속성입니다:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64607,8 +64626,8 @@
       },
       "isLiteral": false,
       "locale": "mr",
-      "message": "B<-B> द्वारे दुर्लक्षित केलेल्या 25 युनिकोड White_Space कोड बिंदूंची अधिकृत यादी म्हणजे युनिकोड वर्ण डेटाबेसचा White_Space गुणधर्म: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> द्वारे दुर्लक्षित केलेल्या 25 युनिकोड White_Space कोड बिंदूंची अधिकृत यादी म्हणजे युनिकोड वर्ण डेटाबेसचा White_Space गुणधर्म:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64645,8 +64664,8 @@
       },
       "isLiteral": false,
       "locale": "nl",
-      "message": "De gezaghebbende lijst van de 25 Unicode White_Space-codepunten die door B<-B> worden genegeerd, is de White_Space-eigenschap van de Unicode Character Database: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "De gezaghebbende lijst van de 25 Unicode White_Space-codepunten die door B<-B> worden genegeerd, is de White_Space-eigenschap van de Unicode Character Database:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64683,8 +64702,8 @@
       },
       "isLiteral": false,
       "locale": "pl",
-      "message": "Miarodajna lista 25 punktów kodowych Unicode White_Space ignorowanych przez B<-B> to właściwość White_Space bazy danych znaków Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Miarodajna lista 25 punktów kodowych Unicode White_Space ignorowanych przez B<-B> to właściwość White_Space bazy danych znaków Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64721,8 +64740,8 @@
       },
       "isLiteral": false,
       "locale": "pt",
-      "message": "A lista autoritativa dos 25 pontos de código Unicode White_Space ignorados por B<-B> é a propriedade White_Space do Banco de Dados de Caracteres Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "A lista autoritativa dos 25 pontos de código Unicode White_Space ignorados por B<-B> é a propriedade White_Space do Banco de Dados de Caracteres Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64759,8 +64778,8 @@
       },
       "isLiteral": false,
       "locale": "ro",
-      "message": "Lista autoritară a celor 25 de puncte de cod Unicode White_Space ignorate de B<-B> este proprietatea White_Space din Baza de date de caractere Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Lista autoritară a celor 25 de puncte de cod Unicode White_Space ignorate de B<-B> este proprietatea White_Space din Baza de date de caractere Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64797,8 +64816,8 @@
       },
       "isLiteral": false,
       "locale": "ru",
-      "message": "Авторитетным списком 25 кодовых точек Unicode White_Space, игнорируемых опцией B<-B>, является свойство White_Space из Базы данных символов Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Авторитетным списком 25 кодовых точек Unicode White_Space, игнорируемых опцией B<-B>, является свойство White_Space из Базы данных символов Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64835,8 +64854,8 @@
       },
       "isLiteral": false,
       "locale": "ta",
-      "message": "B<-B> புறக்கணிக்கும் 25 யூனிகோட் White_Space குறியீட்டுப் புள்ளிகளின் அதிகாரப்பூர்வ பட்டியல் யூனிகோட் எழுத்துத் தரவுத்தளத்தின் White_Space பண்பாகும்: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> புறக்கணிக்கும் 25 யூனிகோட் White_Space குறியீட்டுப் புள்ளிகளின் அதிகாரப்பூர்வ பட்டியல் யூனிகோட் எழுத்துத் தரவுத்தளத்தின் White_Space பண்பாகும்:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64873,8 +64892,8 @@
       },
       "isLiteral": false,
       "locale": "th",
-      "message": "รายการอย่างเป็นทางการของโค้ดพอยต์ Unicode White_Space ทั้ง 25 ตัวที่ B<-B> ละเว้น คือพร็อพเพอร์ตี้ White_Space ในฐานข้อมูลอักขระยูนิโคด: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "รายการอย่างเป็นทางการของโค้ดพอยต์ Unicode White_Space ทั้ง 25 ตัวที่ B<-B> ละเว้น คือพร็อพเพอร์ตี้ White_Space ในฐานข้อมูลอักขระยูนิโคด:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64911,8 +64930,8 @@
       },
       "isLiteral": false,
       "locale": "tr",
-      "message": "B<-B> tarafından yok sayılan 25 Unicode White_Space kod noktasının yetkin listesi, Unicode Karakter Veritabanı'nın White_Space özelliğidir: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> tarafından yok sayılan 25 Unicode White_Space kod noktasının yetkin listesi, Unicode Karakter Veritabanı'nın White_Space özelliğidir:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64949,8 +64968,8 @@
       },
       "isLiteral": false,
       "locale": "uk",
-      "message": "Авторитетним списком 25 кодових точок Unicode White_Space, які ігнорує B<-B>, є властивість White_Space Бази даних символів Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Авторитетним списком 25 кодових точок Unicode White_Space, які ігнорує B<-B>, є властивість White_Space Бази даних символів Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -64987,8 +65006,8 @@
       },
       "isLiteral": false,
       "locale": "ur",
-      "message": "B<-B> کے ذریعے نظر انداز کیے جانے والے 25 یونیکوڈ White_Space کوڈ پوائنٹس کی مستند فہرست یونیکوڈ کریکٹر ڈیٹابیس کی White_Space خصوصیت ہے: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> کے ذریعے نظر انداز کیے جانے والے 25 یونیکوڈ White_Space کوڈ پوائنٹس کی مستند فہرست یونیکوڈ کریکٹر ڈیٹابیس کی White_Space خصوصیت ہے:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -65025,8 +65044,8 @@
       },
       "isLiteral": false,
       "locale": "vi",
-      "message": "Danh sách chính thức của 25 điểm mã Unicode White_Space bị B<-B> bỏ qua là thuộc tính White_Space của Cơ sở dữ liệu ký tự Unicode: E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "Danh sách chính thức của 25 điểm mã Unicode White_Space bị B<-B> bỏ qua là thuộc tính White_Space của Cơ sở dữ liệu ký tự Unicode:",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -65063,8 +65082,8 @@
       },
       "isLiteral": false,
       "locale": "zh_CN",
-      "message": "被 B<-B> 忽略的 25 个 Unicode White_Space 码点的权威列表，是 Unicode 字符数据库（Unicode Character Database）中的 White_Space 属性：E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "被 B<-B> 忽略的 25 个 Unicode White_Space 码点的权威列表，是 Unicode 字符数据库（Unicode Character Database）中的 White_Space 属性：",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     },
     {
@@ -65101,8 +65120,559 @@
       },
       "isLiteral": false,
       "locale": "zh_TW",
-      "message": "B<-B> 所忽略之 25 個 Unicode White_Space 碼位的權威清單，即 Unicode 字元資料庫的 White_Space 屬性：E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T08:12:12.743663+00:00",
+      "message": "B<-B> 所忽略之 25 個 Unicode White_Space 碼位的權威清單，即 Unicode 字元資料庫的 White_Space 屬性：",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "am",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ar",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "bn",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "cs",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "de",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "el",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "en_GB",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "es_ES",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fa",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fr",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "hi",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "id",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "it",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ja",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ko",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "mr",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "nl",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pl",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pt",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ro",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ru",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ta",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "th",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "tr",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "uk",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ur",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "vi",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_CN",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_TW",
+      "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
+      "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
     }
   ]

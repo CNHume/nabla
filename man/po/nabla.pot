@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.6.1\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-11 17:26-0800\n"
+"POT-Creation-Date: 2026-12-12 08:38-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1086,9 +1086,13 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:560
+#: nabla.1:559
 msgid ""
 "The authoritative list of the 25 Unicode White_Space code points ignored by "
-"B<-B> is the White_Space property of the Unicode Character Database: E<.UR "
-"https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>"
+"B<-B> is the White_Space property of the Unicode Character Database:"
+msgstr ""
+
+#. type: Plain text
+#: nabla.1:562
+msgid "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>"
 msgstr ""
