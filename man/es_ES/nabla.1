@@ -1,0 +1,430 @@
+.\" Manual page for the nabla command
+.\"*******************************************************************
+.\"
+.\" This file was generated with po4a. Translate the source file.
+.\"
+.\"*******************************************************************
+.TH NABLA 1 "Diciembre de 2026" "nabla 1.6" "Órdenes de usuario"
+.SH NOMBRE
+nabla: halla la subsecuencia común más larga de dos archivos
+.SH SINOPSIS
+\fBnabla\fP [\fIopciones\fP] [\-\-] \fIarchivo1 archivo2\fP
+.SH DESCRIPCIÓN
+\fBnabla\fP calcula la subsecuencia común más larga (LCS) de \fIarchivo1\fP e
+\fIarchivo2\fP.  De forma predeterminada, imprime sus diferencias como una
+secuencia de ediciones.  Con la opción \fB\-C\fP, imprime la secuencia de
+registros comunes (coincidentes).  Con la opción \fB\-l\fP, solo se imprime la
+longitud, es decir, el número de pares coincidentes contenidos en la LCS.
+.PP
+En el formato de salida secuencial predeterminado, las diferencias van
+precedidas de líneas de cabecera, como sigue:
+.RS
+.nf
+\fB<<<<<\fP n \fIarchivo1\fP [\fIinicio\fP:\fIfin\fP] \fB<<<<<\fP
+        (registros presentes solo en \fIarchivo1\fP)
+\fB>>>>>\fP n \fIarchivo2\fP [\fIinicio\fP:\fIfin\fP] \fB>>>>>\fP
+        (registros presentes solo en \fIarchivo2\fP)
+.fi
+.RE
+donde \fIn\fP es el número de diferencia en base uno e \fI[inicio:fin]\fP el
+intervalo semiabierto de registros implicados.  Si se especifica la opción
+\fB\-v\fP, se muestran métricas de rendimiento adicionales, como:
+.RS
+.nf
+\fIRickSpace: 28 operaciones en 9 \[u00B5]s @3,111 MHz\fP
+.fi
+.RE
+.PP
+Los dos archivos de entrada se leen y se comparan en uno de tres modos de
+procesamiento:
+.TP 
+\fBrecord\fP
+(predeterminado) los archivos de entrada se procesan como una secuencia de
+registros;
+.TP 
+\fBtext\fP
+(\fB\-T\fP)  todo el archivo se procesa como una secuencia de puntos de código
+Unicode;
+.TP 
+\fBword\fP
+(\fB\-w\fP)  Cada palabra delimitada por espacios en blanco se procesa como un
+registro único.
+.PP
+La opción \fB\-A\fP selecciona el despacho automático o uno de los cuatro
+algoritmos LCS, como sigue:
+.TP 
+\fBa\fP
+Automático, el predeterminado: heurística que selecciona el algoritmo de
+comparación más eficiente según la distancia de edición, el número de
+coincidencias y el tamaño del alfabeto de las dos entradas.
+.TP 
+\fBd\fP
+Myers (1986): el algoritmo de distancia de edición mínima O(ND) (donde N es
+la suma de las longitudes de las dos entradas e \fID\fP es la distancia de
+edición); el más rápido para entradas casi idénticas.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (1977): actualización de umbrales LCS candidatos sobre listas
+de coincidencias en tiempo O((r+n) log n), donde r es el número de
+coincidencias.
+.TP 
+\fBs\fP
+RickSpace (Rick 2000): contornos directo e inverso más recursión de
+Hirschberg en espacio O(ns).
+.TP 
+\fBt\fP
+RickTime (Rick 1995): pasada solo hacia delante que halla las coincidencias
+dominantes de contornos sucesivos, en espacio O(ns + d).
+.PP
+El despacho automático elige Myers cuando la distancia de edición es
+pequeña, Hunt\-Szymanski cuando las coincidencias son dispersas, RickTime
+cuando su registro de coincidencias cabe en la memoria disponible y
+RickSpace en caso contrario.
+.SH VARIANTES
+.TP 
+\fBnabla\fP
+La variante de posiciones de 32 bits predeterminada admite entradas de hasta
+4 GB de longitud, incluidos los \[ti]3,1 mil millones de pares de bases del
+genoma humano, almacenando cada posición en 4 bytes para maximizar la
+localidad de caché.
+.TP 
+\fBnabla64\fP
+Una variante de posiciones de 64 bits para usar cuando la longitud de una o
+ambas entradas supera el límite de 32 bits (4 GB) de nabla.
+.PP
+Ambas variantes aceptan las mismas opciones y producen resultados idénticos
+para entradas que caben en el rango de 32 bits.  Al compilar desde el código
+fuente, el \fBmake \-C cli\fP predeterminado produce \fBnabla\fP, y \fBmake \-C cli LENGTH_SIZE=64 BUILD_DIR=build64\fP produce \fBnabla64\fP.
+.SH OPCIONES
+.TP 
+\fB\-a\fP\fI affix\fP
+Establece el contexto antes y después de cada diferencia en \fIafijo\fP líneas;
+es una abreviatura para especificar tanto \fB\-p\fP como \fB\-s\fP con el mismo
+valor.  Con \fB\-u\fP, reproduce la opción \fB\-U\fP de \fBdiff\fP(1).
+.TP 
+\fB\-A\fP\fI a|d|m|s|t\fP
+Especifica el algoritmo LCS: \fBa\fP Automático (el predeterminado), \fBd\fP Myers
+(1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) o \fBt\fP RickTime
+(1995).  Se puede especificar \fB\-Ad\fP o \fB\-A d\fP.
+.TP 
+\fB\-b\fP
+Ignora los espacios en blanco estándar (localización C): espacio, tabulador,
+avance de línea, tabulador vertical, avance de página y retorno de carro:
+condensa las secuencias de espacios en blanco a espacios únicos antes de la
+comparación.  Restaura los intervalos a sus posiciones originales para el
+informe posterior.
+.TP 
+\fB\-B\fP
+Ignora los 25 puntos de código White_Space de Unicode.  Condensa las
+secuencias a espacios únicos, igual que \fB\-b\fP, opción que esta implica.
+Requiere el modo texto (\-T, \-F o \-Q).
+.TP 
+\fB\-C\fP
+Imprime la correspondencia (el registro común coincidente) en lugar de las
+diferencias.
+.TP 
+\fB\-E\fP\fI encoding\fP
+Especifica la codificación de entrada, desactivando la detección de marca de
+orden de bytes (BOM) para ambas entradas: no se elimina ninguna BOM
+inicial.  El nombre no distingue mayúsculas de minúsculas y admite guiones o
+guiones bajos.  Úselo cuando un archivo de texto empiece con bytes similares
+a una BOM que sean contenido real, o para archivos UTF\-16/UTF\-32 sin BOM.
+Codificaciones admitidas:
+.nf
+Codificación    Orden de bytes
+UTF\-8       n/a
+UTF\-16LE    little\-endian
+UTF\-16BE    big\-endian
+UTF\-32LE    little\-endian
+UTF\-32BE    big\-endian
+.fi
+.TP 
+\fB\-F\fP
+Interpreta los archivos de entrada como FASTA, analizando las cabeceras
+FASTA si están presentes.  Implica \fB\-T\fP.  Solo se usa un registro FASTA de
+cada archivo (el primero o el seleccionado por el \fIrecord_id\fP especificado
+con \fB\-q\fP para el archivo de consulta o con \fB\-r\fP para el archivo de
+referencia).  Los demás registros FASTA se ignoran.  Cuando no se indica un
+\fIrecord_id\fP para un archivo, cada registro ignorado de ese archivo se
+notifica con una advertencia.
+.TP 
+\fB\-G\fP
+Emite la cadena de alineamiento CIGAR (con huecos); archivo1 es la
+\fIreferencia\fP y archivo2 la \fIconsulta.\fP Incompatible con \fB\-C\fP, \fB\-u\fP o
+\fB\-y\fP.
+.TP 
+\fB\-h\fP
+Imprime la sinopsis de uso y luego termina.
+.TP 
+\fB\-H\fP
+Imprime información que describe el entorno del equipo: nombre de host,
+localización, tipo de procesador y memoria; luego termina.
+.TP 
+\fB\-i\fP
+Ignora las mayúsculas y minúsculas al comparar los elementos de las
+secuencias de entrada.
+.TP 
+\fB\-j\fP\fI join\fP
+Fusiona diferencias cercanas que disten entre sí \fIunión\fP elementos.
+.TP 
+\fB\-l\fP
+Informa solo de la longitud de la LCS.  Omite la reconstrucción y el
+formateo de las diferencias.
+.TP 
+\fB\-p\fP\fI prefix\fP
+Imprime \fIprefijo\fP líneas de contexto antes de cada diferencia.  Véase \fB\-a\fP
+para fijar a la vez prefijo y sufijo.
+.TP 
+\fB\-P\fP
+Dibuja una barra en la salida de error estándar para supervisar el progreso
+mientras se calcula la LCS.  La barra de progreso solo se muestra cuando la
+salida de error estándar es un terminal.
+.TP 
+\fB\-q\fP\fI record_id\fP
+Selecciona un registro FASTA concreto de \fIarchivo2\fP para usarlo como
+\fIconsulta\fP; implica \fB\-F\fP.  Un \fIrecord_id\fP nombra un registro FASTA, como
+se detalla más abajo.  Si no se especifica la opción \fB\-q\fP, se usa por
+defecto el primer registro de archivo2.
+.TP 
+\fB\-Q\fP
+Trata los argumentos \fIarchivo1\fP e \fIarchivo2\fP de la línea de órdenes como
+cadenas literales en lugar de nombres de archivo; implica \fB\-T\fP.
+Incompatible con \fB\-F\fP, \fB\-q\fP y \fB\-r\fP.
+.TP 
+\fB\-r\fP\fI record_id\fP
+Selecciona un registro FASTA concreto de \fIarchivo1\fP para usarlo como
+\fIreferencia\fP; implica \fB\-F\fP.  Un \fIrecord_id\fP nombra un registro FASTA,
+como se detalla más abajo.  Si no se especifica la opción \fB\-r\fP, se usa por
+defecto el primer registro de archivo1.
+.PP
+Un \fIrecord_id\fP FASTA identifica un registro de una de dos maneras: si es
+una cadena numérica, se interpreta como un índice de registro en base uno.
+En caso contrario, se interpreta como un nombre de registro.
+.PP
+Los nombres de registro pueden ir precedidos de un signo igual \fB(=)\fP para
+indicar que la cadena siguiente debe interpretarse como nombre de registro,
+aunque parezca una cadena numérica.  Así, un registro cuyo nombre son solo
+dígitos se escribe \fB\-q\fP =42 o \fB\-r\fP =42\fB,\fP a diferencia del registro
+número 42, \fB\-q\fP 42 o \fB\-r\fP 42\fB.\fP
+.PP
+Un nombre de registro válido debe coincidir de forma exacta y con distinción
+de mayúsculas y minúsculas con el identificador, el primer token delimitado
+por espacios en blanco de la línea de definición (defline) '>'.  Un
+\fIrecord_id\fP que no coincida con ningún registro es un error.  Con \fB\-v\fP, el
+nombre de archivo, el nombre y la descripción de los registros efectivamente
+procesados se listan en la salida de error estándar.
+.TP 
+\fB\-s\fP\fI suffix\fP
+Imprime \fIsufijo\fP líneas de contexto después de cada diferencia.  Véase
+\fB\-a\fP para fijar a la vez prefijo y sufijo.
+.TP 
+\fB\-t\fP\fI tabsize\fP
+Establece el tamaño de tabulación (8 por defecto) usado para expandir los
+caracteres de tabulación en la salida del modo registro.
+.TP 
+\fB\-T\fP
+Compara todo el archivo en modo texto, como una secuencia de puntos de
+código Unicode en lugar de registros línea a línea.
+.TP 
+\fB\-u\fP
+Emite un parche diff unificado de GNU de los dos archivos (el formato Edit)
+en lugar de la vista de diferencias predeterminada.  Las líneas de contexto
+provienen de \fB\-p\fP (prefijo) y \fB\-s\fP (sufijo), con 3 por defecto para el que
+no se indique explícitamente.  Las diferencias que disten entre sí
+\fIprefijo\fP+\fIsufijo\fP registros se fusionan en un solo bloque; \fB\-j\fP aumenta
+esta distancia en su valor \fIunión\fP.  \fB\-u\fP es incompatible con \fB\-C\fP,
+\fB\-F\fP, \fB\-G\fP, \fB\-l\fP, \fB\-Q\fP, \fB\-T\fP y \fB\-y\fP.  \fB\-u\fP no admite el modo palabra.
+.TP 
+\fB\-v\fP
+Activa la salida detallada: imprime la longitud de la LCS, las horas de
+inicio y fin de reloj y un resumen de tiempos; por defecto, solo se muestran
+las diferencias.  Con \fB\-F\fP, se informa del nombre y la descripción de los
+registros FASTA procesados.
+.TP 
+\fB\-V\fP
+Imprime la versión y luego termina.
+.TP 
+\fB\-w\fP
+Divide cada línea en palabras delimitadas por espacios en blanco y compara
+la secuencia completa de palabras en modo registro.
+.TP 
+\fB\-X\fP
+Omite el recorte de afijos.  De forma predeterminada, nabla elimina los
+afijos (prefijos y sufijos) comunes a las entradas, determina la LCS sobre
+lo que queda en medio y luego restaura los afijos comunes para reconstruir
+el resultado.  La opción \fB\-X\fP sirve para determinar el beneficio de
+rendimiento del recorte de afijos.
+.TP 
+\fB\-y\fP
+Emite salida en paralelo (lado a lado), de forma similar a la de \fBdiff\fP(1).
+.TP 
+\fB\-Y\fP\fI width\fP
+Establece el ancho de contenido por lado usado por el formato paralelo \fB\-y\fP
+(80 por defecto, 7 como mínimo).  El contenido se trunca a este ancho, de
+modo que la línea de salida total es 1 + 2 x ancho caracteres; implica
+\fB\-y\fP.
+.PP
+Las opciones \fB\-h\fP, \fB\-H\fP y \fB\-V\fP son de salida temprana: cada una imprime
+su informe y termina sin procesar los archivos de entrada.
+.PP
+Un doble guion \fB\-\-\fP sirve para terminar las opciones de la línea de
+órdenes.  Los argumentos restantes se consideran operandos, de modo que un
+archivo cuyo nombre empiece por un guion puede ir después de un doble guion.
+.SH ALGORITMO
+La opción \fB\-A\fP elige entre cuatro algoritmos, cada uno el más rápido en su
+propio régimen.  Tres propiedades independientes de la entrada deciden qué
+régimen se aplica:
+.TP 
+Distancia de edición
+\fID\fP: inserciones más eliminaciones del guion de edición mínimo.
+.TP 
+Número de coincidencias
+\fIr\fP: el número de pares de posiciones coincidentes; bajo para coincidencias
+dispersas, alto para alfabetos pequeños.
+.TP 
+Tamaño del alfabeto
+\fIs\fP: número de símbolos distintos, que dimensiona las tablas que construye
+Rick.
+.PP
+Los algoritmos y sus regímenes:
+.TP 
+\fBd\fP
+Myers (distancia de edición); el más rápido en entradas casi idénticas
+(donde \fID\fP es pequeña).  El algoritmo de distancia de edición mínima O(ND)
+(\fBN\fP la suma de las longitudes de las dos entradas).  Su historial de
+reconstrucción crece con el cuadrado de \fID\fP, por lo que está limitado por
+un presupuesto basado en memoria.
+.TP 
+\fBm\fP
+Hunt\-Szymanski (coincidencias); el más rápido cuando las coincidencias son
+dispersas (\fIr\fP bajo, alfabeto grande), el régimen para el que está pensada
+su matriz de umbrales.
+.TP 
+\fBs\fP
+RickSpace (espacio): el respaldo de memoria lineal; espacio O(ns) mediante
+la recursión de Hirschberg, de modo que nunca agota la memoria y termina
+cuando ningún otro algoritmo lo hace.
+.TP 
+\fBt\fP
+RickTime (tiempo); el más rápido cuando las coincidencias son densas (\fIr\fP
+alto), siempre que su registro de coincidencias dominantes quepa en memoria.
+.PP
+El despacho automático ( \fB\-Aa\fP, el predeterminado) estima \fID\fP e \fIr\fP a
+partir de los recuentos de símbolos y selecciona en orden:
+.RS
+.IP 1. 4
+Myers cuando la cota inferior de la distancia de edición es como máximo
+2000;
+.IP 2. 4
+Hunt\-Szymanski cuando el número de coincidencias es como máximo 100 veces la
+longitud de la entrada más corta, es decir, cuando las coincidencias son
+dispersas;
+.IP 3. 4
+RickTime cuando solo se desea la longitud de la LCS (\-l);
+.IP 4. 4
+RickSpace en caso contrario, para la reconstrucción.
+.RE
+.PP
+\fB\-v\fP informa de qué algoritmo selecciona el despacho automático y explica
+el motivo de esa selección.
+.PP
+Nota: todo algoritmo va precedido de una pasada de recorte de afijos que
+elimina los prefijos y sufijos comunes.  El beneficio crece en proporción a
+la longitud del afijo en todos los algoritmos.  El recorte reduce la
+longitud de entrada para Myers, el número de coincidencias para
+Hunt\-Szymanski y el tamaño de las tablas de ocurrencias para los motores de
+Rick.  La opción \fB\-X\fP omite el recorte de afijos.
+.SH "ESTADO DE SALIDA"
+.TP 
+\fB0\fP
+Éxito (incluidos \fB\-h\fP, \fB\-V\fP y \fB\-H\fP).
+.TP 
+\fB1\fP
+Error: fallo al analizar la línea de órdenes, archivo no encontrado o fallo
+del algoritmo.
+.SH ENTORNO
+La localización (en particular \fBLANG\fP, \fBLC_ALL\fP y \fBLC_NUMERIC\fP) controla
+el separador de millares usado en los recuentos mostrados y el nombre de
+localización que muestra \fB\-H\fP.  En un sistema cuya localización define la
+agrupación de dígitos, los recuentos se imprimen con separadores de coma
+(por ejemplo \fBLCS Length = 4.591.960\fP); en caso contrario, se imprimen sin
+agrupar.
+.SH NOTAS
+La codificación de entrada se detecta a partir de una marca de orden de
+bytes (BOM); las entradas UTF\-8, UTF\-16 y UTF\-32 se decodifican a puntos de
+código Unicode.  La opción \fB\-E\fP anula esta detección, declarando la
+codificación explícitamente.
+.SH EJEMPLOS
+.TP 
+Compara dos archivos, mostrando sus diferencias en el formato predeterminado, línea a línea (secuencial):
+.nf
+.RS
+nabla old.txt new.txt
+.RE
+.fi
+.TP 
+Compara dos archivos, ignorando mayúsculas y minúsculas, mostrando sus diferencias en el formato en paralelo (lado a lado) con lados de 40 caracteres y tamaño de tabulación de 2 espacios:
+.nf
+.RS
+nabla \-i \-y \-Y 40 \-t 2 old.txt new.txt
+.RE
+.fi
+.TP 
+Compara como texto (puntos de código), mostrando solo la longitud:
+.nf
+.RS
+nabla \-l \-T a.fa b.fa
+.RE
+.fi
+.TP 
+Compara dos archivos FASTA .seq:
+.nf
+.RS
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+.RE
+.fi
+.TP 
+Compara un registro del archivo .fna de variantes: la referencia "100" frente a una consulta FASTA .seq,
+escribiendo el alineamiento CIGAR a un archivo:
+.nf
+.RS
+nabla \-G \-r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq > output.txt
+.RE
+.fi
+.TP 
+Compara dos registros del archivo .fna de variantes: la referencia "100" frente a la consulta "10000",
+informando del progreso y los tiempos y escribiendo el alineamiento CIGAR a
+un archivo:
+.nf
+.RS
+nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna > output.txt
+.RE
+.fi
+.PP
+Con \-v, nabla informa de los registros FASTA leídos, el número de caracteres
+de afijo recortados, el algoritmo elegido por el despacho automático y el
+motivo, la longitud de la LCS y un resumen de tiempos.
+.TP 
+Compara dos literales de una sola palabra (en lugar de archivos):
+.nf
+.RS
+nabla \-Q interrogated kindergarten
+.RE
+.fi
+.TP 
+Compara dos cadenas literales:
+.nf
+.RS
+nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
+.RE
+.fi
+.SH "VÉASE TAMBIÉN"
+\fBdiff\fP(1), \fBcmp\fP(1)
+.PP
+Los algoritmos LCS y sus cotas de rendimiento se describen en \fILCS Algorithms.md\fP e \fILCS Performance.md\fP en la documentación del proyecto.
+.PP
+La lista autorizada de los 25 puntos de código White_Space de Unicode que
+ignora \fB\-B\fP es la propiedad White_Space de la base de datos de caracteres
+Unicode:
+.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
+.UE

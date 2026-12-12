@@ -100,9 +100,10 @@ Specify the LCS algorithm: \fBa\fP Automatic (the default), \fBd\fP Myers (1986)
 Either \fB\-Ad\fP or \fB\-A d\fP can be specified.
 .TP 
 \fB\-b\fP
-Ignore whitespace: Collapse whitespace runs to single spaces before the
-comparison.  Restore spans to their original positions for reporting
-afterwards.
+Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
+form feed, and carriage return: Condense whitespace runs to single spaces
+before the comparison.  Restore spans to their original positions for
+reporting afterwards.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -328,7 +329,7 @@ printed with comma separators (for example \fBLCS Length = 4,591,960\fP);
 otherwise they are printed ungrouped.
 .SH NOTES
 Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-B\fP option
+UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
 overrides this detection, declaring the encoding explicitly.
 .SH EXAMPLES
 .TP 
