@@ -100,10 +100,8 @@ LCS algoritmasını belirtin: \fBa\fP Otomatik (varsayılan), \fBd\fP Myers (198
 (1995).  \fB\-Ad\fP veya \fB\-A d\fP belirtilebilir.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Boşlukları yok say: Karşılaştırmadan önce boşluk dizilerini tek boşluklara
+indirge.  Ardından raporlama için aralıkları özgün konumlarına geri getir.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -329,9 +327,9 @@ adını denetler.  Yerel ayarı basamak gruplaması tanımlayan bir sistemde,
 sayılar virgül ayraçlarıyla yazdırılır (örneğin \fBLCS Length = 4,591,960\fP);
 aksi takdirde gruplanmadan yazdırılır.
 .SH NOTLAR
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Girdi kodlaması bir bayt sırası işaretinden (BOM) algılanır; UTF\-8, UTF\-16
+ve UTF\-32 girdileri Unicode kod noktalarına çözülür. \fB\-B\fP seçeneği bu
+algılamayı geçersiz kılarak kodlamayı açıkça bildirir.
 .SH ÖRNEKLER
 .TP 
 İki dosyayı karşılaştır ve farklarını varsayılan, satır satır (sıralı) biçimde göster:

@@ -86,10 +86,7 @@ LCS 알고리즘을 지정한다: \fBa\fP 자동(기본값), \fBd\fP Myers (1986
 수 있다.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+공백 무시: 비교 전에 연속된 공백을 단일 공백으로 축소한다.  이후 보고를 위해 범위를 원래 위치로 복원한다.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -265,9 +262,8 @@ LCS 길이만 필요한 경우(\-l) RickTime;
 로케일(특히 \fBLANG\fP, \fBLC_ALL\fP, \fBLC_NUMERIC\fP)은 보고된 수에 사용되는 천 단위 구분자와 \fB\-H\fP가 표시하는
 로케일 이름을 제어한다.  로케일이 숫자 그룹화를 정의하는 시스템에서는 수가 쉼표 구분자로 출력되며(예: \fBLCS Length = 4,591,960\fP), 그렇지 않으면 그룹화 없이 출력된다.
 .SH 참고
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+입력 인코딩은 바이트 순서 표시(BOM)에서 감지된다. UTF\-8, UTF\-16, UTF\-32 입력은 유니코드 코드 포인트로
+디코딩된다. \fB\-B\fP 옵션은 이 감지를 재정의하여 인코딩을 명시적으로 선언합니다.
 .SH 예제
 .TP 
 두 파일을 비교하여 기본값인 줄 단위(순차) 형식으로 차이를 표시한다:

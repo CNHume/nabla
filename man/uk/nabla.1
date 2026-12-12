@@ -102,10 +102,9 @@ Hunt\-Szymanski — коли збіги розріджені, RickTime — ко�
 (1995).  Можна вказати \fB\-Ad\fP або \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Ігнорувати пробіли: згорнути послідовності пробілів в одиничні пробіли перед
+порівнянням.  Потім відновити діапазони в їхніх початкових позиціях для
+подальшого звіту.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -330,9 +329,9 @@ Rick.  Параметр \fB\-X\fP оминає обрізання афіксів
 виводяться з комами\-розділювачами (наприклад \fBLCS Length = 4,591,960\fP);
 інакше вони виводяться без групування.
 .SH ПРИМІТКИ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Кодування вхідних даних визначається за маркером порядку байтів (BOM);
+вхідні дані у кодуваннях UTF\-8, UTF\-16 та UTF\-32 декодуються в кодові точки
+Unicode. Параметр \fB\-B\fP перевизначає це визначення, явно задаючи кодування.
 .SH ПРИКЛАДИ
 .TP 
 Порівняти два файли, показуючи їхні відмінності в типовому порядковому (построчному) форматі:

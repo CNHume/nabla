@@ -82,10 +82,7 @@ RickTime，其餘情況則選擇 RickSpace。
 RickSpace (2000) 或 \fBt\fP RickTime (1995)。可指定 \fB\-Ad\fP 或 \fB\-A d\fP。
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始位置。
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -251,9 +248,8 @@ RickTime（時間）；當匹配密集（\fIr\fP 較高）、只要其主導匹�
 地區設定（特別是 \fBLANG\fP、\fBLC_ALL\fP 與 \fBLC_NUMERIC\fP）控制報告計數時所用的千位分隔符號，以及 \fB\-H\fP
 所顯示的地區設定名稱。在定義了數字分組的地區設定之系統上，計數會以逗號分隔符列印（例如 \fBLCS Length = 4,591,960\fP）；否則會以未分組的形式列印。
 .SH 備註
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+輸入編碼由位元組順序標記（BOM）偵測；UTF\-8、UTF\-16 及 UTF\-32 輸入會被解碼為 Unicode 碼點。 \fB\-B\fP
+選項會覆寫此偵測，明確宣告編碼。
 .SH 範例
 .TP 
 比較兩個檔案，以預設的逐行（順序）格式顯示其差異：

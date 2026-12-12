@@ -103,10 +103,9 @@ LCS অ্যালগরিদম নির্দিষ্ট করুন: \fB
 RickTime (1995)।  \fB\-Ad\fP অথবা \fB\-A d\fP যেকোনোটি নির্দিষ্ট করা যায়।
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+শূন্যস্থান উপেক্ষা করুন: তুলনার আগে শূন্যস্থানের ধারাবাহিক গুচ্ছগুলোকে একক
+স্পেসে সংকুচিত করুন।  পরে রিপোর্ট করার জন্য স্প্যানগুলোকে তাদের মূল অবস্থানে
+পুনরুদ্ধার করুন।
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -332,9 +331,9 @@ affix\-এর দৈর্ঘ্যের সমানুপাতে বৃদ�
 মুদ্রিত হয় (উদাহরণস্বরূপ \fBLCS Length = 4,591,960\fP); অন্যথায় সেগুলো
 গ্রুপবিহীন মুদ্রিত হয়।
 .SH টীকা
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+ইনপুট এনকোডিং বাইট\-অর্ডার চিহ্ন (BOM) থেকে শনাক্ত করা হয়; UTF\-8, UTF\-16,
+এবং UTF\-32 ইনপুট ইউনিকোড কোড পয়েন্টে ডিকোড করা হয়। \fB\-B\fP বিকল্পটি এই
+সনাক্তকরণকে অগ্রাহ্য করে, এনকোডিং স্পষ্টভাবে ঘোষণা করে।
 .SH উদাহরণ
 .TP 
 দুটি ফাইল তুলনা করুন, তাদের পার্থক্য ডিফল্ট, লাইন\-বাই\-লাইন (অনুক্রমিক) ফরম্যাটে দেখিয়ে:

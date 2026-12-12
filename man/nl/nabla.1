@@ -105,10 +105,9 @@ Specificeer het LCS\-algoritme: \fBa\fP Automatisch (de standaard), \fBd\fP Myer
 (1995).  Zowel \fB\-Ad\fP als \fB\-A d\fP kan worden opgegeven.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Witruimte negeren: vouw reeksen witruimte vóór de vergelijking samen tot
+enkele spaties.  Herstel daarna de bereiken naar hun oorspronkelijke
+posities voor de rapportage.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -350,9 +349,10 @@ waarvan de locale cijfergroepering definieert, worden aantallen met komma's
 als scheidingsteken afgedrukt (bijvoorbeeld \fBLCS Length = 4,591,960\fP);
 anders worden ze zonder groepering afgedrukt.
 .SH OPMERKINGEN
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Invoercodering wordt gedetecteerd aan de hand van een byte\-order mark (BOM);
+UTF\-8\-, UTF\-16\- en UTF\-32\-invoer wordt gedecodeerd naar
+Unicode\-codepunten. De optie \fB\-B\fP overschrijft deze detectie en geeft de
+codering expliciet op.
 .SH VOORBEELDEN
 .TP 
 Vergelijk twee bestanden en toon hun verschillen in de standaard, regel\-voor\-regel (sequentiële) indeling:

@@ -104,10 +104,8 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) หรือ \fBt\fP RickTime (
 สามารถระบุ \fB\-Ad\fP หรือ \fB\-A d\fP ได้
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+ละเว้นช่องว่าง: ยุบช่องว่างที่ติดกันให้เป็นช่องว่างเดียวก่อนการเปรียบเทียบ
+คืนช่วงต่าง ๆ กลับไปยังตำแหน่งเดิมเพื่อการรายงานภายหลัง
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -326,9 +324,9 @@ Hunt\-Szymanski และขนาดตารางการปรากฏส�
 \fB\-H\fP  บนระบบที่โลแคลกำหนดการจัดกลุ่มตัวเลข จำนวนจะถูกแสดงพร้อมตัวคั่นจุลภาค
 (เช่น \fBLCS Length = 4,591,960\fP) มิฉะนั้นจะแสดงโดยไม่จัดกลุ่ม
 .SH หมายเหตุ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+การเข้ารหัสข้อมูลนำเข้าถูกตรวจจับจากเครื่องหมายลำดับไบต์ (BOM); ข้อมูลนำเข้า
+UTF\-8, UTF\-16 และ UTF\-32 จะถูกถอดรหัสเป็นจุดรหัส Unicode ตัวเลือก \fB\-B\fP
+แทนที่การตรวจจับนี้ โดยประกาศการเข้ารหัสอย่างชัดเจน
 .SH ตัวอย่าง
 .TP 
 เปรียบเทียบสองไฟล์ โดยแสดงความแตกต่างในรูปแบบเริ่มต้นแบบทีละบรรทัด (ตามลำดับ):

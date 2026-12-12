@@ -108,10 +108,9 @@ RickSpace διαφορετικά.
 (1995).  Μπορεί να καθοριστεί είτε \fB\-Ad\fP είτε \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Αγνόηση κενών: Συμπτύσσει τις ακολουθίες κενών σε μεμονωμένα διαστήματα πριν
+από τη σύγκριση.  Αποκαθιστά τις εκτάσεις στις αρχικές τους θέσεις για την
+αναφορά στη συνέχεια.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -351,9 +350,10 @@ Hunt\-Szymanski, και τα μεγέθη των πινάκων εμφανίσε
 Σε ένα σύστημα του οποίου οι τοπικές ρυθμίσεις ορίζουν ομαδοποίηση ψηφίων,
 οι καταμετρήσεις εκτυπώνονται με διαχωριστικά κόμματος (για παράδειγμα \fBLCS Length = 4,591,960\fP)· διαφορετικά εκτυπώνονται χωρίς ομαδοποίηση.
 .SH ΣΗΜΕΙΩΣΕΙΣ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Η κωδικοποίηση εισόδου ανιχνεύεται από ένα σημάδι σειράς byte (BOM)· οι
+είσοδοι UTF\-8, UTF\-16 και UTF\-32 αποκωδικοποιούνται σε σημεία κώδικα
+Unicode. Η επιλογή \fB\-B\fP παρακάμπτει αυτή την ανίχνευση, δηλώνοντας ρητά την
+κωδικοποίηση.
 .SH ΠΑΡΑΔΕΙΓΜΑΤΑ
 .TP 
 Συγκρίνει δύο αρχεία, εμφανίζοντας τις διαφορές τους στην προεπιλεγμένη, γραμμή προς γραμμή (ακολουθιακή) μορφή:

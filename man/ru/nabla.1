@@ -105,10 +105,9 @@ Hunt\-Szymanski при разреженных совпадениях, RickTime, 
 RickTime (1995).  Можно указать \fB\-Ad\fP или \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Игнорировать пробелы: свернуть последовательности пробелов в одиночные
+пробелы перед сравнением.  После этого восстановить диапазоны в их исходные
+позиции для вывода отчёта.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -339,9 +338,10 @@ Myers, число совпадений для Hunt\-Szymanski и размеры 
 показываемым \fB\-H\fP. В системе, локаль которой определяет группировку цифр,
 количества выводятся с запятыми\-разделителями (например \fBLCS Length = 4,591,960\fP); в противном случае они выводятся без группировки.
 .SH ПРИМЕЧАНИЯ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Кодировка входных данных определяется по метке порядка байтов (BOM); входные
+данные в кодировках UTF\-8, UTF\-16 и UTF\-32 декодируются в кодовые точки
+Unicode. Параметр \fB\-B\fP переопределяет это определение, явно задавая
+кодировку.
 .SH ПРИМЕРЫ
 .TP 
 Сравнить два файла, показывая их различия в формате по умолчанию, построчно (последовательном):

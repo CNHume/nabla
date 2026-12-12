@@ -104,10 +104,9 @@ Hunt\-Szymanski (1977)، \fBs\fP RickSpace (2000)، یا \fBt\fP RickTime (1995)
 \fB\-Ad\fP یا \fB\-A d\fP میں سے کوئی بھی متعین کیا جا سکتا ہے۔
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+خالی جگہ کو نظر انداز کریں: موازنے سے پہلے خالی جگہ کے تسلسل کو واحد اسپیس
+میں سمیٹ دیں۔  بعد میں رپورٹنگ کے لیے حدود کو ان کی اصل پوزیشنوں پر بحال
+کریں۔
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -332,9 +331,9 @@ RickTime جب صرف LCS لمبائی درکار ہو (\-l)؛
 پر \fBLCS Length = 4,591,960\fP)؛ بصورت دیگر وہ بغیر گروہ بندی کے چھاپے جاتے
 ہیں۔
 .SH نوٹس
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+ان پٹ انکوڈنگ بائٹ\-ترتیب نشان (BOM) سے معلوم کی جاتی ہے؛ UTF\-8، UTF\-16، اور
+UTF\-32 ان پٹس کو یونیکوڈ کوڈ پوائنٹس میں ڈی کوڈ کیا جاتا ہے۔ \fB\-B\fP اختیار اس
+شناخت کو زیر کر دیتا ہے، اور انکوڈنگ کو واضح طور پر ظاہر کرتا ہے۔
 .SH مثالیں
 .TP 
 دو فائلوں کا موازنہ کریں، ان کے فرق کو ڈیفالٹ، سطر بہ سطر (ترتیبی) فارمیٹ میں دکھاتے ہوئے:

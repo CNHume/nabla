@@ -110,10 +110,9 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) sau \fBt\fP RickTime (1995).  S
 poate specifica fie \fB\-Ad\fP, fie \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Ignoră spațiul alb: restrânge șirurile de spațiu alb la spații unice înainte
+de comparare.  Restaurează apoi intervalele la pozițiile lor originale
+pentru raportare.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -349,9 +348,10 @@ afișat de \fB\-H\fP.  Pe un sistem a cărui localizare definește gruparea
 cifrelor, numărătorile sunt afișate cu separatoare de virgulă (de exemplu
 \fBLCS Length = 4,591,960\fP); altfel sunt afișate negrupate.
 .SH NOTE
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Codificarea intrării este detectată dintr\-un marcaj de ordine a octeților
+(BOM); intrările UTF\-8, UTF\-16 și UTF\-32 sunt decodificate în puncte de cod
+Unicode. Opțiunea \fB\-B\fP anulează această detectare, declarând explicit
+codificarea.
 .SH EXEMPLE
 .TP 
 Compară două fișiere, afișând diferențele lor în formatul implicit, linie cu linie (secvențial):

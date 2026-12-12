@@ -102,10 +102,9 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), hoặc \fBt\fP RickTime (1995)
 thể chỉ định \fB\-Ad\fP hoặc \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Bỏ qua khoảng trắng: Thu gọn các chuỗi khoảng trắng liên tiếp thành một dấu
+cách trước khi so sánh.  Khôi phục các khoảng về vị trí ban đầu của chúng để
+báo cáo sau đó.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -327,9 +326,9 @@ tên ngôn ngữ địa phương được hiển thị bởi \fB\-H\fP.  Trên h
 địa phương định nghĩa việc nhóm chữ số, các số đếm được in với dấu phẩy phân
 tách (ví dụ \fBLCS Length = 4,591,960\fP); nếu không, chúng được in không nhóm.
 .SH "GHI CHÚ"
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Mã hóa đầu vào được phát hiện từ dấu thứ tự byte (BOM); các đầu vào UTF\-8,
+UTF\-16 và UTF\-32 được giải mã thành các điểm mã Unicode. Tùy chọn \fB\-B\fP ghi
+đè việc phát hiện này, khai báo mã hóa một cách rõ ràng.
 .SH "VÍ DỤ"
 .TP 
 So sánh hai tệp, hiển thị các khác biệt của chúng theo định dạng mặc định, từng dòng một (tuần tự):

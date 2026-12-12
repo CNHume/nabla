@@ -103,10 +103,9 @@ LCS एल्गोरिदम निर्दिष्ट करें: \fBa\f
 \fB\-Ad\fP या \fB\-A d\fP में से कोई भी निर्दिष्ट किया जा सकता है।
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+रिक्त स्थान की उपेक्षा करें: तुलना से पहले रिक्त स्थानों के समूहों को एकल
+रिक्त स्थानों में समेटें।  बाद में रिपोर्टिंग के लिए विस्तारों को उनकी मूल
+स्थितियों पर पुनः स्थापित करें।
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -329,9 +328,10 @@ RickTime जब केवल LCS लंबाई चाहिए (\-l);
 नियंत्रित करती है।  ऐसे सिस्टम पर जिसका लोकेल अंक\-समूहन परिभाषित करता है,
 गणनाएँ अल्पविराम विभाजकों के साथ प्रिंट की जाती हैं (उदाहरण के लिए \fBLCS Length = 4,591,960\fP); अन्यथा वे बिना समूहन के प्रिंट की जाती हैं।
 .SH टिप्पणियाँ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+इनपुट एन्कोडिंग का पता बाइट\-ऑर्डर चिह्न (BOM) से लगाया जाता है; UTF\-8,
+UTF\-16, और UTF\-32 इनपुट को यूनिकोड कोड बिंदुओं में डिकोड किया जाता है। \fB\-B\fP
+विकल्प इस पहचान को अधिभारित कर देता है, और एन्कोडिंग को स्पष्ट रूप से घोषित
+करता है।
 .SH उदाहरण
 .TP 
 दो फ़ाइलों की तुलना करें, उनके अंतरों को डिफ़ॉल्ट, पंक्ति\-दर\-पंक्ति (अनुक्रमिक) प्रारूप में दिखाते हुए:

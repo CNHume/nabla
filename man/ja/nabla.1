@@ -86,10 +86,7 @@ LCS アルゴリズムを指定します: \fBa\fP 自動(デフォルト)、\fBd
 のいずれかの形式で指定できます。
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+空白を無視します: 比較前に連続する空白を1つのスペースにまとめます。報告の際は、その範囲を元の位置に復元します。
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -268,9 +265,8 @@ LCS の長さのみが必要な場合(\-l)は RickTime。
 ロケール(特に \fBLANG\fP、\fBLC_ALL\fP、\fBLC_NUMERIC\fP)は、報告されるカウントに使われる桁区切り文字と、\fB\-H\fP
 で表示されるロケール名を制御します。ロケールが桁のグループ化を定義しているシステムでは、カウントはカンマ区切りで出力されます(例: \fBLCS Length = 4,591,960\fP)。それ以外の場合は、グループ化されずに出力されます。
 .SH 備考
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+入力のエンコーディングはバイトオーダーマーク (BOM) から検出されます。UTF\-8、UTF\-16、UTF\-32 の入力は Unicode
+コードポイントにデコードされます。 \fB\-B\fP オプションはこの検出を上書きし、エンコーディングを明示的に宣言します。
 .SH 例
 .TP 
 2つのファイルを比較し、デフォルトの行ごと(逐次)形式で差分を表示します:

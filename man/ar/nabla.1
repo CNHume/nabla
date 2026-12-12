@@ -98,10 +98,9 @@ Hunt\-Szymanski (1977)، أو \fBs\fP RickSpace (2000)، أو \fBt\fP RickTime (
 يمكن تحديد \fB\-Ad\fP أو \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+تجاهل المسافات البيضاء: ادمج سلاسل المسافات البيضاء المتتالية في مسافات
+مفردة قبل المقارنة.  ثم أعد النطاقات إلى مواضعها الأصلية للإبلاغ عنها
+لاحقًا.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -310,9 +309,9 @@ RickSpace فيما عدا ذلك، من أجل إعادة البناء.
 \fB\-H\fP.  وعلى النظام الذي تحدد بيئته المحلية تجميع الأرقام، تُطبع الأعداد
 بفواصل (على سبيل المثال \fBLCS Length = 4,591,960\fP)؛ وإلا فتُطبع دون تجميع.
 .SH ملاحظات
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+يُكتشف ترميز الإدخال من علامة ترتيب البايتات (BOM)؛ وتُفكَّك مدخلات UTF\-8 و
+UTF\-16 و UTF\-32 إلى نقاط رموز Unicode. خيار \fB\-B\fP يتجاوز هذا الاكتشاف،
+معلنًا الترميز صراحةً.
 .SH أمثلة
 .TP 
 قارن ملفين مع عرض اختلافاتهما بالتنسيق الافتراضي سطرًا بسطر (تسلسليًا):

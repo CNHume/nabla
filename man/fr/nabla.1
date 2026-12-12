@@ -111,10 +111,9 @@ Spécifie l'algorithme de LCS : \fBa\fP Automatique (par défaut), \fBd\fP Myers
 (1995).  \fB\-Ad\fP ou \fB\-A d\fP peuvent être spécifiés.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Ignorer les espaces : réduire les suites d'espaces en espaces uniques avant
+la comparaison.  Restaurer les plages à leurs positions d'origine pour la
+restitution ultérieure.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -358,9 +357,10 @@ groupement des chiffres, les comptages sont affichés avec des séparateurs
 par virgules (par exemple \fBLCS Length = 4,591,960\fP) ; sinon, ils sont
 affichés sans groupement.
 .SH NOTES
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+L'encodage d'entrée est détecté à partir d'une marque d'ordre des octets
+(BOM) ; les entrées UTF\-8, UTF\-16 et UTF\-32 sont décodées en points de code
+Unicode. L'option \fB\-B\fP remplace cette détection, en déclarant explicitement
+le codage.
 .SH EXEMPLES
 .TP 
 Compare deux fichiers, en affichant leurs différences dans le format par défaut, ligne par ligne (séquentiel) :

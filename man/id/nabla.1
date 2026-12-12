@@ -102,10 +102,9 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000), atau \fBt\fP RickTime (1995).
 Dapat ditentukan \fB\-Ad\fP atau \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Abaikan spasi: Ciutkan rentetan spasi menjadi spasi tunggal sebelum
+perbandingan.  Pulihkan rentang ke posisi aslinya untuk pelaporan
+sesudahnya.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -334,9 +333,9 @@ pemisah ribuan yang digunakan pada hitungan yang dilaporkan dan nama lokal
 yang ditampilkan oleh \fB\-H\fP.  Pada sistem yang lokalnya mendefinisikan
 pengelompokan digit, hitungan dicetak dengan pemisah koma (misalnya \fBLCS Length = 4,591,960\fP); selain itu hitungan dicetak tanpa pengelompokan.
 .SH CATATAN
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Pengodean masukan dideteksi dari tanda urutan bita (BOM); masukan UTF\-8,
+UTF\-16, dan UTF\-32 didekode menjadi titik kode Unicode. Opsi \fB\-B\fP
+menggantikan deteksi ini, menyatakan pengodean secara eksplisit.
 .SH CONTOH
 .TP 
 Bandingkan dua berkas, menampilkan perbedaannya dalam format bawaan, baris demi baris (sekuensial):

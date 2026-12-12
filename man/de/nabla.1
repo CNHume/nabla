@@ -107,10 +107,9 @@ Myers (1986), \fBm\fP Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) oder \fBt
 RickTime (1995).  Es kann entweder \fB\-Ad\fP oder \fB\-A d\fP angegeben werden.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Leerraum ignorieren: Leerraumfolgen werden vor dem Vergleich zu einzelnen
+Leerzeichen zusammengefasst.  Die Bereiche werden für die spätere Ausgabe
+wieder auf ihre ursprünglichen Positionen ausgedehnt.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -354,9 +353,10 @@ Locale eine Zifferngruppierung definiert, werden Zählwerte mit Komma als
 Trennzeichen ausgegeben (zum Beispiel \fBLCS Length = 4,591,960\fP);
 andernfalls werden sie ohne Gruppierung ausgegeben.
 .SH ANMERKUNGEN
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Die Eingabekodierung wird anhand einer Byte\-Reihenfolge\-Markierung (BOM)
+erkannt; UTF\-8\-, UTF\-16\- und UTF\-32\-Eingaben werden in Unicode\-Codepoints
+dekodiert. Die Option \fB\-B\fP setzt diese Erkennung außer Kraft und legt die
+Kodierung ausdrücklich fest.
 .SH BEISPIELE
 .TP 
 Vergleicht zwei Dateien und zeigt ihre Unterschiede im standardmäßigen, zeilenweisen (sequenziellen) Format:

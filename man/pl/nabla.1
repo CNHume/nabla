@@ -104,10 +104,9 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) lub \fBt\fP RickTime (1995).
 Można podać \fB\-Ad\fP lub \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Ignoruj białe znaki: przed porównaniem zwija ciągi białych znaków do
+pojedynczych spacji.  Potem przywraca zakresy do ich pierwotnych pozycji na
+potrzeby raportowania.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -340,9 +339,10 @@ regionalne definiują grupowanie cyfr, liczby są wypisywane z separatorami w
 postaci przecinków (na przykład \fBLCS Length = 4,591,960\fP); w przeciwnym
 razie są wypisywane bez grupowania.
 .SH UWAGI
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Kodowanie wejścia jest wykrywane na podstawie znacznika kolejności bajtów
+(BOM); dane wejściowe UTF\-8, UTF\-16 i UTF\-32 są dekodowane do punktów
+kodowych Unicode. Opcja \fB\-B\fP nadpisuje to wykrywanie, jawnie deklarując
+kodowanie.
 .SH PRZYKŁADY
 .TP 
 Porównaj dwa pliki, pokazując ich różnice w domyślnym formacie wiersz po wierszu (sekwencyjnym):

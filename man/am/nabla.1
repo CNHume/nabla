@@ -91,10 +91,8 @@ Hunt\-Szymanski (1977)፣ \fBs\fP RickSpace (2000)፣ ወይም \fBt\fP RickTime
 \fB\-Ad\fP ወይም \fB\-A d\fP ሊገለጽ ይችላል።
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+ባዶ ቦታን ችላ በል፦ ከማነጻጸር በፊት የባዶ ቦታ ሩጫዎችን ወደ ነጠላ ክፍተቶች ውድቅ አድርግ።  በኋላ ለሪፖርት
+ክልሎቹን ወደ መጀመሪያ አቀማመጣቸው መልስ።
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -289,9 +287,8 @@ RickTime (ጊዜ)፤ መመሳሰሎቹ ጥቅጥቅ ሲሉ ፈጣኑ ነው (�
 በሚገልጽበት ስርዓት ላይ፣ ብዛቶች በኮማ መለያዎች ይታተማሉ (ለምሳሌ \fBLCS Length = 4,591,960\fP)፤ ካልሆነ
 ግን ያለ ቡድን ይታተማሉ።
 .SH ማስታወሻ
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+የግብዓት ኢንኮዲንግ ከባይት\-ቅደም\-ተከተል ምልክት (BOM) ይታወቃል፤ የ UTF\-8፣ UTF\-16 እና UTF\-32 ግብዓቶች
+ወደ የዩኒኮድ የኮድ ነጥቦች ይፈታሉ። \fB\-B\fP አማራጩ ይህን ማወቅ ይሻራል፣ ኢንኮዲንግን በግልጽ ያውጃል።
 .SH ምሳሌዎች
 .TP 
 ሁለት ፋይሎችን አወዳድር፣ ልዩነቶቻቸውን በነባሪው፣ መስመር\-በ\-መስመር (ተከታታይ) ቅርጸት እያሳየ፦

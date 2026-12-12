@@ -98,10 +98,9 @@ Hunt\-Szymanski (1977)، \fBs\fP RickSpace (2000) یا \fBt\fP RickTime (1995).
 می‌توان \fB\-Ad\fP یا \fB\-A d\fP را مشخص کرد.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+نادیده گرفتن فضای خالی: رشته‌های پیوستهٔ فضای خالی را پیش از مقایسه به
+فضاهای واحد جمع می‌کند.  سپس بازه‌ها را برای گزارش‌دهی به موقعیت‌های
+اصلی‌شان باز می‌گرداند.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -322,9 +321,9 @@ RickTime زمانی که تنها طول LCS خواسته شده باشد (\-l)�
 جداکنندهٔ ویرگول چاپ می‌شوند (برای مثال \fBLCS Length = 4,591,960\fP)؛ در غیر
 این صورت بدون گروه‌بندی چاپ می‌شوند.
 .SH یادداشت‌ها
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+رمزگذاری ورودی از نشانگر ترتیب بایت (BOM) تشخیص داده می‌شود؛ ورودی‌های
+UTF\-8، UTF\-16 و UTF\-32 به نقاط کد یونیکد رمزگشایی می‌شوند. گزینهٔ \fB\-B\fP این
+تشخیص را لغو می‌کند و رمزگذاری را به‌صراحت اعلام می‌کند.
 .SH مثال‌ها
 .TP 
 مقایسهٔ دو پرونده، با نمایش تفاوت‌های آن‌ها در قالب پیش‌فرض، خط‌به‌خط (ترتیبی):

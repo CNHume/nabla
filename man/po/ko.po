@@ -31,10 +31,9 @@ msgstr "2026년 12월"
 
 #. type: TH
 #: nabla.1:2
-#, fuzzy, no-wrap
-#| msgid "nabla 1.5"
+#, no-wrap
 msgid "nabla 1.6"
-msgstr "nabla 1.5"
+msgstr "nabla 1.6"
 
 #. type: TH
 #: nabla.1:2
@@ -357,11 +356,6 @@ msgstr "B<-b>"
 
 #. type: Plain text
 #: nabla.1:145
-#, fuzzy
-#| msgid ""
-#| "Ignore whitespace: Collapse whitespace runs to single spaces before the "
-#| "comparison.  Restore spans to their original positions for reporting "
-#| "afterwards."
 msgid ""
 "Ignore standard (C-locale) whitespace: space, tab, line feed, vertical tab, "
 "form feed, and carriage return: Condense whitespace runs to single spaces "
@@ -400,10 +394,9 @@ msgstr "차이 대신 (공통된, 일치하는 레코드의) 대응 관계를 �
 
 #. type: TP
 #: nabla.1:154
-#, fuzzy, no-wrap
-#| msgid "B<-B>I< encoding>"
+#, no-wrap
 msgid "B<-E>I< encoding>"
-msgstr "B<-B>I< encoding>"
+msgstr "B<-E>I< encoding>"
 
 #. type: Plain text
 #: nabla.1:161
@@ -1074,11 +1067,6 @@ msgstr "참고"
 
 #. type: Plain text
 #: nabla.1:483
-#, fuzzy
-#| msgid ""
-#| "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, "
-#| "and UTF-32 inputs are decoded to Unicode code points.  The B<-B> option "
-#| "overrides this detection, declaring the encoding explicitly."
 msgid ""
 "Input encoding is detected from a byte-order mark (BOM); UTF-8, UTF-16, and "
 "UTF-32 inputs are decoded to Unicode code points.  The B<-E> option "

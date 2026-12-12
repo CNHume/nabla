@@ -102,10 +102,8 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) nebo \fBt\fP RickTime (1995).  
 zadat \fB\-Ad\fP nebo \fB\-A d\fP.
 .TP 
 \fB\-b\fP
-Ignore standard (C\-locale) whitespace: space, tab, line feed, vertical tab,
-form feed, and carriage return: Condense whitespace runs to single spaces
-before the comparison.  Restore spans to their original positions for
-reporting afterwards.
+Ignorovat bílé znaky: Před porovnáním sbalí běhy bílých znaků do jediných
+mezer.  Poté obnoví rozsahy na jejich původní pozice pro účely hlášení.
 .TP 
 \fB\-B\fP
 Ignore the 25 Unicode White_Space code points.  Condense runs to single
@@ -327,9 +325,9 @@ systému, jehož locale definuje seskupování číslic, se počty vypisují s
 oddělovači čárek (například \fBLCS Length = 4,591,960\fP); jinak se vypisují
 bez seskupení.
 .SH POZNÁMKY
-Input encoding is detected from a byte\-order mark (BOM); UTF\-8, UTF\-16, and
-UTF\-32 inputs are decoded to Unicode code points.  The \fB\-E\fP option
-overrides this detection, declaring the encoding explicitly.
+Vstupní kódování je detekováno podle značky pořadí bajtů (BOM); vstupy
+UTF\-8, UTF\-16 a UTF\-32 jsou dekódovány na kódové body Unicode. Volba \fB\-B\fP
+tuto detekci přepíše a kódování explicitně určí.
 .SH PŘÍKLADY
 .TP 
 Porovná dva soubory a zobrazí jejich rozdíly ve výchozím formátu řádek po řádku (sekvenčním):
