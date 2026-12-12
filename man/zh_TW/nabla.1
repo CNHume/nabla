@@ -85,9 +85,8 @@ RickSpace (2000) 或 \fBt\fP RickTime (1995)。可指定 \fB\-Ad\fP 或 \fB\-A d
 忽略空白：比較前先將連續的空白摺疊為單一空格，之後報告時再將跨度還原回其原始位置。
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+忽略這 25 個 Unicode White_Space 碼位。如同 \fB\-b\fP 般將連續空白縮減為單一空格，此選項隱含了 \fB\-b\fP
+的行為。需要文字模式（\-T、\-F 或 \-Q）。
 .TP 
 \fB\-C\fP
 列印（共同、匹配之記錄的）對應關係，而非差異。
@@ -316,7 +315,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS 演算法及其效能界限，說明於專案文件中的 \fILCS Algorithms.md\fP 與 \fILCS Performance.md\fP。
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP 所忽略之 25 個 Unicode White_Space 碼位的權威清單，即 Unicode 字元資料庫的 White_Space
+屬性：
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

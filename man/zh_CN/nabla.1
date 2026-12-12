@@ -85,9 +85,8 @@ RickSpace（2000 年）或 \fBt\fP RickTime（1995 年）。可以指定 \fB\-Ad
 忽略空白：比较前将连续的空白折叠为单个空格，报告时再将跨度恢复为其原始位置。
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+忽略 25 个 Unicode White_Space 码点。与 \fB\-b\fP
+一样，将连续的空白压缩为单个空格，本选项隐含该选项。需要文本模式（\-T、\-F 或 \-Q）。
 .TP 
 \fB\-C\fP
 打印（公共的、匹配的记录的）对应关系，而不是差异。
@@ -317,7 +316,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS 算法及其性能界限在项目文档的 \fILCS Algorithms.md\fP 和 \fILCS Performance.md\fP 中有所描述。
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+被 \fB\-B\fP 忽略的 25 个 Unicode White_Space 码点的权威列表，是 Unicode 字符数据库（Unicode
+Character Database）中的 White_Space 属性：
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

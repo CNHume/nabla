@@ -104,9 +104,9 @@ Boşlukları yok say: Karşılaştırmadan önce boşluk dizilerini tek boşlukl
 indirge.  Ardından raporlama için aralıkları özgün konumlarına geri getir.
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+25 Unicode White_Space kod noktasını yok say.  Boşluk dizilerini \fB\-b\fP
+seçeneğinde olduğu gibi tek boşluklara sıkıştırır; bu seçenek \fB\-b\fP'yi de
+zımnen kapsar.  Metin modu gerektirir (\-T, \-F veya \-Q).
 .TP 
 \fB\-C\fP
 Farklar yerine (ortak, eşleşen kayıt) karşılıklarını yazdır.
@@ -399,7 +399,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 LCS algoritmaları ve bunların performans sınırları, proje belgelerindeki
 \fILCS Algorithms.md\fP ve \fILCS Performance.md\fP dosyalarında açıklanmaktadır.
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP tarafından yok sayılan 25 Unicode White_Space kod noktasının yetkin
+listesi, Unicode Karakter Veritabanı'nın White_Space özelliğidir:
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

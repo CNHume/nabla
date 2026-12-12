@@ -10,10 +10,11 @@ exactly: *same path, new text ⇒ the translation is stale*.
 
 | File | Role |
 |------|------|
-| `common.py`    | shared helpers: `path_key`, `slugify`, `fmt_path`, `parse_ts`, `utcnow` |
+| `common.py`    | shared helpers: `path_key`, `slugify`, `fmt_path`, `parse_ts`, `utcnow`, `write_store` |
 | `extract.py`   | parse `man/po/nabla.pot`, assign typed paths, rewrite the `en_US` records (change-aware) |
 | `status.py`    | report per-locale drift: ok / stale / missing / orphan |
 | `generate.py`  | render a locale man page via a po4a bridge; renders only fresh translations and falls back to the reference (with a warning) for stale/missing (msgid-keyed; to be replaced by a path-keyed roff walker) |
+| `import_po.py` | bulk-import the legacy `man/po/*.po` translations into the store (empty `msgstr` stays missing) |
 | `add_copy.py`  | add a locale whose records copy the reference verbatim (e.g. `en_GB`) |
 | `add_es.py`    | the `es_ES` translation table and importer |
 | `messages.json`| the store |
@@ -66,6 +67,11 @@ python3 man/l10n/add_copy.py en_GB # refresh a copy locale
 python3 man/l10n/generate.py es_ES # render the page (po4a bridge)
 python3 man/l10n/status.py         # confirm: all ok
 ```
+
+`import_po.py` migrates the legacy `man/po/*.po` translations into the store.
+It imports every non-empty `msgstr` (empty ones stay `missing`), skips `en_GB`
+(already a copy) and `es` (superseded by `es_ES`), and stamps imported records
+with the import time as the baseline for future drift tracking.
 
 `status.py` classifies each reference message per locale:
 

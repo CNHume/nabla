@@ -89,9 +89,8 @@ LCS 알고리즘을 지정한다: \fBa\fP 자동(기본값), \fBd\fP Myers (1986
 공백 무시: 비교 전에 연속된 공백을 단일 공백으로 축소한다.  이후 보고를 위해 범위를 원래 위치로 복원한다.
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+25개의 Unicode White_Space 코드 포인트를 무시합니다. \fB\-b\fP와 마찬가지로 공백 연속 구간을 단일 공백으로 압축하며,
+이 옵션은 \fB\-b\fP를 내포합니다. 텍스트 모드(\-T, \-F, 또는 \-Q)가 필요합니다.
 .TP 
 \fB\-C\fP
 차이 대신 (공통된, 일치하는 레코드의) 대응 관계를 출력한다.
@@ -332,7 +331,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 LCS 알고리즘과 그 성능 한계는 프로젝트 문서의 \fILCS Algorithms.md\fP와 \fILCS Performance.md\fP에
 설명되어 있다.
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP가 무시하는 25개 Unicode White_Space 코드 포인트의 공식 목록은 유니코드 문자 데이터베이스(Unicode
+Character Database)의 White_Space 속성입니다:
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

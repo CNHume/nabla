@@ -34,13 +34,13 @@ nabla \- 2つのファイルの最長共通部分列を求める
 .PP
 2つの入力ファイルが読み込まれ、次の3つの処理モードのいずれかで比較されます:
 .TP 
-\fBレコード\fP
+\fBrecord\fP
 (デフォルト) 入力ファイルはレコードの並びとして処理されます;
 .TP 
-\fBテキスト\fP
+\fBtext\fP
 (\fB\-T\fP)  ファイル全体が Unicode コードポイントの並びとして処理されます;
 .TP 
-\fB単語\fP
+\fBword\fP
 (\fB\-w\fP)  空白で区切られた各単語が1つのレコードとして処理されます。
 .PP
 \fB\-A\fP オプションは、次のように自動選択、または4つの LCS アルゴリズムのいずれかを指定します:
@@ -89,9 +89,8 @@ LCS アルゴリズムを指定します: \fBa\fP 自動(デフォルト)、\fBd
 空白を無視します: 比較前に連続する空白を1つのスペースにまとめます。報告の際は、その範囲を元の位置に復元します。
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+25 個の Unicode White_Space コードポイントを無視します。空白の連なりを \fB\-b\fP と同様に単一のスペースに圧縮します
+(このオプションは \fB\-b\fP を包含します)。テキストモード (\-T、\-F、または \-Q) が必要です。
 .TP 
 \fB\-C\fP
 差分の代わりに、(共通する、一致するレコードの)対応関係を出力します。
@@ -334,7 +333,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS アルゴリズムとその性能限界については、プロジェクト文書の \fILCS Algorithms.md\fP と \fILCS Performance.md\fP に説明があります。
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP によって無視される 25 個の Unicode White_Space コードポイントの正式な一覧は、Unicode 文字データベースの
+White_Space プロパティです:
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

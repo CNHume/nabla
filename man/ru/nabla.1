@@ -110,9 +110,10 @@ RickTime (1995).  Можно указать \fB\-Ad\fP или \fB\-A d\fP.
 позиции для вывода отчёта.
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+Игнорировать 25 кодовых точек Unicode White_Space. Сжимать
+последовательности пробельных символов в одиночные пробелы, как и \fB\-b\fP,
+который подразумевается этой опцией. Требуется текстовый режим (\-T, \-F или
+\-Q).
 .TP 
 \fB\-C\fP
 Выводить соответствие (общие, совпадающие записи) вместо различий.
@@ -411,7 +412,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 Алгоритмы LCS и их границы производительности описаны в \fILCS Algorithms.md\fP
 и \fILCS Performance.md\fP в документации проекта.
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Авторитетным списком 25 кодовых точек Unicode White_Space, игнорируемых
+опцией \fB\-B\fP, является свойство White_Space из Базы данных символов Unicode:
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

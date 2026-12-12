@@ -109,9 +109,9 @@ pojedynczych spacji.  Potem przywraca zakresy do ich pierwotnych pozycji na
 potrzeby raportowania.
 .TP 
 \fB\-B\fP
-Ignore the 25 Unicode White_Space code points.  Condense runs to single
-spaces as with \fB\-b\fP, which this option implies.  Requires text mode (\-T,
-\-F, or \-Q).
+Ignoruje 25 punktów kodowych Unicode White_Space. Zastępuje ciągi
+pojedynczymi spacjami, jak w przypadku \fB\-b\fP, które ta opcja
+implikuje. Wymaga trybu tekstowego (\-T, \-F lub \-Q).
 .TP 
 \fB\-C\fP
 Wypisuje korespondencję (wspólne, dopasowane rekordy) zamiast różnic.
@@ -411,7 +411,7 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 Algorytmy LCS i ich ograniczenia wydajnościowe są opisane w \fILCS Algorithms.md\fP i \fILCS Performance.md\fP w dokumentacji projektu.
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Miarodajna lista 25 punktów kodowych Unicode White_Space ignorowanych przez
+\fB\-B\fP to właściwość White_Space bazy danych znaków Unicode:
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE
