@@ -146,19 +146,19 @@ namespace cli {
         }
         break;
 
-        case 'b':                       // the ignorespace switch
+        case 'b':                       // the ignoreSpaceStandard switch
           if (len > 2)                  // superfluous value specified
             usage = true;
           else
-            ignorespace = true;
+            ignoreSpaceStandard = true;
           break;
 
         case 'B':                       // the ignore Unicode White_Space switch
           if (len > 2)                  // superfluous value specified
             usage = true;
           else {
-            ignorespace = true;         // -B implies -b (Unicode White_Space ⊃ C)
-            ignoreunicodews = true;
+            ignoreSpaceStandard = true; // -B implies -b (Unicode White_Space ⊃ C)
+            ignoreSpaceUnicode = true;
           }
           break;
 
@@ -223,11 +223,11 @@ namespace cli {
             ishost = true;
           break;
 
-        case 'i':                       // the ignorecase switch
+        case 'i':                       // the ignoreCase switch
           if (len > 2)                  // superfluous value specified
             usage = true;
           else
-            ignorecase = true;
+            ignoreCase = true;
           break;
 
         case 'j':                       // the join switch
@@ -431,7 +431,7 @@ namespace cli {
       throw invalid_argument(
         "-Q (quote) cannot be combined with -q <record_id>, -r <record_id>, or -F");
 
-    if (ignoreunicodews && !istext)
+    if (ignoreSpaceUnicode && !istext)
       throw invalid_argument(
         "-B (ignore Unicode White_Space) requires text mode (-T, -F, or -Q)");
 

@@ -23,17 +23,17 @@ using namespace std;
 using namespace lcs::files;
 
 //
-// Normalize() applies the ignorecase and ignorespace options,
+// Normalize() applies the ignoreCase and ignoreSpaceStandard options,
 // normalizing records prior to their comparison in Match()
 //
 void Normal::Normalize(const string& input, string& output,
-  bool ignorecase, bool ignorespace) {
-  if (ignorespace)
+  bool ignoreCase, bool ignoreSpaceStandard) {
+  if (ignoreSpaceStandard)
     NormalSpace(input, output);
   else
     output = input;
 
-  if (ignorecase)
+  if (ignoreCase)
     NormalCase(output);
 }
 
@@ -72,13 +72,13 @@ void Normal::NormalSpace(const string& input, string& output) {
 //
 
 void Normal::Normalize(const u32string& input, u32string& output,
-  bool ignorecase, bool ignorespace, bool ignoreunicodews) {
-  if (ignorespace || ignoreunicodews)
-    NormalSpace(input, output, ignoreunicodews);
+  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+  if (ignoreSpaceStandard || ignoreSpaceUnicode)
+    NormalSpace(input, output, ignoreSpaceUnicode);
   else
     output = input;
 
-  if (ignorecase)
+  if (ignoreCase)
     NormalCase(output);
 }
 
@@ -139,14 +139,14 @@ void Normal::NormalCase(u32string& input) {
 }
 
 void Normal::NormalSpace(const u32string& input, u32string& output,
-  bool ignoreunicodews) {
+  bool ignoreSpaceUnicode) {
   vector<Index> mapBegin, mapEnd;
-  NormalSpace(input, output, mapBegin, mapEnd, ignoreunicodews);
+  NormalSpace(input, output, mapBegin, mapEnd, ignoreSpaceUnicode);
 }
 
 void Normal::NormalSpace(const u32string& input, u32string& output,
-  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreunicodews) {
-  auto isSpace = ignoreunicodews ? IsUnicodeSpace : IsCSpace;
+  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
+  auto isSpace = ignoreSpaceUnicode ? IsUnicodeSpace : IsCSpace;
   // outer (right) trim
   size_t end = input.size();
   while (end > 0 && isSpace(input[end - 1]))
@@ -191,12 +191,12 @@ void Normal::NormalSpace(const u32string& input, u32string& output,
 // reports whether two symbols match under the same case/space folding.
 //
 bool Normal::Equal::operator()(char32_t x, char32_t y) const {
-  return ignorecase ?
+  return ignoreCase ?
     Normal::ToLower(x) == Normal::ToLower(y) : x == y;
 }
 
 bool Normal::Equal::operator()(const string& x, const string& y) {
-  Normal::Normalize(x, nx, ignorecase, ignorespace);
-  Normal::Normalize(y, ny, ignorecase, ignorespace);
+  Normal::Normalize(x, nx, ignoreCase, ignoreSpaceStandard);
+  Normal::Normalize(y, ny, ignoreCase, ignoreSpaceStandard);
   return nx == ny;
 }

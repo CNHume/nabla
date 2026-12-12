@@ -96,7 +96,8 @@ Length File::Correspondence(
     }
     length = Text::Correspondence(
       intervals, statistics, progress, s1, s2,
-      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicodews,
+      options.algorithm, options.ignoreCase,
+      options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isverbose, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
@@ -108,7 +109,7 @@ Length File::Correspondence(
     auto r2 = Record::Read(options.filename2, options.isword, overrideKind);
     length = Record::Correspondence(
       intervals, statistics, progress, r1, r2,
-      options.algorithm, options.ignorecase, options.ignorespace,
+      options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
       options.isjoin, options.isverbose, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
@@ -174,7 +175,8 @@ Length File::Difference(
     }
     length = Text::Difference(
       intervals, statistics, progress, s1, s2,
-      options.algorithm, options.ignorecase, options.ignorespace, options.ignoreunicodews,
+      options.algorithm, options.ignoreCase,
+      options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isverbose, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
@@ -195,7 +197,7 @@ Length File::Difference(
       const bool merge = true;           // unified view
       length = Record::Difference(
         pintervals, statistics, progress, pmatches, r1, r2,
-        options.algorithm, options.ignorecase, options.ignorespace,
+        options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
         options.isjoin, options.isverbose, options.isaffix,
         options.join, options.prefix, options.suffix, merge);
       if (intervals != nullptr) {
@@ -212,7 +214,7 @@ Length File::Difference(
         options.format, options.width);
       length = Record::Difference(
         intervals, statistics, progress, nullptr, r1, r2,
-        options.algorithm, options.ignorecase, options.ignorespace,
+        options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
         options.isjoin, options.isverbose, options.isaffix,
         options.join, options.prefix, options.suffix);
       if (intervals != nullptr)

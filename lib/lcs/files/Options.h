@@ -38,9 +38,9 @@ namespace lcs::files {
     formatters::Format format = formatters::Format::Sequential;
     std::string filename1;              // a.k.a., reference file
     std::string filename2;              // a.k.a., query file
-    bool ignorecase = false;
-    bool ignorespace = false;
-    bool ignoreunicodews = false;          // -B ignore Unicode White_Space (25)
+    bool ignoreCase = false;
+    bool ignoreSpaceStandard = false;
+    bool ignoreSpaceUnicode = false;       // -B ignore Unicode White_Space (25)
     bool isaffix = false;               // pass common affixes into Compare()
     bool isfasta = false;
     bool isjoin = false;

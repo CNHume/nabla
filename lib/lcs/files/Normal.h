@@ -28,7 +28,7 @@ namespace lcs::files {
   class Normal {
   public:
     static void Normalize(const std::string& input, std::string& output,
-      bool ignorecase = false, bool ignorespace = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false);
     static void NormalCase(std::string& input);
     static void NormalSpace(const std::string& input, std::string& output);
     static bool IsSpace(char32_t c);        // ASCII + NBSP (word splitting)
@@ -37,12 +37,12 @@ namespace lcs::files {
 
     // Code-point overloads used by modes::Text character comparison.
     static void Normalize(const std::u32string& input, std::u32string& output,
-      bool ignorecase = false, bool ignorespace = false, bool ignoreunicodews = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
     static void NormalCase(std::u32string& input);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
-      bool ignoreunicodews = false);
+      bool ignoreSpaceUnicode = false);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
-      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreunicodews = false);
+      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreSpaceUnicode = false);
     static char32_t ToLower(char32_t c);
 
     //
@@ -52,15 +52,15 @@ namespace lcs::files {
     //
     class Equal {
     public:
-      explicit Equal(bool ignorecase = false, bool ignorespace = false)
-        : ignorecase(ignorecase), ignorespace(ignorespace) {}
+      explicit Equal(bool ignoreCase = false, bool ignoreSpaceStandard = false)
+        : ignoreCase(ignoreCase), ignoreSpaceStandard(ignoreSpaceStandard) {}
 
       bool operator()(char32_t x, char32_t y) const;             // code points
       bool operator()(const std::string& x, const std::string& y);  // records
 
     private:
-      bool ignorecase;
-      bool ignorespace;
+      bool ignoreCase;
+      bool ignoreSpaceStandard;
       std::string nx, ny;               // scratch buffers reused across calls
     };
   };

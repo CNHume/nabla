@@ -37,7 +37,7 @@ namespace lcs::modes {
     static Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false, bool isverbose = false,
       bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     //
@@ -52,7 +52,7 @@ namespace lcs::modes {
       metrics::Progress* progress,
       std::shared_ptr<Delta>* matches,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isjoin = false, bool isverbose = false,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false, bool isverbose = false,
       bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
       bool merge = false);
@@ -60,7 +60,7 @@ namespace lcs::modes {
     static Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isverbose = false);
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
@@ -69,7 +69,7 @@ namespace lcs::modes {
     static Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignorecase = false, bool ignorespace = false, bool isverbose = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isverbose = false);
 
     static RECORDS Read(const std::string& filename, bool isword,
       const files::Encoding::Kind* overrideKind = nullptr);
@@ -78,7 +78,7 @@ namespace lcs::modes {
     static std::uint64_t Match(
       MATCHES& columnsMatchedByRow, STRING_TO_INDEXES_MAP& columnsMatchedByString,
       const RECORDS& r1, const RECORDS& r2,
-      bool ignorecase = false, bool ignorespace = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false);
   };
 
 } // namespace lcs::modes

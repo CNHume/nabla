@@ -65,19 +65,19 @@ namespace lcs::modes {
   uint64_t Record::Match(
     MATCHES& columnsMatchedByRow, STRING_TO_INDEXES_MAP& columnsMatchedByString,
     const RECORDS& r1, const RECORDS& r2,
-    bool ignorecase, bool ignorespace) {
+    bool ignoreCase, bool ignoreSpaceStandard) {
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
     Index index = 0;
     string buffer;
     for (const auto& it : r2) {
-      Normal::Normalize(it, buffer, ignorecase, ignorespace);
+      Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
       columnsMatchedByString[buffer].push_back(index++);
     }
 
     for (const auto& it : r1) {
-      Normal::Normalize(it, buffer, ignorecase, ignorespace);
+      Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
       auto& dq2 = columnsMatchedByString[buffer];
       columnsMatchedByRow.push_back(&dq2);
       count += dq2.size();
@@ -92,7 +92,7 @@ namespace lcs::modes {
   Length Record::Correspondence(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
+    bool ignoreCase, bool ignoreSpaceStandard, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -104,12 +104,12 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignorecase, ignorespace, isverbose);
+        ignoreCase, ignoreSpaceStandard, isverbose);
 
     auto length = compare(
       intervals, statistics, progress,
       r1, r2, algorithm,
-      ignorecase, ignorespace, isverbose);
+      ignoreCase, ignoreSpaceStandard, isverbose);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -124,7 +124,7 @@ namespace lcs::modes {
     Progress* progress,
     shared_ptr<Delta>* matches,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isjoin, bool isverbose, bool isaffix,
+    bool ignoreCase, bool ignoreSpaceStandard, bool isjoin, bool isverbose, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix, bool merge) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -136,13 +136,14 @@ namespace lcs::modes {
       return compare(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignorecase, ignorespace, isverbose);
+        ignoreCase, ignoreSpaceStandard, isverbose);
 
     shared_ptr<Delta> localMatches;
     auto length = compare(
       &localMatches, statistics, progress,
       r1, r2, algorithm,
-      ignorecase, ignorespace, isverbose);
+      ignoreCase, ignoreSpaceStandard,
+      isverbose);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
     auto deltas = Delta::Complement(localMatches, size1, size2);
@@ -171,7 +172,7 @@ namespace lcs::modes {
   Length Record::Compare(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isverbose) {
+    bool ignoreCase, bool ignoreSpaceStandard, bool isverbose) {
     if (isverbose)
       cerr << format("Started at {}\n", Duration::WallClock());
     Duration duration;                    // time the algorithm
@@ -244,11 +245,11 @@ namespace lcs::modes {
       nr2.reserve(r2.size());
       string buffer;
       for (const auto& it : r1) {
-        Normal::Normalize(it, buffer, ignorecase, ignorespace);
+        Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
         nr1.push_back(buffer);
       }
       for (const auto& it : r2) {
-        Normal::Normalize(it, buffer, ignorecase, ignorespace);
+        Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
         nr2.push_back(buffer);
       }
       length = Myers::Find(ppairs, statistics, nr1, nr2);
@@ -269,7 +270,7 @@ namespace lcs::modes {
       MATCHES columnsMatchedByRow;      // holds references into columnsMatchedByString
       auto count = Match(
         columnsMatchedByRow, columnsMatchedByString,
-        shorter, longer, ignorecase, ignorespace);
+        shorter, longer, ignoreCase, ignoreSpaceStandard);
       if (algorithm == Algorithm::Matches) {
         Analysis::WarnMatchCount(count, shorter.size(), longer.size());
         length = HuntSzymanski::Find(ppairs, progress, columnsMatchedByRow);
@@ -322,7 +323,7 @@ namespace lcs::modes {
   Length Record::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignorecase, bool ignorespace, bool isverbose) {
+    bool ignoreCase, bool ignoreSpaceStandard, bool isverbose) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the
@@ -337,7 +338,7 @@ namespace lcs::modes {
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     Index prefix = 0, suffix = 0;
-    Trim(r1, r2, Normal::Equal(ignorecase, ignorespace), prefix, suffix);
+    Trim(r1, r2, Normal::Equal(ignoreCase, ignoreSpaceStandard), prefix, suffix);
 
     if (statistics) {
       statistics->trimmed = prefix + suffix;
@@ -380,7 +381,7 @@ namespace lcs::modes {
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignorecase, ignorespace, isverbose);
+      ignoreCase, ignoreSpaceStandard, isverbose);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and
