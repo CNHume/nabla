@@ -1,15 +1,15 @@
 # Translation roadmap
 
-The nabla manual page (`nabla.1`) is localized with po4a; see `README.md` for
-the tooling and workflow.  This file records the target locales, their region,
-and the status of each translation.
+The nabla manual page (`nabla.1`) is localized with the Localizer; see
+`README.md` and `l10n/README.md` for the tooling and workflow.  This file
+records the target locales, their region, and the status of each translation.
 
-Canonical English is the source and needs no `.po` file.
+Canonical English (`en_US`) is the reference locale.
 
 ## Target locales
 
 The following locales are in scope; Chinese splits into two scripts, for 29
-`.po` files total.
+translations total.
 
 | Code | Language | Notes |
 |------|----------|-------|
@@ -20,7 +20,7 @@ The following locales are in scope; Chinese splits into two scripts, for 29
 | `de` | German | |
 | `el` | Greek | |
 | `en_GB` | English (British) | spelling-only variant of the source |
-| `es` | Spanish | |
+| `es_ES` | Spanish | |
 | `fa` | Persian | right-to-left |
 | `fr` | French | |
 | `hi` | Hindi | Devanagari |
@@ -43,8 +43,8 @@ The following locales are in scope; Chinese splits into two scripts, for 29
 | `zh_CN` | Chinese (Simplified) | mainland |
 | `zh_TW` | Chinese (Traditional) | Taiwan / Hong Kong |
 
-Chinese is represented as `zh_CN` (simplified) and `zh_TW` (traditional).
-po4a accepts region codes, so these work with the existing `[po_directory]` configuration.
+Chinese is represented as `zh_CN` (simplified) and `zh_TW` (traditional); the
+Localizer accepts region codes as locale identifiers.
 
 ## Regional categories
 
@@ -53,20 +53,23 @@ Locales are grouped by broad region rather than by priority.
 - **English:** `en` (source), `en_GB` (British spelling)
 - **East Asia:** `ja` (Japanese), `ko` (Korean), `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese)
 - **South Asia:** `bn` (Bengali), `hi` (Hindi), `mr` (Marathi), `ta` (Tamil), `ur` (Urdu)
-- **West Europe:** `cs` (Czech), `de` (German), `es` (Spanish), `fr` (French), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
+- **West Europe:** `cs` (Czech), `de` (German), `es_ES` (Spanish), `fr` (French), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
 - **East Europe:** `el` (Greek), `ro` (Romanian), `ru` (Russian), `uk` (Ukrainian)
 - **Middle East & Africa:** `am` (Amharic), `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
 - **Southeast Asia:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese)
 
 ## How a translation happens
 
-1. `make -C man new-po LANG=<code>` creates `po/<code>.po`.
-2. A translator fills the `msgstr` entries (poedit, Weblate, or a text editor).
-   The `msgid` is English; the `B<...>`/`I<...>` markers must be preserved.
-3. `make -C man translate` regenerates `<code>/nabla.1` once the translation is
-   at least 80% complete.
-4. A native speaker reviews the rendered result; `make -C man check` and CI keep
-   the artifacts in sync.  Commit `po/<code>.po` and `<code>/nabla.1` together.
+1. Edit `nabla.1`, then `make -C man pot` and `python3 man/l10n/extract.py`
+   refresh the template and the `en_US` reference records.
+2. `python3 man/l10n/status.py` lists which messages are stale or missing per
+   locale.
+3. A translator fills the `message` fields in `l10n/messages.json` (or an
+   importer script); the `B<...>`/`I<...>`/`E<...>` markers must be preserved.
+4. `python3 man/l10n/generate.py <code>` regenerates `<code>/nabla.1`.
+5. A native speaker reviews the rendered result; `make -C man check` and CI keep
+   the artifacts in sync.  Commit `l10n/messages.json` and `<code>/nabla.1`
+   together.
 
 ## Status
 
@@ -79,7 +82,7 @@ Locales are grouped by broad region rather than by priority.
 | `de` | West Europe | draft |
 | `el` | East Europe | draft |
 | `en_GB` | English | complete |
-| `es` | West Europe | draft |
+| `es_ES` | West Europe | draft |
 | `fa` | Middle East & Africa | draft |
 | `fr` | West Europe | draft |
 | `hi` | South Asia | draft |
