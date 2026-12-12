@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""Add es_ES (Spanish) records to the l10n store, translating the reference."""
+"""Import es_ES (Spanish) translations into the l10n store.
+
+Surgical by design: it touches only the reference messages that are stale,
+stale-literal, or missing (per status.py), and only where the ES table below
+supplies a translation (literal messages always copy).  Messages that are
+already current are left untouched, and a stale/missing message with no
+translation is left flagged rather than masked with an English fallback.
+"""
 
 from __future__ import annotations
 
 import json
 
-from common import STORE, utcnow
+from common import REFERENCE_LOCALE, STORE, fmt_path, path_key, utcnow, write_store
+from status import classify
 
 # en_US message -> es_ES message.  Keys are the exact reference strings (with
 # B<>/I<>/E<> markup preserved); literal messages are not listed (they copy).
@@ -242,26 +250,39 @@ ES: dict[str, str] = {
 def main() -> None:
     doc = json.load(open(STORE, encoding="utf-8"))
     now = utcnow()
-    en = [r for r in doc["messages"] if r["locale"] == "en_US"]
-    es = []
-    missing = []
-    for r in en:
-        if r["isLiteral"]:
-            msg = r["message"]
-        else:
-            msg = ES.get(r["message"])
-            if msg is None:
-                missing.append(r["message"][:60])
-                msg = r["message"]          # fall back to English if untranslated
-        es.append(dict(r, locale="es_ES", message=msg, updated=now, updatedBy="agent"))
-    doc["messages"] = [r for r in doc["messages"] if r["locale"] != "es_ES"] + es
+    records = doc["messages"]
+    en = {path_key(r["id"]["path"]): r
+          for r in records if r["locale"] == REFERENCE_LOCALE}
+
+    refreshed: list[dict] = []
+    still: list[tuple] = []           # (kind, ref) needing a translation we lack
+    n_ok = n_orphan = 0
+    for kind, rec in classify(en, records, "es_ES"):
+        if kind == "ok":
+            n_ok += 1
+            continue
+        if kind == "orphan":
+            n_orphan += 1
+            continue
+        # stale, stale-literal, or missing
+        msg = rec["message"] if rec["isLiteral"] else ES.get(rec["message"])
+        if msg is None:
+            still.append((kind, rec))
+            continue
+        refreshed.append(dict(rec, locale="es_ES", message=msg,
+                              updated=now, updatedBy="agent"))
+
+    refreshed_keys = {path_key(r["id"]["path"]) for r in refreshed}
+    kept = [r for r in records
+            if r["locale"] == "es_ES" and path_key(r["id"]["path"]) not in refreshed_keys]
+    doc["messages"] = [r for r in records if r["locale"] != "es_ES"] + kept + refreshed
     doc["locales"] = sorted(set(doc["locales"] + ["es_ES"]))
-    json.dump(doc, open(STORE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print(f"added {len(es)} es_ES records; total {len(doc['messages'])}")
-    if missing:
-        print("UNTRANSLATED (fell back to English):", len(missing))
-        for m in missing:
-            print("  -", m)
+    write_store(doc)
+
+    print(f"es_ES: refreshed {len(refreshed)}, {n_ok} already current, "
+          f"{n_orphan} orphan(s) left, {len(still)} still need a translation")
+    for kind, ref in sorted(still, key=lambda kv: fmt_path(kv[1]["id"]["path"])):
+        print(f"  {kind:<13} {fmt_path(ref['id']['path'])}: {ref['message'][:60]!r}")
 
 
 if __name__ == "__main__":

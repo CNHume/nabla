@@ -32,7 +32,7 @@ import os
 import re
 
 from common import (AUTHOR, REFERENCE_LOCALE, STORE, fmt_path, path_key, pos,
-                    slugify, utcnow)
+                    slugify, utcnow, write_store)
 
 POT = "man/po/nabla.pot"
 
@@ -209,10 +209,7 @@ def main() -> None:
         "locales": locales,
         "messages": records + old_locales,
     }
-    os.makedirs(os.path.dirname(STORE), exist_ok=True)
-    with open(STORE, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    write_store(doc)
 
     print(f"en_US: {len(records)} messages "
           f"({added} added, {changed} changed, {unchanged} unchanged, "

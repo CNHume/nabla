@@ -13,7 +13,7 @@ from __future__ import annotations
 import json
 import sys
 
-from common import REFERENCE_LOCALE, STORE, utcnow
+from common import REFERENCE_LOCALE, STORE, utcnow, write_store
 
 
 def main() -> None:
@@ -28,7 +28,7 @@ def main() -> None:
               for loc in locales for r in ref]
     doc["messages"] = [r for r in doc["messages"] if r["locale"] not in locales] + copies
     doc["locales"] = sorted(set(doc["locales"] + locales))
-    json.dump(doc, open(STORE, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    write_store(doc)
     for loc in locales:
         print(f"added {len(ref)} {loc} records")
     print(f"total {len(doc['messages'])} messages")

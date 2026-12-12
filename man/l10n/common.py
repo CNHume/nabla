@@ -10,6 +10,8 @@ the reading order.
 
 from __future__ import annotations
 
+import json
+import os
 import re
 from datetime import datetime, timezone
 
@@ -45,3 +47,12 @@ def utcnow() -> str:
 def parse_ts(s: str) -> datetime:
     """Parse an ISO-8601 timestamp (with offset) into an aware datetime."""
     return datetime.fromisoformat(s)
+
+
+def write_store(doc: dict) -> None:
+    """Write the store canonically (sorted-less JSON, one record per field,
+    trailing newline) so every tool produces byte-identical output."""
+    os.makedirs(os.path.dirname(STORE), exist_ok=True)
+    with open(STORE, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=2)
+        f.write("\n")
