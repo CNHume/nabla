@@ -27,14 +27,19 @@
 #pragma once
 
 #include "lcs/LCS.h"                    // for MATCHES, Pair
+#include "lcs/Types.h"                  // for Index, NoIndex
 #include "lcs/metrics/Progress.h"       // for metrics::Progress
 #include "lcs/metrics/Statistics.h"     // for metrics::Statistics
 
-#include <cstdint>                      // for uint64_t
-#include <memory>                       // for shared_ptr
+#include <cstddef>                      // for size_t
+#include <cstdint>                      // for int64_t, uint64_t
+#include <memory>                       // for shared_ptr, unique_ptr
 #include <string>                       // for u32string
+#include <vector>                       // for vector
 
 namespace lcs::algorithms {
+
+  class OccurrenceIndex;
 
   class RickSpace {
   public:
@@ -73,6 +78,70 @@ namespace lcs::algorithms {
     std::uint64_t Contours = 0;
     bool isverbose;
     void ResetCounters();
+
+  private:
+    struct Match {
+      Index row = 0;
+      Index column = 0;
+    };
+
+    struct Result {
+      bool hasMidpoint = false;
+      Length length = 0;                // LCS length of the sub-problem
+      Match midpoint;
+    };
+
+    // A contour is an antichain of dominant matches sorted by ascending row,
+    // which forces descending column.
+    using Contour = std::vector<Match>;
+
+    //
+    // O(1) next/previous occurrence tables over both strings.  rowId[row] is
+    // the symbol id of s1[row] and colId[column] that of s2[column] (NoIndex
+    // when the symbol never occurs); index1/index2 answer the next/previous
+    // occurrence queries over s1/s2.
+    //
+    struct Occurrences {
+      std::vector<Index> rowId;         // symbol id of each s1 position
+      std::vector<Index> colId;         // symbol id of each s2 position
+      std::unique_ptr<OccurrenceIndex> index1;  // next/prev over s1 (rows)
+      std::unique_ptr<OccurrenceIndex> index2;  // next/prev over s2 (columns)
+      int64_t rows = 0;                 // size1
+      int64_t columns = 0;              // size2
+      int64_t symbols = 0;              // distinct symbols
+      mutable uint64_t contourBound = 0;// estimated contour sweeps, for progress
+    };
+
+    void ReportIndex(const Occurrences& occ);
+    Length Solve(std::shared_ptr<Pair>* pairs, const Occurrences& occ,
+      size_t size1, size_t size2, metrics::Progress* progress);
+    Occurrences BuildOccurrences(const MATCHES& matches, size_t size1, size_t size2);
+    Occurrences BuildOccurrences(const std::u32string& s1, const std::u32string& s2);
+    void Trim(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1,
+      size_t& prefix, size_t& suffix);
+    void Hirschberg(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1,
+      std::vector<Match>& out, metrics::Progress* progress);
+    void HirschbergCore(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1,
+      std::vector<Match>& out, metrics::Progress* progress);
+    Result FindMidpoint(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1,
+      metrics::Progress* progress);
+    Contour CutForward(const Contour& forward, const Contour& backward);
+    Contour CutBackward(const Contour& backward, const Contour& forward);
+    Contour FirstForward(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1);
+    Contour NextForward(const Contour& contour, const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1);
+    Contour FirstBackward(const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1);
+    Contour NextBackward(const Contour& contour, const Occurrences& occ,
+      size_t row0, size_t row1, size_t column0, size_t column1);
+    bool Crossed(const Contour& forward, const Contour& backward);
+    Match Midpoint(const Contour& forward, const Contour& backward);
+    void SetContourBound(Occurrences& occ, uint64_t pMax);
   };
 
 } // namespace lcs::algorithms

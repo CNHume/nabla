@@ -55,824 +55,750 @@ namespace lcs::algorithms {
   // s1[row] relative to a bound.  These queries are answered in O(1) by
   // next/previous occurrence tables built from the shared match lists.
   //
-  namespace {
-    struct Match {
-      Index row = 0;
-      Index column = 0;
-    };
 
-    struct Result {
-      bool hasMidpoint = false;
-      Length length = 0;                // LCS length of the sub-problem
-      Match midpoint;
-    };
+  //
+  // Reports the representations selected for the two strings under -v.
+  // One line per comparison: RickSpace tables the shorter (s1) and longer
+  // (s2) strings independently, so the two may differ.
+  //
+  void RickSpace::ReportIndex(const Occurrences& occ) {
+    if (isverbose)
+      cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
+        OccurrenceIndex::Name(occ.index1->type()),
+        OccurrenceIndex::Name(occ.index2->type()));
+  }
 
-    // A contour is an antichain of dominant matches sorted by ascending row,
-    // which forces descending column.
-    typedef vector<Match> Contour;
+  //
+  // Seeds the progress denominator with the count-based LCS upper bound (the
+  // sum of per-symbol minimum counts).  The top-level FindMidpoint runs about
+  // pMax sweeps; once it fixes the actual LCS length p, FindMidpoint refines
+  // the bound toward the true total (see the crossing test below).
+  //
+  void RickSpace::SetContourBound(Occurrences& occ, uint64_t pMax) {
+    occ.contourBound = pMax;
+  }
 
-    //
-    //[Assert]next[id][j] = first column >= j in s2 holding symbol id (columns if
-    // none), prev[id][j] = last column <= j; next1/prev1 are the same queries
-    // over s1 rows.  Each contour-scan step therefore advances straight to the
-    // next/previous occurrence in O(1) instead of binary-searching a position
-    // list — the "LeftPos/TopPos" trick behind the time bound.
-    //
-    // O(1) next/previous occurrence tables over both strings.  rowId[row] is
-    // the symbol id of s1[row] and colId[column] that of s2[column] (NoIndex
-    // when the symbol never occurs); next/prev are over s2 (the longer string)
-    // and next1/prev1 over s1, each giving the smallest position >= column /
-    // largest position <= column holding the symbol (length / NoIndex if
-    // none).  This is the "LeftPos/TopPos" O(ns) preprocessing of the Rick
-    // contour scan, extended to both strings so the column sweep of the dual
-    // diagonal sweep can run.
-    //
-    struct Occurrences {
-      vector<Index> rowId;              // symbol id of each s1 position
-      vector<Index> colId;              // symbol id of each s2 position
-      unique_ptr<OccurrenceIndex> index1;  // next/prev over s1 (rows)
-      unique_ptr<OccurrenceIndex> index2;  // next/prev over s2 (columns)
-      int64_t rows = 0;                 // size1
-      int64_t columns = 0;              // size2
-      int64_t symbols = 0;              // distinct symbols
-      mutable uint64_t contourBound = 0;// estimated contour sweeps, for progress
-    };
+  //
+  // Runs the Hirschberg recursion over an occurrence table and, when pairs is
+  // requested, reconstructs the linked list of matched positions.  When pairs is
+  // null only the length is wanted, so one forward/backward contour alternation
+  // (FindMidpoint) suffices and the recursion is skipped.
+  //
+  Length RickSpace::Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
+    size_t size1, size_t size2, Progress* progress) {
+    if (pairs == nullptr)
+      return FindMidpoint(occ, 0, size1, 0, size2, progress).length;
 
-    //
-    // Reports the representations selected for the two strings under -v.
-    // One line per comparison: RickSpace tables the shorter (s1) and longer
-    // (s2) strings independently, so the two may differ.
-    //
-    void ReportIndex(const Occurrences& occ, bool isverbose) {
-      if (isverbose)
-        cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
-          OccurrenceIndex::Name(occ.index1->type()),
-          OccurrenceIndex::Name(occ.index2->type()));
-    }
+    vector<Match> out;
+    Hirschberg(occ, 0, size1, 0, size2, out, progress);
 
-    // Forward declarations (definitions follow).
-    Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
-      size_t size1, size_t size2, Progress* progress, RickSpace& self);
-    Occurrences BuildOccurrences(const MATCHES& matches,
-      size_t size1, size_t size2);
-    Occurrences BuildOccurrences(const u32string& s1, const u32string& s2);
-    void Trim(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1,
-      size_t& prefix, size_t& suffix);
-    void Hirschberg(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, vector<Match>& out,
-      Progress* progress, RickSpace& self);
-    void HirschbergCore(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, vector<Match>& out,
-      Progress* progress, RickSpace& self);
-    Result FindMidpoint(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1,
-      Progress* progress, RickSpace& self);
-    Contour CutForward(const Contour& forward, const Contour& backward);
-    Contour CutBackward(const Contour& backward, const Contour& forward);
-    Contour FirstForward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
-    Contour NextForward(const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
-    Contour FirstBackward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
-    Contour NextBackward(const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
-    bool Crossed(const Contour& forward, const Contour& backward);
-    Match Midpoint(const Contour& forward, const Contour& backward);
-
-    //
-    // Seeds the progress denominator with the count-based LCS upper bound (the
-    // sum of per-symbol minimum counts).  The top-level FindMidpoint runs about
-    // pMax sweeps; once it fixes the actual LCS length p, FindMidpoint refines
-    // the bound toward the true total (see the crossing test below).
-    //
-    void SetContourBound(Occurrences& occ, uint64_t pMax) {
-      occ.contourBound = pMax;
-    }
-
-    //
-    // Runs the Hirschberg recursion over an occurrence table and, when pairs is
-    // requested, reconstructs the linked list of matched positions.  When pairs is
-    // null only the length is wanted, so one forward/backward contour alternation
-    // (FindMidpoint) suffices and the recursion is skipped.
-    //
-    Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
-      size_t size1, size_t size2, Progress* progress, RickSpace& self) {
-      if (pairs == nullptr)
-        return FindMidpoint(occ, 0, size1, 0, size2, progress, self).length;
-
-      vector<Match> out;
-      Hirschberg(occ, 0, size1, 0, size2, out, progress, self);
-
-      if (pairs != nullptr) {
-        shared_ptr<Pair> head = nullptr;
-        shared_ptr<Pair> tail = nullptr;
-        for (const auto& match : out) {
-          //
-          // Translate the matrix (row, column) match back into input-sequence
-          // indexes: row is the position in s1 (Pair::begin1) and column the
-          // position in s2 (Pair::begin2).
-          //
-          auto pair = make_shared<Pair>(match.row, match.column);
-          if (tail == nullptr)
-            head = pair;
-          else
-            tail->next = pair;
-          tail = pair;
-        }
-        *pairs = head;
+    if (pairs != nullptr) {
+      shared_ptr<Pair> head = nullptr;
+      shared_ptr<Pair> tail = nullptr;
+      for (const auto& match : out) {
+        //
+        // Translate the matrix (row, column) match back into input-sequence
+        // indexes: row is the position in s1 (Pair::begin1) and column the
+        // position in s2 (Pair::begin2).
+        //
+        auto pair = make_shared<Pair>(match.row, match.column);
+        if (tail == nullptr)
+          head = pair;
+        else
+          tail->next = pair;
+        tail = pair;
       }
-
-      return (Length)out.size();
+      *pairs = head;
     }
 
-    //
-    // Builds O(1) next/previous occurrence tables from the shared match lists
-    // in O(s*n + r) time and space, where s is the number of distinct symbols
-    // (match-list pointers) and r the total number of matches.
-    //
-    // This is the "LeftPos/TopPos" preprocessing that lets each contour scan jump
-    // straight to the next (or previous) occurrence vs. binary-searching a list.
-    //
-    Occurrences BuildOccurrences(
-      const MATCHES& matches, size_t size1, size_t size2) {
-      Occurrences occ;
-      occ.rows = (int64_t)size1;
-      occ.columns = (int64_t)size2;
+    return (Length)out.size();
+  }
 
-      //
-      // Two rows sharing a symbol share the same match-list pointer, so pointer
-      // identity compresses the symbols without needing the symbol values.
-      //
-      unordered_map<const INDEXES*, Index> pointerToId;
-      vector<const INDEXES*> lists;       // lists[id] = sorted positions of symbol id
-      occ.rowId.assign(size1, NoIndex);
-      for (size_t rowIndex = 0; rowIndex < size1; rowIndex++) {
-        const auto* matchList = matches[rowIndex];
-        auto found = pointerToId.find(matchList);
-        Index symbolId;
-        if (found == pointerToId.end()) {
-          symbolId = (Index)lists.size();
-          pointerToId.emplace(matchList, symbolId);
-          lists.push_back(matchList);
+  //
+  // Builds O(1) next/previous occurrence tables from the shared match lists
+  // in O(s*n + r) time and space, where s is the number of distinct symbols
+  // (match-list pointers) and r the total number of matches.
+  //
+  // This is the "LeftPos/TopPos" preprocessing that lets each contour scan jump
+  // straight to the next (or previous) occurrence vs. binary-searching a list.
+  //
+  RickSpace::Occurrences RickSpace::BuildOccurrences(
+    const MATCHES& matches, size_t size1, size_t size2) {
+    Occurrences occ;
+    occ.rows = (int64_t)size1;
+    occ.columns = (int64_t)size2;
+
+    //
+    // Two rows sharing a symbol share the same match-list pointer, so pointer
+    // identity compresses the symbols without needing the symbol values.
+    //
+    unordered_map<const INDEXES*, Index> pointerToId;
+    vector<const INDEXES*> lists;       // lists[id] = sorted positions of symbol id
+    occ.rowId.assign(size1, NoIndex);
+    for (size_t rowIndex = 0; rowIndex < size1; rowIndex++) {
+      const auto* matchList = matches[rowIndex];
+      auto found = pointerToId.find(matchList);
+      Index symbolId;
+      if (found == pointerToId.end()) {
+        symbolId = (Index)lists.size();
+        pointerToId.emplace(matchList, symbolId);
+        lists.push_back(matchList);
+      }
+      else {
+        symbolId = found->second;
+      }
+      occ.rowId[rowIndex] = symbolId;
+    }
+
+    auto symbols = lists.size();
+    occ.symbols = (int64_t)symbols;
+    //
+    // Warn before allocating the four dense next/prev tables.  A high-alphabet
+    // input (symbols ~ columns) makes the O(symbols x (rows + columns))
+    // footprint quadratic.
+    //
+    Analysis::WarnTableSize(
+      2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)size1 + (uint64_t)size2 + 1),
+      (uint64_t)symbols, (uint64_t)size1, (uint64_t)size2, "RickSpace");
+
+    //
+    // Count-based LCS upper bound: sum over symbols of min(rows, list length),
+    // used to estimate the contour-scan work for progress reporting.
+    //
+    vector<uint64_t> count1(symbols, 0);
+    for (auto rowSymbol : occ.rowId)
+      if (rowSymbol != NoIndex)
+        count1[rowSymbol]++;
+    uint64_t pMax = 0;
+    for (size_t symbolId = 0; symbolId < symbols; symbolId++) {
+      auto count2 = (uint64_t)lists[symbolId]->size();
+      pMax += min(count1[symbolId], count2);
+    }
+    SetContourBound(occ, pMax);
+
+    // colId[j] = symbol id of s2[j], inverting the match lists.
+    occ.colId.assign(size2, NoIndex);
+    for (size_t symbolId = 0; symbolId < symbols; symbolId++)
+      for (auto columnIndex : *lists[symbolId])
+        occ.colId[(size_t)columnIndex] = (Index)symbolId;
+
+    // Build the occurrence indices over each string (Automatic picks the
+    // densest representation that fits the budget).
+    occ.index2 = MakeOccurrenceIndex(occ.colId, size2, symbols);
+    occ.index1 = MakeOccurrenceIndex(occ.rowId, size1, symbols);
+
+    return occ;
+  }
+
+  //
+  // Character-path overload: builds the same tables directly from code-point
+  // strings in O(s*n) time and space, where s is the number of distinct code
+  // points in s2.  No match lists are materialized, so the preprocessing stays
+  // linear even when the number of matches r would be quadratic.
+  //
+  RickSpace::Occurrences RickSpace::BuildOccurrences(
+    const u32string& s1, const u32string& s2) {
+    Occurrences occ;
+    occ.rows = (int64_t)s1.size();
+    occ.columns = (int64_t)s2.size();
+
+    // Compress the code points of s2 (the tabled string) to dense ids.
+    unordered_map<char32_t, Index> charToId;
+    vector<Index> s2Id(s2.size(), NoIndex);
+    for (size_t columnIndex = 0; columnIndex < s2.size(); columnIndex++) {
+      auto codePoint = s2[columnIndex];
+      auto found = charToId.find(codePoint);
+      Index symbolId;
+      if (found == charToId.end()) {
+        symbolId = (Index)charToId.size();
+        charToId.emplace(codePoint, symbolId);
+      }
+      else {
+        symbolId = found->second;
+      }
+      s2Id[columnIndex] = symbolId;
+    }
+
+    auto symbols = charToId.size();
+    occ.symbols = (int64_t)symbols;
+    //
+    // Warn before allocating the four dense next/prev tables
+    // (see the MATCHES overload above).
+    //
+    Analysis::WarnTableSize(
+      2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)occ.rows + (uint64_t)occ.columns + 1),
+      (uint64_t)symbols, (uint64_t)occ.rows, (uint64_t)occ.columns, "RickSpace");
+    occ.colId = move(s2Id);
+
+    // Count-based LCS upper bound: sum over symbols of min(count1, count2).
+    vector<uint64_t> count1(symbols, 0);
+    vector<uint64_t> count2(symbols, 0);
+    for (auto columnSymbol : occ.colId)
+      count2[columnSymbol]++;
+
+    // rowId[i] = symbol id of s1[i], or NoIndex when it never occurs in s2.
+    occ.rowId.assign(s1.size(), NoIndex);
+    for (size_t rowIndex = 0; rowIndex < s1.size(); rowIndex++) {
+      auto found = charToId.find(s1[rowIndex]);
+      if (found != charToId.end()) {
+        occ.rowId[rowIndex] = found->second;
+        count1[found->second]++;
+      }
+    }
+
+    uint64_t pMax = 0;
+    for (size_t symbolId = 0; symbolId < symbols; symbolId++)
+      pMax += min(count1[symbolId], count2[symbolId]);
+    SetContourBound(occ, pMax);
+
+    // Build the occurrence indices over each string (Automatic picks the
+    // densest representation that fits the budget).
+    occ.index2 = MakeOccurrenceIndex(occ.colId, (size_t)occ.columns, symbols);
+    occ.index1 = MakeOccurrenceIndex(occ.rowId, (size_t)occ.rows, symbols);
+
+    return occ;
+  }
+
+  //
+  // Affix Trimming: computes the lengths of the sub-problem's common prefix and
+  // suffix (the "affixes").  Affix symbols are forced members of the sub-problem's
+  // LCS, so Hirschberg() emits them directly and recurses on the remaining middle
+  // only.  Symbols compare by compressed id (occ.rowId == occ.colId), so the scan
+  // is O(1) per position and the no-affix case costs a single comparison.
+  //
+  void RickSpace::Trim(const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1,
+    size_t& prefix, size_t& suffix) {
+    auto rowCount = row1 - row0;
+    auto columnCount = column1 - column0;
+    auto bound = rowCount < columnCount ?
+      rowCount : columnCount;
+    prefix = 0;
+    while (prefix < bound && occ.rowId[row0 + prefix] == occ.colId[column0 + prefix])
+      prefix++;
+    suffix = 0;
+    while (suffix < bound - prefix &&
+           occ.rowId[row1 - 1 - suffix] == occ.colId[column1 - 1 - suffix])
+      suffix++;
+  }
+
+  //
+  // Affix Trimming wrapper: strip the sub-problem's common prefix and suffix,
+  // run HirschbergCore() on the remaining middle, then restore the affixes.
+  // This mirrors modes::TrimAndCompare(), which trims and reattaches in delta
+  // space; here the affix matches are emitted directly as (row, column) pairs.
+  //
+  void RickSpace::Hirschberg(
+    const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    vector<Match>& out, Progress* progress) {
+    if (row0 >= row1 || column0 >= column1)
+      return;
+
+    size_t prefix, suffix;
+    Trim(occ, row0, row1, column0, column1, prefix, suffix);
+    for (size_t i = 0; i < prefix; i++) {
+      Match prefixMatch{ .row = (Index)(row0 + i), .column = (Index)(column0 + i) };
+      out.push_back(prefixMatch);
+    }
+
+    HirschbergCore(
+      occ, row0 + prefix, row1 - suffix, column0 + prefix, column1 - suffix,
+      out, progress);
+
+    for (size_t i = 0; i < suffix; i++) {
+      Match suffixMatch{ .row = (Index)(row1 - suffix + i), .column = (Index)(column1 - suffix + i) };
+      out.push_back(suffixMatch);
+    }
+  }
+
+  void RickSpace::HirschbergCore(
+    const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    vector<Match>& out, Progress* progress) {
+    if (row0 >= row1 || column0 >= column1)
+      return;
+    auto result = FindMidpoint(occ, row0, row1, column0, column1, progress);
+    if (!result.hasMidpoint)
+      return;
+
+    //
+    // Rick (2000) early termination: when the shorter string is matched in its
+    // entirety, every one of its positions lies on the LCS, so emit the greedy
+    // leftmost matches directly instead of recursing.  This prunes the recursion
+    // tree for near-identical inputs and drops the O(log m) factor.
+    //
+    auto rowCount = row1 - row0;
+    auto columnCount = column1 - column0;
+    if (result.length == rowCount && rowCount <= columnCount) {
+      // All rows matched: greedy leftmost occurrence per row.
+      size_t bound = column0;
+      for (auto row = row0; row < row1; row++) {
+        auto symbol = occ.rowId[row];
+        auto column = occ.index2->next(symbol, (Index)bound);
+        Match leftmostMatch{ .row = (Index)row, .column = column };
+        out.push_back(leftmostMatch);
+        bound = (size_t)column + 1;
+      }
+      return;
+    }
+    if (result.length == columnCount) {
+      // All columns matched: greedy topmost occurrence per column.
+      size_t bound = row0;
+      for (auto column = column0; column < column1; column++) {
+        auto symbol = occ.colId[column];
+        auto row = occ.index1->next(symbol, (Index)bound);
+        Match topmostMatch{ .row = row, .column = (Index)column };
+        out.push_back(topmostMatch);
+        bound = (size_t)row + 1;
+      }
+      return;
+    }
+
+    auto rowIndex = (size_t)result.midpoint.row;
+    auto columnIndex = (size_t)result.midpoint.column;
+    Hirschberg(occ, row0, rowIndex, column0, columnIndex, out, progress);
+    out.push_back(result.midpoint);
+    Hirschberg(occ, rowIndex + 1, row1, columnIndex + 1, column1, out, progress);
+  }
+
+  RickSpace::Result RickSpace::FindMidpoint(const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1,
+    Progress* progress) {
+    Result result;
+    if (row0 >= row1 || column0 >= column1)
+      return result;
+
+    //
+    //[Assert]Across iterations fc == FC[fCount] and bc == BC[bCount];
+    // and only fcPrev/bcPrev are retained, so the working set stays
+    // O(|fc|+|bc|) linear in the sub-problem, rather than O(p·m).
+    //
+    // The loop alternates FC[1], BC[1], FC[2], BC[2], ...
+    // where |fCount - bCount| <= 1 until the two newest contours cross,
+    // which fixes length = fCount + bCount - 1 to find a midpoint for the
+    // Hirschberg split.
+    //
+    Contour fc, fcPrev, bc, bcPrev;
+    int64_t fCount = 0;                 // # forward contours computed
+    int64_t bCount = 0;                 // # backward contours computed
+
+    while (true) {
+      // Alternate: FC[1], BC[1], FC[2], BC[2], ... so |fCount - bCount| <= 1.
+      if (fCount <= bCount) {
+        fCount++;
+        fcPrev = move(fc);
+        if (fCount == 1) {
+          fc = FirstForward(occ, row0, row1, column0, column1);
         }
         else {
-          symbolId = found->second;
+          // Lemma 5: only extend from forward matches still "uncovered" by the
+          // backward contours (those with a BC match strictly below-right).
+          auto sources = CutForward(fcPrev, bc);
+          fc = NextForward(
+            sources.empty() ? fcPrev : sources,
+            occ, row0, row1, column0, column1);
         }
-        occ.rowId[rowIndex] = symbolId;
+        if (fc.empty())
+          return result;                // No matches: sub-LCS length is zero.
       }
-
-      auto symbols = lists.size();
-      occ.symbols = (int64_t)symbols;
-      //
-      // Warn before allocating the four dense next/prev tables.  A high-alphabet
-      // input (symbols ~ columns) makes the O(symbols x (rows + columns))
-      // footprint quadratic.
-      //
-      Analysis::WarnTableSize(
-        2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)size1 + (uint64_t)size2 + 1),
-        (uint64_t)symbols, (uint64_t)size1, (uint64_t)size2, "RickSpace");
-
-      //
-      // Count-based LCS upper bound: sum over symbols of min(rows, list length),
-      // used to estimate the contour-scan work for progress reporting.
-      //
-      vector<uint64_t> count1(symbols, 0);
-      for (auto rowSymbol : occ.rowId)
-        if (rowSymbol != NoIndex)
-          count1[rowSymbol]++;
-      uint64_t pMax = 0;
-      for (size_t symbolId = 0; symbolId < symbols; symbolId++) {
-        auto count2 = (uint64_t)lists[symbolId]->size();
-        pMax += min(count1[symbolId], count2);
-      }
-      SetContourBound(occ, pMax);
-
-      // colId[j] = symbol id of s2[j], inverting the match lists.
-      occ.colId.assign(size2, NoIndex);
-      for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-        for (auto columnIndex : *lists[symbolId])
-          occ.colId[(size_t)columnIndex] = (Index)symbolId;
-
-      // Build the occurrence indices over each string (Automatic picks the
-      // densest representation that fits the budget).
-      occ.index2 = MakeOccurrenceIndex(occ.colId, size2, symbols);
-      occ.index1 = MakeOccurrenceIndex(occ.rowId, size1, symbols);
-
-      return occ;
-    }
-
-    //
-    // Character-path overload: builds the same tables directly from code-point
-    // strings in O(s*n) time and space, where s is the number of distinct code
-    // points in s2.  No match lists are materialized, so the preprocessing stays
-    // linear even when the number of matches r would be quadratic.
-    //
-    Occurrences BuildOccurrences(
-      const u32string& s1, const u32string& s2) {
-      Occurrences occ;
-      occ.rows = (int64_t)s1.size();
-      occ.columns = (int64_t)s2.size();
-
-      // Compress the code points of s2 (the tabled string) to dense ids.
-      unordered_map<char32_t, Index> charToId;
-      vector<Index> s2Id(s2.size(), NoIndex);
-      for (size_t columnIndex = 0; columnIndex < s2.size(); columnIndex++) {
-        auto codePoint = s2[columnIndex];
-        auto found = charToId.find(codePoint);
-        Index symbolId;
-        if (found == charToId.end()) {
-          symbolId = (Index)charToId.size();
-          charToId.emplace(codePoint, symbolId);
+      else {
+        bCount++;
+        bcPrev = move(bc);
+        if (bCount == 1) {
+          bc = FirstBackward(occ, row0, row1, column0, column1);
         }
         else {
-          symbolId = found->second;
-        }
-        s2Id[columnIndex] = symbolId;
-      }
-
-      auto symbols = charToId.size();
-      occ.symbols = (int64_t)symbols;
-      //
-      // Warn before allocating the four dense next/prev tables
-      // (see the MATCHES overload above).
-      //
-      Analysis::WarnTableSize(
-        2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)occ.rows + (uint64_t)occ.columns + 1),
-        (uint64_t)symbols, (uint64_t)occ.rows, (uint64_t)occ.columns, "RickSpace");
-      occ.colId = move(s2Id);
-
-      // Count-based LCS upper bound: sum over symbols of min(count1, count2).
-      vector<uint64_t> count1(symbols, 0);
-      vector<uint64_t> count2(symbols, 0);
-      for (auto columnSymbol : occ.colId)
-        count2[columnSymbol]++;
-
-      // rowId[i] = symbol id of s1[i], or NoIndex when it never occurs in s2.
-      occ.rowId.assign(s1.size(), NoIndex);
-      for (size_t rowIndex = 0; rowIndex < s1.size(); rowIndex++) {
-        auto found = charToId.find(s1[rowIndex]);
-        if (found != charToId.end()) {
-          occ.rowId[rowIndex] = found->second;
-          count1[found->second]++;
+          // Symmetric cut for the backward direction.
+          auto sources = CutBackward(bcPrev, fc);
+          bc = NextBackward(
+            sources.empty() ? bcPrev : sources,
+            occ, row0, row1, column0, column1);
         }
       }
 
-      uint64_t pMax = 0;
-      for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-        pMax += min(count1[symbolId], count2[symbolId]);
-      SetContourBound(occ, pMax);
-
-      // Build the occurrence indices over each string (Automatic picks the
-      // densest representation that fits the budget).
-      occ.index2 = MakeOccurrenceIndex(occ.colId, (size_t)occ.columns, symbols);
-      occ.index1 = MakeOccurrenceIndex(occ.rowId, (size_t)occ.rows, symbols);
-
-      return occ;
-    }
-
-    //
-    // Affix Trimming: computes the lengths of the sub-problem's common prefix and
-    // suffix (the "affixes").  Affix symbols are forced members of the sub-problem's
-    // LCS, so Hirschberg() emits them directly and recurses on the remaining middle
-    // only.  Symbols compare by compressed id (occ.rowId == occ.colId), so the scan
-    // is O(1) per position and the no-affix case costs a single comparison.
-    //
-    void Trim(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1,
-      size_t& prefix, size_t& suffix) {
-      auto rowCount = row1 - row0;
-      auto columnCount = column1 - column0;
-      auto bound = rowCount < columnCount ?
-        rowCount : columnCount;
-      prefix = 0;
-      while (prefix < bound && occ.rowId[row0 + prefix] == occ.colId[column0 + prefix])
-        prefix++;
-      suffix = 0;
-      while (suffix < bound - prefix &&
-             occ.rowId[row1 - 1 - suffix] == occ.colId[column1 - 1 - suffix])
-        suffix++;
-    }
-
-    //
-    // Affix Trimming wrapper: strip the sub-problem's common prefix and suffix,
-    // run HirschbergCore() on the remaining middle, then restore the affixes.
-    // This mirrors modes::TrimAndCompare(), which trims and reattaches in delta
-    // space; here the affix matches are emitted directly as (row, column) pairs.
-    //
-    void Hirschberg(
-      const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
-      vector<Match>& out, Progress* progress, RickSpace& self) {
-      if (row0 >= row1 || column0 >= column1)
-        return;
-
-      size_t prefix, suffix;
-      Trim(occ, row0, row1, column0, column1, prefix, suffix);
-      for (size_t i = 0; i < prefix; i++) {
-        Match prefixMatch{ .row = (Index)(row0 + i), .column = (Index)(column0 + i) };
-        out.push_back(prefixMatch);
-      }
-
-      HirschbergCore(
-        occ, row0 + prefix, row1 - suffix, column0 + prefix, column1 - suffix,
-        out, progress, self);
-
-      for (size_t i = 0; i < suffix; i++) {
-        Match suffixMatch{ .row = (Index)(row1 - suffix + i), .column = (Index)(column1 - suffix + i) };
-        out.push_back(suffixMatch);
-      }
-    }
-
-    void HirschbergCore(
-      const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
-      vector<Match>& out, Progress* progress, RickSpace& self) {
-      if (row0 >= row1 || column0 >= column1)
-        return;
-      auto result = FindMidpoint(occ, row0, row1, column0, column1, progress, self);
-      if (!result.hasMidpoint)
-        return;
-
       //
-      // Rick (2000) early termination: when the shorter string is matched in its
-      // entirety, every one of its positions lies on the LCS, so emit the greedy
-      // leftmost matches directly instead of recursing.  This prunes the recursion
-      // tree for near-identical inputs and drops the O(log m) factor.
+      // Report the fraction of the estimated contour-scan work completed.
+      // Contours counts the sweeps run so far, so the fraction stays
+      // monotonic even though Hirschberg scans the sub-problems in left-first
+      // order.
       //
-      auto rowCount = row1 - row0;
-      auto columnCount = column1 - column0;
-      if (result.length == rowCount && rowCount <= columnCount) {
-        // All rows matched: greedy leftmost occurrence per row.
-        size_t bound = column0;
-        for (auto row = row0; row < row1; row++) {
-          auto symbol = occ.rowId[row];
-          auto column = occ.index2->next(symbol, (Index)bound);
-          Match leftmostMatch{ .row = (Index)row, .column = column };
-          out.push_back(leftmostMatch);
-          bound = (size_t)column + 1;
-        }
-        return;
-      }
-      if (result.length == columnCount) {
-        // All columns matched: greedy topmost occurrence per column.
-        size_t bound = row0;
-        for (auto column = column0; column < column1; column++) {
-          auto symbol = occ.colId[column];
-          auto row = occ.index1->next(symbol, (Index)bound);
-          Match topmostMatch{ .row = row, .column = (Index)column };
-          out.push_back(topmostMatch);
-          bound = (size_t)row + 1;
-        }
-        return;
+      if (progress && occ.contourBound > 0) {
+        //
+        // The Hirschberg recursion adds far more contour sweeps than the pMax
+        // bound anticipates — its sweeps are cheap but numerous — so grow the
+        // bound whenever the sweep nearly fills it.  This keeps the fraction
+        // monotonic and below 100% until the recursion is actually done.
+        //
+        // The threshold (31/32) and the growth factor (32/31) are reciprocals,
+        // so each growth resets the fraction to just under 31/32: the bar
+        // rests at ~97% during the recursion and reaches 100% only at the end.
+        // A higher threshold such as 99/100 would pin the bar at 99% (looking
+        // nearly done) while cutting the per-growth headroom to ~1%, so the
+        // bound would be re-grown about three times as often.  The + 1 keeps
+        // the reset fraction strictly below 31/32, so the next sweep cannot
+        // immediately re-trigger a growth.
+        //
+        if (Contours > occ.contourBound * 31 / 32)
+          occ.contourBound = Contours * 32 / 31 + 1;
+        progress->Update((double)Contours / (double)occ.contourBound);
       }
 
-      auto rowIndex = (size_t)result.midpoint.row;
-      auto columnIndex = (size_t)result.midpoint.column;
-      Hirschberg(occ, row0, rowIndex, column0, columnIndex, out, progress, self);
-      out.push_back(result.midpoint);
-      Hirschberg(occ, rowIndex + 1, row1, columnIndex + 1, column1, out, progress, self);
-    }
-
-    Result FindMidpoint(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1,
-      Progress* progress, RickSpace& self) {
-      Result result;
-      if (row0 >= row1 || column0 >= column1)
+      if (fCount >= 1 && bCount >= 1 && Crossed(fc, bc)) {
+        result.hasMidpoint = true;
+        result.length = (Length)(fCount + bCount - 1);
+        result.midpoint = Midpoint(fc, bc);
+        //
+        // Once the top-level midpoint fixes the actual LCS length p, refine the
+        // progress denominator.  The recursion contributes at most another p
+        // sweeps, so min(pMax, 2p) tightens the estimate toward the true total.
+        //
+        if (row0 == 0 && row1 == (size_t)occ.rows)
+          occ.contourBound = min(occ.contourBound, 2 * (uint64_t)result.length);
         return result;
-
-      //
-      //[Assert]Across iterations fc == FC[fCount] and bc == BC[bCount];
-      // and only fcPrev/bcPrev are retained, so the working set stays
-      // O(|fc|+|bc|) linear in the sub-problem, rather than O(p·m).
-      //
-      // The loop alternates FC[1], BC[1], FC[2], BC[2], ...
-      // where |fCount - bCount| <= 1 until the two newest contours cross,
-      // which fixes length = fCount + bCount - 1 to find a midpoint for the
-      // Hirschberg split.
-      //
-      Contour fc, fcPrev, bc, bcPrev;
-      int64_t fCount = 0;                 // # forward contours computed
-      int64_t bCount = 0;                 // # backward contours computed
-
-      while (true) {
-        // Alternate: FC[1], BC[1], FC[2], BC[2], ... so |fCount - bCount| <= 1.
-        if (fCount <= bCount) {
-          fCount++;
-          fcPrev = move(fc);
-          if (fCount == 1) {
-            fc = FirstForward(occ, row0, row1, column0, column1, self);
-          }
-          else {
-            // Lemma 5: only extend from forward matches still "uncovered" by the
-            // backward contours (those with a BC match strictly below-right).
-            auto sources = CutForward(fcPrev, bc);
-            fc = NextForward(
-              sources.empty() ? fcPrev : sources,
-              occ, row0, row1, column0, column1, self);
-          }
-          if (fc.empty())
-            return result;                // No matches: sub-LCS length is zero.
-        }
-        else {
-          bCount++;
-          bcPrev = move(bc);
-          if (bCount == 1) {
-            bc = FirstBackward(occ, row0, row1, column0, column1, self);
-          }
-          else {
-            // Symmetric cut for the backward direction.
-            auto sources = CutBackward(bcPrev, fc);
-            bc = NextBackward(
-              sources.empty() ? bcPrev : sources,
-              occ, row0, row1, column0, column1, self);
-          }
-        }
-
-        //
-        // Report the fraction of the estimated contour-scan work completed.
-        // self.Contours counts the sweeps run so far, so the fraction stays
-        // monotonic even though Hirschberg scans the sub-problems in left-first
-        // order.
-        //
-        if (progress && occ.contourBound > 0) {
-          //
-          // The Hirschberg recursion adds far more contour sweeps than the pMax
-          // bound anticipates — its sweeps are cheap but numerous — so grow the
-          // bound whenever the sweep nearly fills it.  This keeps the fraction
-          // monotonic and below 100% until the recursion is actually done.
-          //
-          // The threshold (31/32) and the growth factor (32/31) are reciprocals,
-          // so each growth resets the fraction to just under 31/32: the bar
-          // rests at ~97% during the recursion and reaches 100% only at the end.
-          // A higher threshold such as 99/100 would pin the bar at 99% (looking
-          // nearly done) while cutting the per-growth headroom to ~1%, so the
-          // bound would be re-grown about three times as often.  The + 1 keeps
-          // the reset fraction strictly below 31/32, so the next sweep cannot
-          // immediately re-trigger a growth.
-          //
-          if (self.Contours > occ.contourBound * 31 / 32)
-            occ.contourBound = self.Contours * 32 / 31 + 1;
-          progress->Update((double)self.Contours / (double)occ.contourBound);
-        }
-
-        if (fCount >= 1 && bCount >= 1 && Crossed(fc, bc)) {
-          result.hasMidpoint = true;
-          result.length = (Length)(fCount + bCount - 1);
-          result.midpoint = Midpoint(fc, bc);
-          //
-          // Once the top-level midpoint fixes the actual LCS length p, refine the
-          // progress denominator.  The recursion contributes at most another p
-          // sweeps, so min(pMax, 2p) tightens the estimate toward the true total.
-          //
-          if (row0 == 0 && row1 == (size_t)occ.rows)
-            occ.contourBound = min(occ.contourBound, 2 * (uint64_t)result.length);
-          return result;
-        }
       }
     }
+  }
 
+  //
+  // Lemma 5 contour cutting
+  //
+  RickSpace::Contour RickSpace::CutForward(const Contour& forward, const Contour& backward) {
+    Contour kept;
     //
-    // Lemma 5 contour cutting
+    // Both contours are sorted by ascending row (hence descending column).
+    // For each forward match, the first backward match with row > match.row also
+    // has the largest column of any backward match below-right of it, so it
+    // alone decides whether the match is covered.  A single merged scan runs in
+    // linear time O(|forward| + |backward|) instead of the quadratic product.
     //
-    Contour CutForward(const Contour& forward, const Contour& backward) {
-      Contour kept;
-      //
-      // Both contours are sorted by ascending row (hence descending column).
-      // For each forward match, the first backward match with row > match.row also
-      // has the largest column of any backward match below-right of it, so it
-      // alone decides whether the match is covered.  A single merged scan runs in
-      // linear time O(|forward| + |backward|) instead of the quadratic product.
-      //
-      size_t backwardIndex = 0;               // first backward match with row > match.row
-      for (const auto& match : forward) {
-        while (backwardIndex < backward.size() && backward[backwardIndex].row <= match.row)
-          backwardIndex++;
-        if (backwardIndex < backward.size() && backward[backwardIndex].column > match.column)
-          kept.push_back(match);
-      }
-      return kept;
+    size_t backwardIndex = 0;               // first backward match with row > match.row
+    for (const auto& match : forward) {
+      while (backwardIndex < backward.size() && backward[backwardIndex].row <= match.row)
+        backwardIndex++;
+      if (backwardIndex < backward.size() && backward[backwardIndex].column > match.column)
+        kept.push_back(match);
     }
+    return kept;
+  }
 
-    Contour CutBackward(const Contour& backward, const Contour& forward) {
-      Contour kept;
-      //
-      // Symmetric to CutForward: for each backward match, the last forward match
-      // with row < match.row has the smallest column of any forward match
-      // above-left of it, so it alone decides whether the match is covered.
-      //
-      size_t forwardIndex = 0;              // first forward match with row >= match.row
-      for (const auto& match : backward) {
-        while (forwardIndex < forward.size() && forward[forwardIndex].row < match.row)
-          forwardIndex++;
-        if (forwardIndex > 0 && forward[forwardIndex - 1].column < match.column)
-          kept.push_back(match);
-      }
-      return kept;
+  RickSpace::Contour RickSpace::CutBackward(const Contour& backward, const Contour& forward) {
+    Contour kept;
+    //
+    // Symmetric to CutForward: for each backward match, the last forward match
+    // with row < match.row has the smallest column of any forward match
+    // above-left of it, so it alone decides whether the match is covered.
+    //
+    size_t forwardIndex = 0;              // first forward match with row >= match.row
+    for (const auto& match : backward) {
+      while (forwardIndex < forward.size() && forward[forwardIndex].row < match.row)
+        forwardIndex++;
+      if (forwardIndex > 0 && forward[forwardIndex - 1].column < match.column)
+        kept.push_back(match);
     }
+    return kept;
+  }
+
+  //
+  // FC[1]: dominant rank-1 matches of the sub-problem [row0, row1) x [column0, column1).
+  // This is the dual diagonal sweep with no predecessor contour.
+  //
+  RickSpace::Contour RickSpace::FirstForward(const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1) {
+    return NextForward(Contour{}, occ, row0, row1, column0, column1);
+  }
+
+  //
+  // FC[k + 1]: dominant matches strictly bottom-right of some FC[k] match,
+  // computed by Rick's dual diagonal sweep: a row sweep for the horizontal
+  // stripe (column - column0 >= row - row0) and a column sweep for the vertical
+  // stripe (row - row0 > column - column0), interleaved over the diagonal and
+  // stopped by the lmin completeness test once a dominant match has both components
+  // within the current diagonal.  This bounds each contour's work at O(min{m, n-p}).
+  //
+  RickSpace::Contour RickSpace::NextForward(
+    const Contour& contour, const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1) {
+    Contour rowMatches;
+    Contour colMatches;
+    Contours++;
+    auto rowCount = row1 - row0;
+    auto columnCount = column1 - column0;
+    auto diagonalCount = min(rowCount, columnCount);
 
     //
-    // FC[1]: dominant rank-1 matches of the sub-problem [row0, row1) x [column0, column1).
-    // This is the dual diagonal sweep with no predecessor contour.
+    //[Assert]Across the diagonal loop, rowThresh is the leftmost column of a dominant
+    // match emitted so far and colThresh the topmost row (both non-increasing), so a
+    // candidate (r, c) is emitted as dominant exactly when c < rowThresh and r < colThresh.
+    // The two cursors track the predecessor contour relative to the current row/column:
+    // matchesAbove counts sources strictly above the row, and leftSources indexes the
+    // topmost source strictly left of the column, so an O(1) test rejects any candidate
+    // that no source can extend.
     //
-    Contour FirstForward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
-      return NextForward(Contour{}, occ, row0, row1, column0, column1, self);
-    }
+    int64_t rowThresh = (int64_t)column1;   // leftmost column of a dominant match
+    int64_t colThresh = (int64_t)row1;      // topmost row of a dominant match
+    size_t matchesAbove = 0;                // # sources above the current row
+    size_t leftSources = contour.size();    // first source left of the current column
 
     //
-    // FC[k + 1]: dominant matches strictly bottom-right of some FC[k] match,
-    // computed by Rick's dual diagonal sweep: a row sweep for the horizontal
-    // stripe (column - column0 >= row - row0) and a column sweep for the vertical
-    // stripe (row - row0 > column - column0), interleaved over the diagonal and
-    // stopped by the lmin completeness test once a dominant match has both components
-    // within the current diagonal.  This bounds each contour's work at O(min{m, n-p}).
+    // The sweeps stay idle until a source lies above the row (row sweep) or left
+    // of the column (column sweep); begin at the first diagonal that can yield a
+    // match instead of walking the whole idle prefix.
     //
-    Contour NextForward(
-      const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
-      Contour rowMatches;
-      Contour colMatches;
-      self.Contours++;
-      auto rowCount = row1 - row0;
-      auto columnCount = column1 - column0;
-      auto diagonalCount = min(rowCount, columnCount);
+    auto startRowDiagonal = contour.empty() ?
+      (size_t)0 : (size_t)contour[0].row - row0 + 1;
+    auto startColumnDiagonal = contour.empty() ?
+      (size_t)0 : (size_t)contour.back().column - column0 + 1;
+    auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
+    auto startRow = row0 + startDiagonal;
+    auto startColumn = column0 + startDiagonal;
+    while (matchesAbove < contour.size() && contour[matchesAbove].row < (Index)startRow)
+      matchesAbove++;
+    while (leftSources > 0 && contour[leftSources - 1].column < (Index)startColumn)
+      leftSources--;
+
+    for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
+      Rows++;                             // one row + one column sweep step
+      auto rowIndex = row0 + diagonal;
+      auto columnIndex = column0 + diagonal;
 
       //
-      //[Assert]Across the diagonal loop, rowThresh is the leftmost column of a dominant
-      // match emitted so far and colThresh the topmost row (both non-increasing), so a
-      // candidate (r, c) is emitted as dominant exactly when c < rowThresh and r < colThresh.
-      // The two cursors track the predecessor contour relative to the current row/column:
-      // matchesAbove counts sources strictly above the row, and leftSources indexes the
-      // topmost source strictly left of the column, so an O(1) test rejects any candidate
-      // that no source can extend.
+      // Row sweep: horizontal matches in the diagonal row, at/right of the diagonal column.
+      // A source above the row is needed unless the contour is empty (the rank-1 case).
       //
-      int64_t rowThresh = (int64_t)column1;   // leftmost column of a dominant match
-      int64_t colThresh = (int64_t)row1;      // topmost row of a dominant match
-      size_t matchesAbove = 0;                // # sources above the current row
-      size_t leftSources = contour.size();    // first source left of the current column
-
-      //
-      // The sweeps stay idle until a source lies above the row (row sweep) or left
-      // of the column (column sweep); begin at the first diagonal that can yield a
-      // match instead of walking the whole idle prefix.
-      //
-      auto startRowDiagonal = contour.empty() ?
-        (size_t)0 : (size_t)contour[0].row - row0 + 1;
-      auto startColumnDiagonal = contour.empty() ?
-        (size_t)0 : (size_t)contour.back().column - column0 + 1;
-      auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
-      auto startRow = row0 + startDiagonal;
-      auto startColumn = column0 + startDiagonal;
-      while (matchesAbove < contour.size() && contour[matchesAbove].row < (Index)startRow)
+      while (matchesAbove < contour.size() && contour[matchesAbove].row < (Index)rowIndex)
         matchesAbove++;
-      while (leftSources > 0 && contour[leftSources - 1].column < (Index)startColumn)
+      auto rowId = occ.rowId[(size_t)rowIndex];
+      if (rowId != NoIndex && (contour.empty() || matchesAbove > 0)) {
+        auto lower = columnIndex;       // first occurrence at/after the diagonal column (horizontal)
+        if (matchesAbove > 0)
+          lower = max(lower, (size_t)contour[matchesAbove - 1].column + 1);
+        auto column = occ.index2->next(rowId, (Index)lower);
+        // Skip if a vertical (column-sweep) match at row <= rowIndex dominates it.
+        if ((int64_t)column < rowThresh && (int64_t)rowIndex < colThresh) {
+          Candidates++;
+          rowMatches.push_back({ .row = (Index)rowIndex, .column = column });
+          rowThresh = column;
+        }
+      }
+
+      //
+      // Column sweep: vertical matches in the diagonal column, below the diagonal row.
+      // A source left of the column is needed unless the contour is empty (the rank-1 case).
+      //
+      while (leftSources > 0 && contour[leftSources - 1].column < (Index)columnIndex)
         leftSources--;
+      auto colId = occ.colId[(size_t)columnIndex];
+      if (colId != NoIndex && (contour.empty() || leftSources < contour.size())) {
+        auto lower = rowIndex + 1;      // first occurrence below the diagonal row (vertical)
+        if (leftSources < contour.size())
+          lower = max(lower, (size_t)contour[leftSources].row + 1);
+        auto row = occ.index1->next(colId, (Index)lower);
+        // Skip if a horizontal (row-sweep) match at column <= columnIndex dominates it.
+        if ((int64_t)row < colThresh && (int64_t)columnIndex < rowThresh) {
+          Candidates++;
+          colMatches.push_back({ .row = row, .column = (Index)columnIndex });
+          colThresh = row;
+        }
+      }
 
-      for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
-        self.Rows++;                   // one row + one column sweep step
-        auto rowIndex = row0 + diagonal;
-        auto columnIndex = column0 + diagonal;
+      //
+      // Completeness: a dominant match with both components within the current
+      // diagonal means no later diagonal can hold another dominant match.
+      //
+      if (
+        rowThresh <= (int64_t)columnIndex ||
+        colThresh <= (int64_t)rowIndex)
+        break;
+    }
 
-        //
-        // Row sweep: horizontal matches in the diagonal row, at/right of the diagonal column.
-        // A source above the row is needed unless the contour is empty (the rank-1 case).
-        //
-        while (matchesAbove < contour.size() && contour[matchesAbove].row < (Index)rowIndex)
-          matchesAbove++;
-        auto rowId = occ.rowId[(size_t)rowIndex];
-        if (rowId != NoIndex && (contour.empty() || matchesAbove > 0)) {
-          auto lower = columnIndex;       // first occurrence at/after the diagonal column (horizontal)
-          if (matchesAbove > 0)
-            lower = max(lower, (size_t)contour[matchesAbove - 1].column + 1);
-          auto column = occ.index2->next(rowId, (Index)lower);
-          // Skip if a vertical (column-sweep) match at row <= rowIndex dominates it.
-          if ((int64_t)column < rowThresh && (int64_t)rowIndex < colThresh) {
-            self.Candidates++;
+    //
+    // Row-swept matches are already in ascending row order and column-swept
+    // matches in descending row order, so reverse the latter and merge rather
+    // than sort.
+    //
+    reverse(colMatches.begin(), colMatches.end());
+    Contour next;
+    next.reserve(rowMatches.size() + colMatches.size());
+    merge(rowMatches.begin(), rowMatches.end(),
+      colMatches.begin(), colMatches.end(),
+      back_inserter(next),
+      [](const Match& left, const Match& right) { return left.row < right.row; });
+    return next;
+  }
+
+  //
+  // BC[1]: dominant (maximal) rank-1 matches,
+  // the backward dual sweep applied with no predecessor contour.
+  //
+  RickSpace::Contour RickSpace::FirstBackward(const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1) {
+    return NextBackward(Contour{}, occ, row0, row1, column0, column1);
+  }
+
+  //
+  // BC[k + 1]: dominant matches strictly top-left of some BC[k] match.
+  //
+  // The backward dual sweep, the mirror image of NextForward: a row sweep
+  // for the backward horizontal stripe (column - column0 <= row - row0)
+  // and a column sweep for the backward vertical stripe, interleaved over
+  // the anti-diagonal and stopped by the symmetric completeness test.
+  //
+  RickSpace::Contour RickSpace::NextBackward(
+    const Contour& contour, const Occurrences& occ,
+    size_t row0, size_t row1, size_t column0, size_t column1) {
+    Contour rowMatches;
+    Contour colMatches;
+    Contours++;
+    auto rowCount = row1 - row0;
+    auto columnCount = column1 - column0;
+    auto diagonalCount = min(rowCount, columnCount);
+
+    //
+    //[Assert]Mirror image of NextForward: rowThresh is the rightmost column of a
+    // dominant match emitted so far and colThresh the bottommost row (both non-decreasing),
+    // so a backward candidate (r, c) is emitted as dominant exactly when c > rowThresh
+    // and r > colThresh.  matchesBelow indexes the bottom-most source strictly below the row,
+    // and rightSources counts sources strictly right of the column.
+    //
+    int64_t rowThresh = (int64_t)column0 - 1;   // rightmost column of a dominant match
+    int64_t colThresh = (int64_t)row0 - 1;      // bottommost row of a dominant match
+    size_t matchesBelow = contour.size();       // first source below the current row
+    size_t rightSources = 0;                    // # sources right of the current column
+
+    //
+    // Mirror of the forward idle-prefix skip: begin at the first diagonal that
+    // can yield a match in either sweep.
+    //
+    auto startRowDiagonal = contour.empty() ?
+      (size_t)0 : row1 - (size_t)contour.back().row;
+    auto startColumnDiagonal = contour.empty() ?
+      (size_t)0 : column1 - (size_t)contour[0].column;
+    auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
+    auto startRow = row1 - 1 - startDiagonal;
+    auto startColumn = column1 - 1 - startDiagonal;
+    while (matchesBelow > 0 && contour[matchesBelow - 1].row > (Index)startRow)
+      matchesBelow--;
+    while (
+      rightSources < contour.size() &&
+      contour[rightSources].column > (Index)startColumn)
+      rightSources++;
+
+    for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
+      Rows++;                             // one row + one column sweep step
+      auto rowIndex = row1 - 1 - diagonal;
+      auto columnIndex = column1 - 1 - diagonal;
+
+      //
+      // Row sweep: backward horizontal matches in the diagonal row, at/left of the diagonal column.
+      // A source below the row is needed unless the contour is empty (the rank-1 case).
+      //
+      while (matchesBelow > 0 && contour[matchesBelow - 1].row > (Index)rowIndex)
+        matchesBelow--;
+      auto rowId = occ.rowId[(size_t)rowIndex];
+      if (rowId != NoIndex && (contour.empty() || matchesBelow < contour.size())) {
+        bool active = true;
+        auto upper = columnIndex;       // rank 1: rightmost occurrence at/left of the diagonal column
+        if (matchesBelow < contour.size()) {
+          auto bound = contour[matchesBelow].column;
+          active = bound > column0;     // an occurrence must precede column0
+          if (active)
+            upper = min((size_t)(bound - 1), columnIndex);
+        }
+        if (active) {
+          auto column = occ.index2->prev(rowId, (Index)upper);
+          // Skip if a vertical (column-sweep) match at row >= rowIndex dominates it.
+          if (column != NoIndex && (int64_t)column > rowThresh && (int64_t)rowIndex > colThresh) {
+            Candidates++;
             rowMatches.push_back({ .row = (Index)rowIndex, .column = column });
             rowThresh = column;
           }
         }
+      }
 
-        //
-        // Column sweep: vertical matches in the diagonal column, below the diagonal row.
-        // A source left of the column is needed unless the contour is empty (the rank-1 case).
-        //
-        while (leftSources > 0 && contour[leftSources - 1].column < (Index)columnIndex)
-          leftSources--;
-        auto colId = occ.colId[(size_t)columnIndex];
-        if (colId != NoIndex && (contour.empty() || leftSources < contour.size())) {
-          auto lower = rowIndex + 1;      // first occurrence below the diagonal row (vertical)
-          if (leftSources < contour.size())
-            lower = max(lower, (size_t)contour[leftSources].row + 1);
-          auto row = occ.index1->next(colId, (Index)lower);
-          // Skip if a horizontal (row-sweep) match at column <= columnIndex dominates it.
-          if ((int64_t)row < colThresh && (int64_t)columnIndex < rowThresh) {
-            self.Candidates++;
+      //
+      // Column sweep: backward vertical matches in the diagonal column, above the diagonal row.
+      // A source right of the column is needed unless the contour is empty (rank-1 case).
+      //
+      while (rightSources < contour.size() && contour[rightSources].column > (Index)columnIndex)
+        rightSources++;
+      auto colId = occ.colId[(size_t)columnIndex];
+      if (colId != NoIndex && (contour.empty() || rightSources > 0) && rowIndex > row0) {
+        bool active = true;
+        auto upper = (int64_t)rowIndex - 1;     // rank 1: bottommost occurrence above the diagonal row
+        if (rightSources > 0) {
+          auto bound = contour[rightSources - 1].row;
+          active = bound > row0;
+          if (active)
+            upper = min((int64_t)bound - 1, (int64_t)rowIndex - 1);
+        }
+        if (active && upper >= (int64_t)row0) {
+          auto row = occ.index1->prev(colId, (Index)upper);
+          // Skip if a horizontal (row-sweep) match at column >= columnIndex dominates it.
+          if (row != NoIndex && (int64_t)row > colThresh && (int64_t)columnIndex > rowThresh) {
+            Candidates++;
             colMatches.push_back({ .row = row, .column = (Index)columnIndex });
             colThresh = row;
           }
         }
-
-        //
-        // Completeness: a dominant match with both components within the current
-        // diagonal means no later diagonal can hold another dominant match.
-        //
-        if (
-          rowThresh <= (int64_t)columnIndex ||
-          colThresh <= (int64_t)rowIndex)
-          break;
       }
 
-      //
-      // Row-swept matches are already in ascending row order and column-swept
-      // matches in descending row order, so reverse the latter and merge rather
-      // than sort.
-      //
-      reverse(colMatches.begin(), colMatches.end());
-      Contour next;
-      next.reserve(rowMatches.size() + colMatches.size());
-      merge(rowMatches.begin(), rowMatches.end(),
-        colMatches.begin(), colMatches.end(),
-        back_inserter(next),
-        [](const Match& left, const Match& right) { return left.row < right.row; });
-      return next;
+      // Completeness (mirror image).
+      if (
+        rowThresh >= (int64_t)columnIndex ||
+        colThresh >= (int64_t)rowIndex)
+        break;
     }
 
     //
-    // BC[1]: dominant (maximal) rank-1 matches,
-    // the backward dual sweep applied with no predecessor contour.
+    // Row-swept matches are in descending row order and column-swept matches in
+    // ascending row order, so reverse the former and merge rather than sort.
     //
-    Contour FirstBackward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
-      return NextBackward(Contour{}, occ, row0, row1, column0, column1, self);
+    reverse(rowMatches.begin(), rowMatches.end());
+    Contour next;
+    next.reserve(rowMatches.size() + colMatches.size());
+    merge(rowMatches.begin(), rowMatches.end(),
+      colMatches.begin(), colMatches.end(),
+      back_inserter(next),
+      [](const Match& left, const Match& right) { return left.row < right.row; });
+    return next;
+  }
+
+  //
+  // Two contours have crossed when no backward match is strictly bottom-right
+  // of any forward match (Rick, Lemma 3).
+  //
+  bool RickSpace::Crossed(const Contour& forward, const Contour& backward) {
+    //
+    // The crossing test is the same merged scan as CutForward, but it can stop
+    // at the first forward match that still has a backward match below-right.
+    //
+    size_t backwardIndex = 0;
+    for (const auto& match : forward) {
+      while (backwardIndex < backward.size() && backward[backwardIndex].row <= match.row)
+        backwardIndex++;
+      if (backwardIndex < backward.size() && backward[backwardIndex].column > match.column)
+        return false;                   // Still crossing
     }
+    return true;
+  }
 
+  //
+  // After the contours have crossed, a midpoint is any forward match for which
+  // some backward match lies non-strictly bottom-right of it.
+  //
+  RickSpace::Match RickSpace::Midpoint(const Contour& forward, const Contour& backward) {
     //
-    // BC[k + 1]: dominant matches strictly top-left of some BC[k] match.
+    // Merged scan: for each forward match, the first backward match with
+    // row >= match.row has the largest column of any backward match non-strictly
+    // below-right of it; it decides whether the match is a midpoint.
     //
-    // The backward dual sweep, the mirror image of NextForward: a row sweep
-    // for the backward horizontal stripe (column - column0 <= row - row0)
-    // and a column sweep for the backward vertical stripe, interleaved over
-    // the anti-diagonal and stopped by the symmetric completeness test.
-    //
-    Contour NextBackward(
-      const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
-      Contour rowMatches;
-      Contour colMatches;
-      self.Contours++;
-      auto rowCount = row1 - row0;
-      auto columnCount = column1 - column0;
-      auto diagonalCount = min(rowCount, columnCount);
-
-      //
-      //[Assert]Mirror image of NextForward: rowThresh is the rightmost column of a
-      // dominant match emitted so far and colThresh the bottommost row (both non-decreasing),
-      // so a backward candidate (r, c) is emitted as dominant exactly when c > rowThresh
-      // and r > colThresh.  matchesBelow indexes the bottom-most source strictly below the row,
-      // and rightSources counts sources strictly right of the column.
-      //
-      int64_t rowThresh = (int64_t)column0 - 1;   // rightmost column of a dominant match
-      int64_t colThresh = (int64_t)row0 - 1;      // bottommost row of a dominant match
-      size_t matchesBelow = contour.size();       // first source below the current row
-      size_t rightSources = 0;                    // # sources right of the current column
-
-      //
-      // Mirror of the forward idle-prefix skip: begin at the first diagonal that
-      // can yield a match in either sweep.
-      //
-      auto startRowDiagonal = contour.empty() ?
-        (size_t)0 : row1 - (size_t)contour.back().row;
-      auto startColumnDiagonal = contour.empty() ?
-        (size_t)0 : column1 - (size_t)contour[0].column;
-      auto startDiagonal = min(min(startRowDiagonal, startColumnDiagonal), diagonalCount);
-      auto startRow = row1 - 1 - startDiagonal;
-      auto startColumn = column1 - 1 - startDiagonal;
-      while (matchesBelow > 0 && contour[matchesBelow - 1].row > (Index)startRow)
-        matchesBelow--;
-      while (
-        rightSources < contour.size() &&
-        contour[rightSources].column > (Index)startColumn)
-        rightSources++;
-
-      for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
-        self.Rows++;                   // one row + one column sweep step
-        auto rowIndex = row1 - 1 - diagonal;
-        auto columnIndex = column1 - 1 - diagonal;
-
-        //
-        // Row sweep: backward horizontal matches in the diagonal row, at/left of the diagonal column.
-        // A source below the row is needed unless the contour is empty (the rank-1 case).
-        //
-        while (matchesBelow > 0 && contour[matchesBelow - 1].row > (Index)rowIndex)
-          matchesBelow--;
-        auto rowId = occ.rowId[(size_t)rowIndex];
-        if (rowId != NoIndex && (contour.empty() || matchesBelow < contour.size())) {
-          bool active = true;
-          auto upper = columnIndex;       // rank 1: rightmost occurrence at/left of the diagonal column
-          if (matchesBelow < contour.size()) {
-            auto bound = contour[matchesBelow].column;
-            active = bound > column0;     // an occurrence must precede column0
-            if (active)
-              upper = min((size_t)(bound - 1), columnIndex);
-          }
-          if (active) {
-            auto column = occ.index2->prev(rowId, (Index)upper);
-            // Skip if a vertical (column-sweep) match at row >= rowIndex dominates it.
-            if (column != NoIndex && (int64_t)column > rowThresh && (int64_t)rowIndex > colThresh) {
-              self.Candidates++;
-              rowMatches.push_back({ .row = (Index)rowIndex, .column = column });
-              rowThresh = column;
-            }
-          }
-        }
-
-        //
-        // Column sweep: backward vertical matches in the diagonal column, above the diagonal row.
-        // A source right of the column is needed unless the contour is empty (rank-1 case).
-        //
-        while (rightSources < contour.size() && contour[rightSources].column > (Index)columnIndex)
-          rightSources++;
-        auto colId = occ.colId[(size_t)columnIndex];
-        if (colId != NoIndex && (contour.empty() || rightSources > 0) && rowIndex > row0) {
-          bool active = true;
-          auto upper = (int64_t)rowIndex - 1;     // rank 1: bottommost occurrence above the diagonal row
-          if (rightSources > 0) {
-            auto bound = contour[rightSources - 1].row;
-            active = bound > row0;
-            if (active)
-              upper = min((int64_t)bound - 1, (int64_t)rowIndex - 1);
-          }
-          if (active && upper >= (int64_t)row0) {
-            auto row = occ.index1->prev(colId, (Index)upper);
-            // Skip if a horizontal (row-sweep) match at column >= columnIndex dominates it.
-            if (row != NoIndex && (int64_t)row > colThresh && (int64_t)columnIndex > rowThresh) {
-              self.Candidates++;
-              colMatches.push_back({ .row = row, .column = (Index)columnIndex });
-              colThresh = row;
-            }
-          }
-        }
-
-        // Completeness (mirror image).
-        if (
-          rowThresh >= (int64_t)columnIndex ||
-          colThresh >= (int64_t)rowIndex)
-          break;
-      }
-
-      //
-      // Row-swept matches are in descending row order and column-swept matches in
-      // ascending row order, so reverse the former and merge rather than sort.
-      //
-      reverse(rowMatches.begin(), rowMatches.end());
-      Contour next;
-      next.reserve(rowMatches.size() + colMatches.size());
-      merge(rowMatches.begin(), rowMatches.end(),
-        colMatches.begin(), colMatches.end(),
-        back_inserter(next),
-        [](const Match& left, const Match& right) { return left.row < right.row; });
-      return next;
+    size_t backwardIndex = 0;
+    for (const auto& match : forward) {
+      while (backwardIndex < backward.size() && backward[backwardIndex].row < match.row)
+        backwardIndex++;
+      if (backwardIndex < backward.size() && backward[backwardIndex].column >= match.column)
+        return match;
     }
-
-    //
-    // Two contours have crossed when no backward match is strictly bottom-right
-    // of any forward match (Rick, Lemma 3).
-    //
-    bool Crossed(const Contour& forward, const Contour& backward) {
-      //
-      // The crossing test is the same merged scan as CutForward, but it can stop
-      // at the first forward match that still has a backward match below-right.
-      //
-      size_t backwardIndex = 0;
-      for (const auto& match : forward) {
-        while (backwardIndex < backward.size() && backward[backwardIndex].row <= match.row)
-          backwardIndex++;
-        if (backwardIndex < backward.size() && backward[backwardIndex].column > match.column)
-          return false;                   // Still crossing
-      }
-      return true;
-    }
-
-    //
-    // After the contours have crossed, a midpoint is any forward match for which
-    // some backward match lies non-strictly bottom-right of it.
-    //
-    Match Midpoint(const Contour& forward, const Contour& backward) {
-      //
-      // Merged scan: for each forward match, the first backward match with
-      // row >= match.row has the largest column of any backward match non-strictly
-      // below-right of it; it decides whether the match is a midpoint.
-      //
-      size_t backwardIndex = 0;
-      for (const auto& match : forward) {
-        while (backwardIndex < backward.size() && backward[backwardIndex].row < match.row)
-          backwardIndex++;
-        if (backwardIndex < backward.size() && backward[backwardIndex].column >= match.column)
-          return match;
-      }
-      return { .row = NoIndex, .column = NoIndex };
-    }
+    return { .row = NoIndex, .column = NoIndex };
   }
 
   void RickSpace::ResetCounters() {
@@ -887,8 +813,8 @@ namespace lcs::algorithms {
     Length size1, Length size2) {
     ResetCounters();
     auto occ = BuildOccurrences(matches, (size_t)size1, (size_t)size2);
-    ReportIndex(occ, isverbose);
-    auto length = Solve(pairs, occ, (size_t)size1, (size_t)size2, progress, *this);
+    ReportIndex(occ);
+    auto length = Solve(pairs, occ, (size_t)size1, (size_t)size2, progress);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
       statistics->candidates = Candidates;
@@ -910,8 +836,8 @@ namespace lcs::algorithms {
     //
     ResetCounters();
     auto occ = BuildOccurrences(s1, s2);
-    ReportIndex(occ, isverbose);
-    auto length = Solve(pairs, occ, s1.size(), s2.size(), progress, *this);
+    ReportIndex(occ);
+    auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
       statistics->candidates = Candidates;
