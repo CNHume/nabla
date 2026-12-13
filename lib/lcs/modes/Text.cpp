@@ -24,7 +24,6 @@
 #include "lcs/algorithms/HuntSzymanski.h"
 #include "lcs/algorithms/Myers.h"
 #include "lcs/files/Normal.h"
-#include "lcs/algorithms/OccurrenceIndex.h"
 #include "lcs/algorithms/RickSpace.h"
 #include "lcs/algorithms/RickTime.h"
 
@@ -40,7 +39,6 @@ using namespace lcs;
 using algorithms::Analysis;
 using algorithms::HuntSzymanski;
 using algorithms::Myers;
-using algorithms::OccurrenceIndex;
 using algorithms::RickSpace;
 using algorithms::RickTime;
 using algorithms::RickTimeBudgetExceeded;
@@ -84,7 +82,7 @@ namespace lcs::modes {
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
-    bool isjoin, bool isverbose, bool isaffix,
+    bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -97,10 +95,10 @@ namespace lcs::modes {
     // construction and return the length directly.
     //
     if (intervals == nullptr)
-      return compare(
+      return (this->*compare)(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, isverbose);
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
 
     if (ignoreSpaceStandard) {
       //
@@ -112,10 +110,10 @@ namespace lcs::modes {
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
-      auto length = compare(
+      auto length = (this->*compare)(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignoreCase, false, false, isverbose);
+        ignoreCase, false, false);
       auto size1 = t1.size();
       auto size2 = t2.size();
       Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -126,11 +124,10 @@ namespace lcs::modes {
       return length;
     }
 
-    auto length = compare(
+    auto length = (this->*compare)(
       intervals, statistics, progress,
       s1, s2, algorithm,
-      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode,
-      isverbose);
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -143,7 +140,7 @@ namespace lcs::modes {
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
-    bool isjoin, bool isverbose, bool isaffix,
+    bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
@@ -153,20 +150,20 @@ namespace lcs::modes {
       &Text::Compare : &Text::TrimAndCompare;
     // A null interval pointer requests length only.
     if (intervals == nullptr)
-      return compare(
+      return (this->*compare)(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, isverbose);
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
 
     if (ignoreSpaceStandard) {
       u32string t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
-      auto length = compare(
+      auto length = (this->*compare)(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignoreCase, false, false, isverbose);
+        ignoreCase, false, false);
       auto size1 = t1.size();
       auto size2 = t2.size();
       auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -178,10 +175,9 @@ namespace lcs::modes {
       return length;
     }
 
-    auto length = compare(
+    auto length = (this->*compare)(
       intervals, statistics, progress, s1, s2,
-      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode,
-      isverbose);
+      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -193,9 +189,8 @@ namespace lcs::modes {
   Length Text::Compare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
-    bool isverbose) {
-    if (isverbose)
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+    if (isverbose_)
       cerr << format("Started at {}\n", Duration::WallClock());
     Duration duration;                    // time the algorithm
     //
@@ -253,7 +248,7 @@ namespace lcs::modes {
             "{} matches are dense.  Trying RickSpace (for LCS Trace).", matches);
         }
       }
-      if (isverbose)
+      if (isverbose_)
         cerr << format("Selected {} because {}\n",
           Statistics::NameOf(algorithm), reason);
     }
@@ -290,10 +285,8 @@ namespace lcs::modes {
       //
       // Both Rick variants assume m <= n: scan the shorter string, table the longer.
       // Normalize both strings first, then swap on the normalized lengths because
-      // whitespace collapse can change which is shorter.  Report the occurrence-
-      // index representation RickSpace selects under -v.
+      // whitespace collapse can change which is shorter.
       //
-      OccurrenceIndex::isverbose = isverbose;
       u32string ns1, ns2;
       Normal::Normalize(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       Normal::Normalize(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
@@ -305,13 +298,13 @@ namespace lcs::modes {
           length = RickTime::Find(ppairs, statistics, progress, shorter, longer);
         }
         catch (const RickTimeBudgetExceeded&) {
-          if (isverbose)
+          if (isverbose_)
             cerr << "RickTime: recording overflowed.  Falling back to RickSpace.\n";
-          length = RickSpace::Find(ppairs, statistics, progress, shorter, longer);
+          length = RickSpace::Find(ppairs, statistics, progress, shorter, longer, isverbose_);
         }
       }
       else {
-        length = RickSpace::Find(ppairs, statistics, progress, shorter, longer);
+        length = RickSpace::Find(ppairs, statistics, progress, shorter, longer, isverbose_);
       }
       if (algorithm == Algorithm::RickSpace && statistics && progress == nullptr)
         //
@@ -341,7 +334,7 @@ namespace lcs::modes {
     duration.Stop();
     if (statistics)
       statistics->elapsedMicroseconds = (uint64_t)duration.ElapsedMicroseconds();
-    if (isverbose)
+    if (isverbose_)
       cerr << format("Finished at {}\n", Duration::WallClock());
     return length;
   }
@@ -349,8 +342,7 @@ namespace lcs::modes {
   Length Text::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
-    bool isverbose) {
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the
@@ -369,7 +361,7 @@ namespace lcs::modes {
 
     if (statistics) {
       statistics->trimmed = prefix + suffix;
-      if (isverbose) {
+      if (isverbose_) {
         if (prefix > 0)
           cerr << format("trimmed {} prefix characters.\n", prefix);
         if (suffix > 0)
@@ -396,7 +388,7 @@ namespace lcs::modes {
     if (a1.empty() || a2.empty()) {
       if (statistics)
         statistics->algorithm = Algorithm::None;
-      if (isverbose)
+      if (isverbose_)
         cerr << "One of the inputs was either empty, or trimmed in its entirety: "
           "Skipping compare.\n";
       Length length = prefix + suffix;
@@ -408,8 +400,7 @@ namespace lcs::modes {
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode,
-      isverbose);
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and

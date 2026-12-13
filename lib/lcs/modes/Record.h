@@ -34,10 +34,16 @@ namespace lcs::modes {
   public:
     typedef std::vector<std::string> RECORDS;
 
-    static Length Correspondence(
+    //
+    // isverbose is instance state: the CLI sets it once at construction, so no
+    // method below needs to thread it as a parameter.
+    //
+    explicit Record(bool isverbose = false) : isverbose_(isverbose) {}
+
+    Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false, bool isverbose = false,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false,
       bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     //
@@ -46,30 +52,30 @@ namespace lcs::modes {
     // difference by context (the default view); merge=true merges differences
     // within the combined context and join distance (the unified -u view).
     //
-    static Length Difference(
+    Length Difference(
       std::shared_ptr<Delta>* differences,
       metrics::Statistics* statistics,
       metrics::Progress* progress,
       std::shared_ptr<Delta>* matches,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false, bool isverbose = false,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false,
       bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
       bool merge = false);
 
-    static Length Compare(
+    Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isverbose = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false);
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
     // Compare() on the middle, then restore the affixes to the result.
     //
-    static Length TrimAndCompare(
+    Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isverbose = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false);
 
     static RECORDS Read(const std::string& filename, bool isword,
       const files::Encoding::Kind* overrideKind = nullptr);
@@ -79,6 +85,9 @@ namespace lcs::modes {
       MATCHES& columnsMatchedByRow, STRING_TO_INDEXES_MAP& columnsMatchedByString,
       const RECORDS& r1, const RECORDS& r2,
       bool ignoreCase = false, bool ignoreSpaceStandard = false);
+
+  private:
+    bool isverbose_;
   };
 
 } // namespace lcs::modes

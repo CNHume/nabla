@@ -94,8 +94,9 @@ namespace {
                  const u32string& s1, const u32string& s2,
                  uint32_t expected) {
     shared_ptr<Delta> deltas;
-    auto length = Text::Correspondence(
-      &deltas, nullptr, nullptr, s1, s2, algo, false, false, false, false, 0, 0, 0);
+    Text text;
+    auto length = text.Correspondence(
+      &deltas, nullptr, nullptr, s1, s2, algo, false, false, false, false, 0, 0);
     CAPTURE((int)algo);
     CHECK(length == expected);
     checkTrace(deltas, length, s1, s2);
@@ -160,8 +161,9 @@ TEST_CASE("algorithms agree on larger dense inputs") {
     uint32_t reference = 0;
     for (int k = 0; k < 4; ++k) {
       shared_ptr<Delta> deltas;
-      auto length = Text::Correspondence(
-        &deltas, nullptr, nullptr, u1, u2, algos[k], false, false, false, false, 0, 0, 0);
+      Text text;
+      auto length = text.Correspondence(
+        &deltas, nullptr, nullptr, u1, u2, algos[k], false, false, false, false, 0, 0);
       if (k == 0)
         reference = length;
       else
@@ -332,9 +334,10 @@ TEST_CASE("automatic dispatch returns a correct LCS") {
     auto u2 = toU32(s2);
     auto expected = dpLcsLength(u1, u2);
     shared_ptr<Delta> deltas;
-    auto length = Text::Correspondence(
+    Text text;
+    auto length = text.Correspondence(
       &deltas, nullptr, nullptr, u1, u2, Algorithm::Automatic,
-      false, false, false, false, 0, 0, 0);
+      false, false, false, false, 0, 0);
     CHECK(length == expected);
     checkTrace(deltas, length, u1, u2);
   }
@@ -356,13 +359,14 @@ TEST_CASE("Myers agrees with Hunt-Szymanski on the record path") {
     const auto& r2 = records2[i];
     // Reference length from Hunt-Szymanski (Matches), independent of loop order.
     shared_ptr<Delta> refDeltas;
-    auto reference = Record::Correspondence(
+    Record record;
+    auto reference = record.Correspondence(
       &refDeltas, nullptr, nullptr, r1, r2, Algorithm::Matches,
-      false, false, false, false, 0, 0, 0);
+      false, false, false, false, 0, 0);
     for (auto algo : { Algorithm::EditDistance, Algorithm::Matches }) {
       shared_ptr<Delta> deltas;
-      auto length = Record::Correspondence(
-        &deltas, nullptr, nullptr, r1, r2, algo, false, false, false, false, 0, 0, 0);
+      auto length = record.Correspondence(
+        &deltas, nullptr, nullptr, r1, r2, algo, false, false, false, false, 0, 0);
       CAPTURE((int)algo);
       CHECK(length == reference);
       // The trace must be a valid common subsequence summing to `length`.

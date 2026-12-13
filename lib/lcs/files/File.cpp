@@ -94,11 +94,12 @@ Length File::Correspondence(
       s1 = Text::Read(options.filename1, overrideKind);
       s2 = Text::Read(options.filename2, overrideKind);
     }
-    length = Text::Correspondence(
+    Text text(options.isverbose);
+    length = text.Correspondence(
       intervals, statistics, progress, s1, s2,
       options.algorithm, options.ignoreCase,
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
-      options.isjoin, options.isverbose, options.isaffix,
+      options.isjoin, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
       TextDriver::Show(
@@ -107,10 +108,11 @@ Length File::Correspondence(
   else {
     auto r1 = Record::Read(options.filename1, options.isword, overrideKind);
     auto r2 = Record::Read(options.filename2, options.isword, overrideKind);
-    length = Record::Correspondence(
+    Record record(options.isverbose);
+    length = record.Correspondence(
       intervals, statistics, progress, r1, r2,
       options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
-      options.isjoin, options.isverbose, options.isaffix,
+      options.isjoin, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
       RecordDriver::Show(
@@ -173,11 +175,12 @@ Length File::Difference(
       s1 = Text::Read(options.filename1, overrideKind);
       s2 = Text::Read(options.filename2, overrideKind);
     }
-    length = Text::Difference(
+    Text text(options.isverbose);
+    length = text.Difference(
       intervals, statistics, progress, s1, s2,
       options.algorithm, options.ignoreCase,
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
-      options.isjoin, options.isverbose, options.isaffix,
+      options.isjoin, options.isaffix,
       options.join, options.prefix, options.suffix);
     if (intervals != nullptr)
       TextDriver::Show(
@@ -195,10 +198,11 @@ Length File::Difference(
       auto pintervals = intervals != nullptr ? &differences : nullptr;
       auto pmatches = intervals != nullptr ? &matches : nullptr;
       const bool merge = true;           // unified view
-      length = Record::Difference(
+      Record record(options.isverbose);
+      length = record.Difference(
         pintervals, statistics, progress, pmatches, r1, r2,
         options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
-        options.isjoin, options.isverbose, options.isaffix,
+        options.isjoin, options.isaffix,
         options.join, options.prefix, options.suffix, merge);
       if (intervals != nullptr) {
         auto editIntervals = Edit::BuildIntervals(
@@ -212,10 +216,11 @@ Length File::Difference(
     else {
       auto format = Formatter::Make(
         options.format, options.width);
-      length = Record::Difference(
+      Record record(options.isverbose);
+      length = record.Difference(
         intervals, statistics, progress, nullptr, r1, r2,
         options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
-        options.isjoin, options.isverbose, options.isaffix,
+        options.isjoin, options.isaffix,
         options.join, options.prefix, options.suffix);
       if (intervals != nullptr)
         RecordDriver::Show(

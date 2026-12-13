@@ -299,8 +299,9 @@ namespace {
     shared_ptr<Delta> deltas;
     auto t0 = Clock::now();
     try {
-      Text::Correspondence(
-        &deltas, nullptr, nullptr, a, b, algo, false, false, false, false, 0, 0, 0);
+      Text text;
+      text.Correspondence(
+        &deltas, nullptr, nullptr, a, b, algo, false, false, false, false, 0, 0);
     }
     catch (const exception&) {
       return -1.0;                       // unavailable (e.g., D exceeds budget)

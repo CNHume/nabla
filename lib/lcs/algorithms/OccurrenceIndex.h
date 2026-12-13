@@ -40,9 +40,6 @@ namespace lcs::algorithms {
     enum class Type { Automatic, Dense, BitVector, BitPlane };
     // Printable name of a representation, for the verbose selection message.
     static const char* Name(Type type);
-    // Set from the CLI's verbose flag before Find runs so index construction
-    // can report which representation it selected.
-    static bool isverbose;
     OccurrenceIndex(Index length, Index symbols) : length_(length), symbols_(symbols) {}
     virtual ~OccurrenceIndex() = default;
     // First position >= pos holding `symbol`; length() if none.
@@ -91,6 +88,7 @@ namespace lcs::algorithms {
   //
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic);
+    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic,
+    bool isverbose = false);
 
 } // namespace lcs::algorithms

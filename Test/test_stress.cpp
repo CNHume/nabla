@@ -101,8 +101,9 @@ namespace {
     };
     for (auto algorithm : algos) {
       shared_ptr<Delta> deltas;
-      auto length = Text::Correspondence(
-        &deltas, nullptr, nullptr, s1, s2, algorithm, false, false, false, false, 0, 0, 0);
+      Text text;
+      auto length = text.Correspondence(
+        &deltas, nullptr, nullptr, s1, s2, algorithm, false, false, false, false, 0, 0);
       if (length != expected) {
         fprintf(stderr, "[trial %llu] %s length %llu != DP %llu\n",
           (unsigned long long)trial, algoName(algorithm), (unsigned long long)length, (unsigned long long)expected);
@@ -191,8 +192,9 @@ namespace {
     };
     for (auto algorithm : recordAlgos) {
       shared_ptr<Delta> deltas;
-      auto length = Record::Correspondence(
-        &deltas, nullptr, nullptr, r1, r2, algorithm, false, false, false, false, 0, 0, 0);
+      Record record;
+      auto length = record.Correspondence(
+        &deltas, nullptr, nullptr, r1, r2, algorithm, false, false, false, false, 0, 0);
       if (length != expected) {
         fprintf(stderr, "[trial %llu] %s length %llu != DP %llu\n",
           (unsigned long long)trial, algoName(algorithm), (unsigned long long)length, (unsigned long long)expected);

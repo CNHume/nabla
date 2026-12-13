@@ -50,11 +50,11 @@ namespace lcs::algorithms {
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
       const MATCHES& matches,
-      Length size1, Length size2);
+      Length size1, Length size2, bool isverbose = false);
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2);
+      const std::u32string& s1, const std::u32string& s2, bool isverbose = false);
 
     //
     // Diagnostic counters (since the last ResetCounters()): the number of

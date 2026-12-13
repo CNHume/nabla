@@ -33,35 +33,39 @@ namespace lcs::modes {
 
   class Text {
   public:
-    static Length Correspondence(
-      std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
-      bool isjoin = false, bool isverbose = false,
-      bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+    //
+    // isverbose is instance state: the CLI sets it once at construction, so no
+    // method below needs to thread it as a parameter.
+    //
+    explicit Text(bool isverbose = false) : isverbose_(isverbose) {}
 
-    static Length Difference(
+    Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
-      bool isjoin = false, bool isverbose = false,
-      bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+      bool isjoin = false, bool isaffix = false,
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
-    static Length Compare(
+    Length Difference(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
-      bool isverbose = false);
+      bool isjoin = false, bool isaffix = false,
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+
+    Length Compare(
+      std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
+      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
     // Compare() on the middle, then restore the affixes to the result.
     //
-    static Length TrimAndCompare(
+    Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
-      bool isverbose = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
 
     static std::u32string Read(const std::string& filename,
       const files::Encoding::Kind* overrideKind = nullptr);
@@ -80,6 +84,7 @@ namespace lcs::modes {
       bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode);
 
   private:
+    bool isverbose_;
     // Map normalized-space Delta intervals back to original-space spans.
     static void MapDeltas(
       std::shared_ptr<Delta> deltas,

@@ -25,8 +25,6 @@
 
 namespace lcs::algorithms {
 
-  bool OccurrenceIndex::isverbose = false;
-
   const char* OccurrenceIndex::Name(Type type) {
     switch (type) {
     case Type::Automatic: return "Automatic";
@@ -98,7 +96,7 @@ namespace lcs::algorithms {
 
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type) {
+    OccurrenceIndex::Type type, bool isverbose) {
     //
     // Automatic resolves to the fastest representation that fits the budget,
     // then report the choice under verbose.
@@ -111,7 +109,7 @@ namespace lcs::algorithms {
       selected = denseBytes <= denseBudget ?
         OccurrenceIndex::Type::Dense : OccurrenceIndex::Type::BitVector;
     }
-    if (OccurrenceIndex::isverbose)
+    if (isverbose)
       std::cerr << std::format("Selected {} occurrence index over {} positions\n",
         OccurrenceIndex::Name(selected), length);
     switch (selected) {
