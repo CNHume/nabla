@@ -71,8 +71,8 @@ namespace lcs::algorithms {
   };
 
   //
-  // DenseIndex materializes every answer in next_/prev_ arrays.  This is today's
-  // occurrence table: one 32-bit (or 64-bit) Index per (symbol, position).
+  // DenseIndex materializes every answer in next_/prev_ arrays.
+  // Today's occurrence table: one 32/64-bit Index per (symbol, position).
   //
   class DenseIndex : public OccurrenceIndex {
   public:

@@ -82,13 +82,15 @@ namespace lcs::algorithms {
 
   Index BitVectorIndex::next(Index symbol, Index pos) const {
     const auto& b = bit_[(size_t)symbol];
-    const auto r = b.rank((size_t)pos);        // set bits strictly before pos
+    // set bits strictly before pos
+    const auto r = b.rank((size_t)pos);
     return r < b.ones() ? (Index)b.select(r) : length_;
   }
 
   Index BitVectorIndex::prev(Index symbol, Index pos) const {
     const auto& b = bit_[(size_t)symbol];
-    const auto r = b.rank((size_t)pos + 1);    // set bits at/ before pos
+    // set bits at/before pos
+    const auto r = b.rank((size_t)pos + 1);
     return r > 0 ? (Index)b.select(r - 1) : NoIndex;
   }
 
@@ -117,7 +119,7 @@ namespace lcs::algorithms {
     auto sigma = symbols + (hasNoIndex ? 1 : 0);
     levels_ = sigma > 1 ? (size_t)std::bit_width(sigma - 1) : 0;
     if (levels_ == 0)
-      return;                             // symbols() <= 1: no planes needed
+      return;                           // symbols() <= 1: no planes needed
 
     //
     // Build the wavelet-matrix bitplanes.  Each level l partitions the current
@@ -155,10 +157,10 @@ namespace lcs::algorithms {
 
   Index BitPlaneIndex::rank(Index symbol, Index pos) const {
     if (symbol >= symbols_)
-      return 0;                           // sentinel or invalid, never queried
+      return 0;                         // sentinel or invalid, never queried
     if (levels_ == 0)
-      return pos;                         // symbols() == 1: every position is 0
-    size_t lo = 0, hi = (size_t)pos;      // interval over the top ordering
+      return pos;                       // symbols() == 1: every position is 0
+    size_t lo = 0, hi = (size_t)pos;    // interval over the top ordering
     for (size_t l = 0; l < levels_; l++) {
       auto bit = levels_ - 1 - l;
       const auto& b = plane_[l];
@@ -167,7 +169,7 @@ namespace lcs::algorithms {
         hi = (size_t)zero_[l] + b.rank(hi);
       }
       else {
-        lo = lo - b.rank(lo);             // rank0 = pos - rank1
+        lo = lo - b.rank(lo);           // rank0 = pos - rank1
         hi = hi - b.rank(hi);
       }
     }
@@ -176,9 +178,9 @@ namespace lcs::algorithms {
 
   Index BitPlaneIndex::select(Index symbol, Index k) const {
     if (symbol >= symbols_)
-      return length_;                     // sentinel or invalid, never queried
+      return length_;                   // sentinel or invalid, never queried
     if (levels_ == 0)
-      return k;                           // symbols() == 1: k-th position is k
+      return k;                         // symbols() == 1: k-th position is k
     //
     // The k-th occurrence is the position just before the first whose rank
     // exceeds k.  rank() is monotonic, so a binary search needs O(log n)
@@ -222,10 +224,10 @@ namespace lcs::algorithms {
     //
     size_t BitVectorFootprint(size_t length) {
       const auto words = (length + 63) / 64;
-      return words * sizeof(uint64_t)              // words_
-        + (words + 7) / 8 * sizeof(uint64_t)       // superblockRank_
-        + words * sizeof(uint16_t)                 // blockRank_
-        + (length / 512 + 1) * sizeof(Index);      // selectDir_ upper bound
+      return words * sizeof(uint64_t)           // words_
+        + (words + 7) / 8 * sizeof(uint64_t)    // superblockRank_
+        + words * sizeof(uint16_t)              // blockRank_
+        + (length / 512 + 1) * sizeof(Index);   // selectDir_ upper bound
     }
   }
 
@@ -248,7 +250,7 @@ namespace lcs::algorithms {
       // the O(1) bitvectors to the slower bitplanes sooner than available RAM
       // would require.
       //
-      constexpr uint64_t budget = 1ull << 30;       // 1 GB
+      constexpr uint64_t budget = 1ull << 30;   // 1 GB
       const uint64_t denseBytes =
         2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)length + 1);
       if (denseBytes <= budget)
@@ -266,7 +268,7 @@ namespace lcs::algorithms {
     case OccurrenceIndex::Type::BitPlane:
       return std::make_unique<BitPlaneIndex>(symbolIds, length, symbols);
     default:
-      return nullptr;                     // unreachable
+      return nullptr;                   // unreachable
     }
   }
 
