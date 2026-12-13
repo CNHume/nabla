@@ -25,6 +25,8 @@
 
 #include <algorithm>                    // for merge, max, min, reverse
 #include <cstdint>                      // for int64_t, uint32_t, NoIndex
+#include <format>                       // for format
+#include <iostream>                     // for cerr
 #include <iterator>                     // for back_inserter
 #include <memory>                       // for make_shared
 #include <unordered_map>                // for pointer -> symbol id
@@ -96,6 +98,18 @@ namespace lcs::algorithms {
       mutable uint64_t contourBound = 0;// estimated contour sweeps, for progress
       bool isverbose = false;           // report the selected representation
     };
+
+    //
+    // Reports the representations selected for the two strings under -v.
+    // One line per comparison: RickSpace tables the shorter (s1) and longer
+    // (s2) strings independently, so the two may differ.
+    //
+    void ReportIndex(const Occurrences& occ) {
+      if (occ.isverbose)
+        cerr << format("Selected {} occurrence index over s1 and {} over s2\n",
+          OccurrenceIndex::Name(occ.index1->type()),
+          OccurrenceIndex::Name(occ.index2->type()));
+    }
 
     // Forward declarations (definitions follow).
     Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
@@ -246,10 +260,9 @@ namespace lcs::algorithms {
 
       // Build the occurrence indices over each string (Automatic picks the
       // densest representation that fits the budget).
-      occ.index2 = MakeOccurrenceIndex(
-        occ.colId, size2, symbols, OccurrenceIndex::Type::Automatic, occ.isverbose);
-      occ.index1 = MakeOccurrenceIndex(
-        occ.rowId, size1, symbols, OccurrenceIndex::Type::Automatic, occ.isverbose);
+      occ.index2 = MakeOccurrenceIndex(occ.colId, size2, symbols);
+      occ.index1 = MakeOccurrenceIndex(occ.rowId, size1, symbols);
+      ReportIndex(occ);
 
       return occ;
     }
@@ -318,10 +331,9 @@ namespace lcs::algorithms {
 
       // Build the occurrence indices over each string (Automatic picks the
       // densest representation that fits the budget).
-      occ.index2 = MakeOccurrenceIndex(
-        occ.colId, (size_t)occ.columns, symbols, OccurrenceIndex::Type::Automatic, occ.isverbose);
-      occ.index1 = MakeOccurrenceIndex(
-        occ.rowId, (size_t)occ.rows, symbols, OccurrenceIndex::Type::Automatic, occ.isverbose);
+      occ.index2 = MakeOccurrenceIndex(occ.colId, (size_t)occ.columns, symbols);
+      occ.index1 = MakeOccurrenceIndex(occ.rowId, (size_t)occ.rows, symbols);
+      ReportIndex(occ);
 
       return occ;
     }

@@ -46,6 +46,8 @@ namespace lcs::algorithms {
     virtual Index next(Index symbol, Index pos) const = 0;
     // Last position <= pos holding `symbol`; NoIndex if none.
     virtual Index prev(Index symbol, Index pos) const = 0;
+    // Concrete representation, for diagnostics.
+    virtual Type type() const = 0;
     Index length() const { return length_; }
     Index symbols() const { return symbols_; }
   protected:
@@ -65,6 +67,7 @@ namespace lcs::algorithms {
     Index prev(Index symbol, Index pos) const override {
       return prev_[(size_t)symbol][(size_t)pos];
     }
+    Type type() const override { return Type::Dense; }
   private:
     std::vector<std::vector<Index>> next_, prev_;
   };
@@ -78,6 +81,7 @@ namespace lcs::algorithms {
     BitVectorIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
     Index next(Index symbol, Index pos) const override;
     Index prev(Index symbol, Index pos) const override;
+    Type type() const override { return Type::BitVector; }
   private:
     std::vector<BitVector> bit_;
   };
@@ -92,6 +96,7 @@ namespace lcs::algorithms {
     BitPlaneIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
     Index next(Index symbol, Index pos) const override;
     Index prev(Index symbol, Index pos) const override;
+    Type type() const override { return Type::BitPlane; }
   private:
     Index rank(Index symbol, Index pos) const;  // count of symbol in [0, pos)
     Index select(Index symbol, Index k) const;  // position of the k-th occurrence
@@ -108,7 +113,6 @@ namespace lcs::algorithms {
   //
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic,
-    bool isverbose = false);
+    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic);
 
 } // namespace lcs::algorithms

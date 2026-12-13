@@ -19,8 +19,6 @@
 
 #include <bit>                          // for bit_width
 #include <cstdint>                      // for int64_t
-#include <format>                       // for format
-#include <iostream>                     // for cerr
 #include <memory>                       // for make_unique
 
 namespace lcs::algorithms {
@@ -233,10 +231,9 @@ namespace lcs::algorithms {
 
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type, bool isverbose) {
+    OccurrenceIndex::Type type) {
     //
-    // Automatic resolves to the fastest representation that fits the budget,
-    // then report the choice under verbose.
+    // Automatic resolves to the fastest representation that fits the budget.
     //
     auto selected = type;
     if (selected == OccurrenceIndex::Type::Automatic) {
@@ -261,9 +258,6 @@ namespace lcs::algorithms {
       else
         selected = OccurrenceIndex::Type::BitPlane;
     }
-    if (isverbose)
-      std::cerr << std::format("Selected {} occurrence index over {} positions\n",
-        OccurrenceIndex::Name(selected), length);
     switch (selected) {
     case OccurrenceIndex::Type::Dense:
       return std::make_unique<DenseIndex>(symbolIds, length, symbols);
