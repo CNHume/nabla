@@ -33,7 +33,7 @@ jobs:
           mv cli/build/nabla "${{ matrix.artifact }}"
           mv cli/build64/nabla64 "${{ matrix.artifact64 }}"
       - name: Upload release assets
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             ${{ matrix.artifact }}
