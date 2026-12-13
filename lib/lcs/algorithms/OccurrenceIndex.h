@@ -19,6 +19,22 @@
 // whose symbols are compressed to dense ids.  It is the O(ns) preprocessing
 // behind the Rick contour scans.
 //
+// Before this abstraction RickSpace materialized one dense answer table (an
+// Index per symbol-position pair, O(symbols x length) memory), which exhausted
+// RAM on genome-scale inputs.  It now selects among three interchangeable
+// representations by footprint:
+//
+//   Dense      the dense answer table; fastest, while it fits the budget
+//   BitVector  one packed rank/select bit vector per symbol (~symbols x length
+//              bits), for large inputs over small alphabets
+//   BitPlane   k = ceil(log2 symbols) bitplanes (~k x length bits), for large
+//              inputs over large alphabets
+//
+// MakeOccurrenceIndex chooses automatically, so a large input no longer runs
+// out of memory: it degrades to BitVector or BitPlane instead, trading query
+// speed for footprint only as needed.  This is what lets the 64-bit build
+// process inputs longer than 4G positions.
+//
 #pragma once
 
 #include "lcs/Types.h"
