@@ -287,6 +287,7 @@ namespace lcs::modes {
       // Normalize both strings first, then swap on the normalized lengths because
       // whitespace collapse can change which is shorter.
       //
+      RickSpace::isverbose = isverbose_;
       u32string ns1, ns2;
       Normal::Normalize(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       Normal::Normalize(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
@@ -300,11 +301,11 @@ namespace lcs::modes {
         catch (const RickTimeBudgetExceeded&) {
           if (isverbose_)
             cerr << "RickTime: recording overflowed.  Falling back to RickSpace.\n";
-          length = RickSpace::Find(ppairs, statistics, progress, shorter, longer, isverbose_);
+          length = RickSpace::Find(ppairs, statistics, progress, shorter, longer);
         }
       }
       else {
-        length = RickSpace::Find(ppairs, statistics, progress, shorter, longer, isverbose_);
+        length = RickSpace::Find(ppairs, statistics, progress, shorter, longer);
       }
       if (algorithm == Algorithm::RickSpace && statistics && progress == nullptr)
         //

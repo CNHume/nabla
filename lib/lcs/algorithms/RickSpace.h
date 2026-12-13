@@ -50,11 +50,11 @@ namespace lcs::algorithms {
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
       const MATCHES& matches,
-      Length size1, Length size2, bool isverbose = false);
+      Length size1, Length size2);
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, bool isverbose = false);
+      const std::u32string& s1, const std::u32string& s2);
 
     //
     // Diagnostic counters (since the last ResetCounters()): the number of
@@ -65,6 +65,9 @@ namespace lcs::algorithms {
     static std::uint64_t Candidates;
     static std::uint64_t Rows;
     static std::uint64_t Contours;
+    // Verbosity flag set by the caller before Find() so the occurrence-index
+    // selection can be reported without threading it through Find's signature.
+    static bool isverbose;
     static void ResetCounters();
   };
 

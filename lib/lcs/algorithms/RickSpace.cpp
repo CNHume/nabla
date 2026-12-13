@@ -96,7 +96,6 @@ namespace lcs::algorithms {
       int64_t columns = 0;              // size2
       int64_t symbols = 0;              // distinct symbols
       mutable uint64_t contourBound = 0;// estimated contour sweeps, for progress
-      bool isverbose = false;           // report the selected representation
     };
 
     //
@@ -105,7 +104,7 @@ namespace lcs::algorithms {
     // (s2) strings independently, so the two may differ.
     //
     void ReportIndex(const Occurrences& occ) {
-      if (occ.isverbose)
+      if (RickSpace::isverbose)
         cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
           OccurrenceIndex::Name(occ.index1->type()),
           OccurrenceIndex::Name(occ.index2->type()));
@@ -115,9 +114,8 @@ namespace lcs::algorithms {
     Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
       size_t size1, size_t size2, Progress* progress);
     Occurrences BuildOccurrences(const MATCHES& matches,
-      size_t size1, size_t size2, bool isverbose);
-    Occurrences BuildOccurrences(const u32string& s1, const u32string& s2,
-      bool isverbose);
+      size_t size1, size_t size2);
+    Occurrences BuildOccurrences(const u32string& s1, const u32string& s2);
     void Trim(const Occurrences& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
       size_t& prefix, size_t& suffix);
@@ -198,11 +196,10 @@ namespace lcs::algorithms {
     // straight to the next (or previous) occurrence vs. binary-searching a list.
     //
     Occurrences BuildOccurrences(
-      const MATCHES& matches, size_t size1, size_t size2, bool isverbose) {
+      const MATCHES& matches, size_t size1, size_t size2) {
       Occurrences occ;
       occ.rows = (int64_t)size1;
       occ.columns = (int64_t)size2;
-      occ.isverbose = isverbose;
 
       //
       // Two rows sharing a symbol share the same match-list pointer, so pointer
@@ -274,11 +271,10 @@ namespace lcs::algorithms {
     // linear even when the number of matches r would be quadratic.
     //
     Occurrences BuildOccurrences(
-      const u32string& s1, const u32string& s2, bool isverbose) {
+      const u32string& s1, const u32string& s2) {
       Occurrences occ;
       occ.rows = (int64_t)s1.size();
       occ.columns = (int64_t)s2.size();
-      occ.isverbose = isverbose;
 
       // Compress the code points of s2 (the tabled string) to dense ids.
       unordered_map<char32_t, Index> charToId;
@@ -884,6 +880,7 @@ namespace lcs::algorithms {
   uint64_t RickSpace::Candidates = 0;
   uint64_t RickSpace::Rows = 0;
   uint64_t RickSpace::Contours = 0;
+  bool RickSpace::isverbose = false;
 
   void RickSpace::ResetCounters() {
     Candidates = 0;
@@ -894,9 +891,9 @@ namespace lcs::algorithms {
   Length RickSpace::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
     Progress* progress, const MATCHES& matches,
-    Length size1, Length size2, bool isverbose) {
+    Length size1, Length size2) {
     ResetCounters();
-    auto occ = BuildOccurrences(matches, (size_t)size1, (size_t)size2, isverbose);
+    auto occ = BuildOccurrences(matches, (size_t)size1, (size_t)size2);
     auto length = Solve(pairs, occ, (size_t)size1, (size_t)size2, progress);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
@@ -911,14 +908,14 @@ namespace lcs::algorithms {
   Length RickSpace::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
     Progress* progress,
-    const u32string& s1, const u32string& s2, bool isverbose) {
+    const u32string& s1, const u32string& s2) {
     //
     // Build O(ns) occurrence tables from code points and amortize them
     // over the whole Hirschberg recursion.  No match lists are ever
     // materialized, so this path stays feasible for very long strings.
     //
     ResetCounters();
-    auto occ = BuildOccurrences(s1, s2, isverbose);
+    auto occ = BuildOccurrences(s1, s2);
     auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
