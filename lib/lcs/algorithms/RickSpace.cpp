@@ -106,7 +106,7 @@ namespace lcs::algorithms {
     //
     void ReportIndex(const Occurrences& occ) {
       if (occ.isverbose)
-        cerr << format("Selected {} occurrence index over s1 and {} over s2\n",
+        cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
           OccurrenceIndex::Name(occ.index1->type()),
           OccurrenceIndex::Name(occ.index2->type()));
     }
