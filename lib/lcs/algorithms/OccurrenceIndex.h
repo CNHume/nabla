@@ -1,0 +1,68 @@
+// Copyright (C) 2017-2026, Christopher N. Hume.  All rights reserved.
+//
+// This library is free software; you can redistribute it and/or
+// modify it under the terms of the GNU Lesser General Public
+// License as published by the Free Software Foundation; either
+// version 3 of the License, or (at your option) any later version.
+//
+// This library is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+// Lesser General Public License for more details.
+//
+// You should have received a copy of the GNU Lesser General Public
+// License along with this library; if not, see <https://www.gnu.org/licenses/>.
+//
+// 2026-12-13 CNHume  Created OccurrenceIndex class
+//
+// An OccurrenceIndex answers next/previous occurrence queries over one string
+// whose symbols are compressed to dense ids.  It is the O(ns) preprocessing
+// behind the Rick contour scans.
+//
+#pragma once
+
+#include "lcs/Types.h"
+
+#include <cstddef>                      // for size_t
+#include <vector>                       // for vector
+
+namespace lcs::algorithms {
+
+  //
+  // Answers, per symbol id, the first (or last) position at/after (or at/before)
+  // a bound.  `symbol` is a dense id in [0, symbols()) and `pos` a position in
+  // the indexed string.
+  //
+  class OccurrenceIndex {
+  public:
+    enum class Type { Automatic, Dense, BitVector, BitPlane };
+    OccurrenceIndex(Index length, Index symbols) : length_(length), symbols_(symbols) {}
+    virtual ~OccurrenceIndex() = default;
+    // First position >= pos holding `symbol`; length() if none.
+    virtual Index next(Index symbol, Index pos) const = 0;
+    // Last position <= pos holding `symbol`; NoIndex if none.
+    virtual Index prev(Index symbol, Index pos) const = 0;
+    Index length() const { return length_; }
+    Index symbols() const { return symbols_; }
+  protected:
+    Index length_, symbols_;
+  };
+
+  //
+  // DenseIndex materializes every answer in next_/prev_ arrays.  This is today's
+  // occurrence table: one 32-bit (or 64-bit) Index per (symbol, position).
+  //
+  class DenseIndex : public OccurrenceIndex {
+  public:
+    DenseIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    Index next(Index symbol, Index pos) const override {
+      return next_[(size_t)symbol][(size_t)pos];
+    }
+    Index prev(Index symbol, Index pos) const override {
+      return prev_[(size_t)symbol][(size_t)pos];
+    }
+  private:
+    std::vector<std::vector<Index>> next_, prev_;
+  };
+
+} // namespace lcs::algorithms

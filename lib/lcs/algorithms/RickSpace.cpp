@@ -21,6 +21,7 @@
 //
 #include "lcs/algorithms/RickSpace.h"
 #include "lcs/algorithms/Analysis.h"
+#include "lcs/algorithms/OccurrenceIndex.h"
 
 #include <algorithm>                    // for merge, max, min, reverse
 #include <cstdint>                      // for int64_t, uint32_t, NoIndex
@@ -87,10 +88,8 @@ namespace lcs::algorithms {
     struct Occurrences {
       vector<Index> rowId;              // symbol id of each s1 position
       vector<Index> colId;              // symbol id of each s2 position
-      vector<vector<Index>> next;       // [symbol][column] over s2, [0, columns]
-      vector<vector<Index>> prev;       // [symbol][column] over s2, [0, columns)
-      vector<vector<Index>> next1;      // [symbol][row] over s1, [0, rows]
-      vector<vector<Index>> prev1;      // [symbol][row] over s1, [0, rows)
+      unique_ptr<OccurrenceIndex> index1;  // next/prev over s1 (rows)
+      unique_ptr<OccurrenceIndex> index2;  // next/prev over s2 (columns)
       int64_t rows = 0;                 // size1
       int64_t columns = 0;              // size2
       int64_t symbols = 0;              // distinct symbols
@@ -236,62 +235,15 @@ namespace lcs::algorithms {
       }
       SetContourBound(occ, pMax);
 
-      occ.next.assign(symbols, vector<Index>((size_t)size2 + 1, (Index)occ.columns));
-      occ.prev.assign(symbols, vector<Index>((size_t)size2, NoIndex));
-
       // colId[j] = symbol id of s2[j], inverting the match lists.
       occ.colId.assign(size2, NoIndex);
-
-      for (size_t symbolId = 0; symbolId < symbols; symbolId++) {
-        const auto& list = *lists[symbolId];    // sorted positions, ascending
-        auto& nextTable = occ.next[symbolId];
-        auto& prevTable = occ.prev[symbolId];
-
-        // next[id][j] = first list element >= j.
-        size_t listIndex = 0;
-        for (int64_t columnIndex = 0; columnIndex <= occ.columns; columnIndex++) {
-          while (listIndex < list.size() && (int64_t)list[listIndex] < columnIndex)
-            listIndex++;
-          nextTable[(size_t)columnIndex] = listIndex < list.size() ?
-            list[listIndex] : (Index)occ.columns;
-        }
-
-        // prev[id][j] = last list element <= j.
-        listIndex = 0;
-        Index last = NoIndex;
-        for (int64_t columnIndex = 0; columnIndex < occ.columns; columnIndex++) {
-          while (listIndex < list.size() && (int64_t)list[listIndex] <= columnIndex) {
-            last = list[listIndex];
-            listIndex++;
-          }
-          prevTable[(size_t)columnIndex] = last;
-        }
-
-        // Invert: each position in the list holds symbol id.
-        for (auto columnIndex : list)
+      for (size_t symbolId = 0; symbolId < symbols; symbolId++)
+        for (auto columnIndex : *lists[symbolId])
           occ.colId[(size_t)columnIndex] = (Index)symbolId;
-      }
 
-      // next1[id][i] = first occurrence of symbol id at/after i in s1 (m if none).
-      occ.next1.assign(symbols, vector<Index>((size_t)occ.rows + 1, (Index)occ.rows));
-      for (int64_t rowIndex = occ.rows - 1; rowIndex >= 0; rowIndex--) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.next1[symbolId][(size_t)rowIndex] = occ.next1[symbolId][(size_t)rowIndex + 1];
-        auto rowSymbol = occ.rowId[(size_t)rowIndex];
-        if (rowSymbol != NoIndex)
-          occ.next1[(size_t)rowSymbol][(size_t)rowIndex] = (Index)rowIndex;
-      }
-
-      // prev1[id][i] = last occurrence of symbol id at/before i in s1 (NoIndex if none).
-      occ.prev1.assign(symbols, vector<Index>((size_t)occ.rows, NoIndex));
-      for (int64_t rowIndex = 0; rowIndex < occ.rows; rowIndex++) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.prev1[symbolId][(size_t)rowIndex] = rowIndex > 0 ?
-          occ.prev1[symbolId][(size_t)rowIndex - 1] : NoIndex;
-        auto rowSymbol = occ.rowId[(size_t)rowIndex];
-        if (rowSymbol != NoIndex)
-          occ.prev1[(size_t)rowSymbol][(size_t)rowIndex] = (Index)rowIndex;
-      }
+      // Build the dense occurrence indices over each string.
+      occ.index2 = make_unique<DenseIndex>(occ.colId, size2, symbols);
+      occ.index1 = make_unique<DenseIndex>(occ.rowId, size1, symbols);
 
       return occ;
     }
@@ -357,43 +309,9 @@ namespace lcs::algorithms {
         pMax += min(count1[symbolId], count2[symbolId]);
       SetContourBound(occ, pMax);
 
-      // next[id][j] = first occurrence of symbol id at/after j (n if none).
-      occ.next.assign(symbols, vector<Index>((size_t)occ.columns + 1, (Index)occ.columns));
-      for (int64_t columnIndex = occ.columns - 1; columnIndex >= 0; columnIndex--) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.next[symbolId][(size_t)columnIndex] = occ.next[symbolId][(size_t)columnIndex + 1];
-        occ.next[(size_t)occ.colId[(size_t)columnIndex]][(size_t)columnIndex] = (Index)columnIndex;
-      }
-
-      // prev[id][j] = last occurrence of symbol id at/before j (NoIndex if none).
-      occ.prev.assign(symbols, vector<Index>((size_t)occ.columns, NoIndex));
-      for (int64_t columnIndex = 0; columnIndex < occ.columns; columnIndex++) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.prev[symbolId][(size_t)columnIndex] = columnIndex > 0 ?
-            occ.prev[symbolId][(size_t)columnIndex - 1] : NoIndex;
-        occ.prev[(size_t)occ.colId[(size_t)columnIndex]][(size_t)columnIndex] = (Index)columnIndex;
-      }
-
-      // next1[id][i] = first occurrence of symbol id at/after i in s1 (m if none).
-      occ.next1.assign(symbols, vector<Index>((size_t)occ.rows + 1, (Index)occ.rows));
-      for (int64_t rowIndex = occ.rows - 1; rowIndex >= 0; rowIndex--) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.next1[symbolId][(size_t)rowIndex] = occ.next1[symbolId][(size_t)rowIndex + 1];
-        auto rowSymbol = occ.rowId[(size_t)rowIndex];
-        if (rowSymbol != NoIndex)
-          occ.next1[(size_t)rowSymbol][(size_t)rowIndex] = (Index)rowIndex;
-      }
-
-      // prev1[id][i] = last occurrence of symbol id at/before i in s1 (NoIndex if none).
-      occ.prev1.assign(symbols, vector<Index>((size_t)occ.rows, NoIndex));
-      for (int64_t rowIndex = 0; rowIndex < occ.rows; rowIndex++) {
-        for (size_t symbolId = 0; symbolId < symbols; symbolId++)
-          occ.prev1[symbolId][(size_t)rowIndex] = rowIndex > 0 ?
-            occ.prev1[symbolId][(size_t)rowIndex - 1] : NoIndex;
-        auto rowSymbol = occ.rowId[(size_t)rowIndex];
-        if (rowSymbol != NoIndex)
-          occ.prev1[(size_t)rowSymbol][(size_t)rowIndex] = (Index)rowIndex;
-      }
+      // Build the dense occurrence indices over each string.
+      occ.index2 = make_unique<DenseIndex>(occ.colId, (size_t)occ.columns, symbols);
+      occ.index1 = make_unique<DenseIndex>(occ.rowId, (size_t)occ.rows, symbols);
 
       return occ;
     }
@@ -472,7 +390,7 @@ namespace lcs::algorithms {
         size_t bound = column0;
         for (auto row = row0; row < row1; row++) {
           auto symbol = occ.rowId[row];
-          auto column = occ.next[symbol][bound];
+          auto column = occ.index2->next(symbol, (Index)bound);
           Match leftmostMatch{ .row = (Index)row, .column = column };
           out.push_back(leftmostMatch);
           bound = (size_t)column + 1;
@@ -484,7 +402,7 @@ namespace lcs::algorithms {
         size_t bound = row0;
         for (auto column = column0; column < column1; column++) {
           auto symbol = occ.colId[column];
-          auto row = occ.next1[symbol][bound];
+          auto row = occ.index1->next(symbol, (Index)bound);
           Match topmostMatch{ .row = row, .column = (Index)column };
           out.push_back(topmostMatch);
           bound = (size_t)row + 1;
@@ -710,7 +628,7 @@ namespace lcs::algorithms {
           auto lower = columnIndex;       // first occurrence at/after the diagonal column (horizontal)
           if (matchesAbove > 0)
             lower = max(lower, (size_t)contour[matchesAbove - 1].column + 1);
-          auto column = occ.next[(size_t)rowId][lower];
+          auto column = occ.index2->next(rowId, (Index)lower);
           // Skip if a vertical (column-sweep) match at row <= rowIndex dominates it.
           if ((int64_t)column < rowThresh && (int64_t)rowIndex < colThresh) {
             RickSpace::Candidates++;
@@ -730,7 +648,7 @@ namespace lcs::algorithms {
           auto lower = rowIndex + 1;      // first occurrence below the diagonal row (vertical)
           if (leftSources < contour.size())
             lower = max(lower, (size_t)contour[leftSources].row + 1);
-          auto row = occ.next1[(size_t)colId][lower];
+          auto row = occ.index1->next(colId, (Index)lower);
           // Skip if a horizontal (row-sweep) match at column <= columnIndex dominates it.
           if ((int64_t)row < colThresh && (int64_t)columnIndex < rowThresh) {
             RickSpace::Candidates++;
@@ -843,7 +761,7 @@ namespace lcs::algorithms {
               upper = min((size_t)(bound - 1), columnIndex);
           }
           if (active) {
-            auto column = occ.prev[(size_t)rowId][upper];
+            auto column = occ.index2->prev(rowId, (Index)upper);
             // Skip if a vertical (column-sweep) match at row >= rowIndex dominates it.
             if (column != NoIndex && (int64_t)column > rowThresh && (int64_t)rowIndex > colThresh) {
               RickSpace::Candidates++;
@@ -870,7 +788,7 @@ namespace lcs::algorithms {
               upper = min((int64_t)bound - 1, (int64_t)rowIndex - 1);
           }
           if (active && upper >= (int64_t)row0) {
-            auto row = occ.prev1[(size_t)colId][(size_t)upper];
+            auto row = occ.index1->prev(colId, (Index)upper);
             // Skip if a horizontal (row-sweep) match at column >= columnIndex dominates it.
             if (row != NoIndex && (int64_t)row > colThresh && (int64_t)columnIndex > rowThresh) {
               RickSpace::Candidates++;

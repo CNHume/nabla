@@ -41,8 +41,8 @@ using formatters::Format;
 
 namespace {
   constexpr const char* usageSynopsis =
-    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-C] [-E <encoding>] [-F] "
-    "[-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
+    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-C] [-E <encoding>] "
+    "[-F] [-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
     "[-Q] [-r <record_id>] [-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] "
     "[-w] [-X] [-y] [-Y <width>] file1 file2";
 
