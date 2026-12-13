@@ -246,6 +246,11 @@ namespace lcs::algorithms {
       // whose k*length/8 footprint is the only form that survives large inputs
       // over large alphabets (where symbols*length/8 itself exceeds budget).
       //
+      //[ToDo] Assess query performance before raising the BitVector budget:
+      // the tiers currently share the dense 1 GB threshold, which may demote
+      // the O(1) bitvectors to the slower bitplanes sooner than available RAM
+      // would require.
+      //
       constexpr uint64_t budget = 1ull << 30;       // 1 GB
       const uint64_t denseBytes =
         2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)length + 1);
