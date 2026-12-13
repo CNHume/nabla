@@ -165,6 +165,7 @@
     <ClCompile Include="Version.cpp" />
     <ClCompile Include="..\lib\lcs\Delta.cpp" />
     <ClCompile Include="..\lib\lcs\algorithms\Analysis.cpp" />
+    <ClCompile Include="..\lib\lcs\algorithms\BitVector.cpp" />
     <ClCompile Include="..\lib\lcs\metrics\Duration.cpp" />
     <ClCompile Include="..\lib\lcs\files\Host.cpp" />
     <ClCompile Include="..\lib\lcs\formatters\Cigar.cpp" />
@@ -177,6 +178,7 @@
     <ClCompile Include="..\lib\lcs\formatters\TextDriver.cpp" />
     <ClCompile Include="..\lib\lcs\algorithms\HuntSzymanski.cpp" />
     <ClCompile Include="..\lib\lcs\algorithms\Myers.cpp" />
+    <ClCompile Include="..\lib\lcs\algorithms\OccurrenceIndex.cpp" />
     <ClCompile Include="..\lib\lcs\files\Normal.cpp" />
     <ClCompile Include="..\lib\lcs\formatters\Parallel.cpp" />
     <ClCompile Include="..\lib\lcs\modes\Record.cpp" />
@@ -193,6 +195,7 @@
     <ClInclude Include="Version.h" />
     <ClInclude Include="..\lib\lcs\Delta.h" />
     <ClInclude Include="..\lib\lcs\algorithms\Analysis.h" />
+    <ClInclude Include="..\lib\lcs\algorithms\BitVector.h" />
     <ClInclude Include="..\lib\lcs\metrics\Duration.h" />
     <ClInclude Include="..\lib\lcs\metrics\Statistics.h" />
     <ClInclude Include="..\lib\lcs\files\Host.h" />
@@ -209,6 +212,7 @@
     <ClInclude Include="..\lib\lcs\formatters\TextDriver.h" />
     <ClInclude Include="..\lib\lcs\algorithms\HuntSzymanski.h" />
     <ClInclude Include="..\lib\lcs\algorithms\Myers.h" />
+    <ClInclude Include="..\lib\lcs\algorithms\OccurrenceIndex.h" />
     <ClInclude Include="..\lib\lcs\files\Normal.h" />
     <ClInclude Include="..\lib\lcs\files\Options.h" />
     <ClInclude Include="..\lib\lcs\formatters\Parallel.h" />

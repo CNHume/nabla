@@ -54,6 +54,9 @@
     <ClCompile Include="..\lib\lcs\algorithms\Analysis.cpp">
       <Filter>algorithms</Filter>
     </ClCompile>
+    <ClCompile Include="..\lib\lcs\algorithms\BitVector.cpp">
+      <Filter>algorithms</Filter>
+    </ClCompile>
     <ClCompile Include="..\lib\lcs\metrics\Duration.cpp">
       <Filter>metrics</Filter>
     </ClCompile>
@@ -88,6 +91,9 @@
       <Filter>algorithms</Filter>
     </ClCompile>
     <ClCompile Include="..\lib\lcs\algorithms\Myers.cpp">
+      <Filter>algorithms</Filter>
+    </ClCompile>
+    <ClCompile Include="..\lib\lcs\algorithms\OccurrenceIndex.cpp">
       <Filter>algorithms</Filter>
     </ClCompile>
     <ClCompile Include="..\lib\lcs\files\Normal.cpp">
@@ -132,6 +138,9 @@
       <Filter>lcs</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\algorithms\Analysis.h">
+      <Filter>algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\lcs\algorithms\BitVector.h">
       <Filter>algorithms</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\metrics\Duration.h">
@@ -180,6 +189,9 @@
       <Filter>algorithms</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\algorithms\Myers.h">
+      <Filter>algorithms</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\lcs\algorithms\OccurrenceIndex.h">
       <Filter>algorithms</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\files\Normal.h">
