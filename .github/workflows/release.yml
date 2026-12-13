@@ -23,7 +23,7 @@ jobs:
             artifact64: nabla64-macos
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build nabla (32-bit)
         run: make -C cli -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
       - name: Build nabla64 (64-bit)

@@ -7,7 +7,7 @@ jobs:
     name: Manual page drift check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           # Full history so `git log -- nabla.1` can derive SOURCE_DATE_EPOCH
           # and the regenerated PDF/HTML are byte-reproducible.
