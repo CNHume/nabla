@@ -102,8 +102,9 @@ namespace lcs::algorithms {
   };
 
   //
-  // Factory: builds the requested representation (Automatic picks the fastest
-  // that fits a memory budget).
+  // Factory: builds the requested representation.  Automatic picks the fastest
+  // that fits a memory budget — Dense, then BitVector, then BitPlane for the
+  // large-input, large-alphabet regime.
   //
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,

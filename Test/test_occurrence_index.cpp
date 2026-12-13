@@ -139,6 +139,34 @@ TEST_CASE("OccurrenceIndex factory and names") {
       CHECK(plane->prev((Index)symbol, (Index)pos) == dense->prev((Index)symbol, (Index)pos));
 }
 
+TEST_CASE("Automatic selects Dense for small inputs and BitPlane for large") {
+  // Small: the dense answers fit the budget.
+  {
+    vector<Index> symbolIds = { 0, 1, 0, 1 };
+    auto index = MakeOccurrenceIndex(symbolIds, 4, 2, OccurrenceIndex::Type::Automatic);
+    CHECK(dynamic_cast<DenseIndex*>(index.get()) != nullptr);
+  }
+  // Large input x large alphabet: the per-symbol bitvectors would exceed the
+  // budget, so Automatic falls back to the k = ceil(log2(symbols)) bitplanes.
+  {
+    const size_t symbols = 100000, length = 100000;
+    vector<Index> symbolIds(length);
+    mt19937 rng(20261213u);
+    for (auto& id : symbolIds)
+      id = (Index)(rng() % symbols);
+    auto index = MakeOccurrenceIndex(symbolIds, length, symbols, OccurrenceIndex::Type::Automatic);
+    REQUIRE(dynamic_cast<BitPlaneIndex*>(index.get()) != nullptr);
+
+    // Spot-check one symbol against a naive scan.
+    auto symbol = symbolIds[length - 1];
+    CHECK(index->prev(symbol, (Index)(length - 1)) == (Index)(length - 1));
+    size_t expected = 0;
+    while (expected < length && symbolIds[expected] != symbol)
+      expected++;
+    CHECK(index->next(symbol, 0) == (Index)expected);
+  }
+}
+
 TEST_CASE("BitVectorIndex agrees with DenseIndex") {
   mt19937 rng(20261213u);
   const size_t alphabets[] = { 1, 2, 4, 5, 7, 8, 9, 15, 16, 17, 25, 64, 256 };

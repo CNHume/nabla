@@ -216,6 +216,21 @@ namespace lcs::algorithms {
     return r > 0 ? select(symbol, r - 1) : NoIndex;
   }
 
+  namespace {
+    //
+    // Resident bytes of one BitVector over `length` positions: the packed
+    // 64-bit words plus the two-level rank directory and the select directory
+    // (bounded above by one entry per 512 positions).
+    //
+    size_t BitVectorFootprint(size_t length) {
+      const auto words = (length + 63) / 64;
+      return words * sizeof(uint64_t)              // words_
+        + (words + 7) / 8 * sizeof(uint64_t)       // superblockRank_
+        + words * sizeof(uint16_t)                 // blockRank_
+        + (length / 512 + 1) * sizeof(Index);      // selectDir_ upper bound
+    }
+  }
+
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
     OccurrenceIndex::Type type, bool isverbose) {
@@ -225,11 +240,21 @@ namespace lcs::algorithms {
     //
     auto selected = type;
     if (selected == OccurrenceIndex::Type::Automatic) {
-      constexpr uint64_t denseBudget = 1ull << 30;    // 1 GB
+      //
+      // Fastest that fits a 1 GB budget: dense while the materialized answers
+      // fit; otherwise the per-symbol bitvectors; otherwise the k bitplanes,
+      // whose k*length/8 footprint is the only form that survives large inputs
+      // over large alphabets (where symbols*length/8 itself exceeds budget).
+      //
+      constexpr uint64_t budget = 1ull << 30;       // 1 GB
       const uint64_t denseBytes =
         2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)length + 1);
-      selected = denseBytes <= denseBudget ?
-        OccurrenceIndex::Type::Dense : OccurrenceIndex::Type::BitVector;
+      if (denseBytes <= budget)
+        selected = OccurrenceIndex::Type::Dense;
+      else if ((uint64_t)symbols * BitVectorFootprint(length) <= budget)
+        selected = OccurrenceIndex::Type::BitVector;
+      else
+        selected = OccurrenceIndex::Type::BitPlane;
     }
     if (isverbose)
       std::cerr << std::format("Selected {} occurrence index over {} positions\n",
