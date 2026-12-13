@@ -17,11 +17,11 @@
 //
 #include "lcs/algorithms/OccurrenceIndex.h"
 
+#include <bit>                          // for bit_width
 #include <cstdint>                      // for int64_t
 #include <format>                       // for format
 #include <iostream>                     // for cerr
 #include <memory>                       // for make_unique
-#include <stdexcept>                    // for runtime_error
 
 namespace lcs::algorithms {
 
@@ -94,6 +94,128 @@ namespace lcs::algorithms {
     return r > 0 ? (Index)b.select(r - 1) : NoIndex;
   }
 
+  BitPlaneIndex::BitPlaneIndex(
+    const std::vector<Index>& symbolIds, size_t length, size_t symbols)
+    : OccurrenceIndex((Index)length, (Index)symbols) {
+    //
+    // Map NoIndex to a sentinel id == symbols so it occupies a bit-pattern no
+    // real symbol claims, then count each symbol.  sigma is the mapped-alphabet
+    // size and levels_ = ceil(log2(sigma)) bitplanes.
+    //
+    std::vector<Index> mapped(length);
+    count_.assign(symbols, 0);
+    bool hasNoIndex = false;
+    for (size_t p = 0; p < length; p++) {
+      auto id = symbolIds[p];
+      if (id == NoIndex) {
+        hasNoIndex = true;
+        mapped[p] = (Index)symbols;
+      }
+      else {
+        mapped[p] = id;
+        count_[(size_t)id]++;
+      }
+    }
+    auto sigma = symbols + (hasNoIndex ? 1 : 0);
+    levels_ = sigma > 1 ? (size_t)std::bit_width(sigma - 1) : 0;
+    if (levels_ == 0)
+      return;                             // symbols() <= 1: no planes needed
+
+    //
+    // Build the wavelet-matrix bitplanes.  Each level l partitions the current
+    // ordering stably by bit (levels_ - 1 - l), MSB first, recording the bit in
+    // plane_[l] and the number of zeros in zero_[l].
+    //
+    zero_.assign(levels_, 0);
+    plane_.reserve(levels_);
+    std::vector<Index> current = std::move(mapped);
+    std::vector<Index> ones;
+    std::vector<Index> next(length);
+    for (size_t l = 0; l < levels_; l++) {
+      auto bit = levels_ - 1 - l;
+      size_t zeros = 0;
+      for (auto v : current)
+        if (!((v >> bit) & 1))
+          zeros++;
+      zero_[l] = (Index)zeros;
+      ones.clear();
+      ones.reserve(length - zeros);
+      size_t z = 0, o = 0;
+      for (size_t p = 0; p < length; p++) {
+        if ((current[p] >> bit) & 1) {
+          ones.push_back((Index)p);
+          next[zeros + o++] = current[p];
+        }
+        else {
+          next[z++] = current[p];
+        }
+      }
+      plane_.emplace_back(ones, length);
+      current.swap(next);
+    }
+  }
+
+  Index BitPlaneIndex::rank(Index symbol, Index pos) const {
+    if (symbol >= symbols_)
+      return 0;                           // sentinel or invalid, never queried
+    if (levels_ == 0)
+      return pos;                         // symbols() == 1: every position is 0
+    size_t lo = 0, hi = (size_t)pos;      // interval over the top ordering
+    for (size_t l = 0; l < levels_; l++) {
+      auto bit = levels_ - 1 - l;
+      const auto& b = plane_[l];
+      if ((symbol >> bit) & 1) {
+        lo = (size_t)zero_[l] + b.rank(lo);
+        hi = (size_t)zero_[l] + b.rank(hi);
+      }
+      else {
+        lo = lo - b.rank(lo);             // rank0 = pos - rank1
+        hi = hi - b.rank(hi);
+      }
+    }
+    return (Index)(hi - lo);
+  }
+
+  Index BitPlaneIndex::select(Index symbol, Index k) const {
+    if (symbol >= symbols_)
+      return length_;                     // sentinel or invalid, never queried
+    if (levels_ == 0)
+      return k;                           // symbols() == 1: k-th position is k
+    //
+    // The k-th occurrence is the position just before the first whose rank
+    // exceeds k.  rank() is monotonic, so a binary search needs O(log n)
+    // rank() calls; a rank-and-select directory over the planes would make
+    // this O(k), which can be revisited if the contour scan profiles heavy.
+    //
+    size_t lo = 0, hi = (size_t)length_;
+    while (lo < hi) {
+      auto mid = lo + (hi - lo) / 2;
+      if (rank(symbol, (Index)mid) <= k)
+        lo = mid + 1;
+      else
+        hi = mid;
+    }
+    return (Index)(lo - 1);
+  }
+
+  Index BitPlaneIndex::next(Index symbol, Index pos) const {
+    if (symbol >= symbols_)
+      return length_;
+    if (levels_ == 0)
+      return pos < length_ ? pos : length_;
+    auto r = rank(symbol, pos);
+    return r < count_[(size_t)symbol] ? select(symbol, r) : length_;
+  }
+
+  Index BitPlaneIndex::prev(Index symbol, Index pos) const {
+    if (symbol >= symbols_)
+      return NoIndex;
+    if (levels_ == 0)
+      return pos < length_ ? pos : (length_ > 0 ? length_ - 1 : NoIndex);
+    auto r = rank(symbol, pos + 1);
+    return r > 0 ? select(symbol, r - 1) : NoIndex;
+  }
+
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Index>& symbolIds, size_t length, size_t symbols,
     OccurrenceIndex::Type type, bool isverbose) {
@@ -118,7 +240,7 @@ namespace lcs::algorithms {
     case OccurrenceIndex::Type::BitVector:
       return std::make_unique<BitVectorIndex>(symbolIds, length, symbols);
     case OccurrenceIndex::Type::BitPlane:
-      throw std::runtime_error("BitPlane representation is not yet implemented");
+      return std::make_unique<BitPlaneIndex>(symbolIds, length, symbols);
     default:
       return nullptr;                     // unreachable
     }

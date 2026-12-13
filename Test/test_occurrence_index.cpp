@@ -22,12 +22,12 @@
 #include <algorithm>                    // for lower_bound
 #include <cstddef>                      // for size_t
 #include <random>                       // for mt19937
-#include <stdexcept>                    // for runtime_error
 #include <string>                       // for string
 #include <vector>
 
 using namespace std;
 using namespace lcs;
+using algorithms::BitPlaneIndex;
 using algorithms::BitVector;
 using algorithms::BitVectorIndex;
 using algorithms::DenseIndex;
@@ -129,10 +129,14 @@ TEST_CASE("OccurrenceIndex factory and names") {
     for (size_t pos = 0; pos < symbolIds.size(); pos++)
       CHECK(bits->prev((Index)symbol, (Index)pos) == dense->prev((Index)symbol, (Index)pos));
 
-  // BitPlane is not yet implemented.
-  CHECK_THROWS_AS(
-    MakeOccurrenceIndex(symbolIds, symbolIds.size(), 3, OccurrenceIndex::Type::BitPlane),
-    runtime_error);
+  // BitPlane agrees as well.
+  auto plane = MakeOccurrenceIndex(symbolIds, symbolIds.size(), 3, OccurrenceIndex::Type::BitPlane);
+  for (size_t symbol = 0; symbol < 3; symbol++)
+    for (size_t pos = 0; pos <= symbolIds.size(); pos++)
+      CHECK(plane->next((Index)symbol, (Index)pos) == dense->next((Index)symbol, (Index)pos));
+  for (size_t symbol = 0; symbol < 3; symbol++)
+    for (size_t pos = 0; pos < symbolIds.size(); pos++)
+      CHECK(plane->prev((Index)symbol, (Index)pos) == dense->prev((Index)symbol, (Index)pos));
 }
 
 TEST_CASE("BitVectorIndex agrees with DenseIndex") {
@@ -157,5 +161,50 @@ TEST_CASE("BitVectorIndex agrees with DenseIndex") {
                 dense.prev((Index)symbol, (Index)pos));
       }
     }
+  }
+}
+
+TEST_CASE("BitPlaneIndex agrees with DenseIndex") {
+  mt19937 rng(20261213u);
+  const size_t alphabets[] = { 1, 2, 4, 5, 7, 8, 9, 15, 16, 17, 25, 64, 256 };
+  for (auto symbols : alphabets) {
+    for (int iter = 0; iter < 8; ++iter) {
+      auto length = (size_t)(rng() % 200);
+      auto symbolIds = randomSymbolIds(rng, length, symbols);
+
+      DenseIndex dense(symbolIds, length, symbols);
+      BitPlaneIndex plane(symbolIds, length, symbols);
+
+      for (size_t symbol = 0; symbol < symbols; symbol++) {
+        for (size_t pos = 0; pos <= length; pos++)
+          CHECK(plane.next((Index)symbol, (Index)pos) ==
+                dense.next((Index)symbol, (Index)pos));
+        for (size_t pos = 0; pos < length; pos++)
+          CHECK(plane.prev((Index)symbol, (Index)pos) ==
+                dense.prev((Index)symbol, (Index)pos));
+      }
+    }
+  }
+
+  // Empty index never matches.
+  {
+    BitPlaneIndex plane({}, 0, 0);
+    CHECK(plane.next(0, 0) == 0);
+    CHECK(plane.prev(0, 0) == NoIndex);
+  }
+  // Single-symbol alphabet (no bitplanes): every position is symbol 0.
+  {
+    BitPlaneIndex plane({ 0, 0, 0 }, 3, 1);
+    CHECK(plane.next(0, 0) == 0);
+    CHECK(plane.next(0, 2) == 2);
+    CHECK(plane.next(0, 3) == 3);
+    CHECK(plane.prev(0, 2) == 2);
+    CHECK(plane.prev(0, 3) == 2);
+  }
+  // All-NoIndex positions never match a real symbol.
+  {
+    BitPlaneIndex plane({ NoIndex, NoIndex }, 2, 1);
+    CHECK(plane.next(0, 0) == 2);
+    CHECK(plane.prev(0, 0) == NoIndex);
   }
 }

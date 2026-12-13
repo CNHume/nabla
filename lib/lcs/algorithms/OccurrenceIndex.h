@@ -83,6 +83,25 @@ namespace lcs::algorithms {
   };
 
   //
+  // BitPlaneIndex stores the symbol-id sequence as k = ceil(log2(symbols))
+  // bitplanes — one BitVector per bit, wavelet-matrix style — and derives
+  // next/prev from rank/select navigation over those planes.
+  //
+  class BitPlaneIndex : public OccurrenceIndex {
+  public:
+    BitPlaneIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    Index next(Index symbol, Index pos) const override;
+    Index prev(Index symbol, Index pos) const override;
+  private:
+    Index rank(Index symbol, Index pos) const;  // count of symbol in [0, pos)
+    Index select(Index symbol, Index k) const;  // position of the k-th occurrence
+    size_t levels_;                             // bitplane count
+    std::vector<BitVector> plane_;              // plane_[l] = bits of level l
+    std::vector<Index> zero_;                   // zeros per level
+    std::vector<Index> count_;                  // occurrences per symbol
+  };
+
+  //
   // Factory: builds the requested representation (Automatic picks the fastest
   // that fits a memory budget).
   //
