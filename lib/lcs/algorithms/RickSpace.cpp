@@ -103,8 +103,8 @@ namespace lcs::algorithms {
     // One line per comparison: RickSpace tables the shorter (s1) and longer
     // (s2) strings independently, so the two may differ.
     //
-    void ReportIndex(const Occurrences& occ) {
-      if (RickSpace::isverbose)
+    void ReportIndex(const Occurrences& occ, bool isverbose) {
+      if (isverbose)
         cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
           OccurrenceIndex::Name(occ.index1->type()),
           OccurrenceIndex::Name(occ.index2->type()));
@@ -112,7 +112,7 @@ namespace lcs::algorithms {
 
     // Forward declarations (definitions follow).
     Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
-      size_t size1, size_t size2, Progress* progress);
+      size_t size1, size_t size2, Progress* progress, RickSpace& self);
     Occurrences BuildOccurrences(const MATCHES& matches,
       size_t size1, size_t size2);
     Occurrences BuildOccurrences(const u32string& s1, const u32string& s2);
@@ -121,23 +121,23 @@ namespace lcs::algorithms {
       size_t& prefix, size_t& suffix);
     void Hirschberg(const Occurrences& occ,
       size_t row0, size_t row1, size_t column0, size_t column1, vector<Match>& out,
-      Progress* progress);
+      Progress* progress, RickSpace& self);
     void HirschbergCore(const Occurrences& occ,
       size_t row0, size_t row1, size_t column0, size_t column1, vector<Match>& out,
-      Progress* progress);
+      Progress* progress, RickSpace& self);
     Result FindMidpoint(const Occurrences& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
-      Progress* progress);
+      Progress* progress, RickSpace& self);
     Contour CutForward(const Contour& forward, const Contour& backward);
     Contour CutBackward(const Contour& backward, const Contour& forward);
     Contour FirstForward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
     Contour NextForward(const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
     Contour FirstBackward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
     Contour NextBackward(const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self);
     bool Crossed(const Contour& forward, const Contour& backward);
     Match Midpoint(const Contour& forward, const Contour& backward);
 
@@ -158,12 +158,12 @@ namespace lcs::algorithms {
     // (FindMidpoint) suffices and the recursion is skipped.
     //
     Length Solve(shared_ptr<Pair>* pairs, const Occurrences& occ,
-      size_t size1, size_t size2, Progress* progress) {
+      size_t size1, size_t size2, Progress* progress, RickSpace& self) {
       if (pairs == nullptr)
-        return FindMidpoint(occ, 0, size1, 0, size2, progress).length;
+        return FindMidpoint(occ, 0, size1, 0, size2, progress, self).length;
 
       vector<Match> out;
-      Hirschberg(occ, 0, size1, 0, size2, out, progress);
+      Hirschberg(occ, 0, size1, 0, size2, out, progress, self);
 
       if (pairs != nullptr) {
         shared_ptr<Pair> head = nullptr;
@@ -259,7 +259,6 @@ namespace lcs::algorithms {
       // densest representation that fits the budget).
       occ.index2 = MakeOccurrenceIndex(occ.colId, size2, symbols);
       occ.index1 = MakeOccurrenceIndex(occ.rowId, size1, symbols);
-      ReportIndex(occ);
 
       return occ;
     }
@@ -329,7 +328,6 @@ namespace lcs::algorithms {
       // densest representation that fits the budget).
       occ.index2 = MakeOccurrenceIndex(occ.colId, (size_t)occ.columns, symbols);
       occ.index1 = MakeOccurrenceIndex(occ.rowId, (size_t)occ.rows, symbols);
-      ReportIndex(occ);
 
       return occ;
     }
@@ -365,7 +363,7 @@ namespace lcs::algorithms {
     //
     void Hirschberg(
       const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
-      vector<Match>& out, Progress* progress) {
+      vector<Match>& out, Progress* progress, RickSpace& self) {
       if (row0 >= row1 || column0 >= column1)
         return;
 
@@ -378,7 +376,7 @@ namespace lcs::algorithms {
 
       HirschbergCore(
         occ, row0 + prefix, row1 - suffix, column0 + prefix, column1 - suffix,
-        out, progress);
+        out, progress, self);
 
       for (size_t i = 0; i < suffix; i++) {
         Match suffixMatch{ .row = (Index)(row1 - suffix + i), .column = (Index)(column1 - suffix + i) };
@@ -388,10 +386,10 @@ namespace lcs::algorithms {
 
     void HirschbergCore(
       const Occurrences& occ, size_t row0, size_t row1, size_t column0, size_t column1,
-      vector<Match>& out, Progress* progress) {
+      vector<Match>& out, Progress* progress, RickSpace& self) {
       if (row0 >= row1 || column0 >= column1)
         return;
-      auto result = FindMidpoint(occ, row0, row1, column0, column1, progress);
+      auto result = FindMidpoint(occ, row0, row1, column0, column1, progress, self);
       if (!result.hasMidpoint)
         return;
 
@@ -430,14 +428,14 @@ namespace lcs::algorithms {
 
       auto rowIndex = (size_t)result.midpoint.row;
       auto columnIndex = (size_t)result.midpoint.column;
-      Hirschberg(occ, row0, rowIndex, column0, columnIndex, out, progress);
+      Hirschberg(occ, row0, rowIndex, column0, columnIndex, out, progress, self);
       out.push_back(result.midpoint);
-      Hirschberg(occ, rowIndex + 1, row1, columnIndex + 1, column1, out, progress);
+      Hirschberg(occ, rowIndex + 1, row1, columnIndex + 1, column1, out, progress, self);
     }
 
     Result FindMidpoint(const Occurrences& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
-      Progress* progress) {
+      Progress* progress, RickSpace& self) {
       Result result;
       if (row0 >= row1 || column0 >= column1)
         return result;
@@ -462,7 +460,7 @@ namespace lcs::algorithms {
           fCount++;
           fcPrev = move(fc);
           if (fCount == 1) {
-            fc = FirstForward(occ, row0, row1, column0, column1);
+            fc = FirstForward(occ, row0, row1, column0, column1, self);
           }
           else {
             // Lemma 5: only extend from forward matches still "uncovered" by the
@@ -470,7 +468,7 @@ namespace lcs::algorithms {
             auto sources = CutForward(fcPrev, bc);
             fc = NextForward(
               sources.empty() ? fcPrev : sources,
-              occ, row0, row1, column0, column1);
+              occ, row0, row1, column0, column1, self);
           }
           if (fc.empty())
             return result;                // No matches: sub-LCS length is zero.
@@ -479,20 +477,20 @@ namespace lcs::algorithms {
           bCount++;
           bcPrev = move(bc);
           if (bCount == 1) {
-            bc = FirstBackward(occ, row0, row1, column0, column1);
+            bc = FirstBackward(occ, row0, row1, column0, column1, self);
           }
           else {
             // Symmetric cut for the backward direction.
             auto sources = CutBackward(bcPrev, fc);
             bc = NextBackward(
               sources.empty() ? bcPrev : sources,
-              occ, row0, row1, column0, column1);
+              occ, row0, row1, column0, column1, self);
           }
         }
 
         //
         // Report the fraction of the estimated contour-scan work completed.
-        // RickSpace::Contours counts the sweeps run so far, so the fraction stays
+        // self.Contours counts the sweeps run so far, so the fraction stays
         // monotonic even though Hirschberg scans the sub-problems in left-first
         // order.
         //
@@ -512,9 +510,9 @@ namespace lcs::algorithms {
           // the reset fraction strictly below 31/32, so the next sweep cannot
           // immediately re-trigger a growth.
           //
-          if (RickSpace::Contours > occ.contourBound * 31 / 32)
-            occ.contourBound = RickSpace::Contours * 32 / 31 + 1;
-          progress->Update((double)RickSpace::Contours / (double)occ.contourBound);
+          if (self.Contours > occ.contourBound * 31 / 32)
+            occ.contourBound = self.Contours * 32 / 31 + 1;
+          progress->Update((double)self.Contours / (double)occ.contourBound);
         }
 
         if (fCount >= 1 && bCount >= 1 && Crossed(fc, bc)) {
@@ -577,8 +575,8 @@ namespace lcs::algorithms {
     // This is the dual diagonal sweep with no predecessor contour.
     //
     Contour FirstForward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1) {
-      return NextForward(Contour{}, occ, row0, row1, column0, column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
+      return NextForward(Contour{}, occ, row0, row1, column0, column1, self);
     }
 
     //
@@ -591,10 +589,10 @@ namespace lcs::algorithms {
     //
     Contour NextForward(
       const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1) {
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
       Contour rowMatches;
       Contour colMatches;
-      RickSpace::Contours++;
+      self.Contours++;
       auto rowCount = row1 - row0;
       auto columnCount = column1 - column0;
       auto diagonalCount = min(rowCount, columnCount);
@@ -631,7 +629,7 @@ namespace lcs::algorithms {
         leftSources--;
 
       for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
-        RickSpace::Rows++;             // one row + one column sweep step
+        self.Rows++;                   // one row + one column sweep step
         auto rowIndex = row0 + diagonal;
         auto columnIndex = column0 + diagonal;
 
@@ -649,7 +647,7 @@ namespace lcs::algorithms {
           auto column = occ.index2->next(rowId, (Index)lower);
           // Skip if a vertical (column-sweep) match at row <= rowIndex dominates it.
           if ((int64_t)column < rowThresh && (int64_t)rowIndex < colThresh) {
-            RickSpace::Candidates++;
+            self.Candidates++;
             rowMatches.push_back({ .row = (Index)rowIndex, .column = column });
             rowThresh = column;
           }
@@ -669,7 +667,7 @@ namespace lcs::algorithms {
           auto row = occ.index1->next(colId, (Index)lower);
           // Skip if a horizontal (row-sweep) match at column <= columnIndex dominates it.
           if ((int64_t)row < colThresh && (int64_t)columnIndex < rowThresh) {
-            RickSpace::Candidates++;
+            self.Candidates++;
             colMatches.push_back({ .row = row, .column = (Index)columnIndex });
             colThresh = row;
           }
@@ -705,8 +703,8 @@ namespace lcs::algorithms {
     // the backward dual sweep applied with no predecessor contour.
     //
     Contour FirstBackward(const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1) {
-      return NextBackward(Contour{}, occ, row0, row1, column0, column1);
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
+      return NextBackward(Contour{}, occ, row0, row1, column0, column1, self);
     }
 
     //
@@ -719,10 +717,10 @@ namespace lcs::algorithms {
     //
     Contour NextBackward(
       const Contour& contour, const Occurrences& occ,
-      size_t row0, size_t row1, size_t column0, size_t column1) {
+      size_t row0, size_t row1, size_t column0, size_t column1, RickSpace& self) {
       Contour rowMatches;
       Contour colMatches;
-      RickSpace::Contours++;
+      self.Contours++;
       auto rowCount = row1 - row0;
       auto columnCount = column1 - column0;
       auto diagonalCount = min(rowCount, columnCount);
@@ -758,7 +756,7 @@ namespace lcs::algorithms {
         rightSources++;
 
       for (size_t diagonal = startDiagonal; diagonal < diagonalCount; diagonal++) {
-        RickSpace::Rows++;             // one row + one column sweep step
+        self.Rows++;                   // one row + one column sweep step
         auto rowIndex = row1 - 1 - diagonal;
         auto columnIndex = column1 - 1 - diagonal;
 
@@ -782,7 +780,7 @@ namespace lcs::algorithms {
             auto column = occ.index2->prev(rowId, (Index)upper);
             // Skip if a vertical (column-sweep) match at row >= rowIndex dominates it.
             if (column != NoIndex && (int64_t)column > rowThresh && (int64_t)rowIndex > colThresh) {
-              RickSpace::Candidates++;
+              self.Candidates++;
               rowMatches.push_back({ .row = (Index)rowIndex, .column = column });
               rowThresh = column;
             }
@@ -809,7 +807,7 @@ namespace lcs::algorithms {
             auto row = occ.index1->prev(colId, (Index)upper);
             // Skip if a horizontal (row-sweep) match at column >= columnIndex dominates it.
             if (row != NoIndex && (int64_t)row > colThresh && (int64_t)columnIndex > rowThresh) {
-              RickSpace::Candidates++;
+              self.Candidates++;
               colMatches.push_back({ .row = row, .column = (Index)columnIndex });
               colThresh = row;
             }
@@ -877,11 +875,6 @@ namespace lcs::algorithms {
     }
   }
 
-  uint64_t RickSpace::Candidates = 0;
-  uint64_t RickSpace::Rows = 0;
-  uint64_t RickSpace::Contours = 0;
-  bool RickSpace::isverbose = false;
-
   void RickSpace::ResetCounters() {
     Candidates = 0;
     Rows = 0;
@@ -894,7 +887,8 @@ namespace lcs::algorithms {
     Length size1, Length size2) {
     ResetCounters();
     auto occ = BuildOccurrences(matches, (size_t)size1, (size_t)size2);
-    auto length = Solve(pairs, occ, (size_t)size1, (size_t)size2, progress);
+    ReportIndex(occ, isverbose);
+    auto length = Solve(pairs, occ, (size_t)size1, (size_t)size2, progress, *this);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
       statistics->candidates = Candidates;
@@ -916,7 +910,8 @@ namespace lcs::algorithms {
     //
     ResetCounters();
     auto occ = BuildOccurrences(s1, s2);
-    auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);
+    ReportIndex(occ, isverbose);
+    auto length = Solve(pairs, occ, s1.size(), s2.size(), progress, *this);
     if (statistics) {
       statistics->algorithm = Algorithm::RickSpace;
       statistics->candidates = Candidates;

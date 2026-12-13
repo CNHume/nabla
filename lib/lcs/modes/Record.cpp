@@ -264,7 +264,7 @@ namespace lcs::modes {
       // is symmetric.  Match() consumes the (possibly swapped) inputs, so
       // the swap must precede the shared match-list build.
       //
-      RickSpace::isverbose = isverbose_;
+      RickSpace rick(isverbose_);
       isswapped = algorithm != Algorithm::Matches && r2.size() < r1.size();
       const auto& shorter = isswapped ? r2 : r1;
       const auto& longer = isswapped ? r1 : r2;
@@ -282,7 +282,7 @@ namespace lcs::modes {
         }
       }
       else if (algorithm == Algorithm::RickSpace) {
-        length = RickSpace::Find(
+        length = rick.Find(
           ppairs, statistics, progress, columnsMatchedByRow,
           (Length)shorter.size(), (Length)longer.size());
       }
@@ -295,7 +295,7 @@ namespace lcs::modes {
         catch (const RickTimeBudgetExceeded&) {
           if (isverbose_)
             cerr << "RickTime: recording overflowed.  Falling back to RickSpace.\n";
-          length = RickSpace::Find(
+          length = rick.Find(
             ppairs, statistics, progress, columnsMatchedByRow,
             (Length)shorter.size(), (Length)longer.size());
         }

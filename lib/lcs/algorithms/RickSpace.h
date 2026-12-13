@@ -39,6 +39,12 @@ namespace lcs::algorithms {
   class RickSpace {
   public:
     //
+    // isverbose and the diagnostic counters are instance state: one RickSpace
+    // object reports one comparison, so runs never share globals.
+    //
+    explicit RickSpace(bool isverbose = false) : isverbose(isverbose) {}
+
+    //
     // Find the LCS length and matched positions.  When non-null, *pairs is a
     // linked list of matched (begin1, begin2) positions in ascending order.
     //
@@ -46,12 +52,12 @@ namespace lcs::algorithms {
     // builds O(ns) tables directly from the strings and serves the character
     // path.  Both assume size1 <= size2.
     //
-    static Length Find(
+    Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
       const MATCHES& matches,
       Length size1, Length size2);
-    static Length Find(
+    Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
       const std::u32string& s1, const std::u32string& s2);
@@ -62,13 +68,11 @@ namespace lcs::algorithms {
     // steps (Rows), and the number of contour sweeps run (Contours).  They
     // witness the narrowing of the contour scans toward the O(p(n-p)) bound.
     //
-    static std::uint64_t Candidates;
-    static std::uint64_t Rows;
-    static std::uint64_t Contours;
-    // Verbosity flag set by the caller before Find() so the occurrence-index
-    // selection can be reported without threading it through Find's signature.
-    static bool isverbose;
-    static void ResetCounters();
+    std::uint64_t Candidates = 0;
+    std::uint64_t Rows = 0;
+    std::uint64_t Contours = 0;
+    bool isverbose;
+    void ResetCounters();
   };
 
 } // namespace lcs::algorithms

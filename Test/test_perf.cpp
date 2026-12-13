@@ -77,8 +77,10 @@ namespace {
     auto t0 = Clock::now();
     if (strcmp(argv[0], "time") == 0)
       p = RickTime::Find(&pairs, nullptr, nullptr, a, b);
-    else
-      p = RickSpace::Find(&pairs, nullptr, nullptr, a, b);
+    else {
+      RickSpace rick;
+      p = rick.Find(&pairs, nullptr, nullptr, a, b);
+    }
     auto t1 = Clock::now();
     printf("p=%u time_ms=%lld\n", p,
       (long long)chrono::duration_cast<chrono::milliseconds>(t1 - t0).count());
@@ -120,17 +122,17 @@ namespace {
       s1[p] = c;
     }
 
-    RickSpace::ResetCounters();
+    RickSpace rick;
     shared_ptr<Pair> pairs = nullptr;
-    auto p = RickSpace::Find(&pairs, nullptr, nullptr, s1, s2);
+    auto p = rick.Find(&pairs, nullptr, nullptr, s1, s2);
 
     auto m = s1.size(), n = s2.size();
     printf("m=%zu n=%zu p=%llu m-p=%zd n-p=%zd Rows=%llu Candidates=%llu "
       "Rows/(p*(n-p))=%g\n",
       m, n, (unsigned long long)p, (ptrdiff_t)(m - p), (ptrdiff_t)(n - p),
-      (unsigned long long)RickSpace::Rows,
-      (unsigned long long)RickSpace::Candidates,
-      (double)RickSpace::Rows / (double)((uint64_t)p * (uint64_t)(n - p)));
+      (unsigned long long)rick.Rows,
+      (unsigned long long)rick.Candidates,
+      (double)rick.Rows / (double)((uint64_t)p * (uint64_t)(n - p)));
     return 0;
   }
 
