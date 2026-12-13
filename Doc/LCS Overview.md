@@ -71,6 +71,10 @@ Dominant Matches of a Reverse Contour are those m1 for which there exists no oth
 
 Where multiple Dominant Matches exist within a Meet (or Join, respectively) the Dominant Matches will be incomparable to each other.
 
+The *computation* of these contours — the occurrence tables, the dual diagonal
+sweep, the crossing test, and Hirschberg's recursion — is worked through in
+`LCS Contours.md`.
+
 ## History
 
 The chain/antichain viewpoint is the thread connecting the practical LCS

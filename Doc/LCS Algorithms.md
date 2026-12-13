@@ -2,7 +2,8 @@
 
 `nabla` ships four Longest Common Subsequence algorithms, each with a regime
 where it is fastest.  This file documents the algorithms themselves; how `-Aa`
-chooses among them is in `LCS Algorithm Selection.md`.
+chooses among them is in `LCS Algorithm Selection.md`.  The contour machinery
+that powers the two Rick algorithms is worked through in `LCS Contours.md`.
 
 Notation: `m, n` are the sequence lengths (`m ≤ n` after swap); `p` is the LCS
 length; `D = m + n − 2p` is the edit distance; `r` is the match count (the
@@ -129,13 +130,9 @@ interleaved), and completeness detection (each contour's work is capped at
 ### Input
 
 Occurrence queries are answered in `O(1)` from dense `next`/`prev` tables built
-over *both* strings (the `O(ns)` preprocessing):
-
-- **Character path (`-T -As`)** builds the tables directly from the code points
-  in `O(s·(m+n))`; no match lists are materialized, so it stays feasible even
-  when `r` would be quadratic.
-- **Record path (`-As`)** reuses the shared `Match()` output, compressing
-  symbols by match-list pointer identity; tables cost `O(s·(m+n) + r)`.
+over *both* strings (the `O(ns)` preprocessing).  The tables themselves — their
+construction and how the contour scan drives them — are worked through in
+`LCS Contours.md`.
 
 ## RickTime (1995) — diagonal sweep, dual thresholds
 
@@ -167,6 +164,10 @@ Because `d` can be `Θ(n²)` at intermediate `p`, interval reconstruction record
 through `byRank` under a RAM-derived budget (`Analysis::RecordingBudget`) and
 aborts cleanly when it would overflow — `-Aa` falls back to `-As` on that
 exception.  Length-only (`-l`) skips recording entirely, keeping memory `O(ns)`.
+
+Occurrence queries use the same dense `next1`/`next2` tables described under
+RickSpace, but forward-only: the diagonal sweep never runs a backward contour,
+so the `prev` tables are omitted.  See `LCS Contours.md` for the sweep mechanics.
 
 ## References
 
