@@ -241,9 +241,10 @@ namespace lcs::algorithms {
         for (auto columnIndex : *lists[symbolId])
           occ.colId[(size_t)columnIndex] = (Index)symbolId;
 
-      // Build the dense occurrence indices over each string.
-      occ.index2 = make_unique<DenseIndex>(occ.colId, size2, symbols);
-      occ.index1 = make_unique<DenseIndex>(occ.rowId, size1, symbols);
+      // Build the occurrence indices over each string (Automatic picks the
+      // densest representation that fits the budget).
+      occ.index2 = MakeOccurrenceIndex(occ.colId, size2, symbols);
+      occ.index1 = MakeOccurrenceIndex(occ.rowId, size1, symbols);
 
       return occ;
     }
@@ -309,9 +310,10 @@ namespace lcs::algorithms {
         pMax += min(count1[symbolId], count2[symbolId]);
       SetContourBound(occ, pMax);
 
-      // Build the dense occurrence indices over each string.
-      occ.index2 = make_unique<DenseIndex>(occ.colId, (size_t)occ.columns, symbols);
-      occ.index1 = make_unique<DenseIndex>(occ.rowId, (size_t)occ.rows, symbols);
+      // Build the occurrence indices over each string (Automatic picks the
+      // densest representation that fits the budget).
+      occ.index2 = MakeOccurrenceIndex(occ.colId, (size_t)occ.columns, symbols);
+      occ.index1 = MakeOccurrenceIndex(occ.rowId, (size_t)occ.rows, symbols);
 
       return occ;
     }

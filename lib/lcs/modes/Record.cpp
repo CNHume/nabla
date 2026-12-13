@@ -25,6 +25,7 @@
 #include "lcs/algorithms/HuntSzymanski.h"
 #include "lcs/algorithms/Myers.h"
 #include "lcs/files/Normal.h"
+#include "lcs/algorithms/OccurrenceIndex.h"
 #include "lcs/algorithms/RickSpace.h"
 #include "lcs/algorithms/RickTime.h"
 
@@ -42,6 +43,7 @@ using namespace lcs;
 using algorithms::Analysis;
 using algorithms::HuntSzymanski;
 using algorithms::Myers;
+using algorithms::OccurrenceIndex;
 using algorithms::RickSpace;
 using algorithms::RickTime;
 using algorithms::RickTimeBudgetExceeded;
@@ -267,8 +269,10 @@ namespace lcs::modes {
       //
       // The Rick variants assume m <= n, so swap for them; Hunt-Szymanski
       // is symmetric.  Match() consumes the (possibly swapped) inputs, so
-      // the swap must precede the shared match-list build.
+      // the swap must precede the shared match-list build.  Report the
+      // occurrence-index representation RickSpace selects under -v.
       //
+      OccurrenceIndex::isverbose = isverbose;
       isswapped = algorithm != Algorithm::Matches && r2.size() < r1.size();
       const auto& shorter = isswapped ? r2 : r1;
       const auto& longer = isswapped ? r1 : r2;

@@ -22,8 +22,10 @@
 #pragma once
 
 #include "lcs/Types.h"
+#include "lcs/algorithms/BitVector.h"
 
 #include <cstddef>                      // for size_t
+#include <memory>                       // for unique_ptr
 #include <vector>                       // for vector
 
 namespace lcs::algorithms {
@@ -36,6 +38,11 @@ namespace lcs::algorithms {
   class OccurrenceIndex {
   public:
     enum class Type { Automatic, Dense, BitVector, BitPlane };
+    // Printable name of a representation, for the verbose selection message.
+    static const char* Name(Type type);
+    // Set from the CLI's verbose flag before Find runs so index construction
+    // can report which representation it selected.
+    static bool isverbose;
     OccurrenceIndex(Index length, Index symbols) : length_(length), symbols_(symbols) {}
     virtual ~OccurrenceIndex() = default;
     // First position >= pos holding `symbol`; length() if none.
@@ -64,5 +71,26 @@ namespace lcs::algorithms {
   private:
     std::vector<std::vector<Index>> next_, prev_;
   };
+
+  //
+  // BitVectorIndex stores one BitVector per symbol and derives next/prev from
+  // rank/select: next = select(rank(pos) + 1), prev = select(rank(pos + 1) - 1).
+  //
+  class BitVectorIndex : public OccurrenceIndex {
+  public:
+    BitVectorIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    Index next(Index symbol, Index pos) const override;
+    Index prev(Index symbol, Index pos) const override;
+  private:
+    std::vector<BitVector> bit_;
+  };
+
+  //
+  // Factory: builds the requested representation (Automatic picks the fastest
+  // that fits a memory budget).
+  //
+  std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
+    const std::vector<Index>& symbolIds, size_t length, size_t symbols,
+    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic);
 
 } // namespace lcs::algorithms

@@ -24,6 +24,7 @@
 #include "lcs/algorithms/HuntSzymanski.h"
 #include "lcs/algorithms/Myers.h"
 #include "lcs/files/Normal.h"
+#include "lcs/algorithms/OccurrenceIndex.h"
 #include "lcs/algorithms/RickSpace.h"
 #include "lcs/algorithms/RickTime.h"
 
@@ -39,6 +40,7 @@ using namespace lcs;
 using algorithms::Analysis;
 using algorithms::HuntSzymanski;
 using algorithms::Myers;
+using algorithms::OccurrenceIndex;
 using algorithms::RickSpace;
 using algorithms::RickTime;
 using algorithms::RickTimeBudgetExceeded;
@@ -288,8 +290,10 @@ namespace lcs::modes {
       //
       // Both Rick variants assume m <= n: scan the shorter string, table the longer.
       // Normalize both strings first, then swap on the normalized lengths because
-      // whitespace collapse can change which is shorter.
+      // whitespace collapse can change which is shorter.  Report the occurrence-
+      // index representation RickSpace selects under -v.
       //
+      OccurrenceIndex::isverbose = isverbose;
       u32string ns1, ns2;
       Normal::Normalize(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       Normal::Normalize(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
