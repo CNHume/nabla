@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/CNHume/nabla/archive/refs/tags/v{{ version }}.tar.gz
-  sha256: cc2ff670181b43dc60ac79978cb2659784d66a1d711cbbdb953a9e712de9eb11
+  sha256: b05a21fadecaadc1f37ddb571f2e6c2da3dd9e4664973a0e8738243f4c14310d
 
 build:
   number: 0
