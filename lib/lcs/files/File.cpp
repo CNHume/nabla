@@ -60,7 +60,7 @@ Length File::Correspondence(
   auto format = Formatter::Make(
     options.format, options.width);
   if (options.istext) {
-    u32string s1, s2;
+    CodePoints s1, s2;
     if (options.isquote) {
       // Treat filename arguments as literal strings.
       s1 = Encoding::DecodeUtf8(options.filename1);
@@ -141,7 +141,7 @@ Length File::Difference(
     // Text mode
     auto format = Formatter::Make(
       options.format, options.width);
-    u32string s1, s2;
+    CodePoints s1, s2;
     if (options.isquote) {
       // Treat filename arguments as literal strings.
       s1 = Encoding::DecodeUtf8(options.filename1);

@@ -29,6 +29,7 @@
 
 using namespace std;
 using namespace lcs;
+using files::CodePoints;
 using metrics::Progress;
 using metrics::Statistics;
 
@@ -73,7 +74,7 @@ namespace lcs::algorithms {
       return id;
     }
 
-    FlexTables BuildTables(const u32string& s1, const u32string& s2) {
+    FlexTables BuildTables(const CodePoints& s1, const CodePoints& s2) {
       FlexTables t;
       t.m = (int64_t)s1.size();
       t.n = (int64_t)s2.size();
@@ -371,7 +372,7 @@ namespace lcs::algorithms {
   Length RickTime::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
     Progress* progress,
-    const u32string& s1, const u32string& s2) {
+    const CodePoints& s1, const CodePoints& s2) {
     auto t = BuildTables(s1, s2);
     return Sweep(pairs, statistics, progress, t);
   }

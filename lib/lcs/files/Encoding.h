@@ -21,6 +21,8 @@
 // leaving Windows (CRLF) vs. Linux (LF) end-of-line distinct.
 // -b ignoreSpaceStandard can be used to ignore them.
 
+#include "lcs/files/CodePoints.h"
+
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -51,14 +53,15 @@ namespace lcs::files {
     static std::tuple<Kind, int> GetEncoding(const std::string& buffer);
     static bool IsWide(Kind encoding);
     static std::string ToUtf8(const std::u32string& codePoints);
+    static std::string ToUtf8(const CodePoints& codePoints, std::size_t begin, std::size_t end);
     static std::tuple<Kind, int> PeekEncoding(const std::string& filename);
     static std::vector<std::string> ReadWide(
       const std::string& filename, Kind encoding, bool isword, int bomLength);
     static std::string ReadBytes(const std::string& filename);
     static std::u32string DecodeCodePoints(
       const std::string& bytes, Kind encoding);
-    static std::u32string DecodeUtf8(std::string_view bytes);
-    static std::u32string NormalizeCrlf(std::u32string codePoints);
+    static CodePoints DecodeUtf8(std::string_view bytes);
+    static CodePoints NormalizeCrlf(CodePoints codePoints);
 
     const static std::vector<std::vector<unsigned char>> BOM;
     const static std::vector<Kind> encodings;

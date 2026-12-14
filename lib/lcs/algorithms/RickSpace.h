@@ -28,6 +28,7 @@
 
 #include "lcs/LCS.h"                    // for MATCHES, Pair
 #include "lcs/Types.h"                  // for Index, NoIndex
+#include "lcs/files/CodePoints.h"
 #include "lcs/metrics/Progress.h"       // for metrics::Progress
 #include "lcs/metrics/Statistics.h"     // for metrics::Statistics
 
@@ -65,7 +66,7 @@ namespace lcs::algorithms {
     Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2);
+      const files::CodePoints& s1, const files::CodePoints& s2);
 
     //
     // Diagnostic counters (since the last ResetCounters()): the number of
@@ -121,7 +122,7 @@ namespace lcs::algorithms {
       size_t size1, size_t size2, metrics::Progress* progress);
     OccurrenceTable<Index> BuildOccurrenceTable(const MATCHES& matches, size_t size1, size_t size2);
     template<typename Id>
-    OccurrenceTable<Id> BuildOccurrenceTable(const std::u32string& s1, const std::u32string& s2);
+    OccurrenceTable<Id> BuildOccurrenceTable(const files::CodePoints& s1, const files::CodePoints& s2);
     template<typename Id>
     void Trim(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,

@@ -60,27 +60,42 @@ bool Encoding::IsWide(Kind encoding) {
   }
 }
 
+//
+// Append the UTF-8 encoding of one code point.
+//
+static void AppendUtf8(string& utf8, char32_t cp) {
+  if (cp < 0x80)
+    utf8.push_back((char)cp);
+  else if (cp < 0x800) {
+    utf8.push_back((char)(0xC0u | (cp >> 6)));
+    utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
+  }
+  else if (cp < 0x10000) {
+    utf8.push_back((char)(0xE0u | (cp >> 12)));
+    utf8.push_back((char)(0x80u | ((cp >> 6) & 0x3Fu)));
+    utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
+  }
+  else {
+    utf8.push_back((char)(0xF0u | (cp >> 18)));
+    utf8.push_back((char)(0x80u | ((cp >> 12) & 0x3Fu)));
+    utf8.push_back((char)(0x80u | ((cp >> 6) & 0x3Fu)));
+    utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
+  }
+}
+
 string Encoding::ToUtf8(const u32string& codePoints) {
   string utf8;
-  for (auto cp : codePoints) {
-    if (cp < 0x80)
-      utf8.push_back((char)cp);
-    else if (cp < 0x800) {
-      utf8.push_back((char)(0xC0u | (cp >> 6)));
-      utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
-    }
-    else if (cp < 0x10000) {
-      utf8.push_back((char)(0xE0u | (cp >> 12)));
-      utf8.push_back((char)(0x80u | ((cp >> 6) & 0x3Fu)));
-      utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
-    }
-    else {
-      utf8.push_back((char)(0xF0u | (cp >> 18)));
-      utf8.push_back((char)(0x80u | ((cp >> 12) & 0x3Fu)));
-      utf8.push_back((char)(0x80u | ((cp >> 6) & 0x3Fu)));
-      utf8.push_back((char)(0x80u | (cp & 0x3Fu)));
-    }
-  }
+  utf8.reserve(codePoints.size());
+  for (auto cp : codePoints)
+    AppendUtf8(utf8, cp);
+  return utf8;
+}
+
+string Encoding::ToUtf8(const CodePoints& codePoints, size_t begin, size_t end) {
+  string utf8;
+  utf8.reserve(end - begin);
+  for (size_t i = begin; i < end; i++)
+    AppendUtf8(utf8, codePoints[i]);
   return utf8;
 }
 
@@ -221,8 +236,29 @@ static bool isContinuation(unsigned char c) {
   return (c & 0xC0) == 0x80;
 }
 
-u32string Encoding::DecodeUtf8(string_view bytes) {
-  u32string codePoints;
+CodePoints Encoding::DecodeUtf8(string_view bytes) {
+  //
+  // Decode into the narrowest representation that fits: one byte per code
+  // point while every code point is < 256, promoting to 32-bit code points
+  // on the first wider code point.  The promotion copies the points already
+  // buffered, so a fully narrow input is never materialized at 32-bit width.
+  //
+  ByteCodePoints narrow;
+  u32string wide;                        // built only when a point >= 256 appears
+  bool isWide = false;
+  auto emit = [&](uint32_t codePoint) {
+    if (!isWide) {
+      if (codePoint < 256) {
+        narrow.push_back((uint8_t)codePoint);
+        return;
+      }
+      isWide = true;
+      wide.reserve(bytes.size());        // upper bound: one byte per point minimum
+      wide.assign(narrow.begin(), narrow.end());
+    }
+    wide.push_back((char32_t)codePoint);
+  };
+
   for (size_t i = 0; i < bytes.size();) {
     auto b0 = (unsigned char)bytes[i];
 
@@ -238,7 +274,7 @@ u32string Encoding::DecodeUtf8(string_view bytes) {
     else if (b0 >= 0xC0 && b0 < 0xE0) { length = 2; codePoint = b0 & 0x1Fu; }
 
     if (length == 1) {
-      codePoints.push_back((char32_t)codePoint);
+      emit(codePoint);
       i++;
       continue;
     }
@@ -258,33 +294,45 @@ u32string Encoding::DecodeUtf8(string_view bytes) {
     }
 
     if (valid) {
-      codePoints.push_back((char32_t)codePoint);
+      emit(codePoint);
       i += length;
     }
     else {
-      codePoints.push_back((char32_t)b0);
+      emit(b0);
       i++;
     }
   }
-  return codePoints;
+  return isWide ?
+    CodePoints(std::move(wide)) : CodePoints(std::move(narrow));
 }
 
-u32string Encoding::NormalizeCrlf(u32string codePoints) {
+CodePoints Encoding::NormalizeCrlf(CodePoints codePoints) {
   //
   // Fast path: no CR at all, so there is no CRLF to normalize — return
   // the input unchanged rather than copy it into a second buffer.
   //
-  if (codePoints.find(U'\r') == u32string::npos)
+  bool hasCR = false;
+  for (size_t i = 0; i < codePoints.size(); i++)
+    if (codePoints[i] == U'\r') { hasCR = true; break; }
+  if (!hasCR)
     return codePoints;
-  u32string normalized;
-  normalized.reserve(codePoints.size());
-  for (size_t i = 0; i < codePoints.size(); i++) {
-    if (codePoints[i] == U'\r' &&
-        i + 1 < codePoints.size() && codePoints[i + 1] == U'\n')
-      continue;                         // Drop the CR of a CRLF pair.
-    normalized.push_back(codePoints[i]);
-  }
-  return normalized;
+
+  // Build the normalized sequence at the source's width.
+  auto normalize = [&](auto out) {
+    using Out = decltype(out);
+    out.reserve(codePoints.size());
+    for (size_t i = 0; i < codePoints.size(); i++) {
+      auto c = codePoints[i];
+      if (c == U'\r' &&
+          i + 1 < codePoints.size() && codePoints[i + 1] == U'\n')
+        continue;                       // Drop the CR of a CRLF pair.
+      out.push_back((typename Out::value_type)c);
+    }
+    return out;
+  };
+  return codePoints.narrow() ?
+    CodePoints(normalize(ByteCodePoints{})) :
+    CodePoints(normalize(u32string{}));
 }
 
 //

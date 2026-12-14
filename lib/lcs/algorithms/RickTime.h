@@ -28,6 +28,7 @@
 #pragma once
 
 #include "lcs/LCS.h"                    // for LCS base, Pair
+#include "lcs/files/CodePoints.h"
 #include "lcs/metrics/Progress.h"       // for metrics::Progress
 #include "lcs/metrics/Statistics.h"     // for metrics::Statistics
 
@@ -58,7 +59,7 @@ namespace lcs::algorithms {
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2);
+      const files::CodePoints& s1, const files::CodePoints& s2);
     //
     // Record path: build the O(ns) tables from the shared match lists, using
     // match-list pointer identity as the symbol->id compression, then run the

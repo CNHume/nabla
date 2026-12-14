@@ -18,6 +18,7 @@
 #pragma once
 
 #include "lcs/Types.h"
+#include "lcs/files/CodePoints.h"
 
 #include <cstdint>                      // for uint32_t
 #include <string>
@@ -42,6 +43,16 @@ namespace lcs::files {
     static void NormalSpace(const std::u32string& input, std::u32string& output,
       bool ignoreSpaceUnicode = false);
     static void NormalSpace(const std::u32string& input, std::u32string& output,
+      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreSpaceUnicode = false);
+    //
+    // CodePoints overloads delegate by widening: normalization always produces
+    // 32-bit output, and the caller's no-op fast path never reaches here.
+    //
+    static void Normalize(const CodePoints& input, std::u32string& output,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
+    static void NormalSpace(const CodePoints& input, std::u32string& output,
+      bool ignoreSpaceUnicode = false);
+    static void NormalSpace(const CodePoints& input, std::u32string& output,
       std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreSpaceUnicode = false);
     static char32_t ToLower(char32_t c);
 

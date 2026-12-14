@@ -21,6 +21,7 @@
 
 using namespace std;
 using namespace lcs;
+using files::CodePoints;
 using files::Encoding;
 
 namespace lcs::formatters {
@@ -31,7 +32,7 @@ namespace lcs::formatters {
   // Concatenate elements from the selected side
   //
   u32string TextDriver::Select(
-    shared_ptr<Delta> deltas, const u32string& s1, const u32string& s2,
+    shared_ptr<Delta> deltas, const CodePoints& s1, const CodePoints& s2,
     bool isright) {
     Length length1, length2;
     Delta::Lengths(deltas, length1, length2);
@@ -50,7 +51,7 @@ namespace lcs::formatters {
 
   Length TextDriver::Show(
     Formatter& format, shared_ptr<Delta> deltas,
-    const u32string& s1, const u32string& s2,
+    const CodePoints& s1, const CodePoints& s2,
     const string& label1, const string& label2) {
     format.BeginResult(
       label1, label2, (Length)s1.size(), (Length)s2.size());
@@ -67,14 +68,14 @@ namespace lcs::formatters {
   }
 
   SideSpan TextDriver::MakeSpan(
-    const string& label, const u32string& s,
+    const string& label, const CodePoints& s,
     Index begin, Index end) {
     SideSpan span;
     span.label = label;
     span.begin = begin;
     span.end = end;
     span.lines.push_back(
-      Encoding::ToUtf8(s.substr(begin, end - begin)));
+      Encoding::ToUtf8(s, (size_t)begin, (size_t)end));
     return span;
   }
 

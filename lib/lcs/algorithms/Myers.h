@@ -28,6 +28,7 @@
 #pragma once
 
 #include "lcs/LCS.h"                    // for LCS base, Pair
+#include "lcs/files/CodePoints.h"
 #include "lcs/metrics/Statistics.h"     // for metrics::Statistics
 
 #include <cstdint>                      // for int64_t
@@ -50,6 +51,9 @@ namespace lcs::algorithms {
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       const std::u32string& s1, const std::u32string& s2);
+    static Length Find(
+      std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
+      const files::CodePoints& s1, const files::CodePoints& s2);
     //
     // Record path: compare sequences of records.  Records must already be
     // normalized for case/space; indices map 1:1 to the input records.
@@ -66,6 +70,9 @@ namespace lcs::algorithms {
     //
     static std::int64_t ProbeDistance(
       const std::u32string& s1, const std::u32string& s2,
+      std::int64_t budget);
+    static std::int64_t ProbeDistance(
+      const files::CodePoints& s1, const files::CodePoints& s2,
       std::int64_t budget);
     static std::int64_t ProbeDistance(
       const std::vector<std::string>& r1, const std::vector<std::string>& r2,

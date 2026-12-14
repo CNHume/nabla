@@ -36,6 +36,7 @@
 
 using namespace std;
 using namespace lcs;
+using files::CodePoints;
 using metrics::Progress;
 using metrics::Statistics;
 
@@ -202,7 +203,7 @@ namespace lcs::algorithms {
   //
   template<typename Id>
   RickSpace::OccurrenceTable<Id> RickSpace::BuildOccurrenceTable(
-    const u32string& s1, const u32string& s2) {
+    const CodePoints& s1, const CodePoints& s2) {
     OccurrenceTable<Id> occ;
     occ.rows = (int64_t)s1.size();
     occ.columns = (int64_t)s2.size();
@@ -841,7 +842,7 @@ namespace lcs::algorithms {
   Length RickSpace::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
     Progress* progress,
-    const u32string& s1, const u32string& s2) {
+    const CodePoints& s1, const CodePoints& s2) {
     //
     // Build O(ns) occurrence tables from code points and amortize them
     // over the whole Hirschberg recursion.  No match lists are ever
@@ -853,8 +854,8 @@ namespace lcs::algorithms {
     // uint8_t when the alphabet fits (the genome/ASCII case), Index otherwise.
     //
     unordered_set<char32_t> distinct;
-    for (auto c : s2)
-      distinct.insert(c);
+    for (size_t i = 0; i < s2.size(); i++)
+      distinct.insert(s2[i]);
     auto run = [&](auto occ) {
       ReportIndex(occ);
       auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);

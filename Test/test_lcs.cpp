@@ -36,6 +36,7 @@ using namespace lcs;
 
 using namespace std;
 using algorithms::Myers;
+using files::CodePoints;
 using files::Fasta;
 using files::ParseRecordId;
 using modes::Record;
@@ -54,7 +55,7 @@ namespace {
   }
 
   // Reference O(n*m) DP LCS length: independent ground truth for small inputs.
-  uint32_t dpLcsLength(const u32string& a, const u32string& b) {
+  uint32_t dpLcsLength(const CodePoints& a, const CodePoints& b) {
     auto n = a.size();
     auto m = b.size();
     vector<vector<uint32_t>> d(n + 1, vector<uint32_t>(m + 1, 0));
@@ -67,7 +68,7 @@ namespace {
 
   // Assert the coalesced match Deltas form a valid LCS trace of `length`.
   void checkTrace(const shared_ptr<Delta> deltas, uint32_t length,
-                  const u32string& s1, const u32string& s2) {
+                  const CodePoints& s1, const CodePoints& s2) {
     uint32_t sum = 0;
     uint32_t priorEnd1 = 0;
     uint32_t priorEnd2 = 0;
@@ -79,9 +80,10 @@ namespace {
       REQUIRE(len1 == len2);
       REQUIRE(d->end1 <= s1.size());
       REQUIRE(d->end2 <= s2.size());
-      REQUIRE(equal(
-        s1.begin() + d->begin1, s1.begin() + d->end1,
-        s2.begin() + d->begin2));
+      auto matches = true;
+      for (uint32_t k = 0; k < len1; k++)
+        if (s1[d->begin1 + k] != s2[d->begin2 + k]) { matches = false; break; }
+      REQUIRE(matches);
       sum += len1;
       priorEnd1 = d->end1;
       priorEnd2 = d->end2;
@@ -91,7 +93,7 @@ namespace {
 
   // Run one (algorithm, s1, s2) case through the reconstruction oracle.
   void checkAlgo(Algorithm algo,
-                 const u32string& s1, const u32string& s2,
+                 const CodePoints& s1, const CodePoints& s2,
                  uint32_t expected) {
     shared_ptr<Delta> deltas;
     Text text;

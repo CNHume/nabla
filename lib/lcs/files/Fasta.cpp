@@ -55,18 +55,31 @@ namespace lcs::files {
     }
 
     //
+    // Strip whitespace, preserving the source width: a narrow (one-byte) input
+    // stays narrow, since the filtered code points remain < 256.
+    //
+    template<typename Out>
+    Out FilterSequence(const CodePoints& codePoints) {
+      Out sequence;
+      sequence.reserve(codePoints.size());
+      for (size_t i = 0; i < codePoints.size(); i++) {
+        auto c = codePoints[i];
+        if (U" \t\r\n"sv.find(c) == std::u32string_view::npos)
+          sequence.push_back((typename Out::value_type)c);
+      }
+      return sequence;
+    }
+
+    //
     // Decode the selected record's byte span [begin, end) and strip whitespace,
     // so a sequence may span lines or contain spaces without affecting the
     // comparison.
     //
-    u32string CollectSequence(string_view bytes, size_t begin, size_t end) {
+    CodePoints CollectSequence(string_view bytes, size_t begin, size_t end) {
       auto codePoints = Encoding::DecodeUtf8(bytes.substr(begin, end - begin));
-      u32string sequence;
-      sequence.reserve(codePoints.size());
-      for (auto c : codePoints)
-        if (U" \t\r\n"sv.find(c) == std::u32string_view::npos)
-          sequence.push_back(c);
-      return sequence;
+      return codePoints.narrow() ?
+        CodePoints(FilterSequence<ByteCodePoints>(codePoints)) :
+        CodePoints(FilterSequence<u32string>(codePoints));
     }
   }
 

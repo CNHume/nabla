@@ -32,6 +32,7 @@
 
 using namespace std;
 using namespace lcs;
+using files::CodePoints;
 using metrics::Statistics;
 
 namespace lcs::algorithms {
@@ -54,10 +55,10 @@ namespace lcs::algorithms {
     uint64_t DistanceLowerBound(const Sequence& s1, const Sequence& s2) {
       unordered_map<typename Sequence::value_type, uint64_t> count1;
       unordered_map<typename Sequence::value_type, uint64_t> count2;
-      for (const auto& c : s1)
-        count1[c]++;
-      for (const auto& c : s2)
-        count2[c]++;
+      for (size_t i = 0; i < s1.size(); i++)
+        count1[s1[i]]++;
+      for (size_t i = 0; i < s2.size(); i++)
+        count2[s2[i]]++;
       uint64_t common = 0;
       for (const auto& entry : count1) {
         auto found = count2.find(entry.first);
@@ -284,12 +285,24 @@ namespace lcs::algorithms {
 
   Length Myers::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
+    const CodePoints& s1, const CodePoints& s2) {
+    return MyersFind(pairs, statistics, s1, s2);
+  }
+
+  Length Myers::Find(
+    shared_ptr<Pair>* pairs, Statistics* statistics,
     const vector<string>& r1, const vector<string>& r2) {
     return MyersFind(pairs, statistics, r1, r2);
   }
 
   int64_t Myers::ProbeDistance(
     const u32string& s1, const u32string& s2,
+    int64_t budget) {
+    return ProbeDistanceCore(s1, s2, budget);
+  }
+
+  int64_t Myers::ProbeDistance(
+    const CodePoints& s1, const CodePoints& s2,
     int64_t budget) {
     return ProbeDistanceCore(s1, s2, budget);
   }

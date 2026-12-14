@@ -200,6 +200,27 @@ void Normal::NormalSpace(const u32string& input, u32string& output,
 }
 
 //
+// CodePoints overloads widen to 32-bit code points and delegate.  Normalization
+// always produces 32-bit output; the no-op fast path (NormalizeIfNeeded) returns
+// the narrow input unchanged, so the widening copy here is only paid when a
+// normalization option is actually requested.
+//
+void Normal::Normalize(const CodePoints& input, u32string& output,
+  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+  Normalize(input.AsWide(), output, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+}
+
+void Normal::NormalSpace(const CodePoints& input, u32string& output,
+  bool ignoreSpaceUnicode) {
+  NormalSpace(input.AsWide(), output, ignoreSpaceUnicode);
+}
+
+void Normal::NormalSpace(const CodePoints& input, u32string& output,
+  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
+  NormalSpace(input.AsWide(), output, mapBegin, mapEnd, ignoreSpaceUnicode);
+}
+
+//
 // Equal is the predicate passed to lcs::Trim() for affix trimming.  It
 // reports whether two symbols match under the same case/space folding.
 //

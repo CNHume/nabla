@@ -17,10 +17,11 @@
 //
 #pragma once
 
+#include "lcs/files/CodePoints.h"
 #include "lcs/files/Encoding.h"
 
 #include <cstdint>                      // for uint32_t
-#include <string>                       // for string, u32string
+#include <string>                       // for string
 #include <vector>                       // for vector
 
 namespace lcs::files {
@@ -70,7 +71,7 @@ namespace lcs::files {
     //
     // The selected record's sequence, with '>' headers and whitespace removed.
     //
-    std::u32string Sequence() { return std::move(sequence_); }
+    CodePoints Sequence() { return std::move(sequence_); }
 
     //
     // The label identifying the selected record: the filename, followed by
@@ -92,7 +93,7 @@ namespace lcs::files {
 
   private:
     std::string filename_;
-    std::u32string sequence_;
+    CodePoints sequence_;
     std::vector<Record> records_;
     std::size_t selected_ = 0;           // index of the record actually used
   };

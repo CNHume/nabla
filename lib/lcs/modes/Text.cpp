@@ -42,6 +42,7 @@ using algorithms::Myers;
 using algorithms::RickSpace;
 using algorithms::RickTime;
 using algorithms::RickTimeBudgetExceeded;
+using files::CodePoints;
 using files::Encoding;
 using files::Normal;
 using metrics::Duration;
@@ -55,7 +56,7 @@ namespace lcs::modes {
   //
   uint64_t Text::Match(
     MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
-    const u32string& s1, const u32string& s2,
+    const CodePoints& s1, const CodePoints& s2,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     if (ExceedsIndex(s1.size()) || ExceedsIndex(s2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
@@ -80,7 +81,7 @@ namespace lcs::modes {
 
   Length Text::Correspondence(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
-    const u32string& s1, const u32string& s2, Algorithm algorithm,
+    const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
@@ -110,12 +111,13 @@ namespace lcs::modes {
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
-      auto length = (this->*compare)(
-        intervals, statistics, progress,
-        t1, t2, algorithm,
-        ignoreCase, false, false);
       auto size1 = t1.size();
       auto size2 = t2.size();
+      CodePoints c1(std::move(t1)), c2(std::move(t2));
+      auto length = (this->*compare)(
+        intervals, statistics, progress,
+        c1, c2, algorithm,
+        ignoreCase, false, false);
       Delta::Context(*intervals, size1, size2, prefix, suffix);
       if (isjoin)
         *intervals = Delta::Coalesce(*intervals, join);
@@ -138,7 +140,7 @@ namespace lcs::modes {
 
   Length Text::Difference(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
-    const u32string& s1, const u32string& s2, Algorithm algorithm,
+    const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix) {
@@ -160,12 +162,13 @@ namespace lcs::modes {
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
-      auto length = (this->*compare)(
-        intervals, statistics, progress,
-        t1, t2, algorithm,
-        ignoreCase, false, false);
       auto size1 = t1.size();
       auto size2 = t2.size();
+      CodePoints c1(std::move(t1)), c2(std::move(t2));
+      auto length = (this->*compare)(
+        intervals, statistics, progress,
+        c1, c2, algorithm,
+        ignoreCase, false, false);
       auto deltas = Delta::Complement(*intervals, size1, size2);
       Delta::Context(deltas, size1, size2, prefix, suffix);
       deltas = isjoin ? Delta::Coalesce(deltas, join) : deltas;
@@ -192,11 +195,13 @@ namespace lcs::modes {
   // path from holding a second copy of each input when normalization is a
   // no-op (the common case for FASTA sequences).
   //
-  static const u32string& NormalizeIfNeeded(
-    const u32string& s, u32string& scratch,
+  static const CodePoints& NormalizeIfNeeded(
+    const CodePoints& s, CodePoints& scratch,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     if (ignoreCase || ignoreSpaceStandard || ignoreSpaceUnicode) {
-      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      u32string wide;
+      Normal::Normalize(s, wide, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      scratch = CodePoints(std::move(wide));
       return scratch;
     }
     return s;
@@ -204,7 +209,7 @@ namespace lcs::modes {
 
   Length Text::Compare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
-    const u32string& s1, const u32string& s2, Algorithm algorithm,
+    const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     if (isverbose_)
       cerr << format("Started at {}\n", Duration::WallClock());
@@ -224,10 +229,10 @@ namespace lcs::modes {
       // RickSpace (dense reconstruction).  Report the choice under verbose.
       //
       unordered_map<char32_t, uint64_t> count1, count2;
-      for (auto c : s1)
-        count1[c]++;
-      for (auto c : s2)
-        count2[c]++;
+      for (size_t i = 0; i < s1.size(); i++)
+        count1[s1[i]]++;
+      for (size_t i = 0; i < s2.size(); i++)
+        count2[s2[i]]++;
       uint64_t matches = 0;
       for (const auto& [symbol, count] : count1) {
         auto found = count2.find(symbol);
@@ -276,7 +281,7 @@ namespace lcs::modes {
       // occurrence tables; normalize for case/space, then run the edit-graph
       // sweep.  Find() guards the D budget and aborts on a dissimilar input.
       //
-      u32string ns1, ns2;
+      CodePoints ns1, ns2;
       const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       length = Myers::Find(ppairs, statistics, a1, a2);
@@ -304,7 +309,7 @@ namespace lcs::modes {
       // whitespace collapse can change which is shorter.
       //
       RickSpace rick(isverbose_);
-      u32string ns1, ns2;
+      CodePoints ns1, ns2;
       const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       auto isswapped = a2.size() < a1.size();
@@ -358,7 +363,7 @@ namespace lcs::modes {
 
   Length Text::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
-    const u32string& s1, const u32string& s2, Algorithm algorithm,
+    const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
@@ -390,13 +395,13 @@ namespace lcs::modes {
     // The compare algorithm only receives the trimmed middle.  Copy the middle
     // when the trim shortens the input; otherwise compare the strings in place.
     //
-    u32string m1, m2;
+    CodePoints m1, m2;
     if (prefix > 0 || suffix > 0) {
-      m1.assign(s1.begin() + prefix, s1.end() - suffix);
-      m2.assign(s2.begin() + prefix, s2.end() - suffix);
+      m1 = s1.substr((size_t)prefix, s1.size() - (size_t)prefix - (size_t)suffix);
+      m2 = s2.substr((size_t)prefix, s2.size() - (size_t)prefix - (size_t)suffix);
     }
-    const u32string& a1 = prefix > 0 || suffix > 0 ? m1 : s1;
-    const u32string& a2 = prefix > 0 || suffix > 0 ? m2 : s2;
+    const CodePoints& a1 = prefix > 0 || suffix > 0 ? m1 : s1;
+    const CodePoints& a2 = prefix > 0 || suffix > 0 ? m2 : s2;
 
     //
     // If an empty input, or affix trimming results in an empty middle,
@@ -430,7 +435,7 @@ namespace lcs::modes {
     return length;
   }
 
-  u32string Text::Read(const string& filename, const Encoding::Kind* overrideKind) {
+  CodePoints Text::Read(const string& filename, const Encoding::Kind* overrideKind) {
     auto bytes = Encoding::ReadBytes(filename);
 
     //
@@ -451,9 +456,9 @@ namespace lcs::modes {
     if (bomLength > 0)
       bytes.erase(0, (size_t)bomLength);
 
-    u32string codePoints;
+    CodePoints codePoints;
     if (Encoding::IsWide(encoding))
-      codePoints = Encoding::DecodeCodePoints(bytes, encoding);
+      codePoints = CodePoints(Encoding::DecodeCodePoints(bytes, encoding));
     else
       codePoints = Encoding::DecodeUtf8(bytes);
   #ifdef KEEP_CRLF

@@ -21,6 +21,8 @@
 using namespace lcs;
 
 using namespace std;
+using files::CodePoints;
+using files::Encoding;
 using modes::Text;
 
 namespace {
@@ -29,7 +31,7 @@ namespace {
   }
 
   void checkVariantsDecodeIdentically(const vector<string>& names) {
-    u32string reference;
+    CodePoints reference;
     bool first = true;
     for (auto& name : names) {
       auto codePoints = Text::Read(fixture(name));
@@ -61,4 +63,22 @@ TEST_CASE("TankOld encoding variants decode to identical code points") {
     "Encoding/TankOld.cs",
     "Encoding/TankOld_UTF-8.cs",
   });
+}
+
+TEST_CASE("UTF-8 decode picks the narrowest representation") {
+  // Pure ASCII fits in a byte and is stored narrow, one code point per byte.
+  {
+    auto ascii = Encoding::DecodeUtf8("ACGT");
+    CHECK(ascii.narrow());
+    CHECK(ascii.size() == 4);
+    CHECK(ascii == CodePoints(u32string{ U'A', U'C', U'G', U'T' }));
+  }
+  // A code point >= 256 forces the wide (32-bit) representation.
+  {
+    auto wide = Encoding::DecodeUtf8("a\xE2\x82\xAC");   // 'a', U+20AC (euro)
+    CHECK(!wide.narrow());
+    CHECK(wide.size() == 2);
+    CHECK(wide[0] == U'a');
+    CHECK(wide[1] == U'\u20AC');
+  }
 }

@@ -19,6 +19,7 @@
 //
 #pragma once
 
+#include "lcs/files/CodePoints.h"
 #include "lcs/modes/Text.h"
 #include "lcs/formatters/Formatter.h"
 
@@ -31,17 +32,17 @@ namespace lcs::formatters {
   class TextDriver : public modes::Text {
   public:
     static std::u32string Select(
-      std::shared_ptr<Delta> deltas, const std::u32string& s1, const std::u32string& s2,
+      std::shared_ptr<Delta> deltas, const files::CodePoints& s1, const files::CodePoints& s2,
       bool isright = false);
 
     static Length Show(
       Formatter& format, std::shared_ptr<Delta> deltas,
-      const std::u32string& s1, const std::u32string& s2,
+      const files::CodePoints& s1, const files::CodePoints& s2,
       const std::string& label1, const std::string& label2);
 
   private:
     static SideSpan MakeSpan(
-      const std::string& label, const std::u32string& s, Index begin,
+      const std::string& label, const files::CodePoints& s, Index begin,
       Index end);
   };
 

@@ -19,6 +19,7 @@
 #pragma once
 
 #include "lcs/LCS.h"
+#include "lcs/files/CodePoints.h"
 #include "lcs/files/Encoding.h"
 #include "lcs/metrics/Progress.h"
 #include "lcs/metrics/Statistics.h"
@@ -41,21 +42,21 @@ namespace lcs::modes {
 
     Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
+      const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     Length Difference(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
+      const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
 
     Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
+      const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
 
     //
@@ -64,10 +65,10 @@ namespace lcs::modes {
     //
     Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
-      const std::u32string& s1, const std::u32string& s2, Algorithm algorithm = Algorithm::Automatic,
+      const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
 
-    static std::u32string Read(const std::string& filename,
+    static files::CodePoints Read(const std::string& filename,
       const files::Encoding::Kind* overrideKind = nullptr);
 
     //
@@ -80,7 +81,7 @@ namespace lcs::modes {
 
     static std::uint64_t Match(
       MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
-      const std::u32string& s1, const std::u32string& s2,
+      const files::CodePoints& s1, const files::CodePoints& s2,
       bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode);
 
   private:
