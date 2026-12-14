@@ -54,6 +54,21 @@ using metrics::Statistics;
 namespace lcs::modes {
 
   //
+  // Returns `s` unchanged when no normalization was requested, otherwise the
+  // normalized record in `scratch`.  Skipping the copy avoids a second record
+  // string per input when normalization is a no-op (the record-path corollary
+  // to the text-path normalization fast path).
+  //
+  static const string& NormalizeIfNeeded(
+    const string& s, string& scratch, bool ignoreCase, bool ignoreSpaceStandard) {
+    if (ignoreCase || ignoreSpaceStandard) {
+      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard);
+      return scratch;
+    }
+    return s;
+  }
+
+  //
   // Find Matches
   //
   // Match() avoids m*n comparisons by interning each distinct normalized
@@ -73,16 +88,16 @@ namespace lcs::modes {
     string buffer;
     Index index = 0;
     for (const auto& it : r2) {
-      Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-      auto [found, inserted] = stringToId.try_emplace(buffer, (Index)matchLists.size());
+      const string& key = NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard);
+      auto [found, inserted] = stringToId.try_emplace(key, (Index)matchLists.size());
       if (inserted)
         matchLists.emplace_back();
       matchLists[(size_t)found->second].push_back(index++);
     }
 
     for (const auto& it : r1) {
-      Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-      auto [found, inserted] = stringToId.try_emplace(buffer, (Index)matchLists.size());
+      const string& key = NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard);
+      auto [found, inserted] = stringToId.try_emplace(key, (Index)matchLists.size());
       if (inserted)
         matchLists.emplace_back();
       auto& dq2 = matchLists[(size_t)found->second];
@@ -244,23 +259,25 @@ namespace lcs::modes {
     switch (algorithm) {
     case Algorithm::EditDistance: {
       //
-      // Myers is symmetric and needs no match lists; normalize each record for
-      // case/space, then run the edit-graph sweep directly.  Normalization
-      // preserves record indices, so the positions map 1:1 back to r1/r2.
+      // Myers is symmetric and needs no match lists.  Normalize each record for
+      // case/space only when an option is set; otherwise compare the records in
+      // place, skipping the normalized copy entirely.  Normalization preserves
+      // record indices, so the positions map 1:1 back to r1/r2.
       //
-      RECORDS nr1, nr2;
-      nr1.reserve(r1.size());
-      nr2.reserve(r2.size());
-      string buffer;
-      for (const auto& it : r1) {
-        Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-        nr1.push_back(buffer);
+      if (ignoreCase || ignoreSpaceStandard) {
+        RECORDS nr1, nr2;
+        nr1.reserve(r1.size());
+        nr2.reserve(r2.size());
+        string buffer;
+        for (const auto& it : r1)
+          nr1.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+        for (const auto& it : r2)
+          nr2.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+        length = Myers::Find(ppairs, statistics, nr1, nr2);
       }
-      for (const auto& it : r2) {
-        Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-        nr2.push_back(buffer);
+      else {
+        length = Myers::Find(ppairs, statistics, r1, r2);
       }
-      length = Myers::Find(ppairs, statistics, nr1, nr2);
       break;
     }
     case Algorithm::Matches:
