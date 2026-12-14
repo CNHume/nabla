@@ -213,8 +213,11 @@ namespace lcs::algorithms {
   Index BitPlaneIndex::prev(Index symbol, Index pos) const {
     if (symbol >= symbols_)
       return NoIndex;
-    if (levels_ == 0)
-      return pos < length_ ? pos : (length_ > 0 ? length_ - 1 : NoIndex);
+    if (levels_ == 0) {
+      auto index = pos < length_ ?
+        pos : (length_ > 0 ? length_ - 1 : NoIndex);
+      return index;
+    }
     auto r = rank(symbol, pos + 1);
     return r > 0 ? select(symbol, r - 1) : NoIndex;
   }

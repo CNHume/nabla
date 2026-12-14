@@ -146,9 +146,12 @@ namespace {
   }
 
   template<typename Out>
-  void NormalSpaceOut(const CodePoints& input, Out& output,
-    vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
-    auto isSpace = ignoreSpaceUnicode ? Normal::IsUnicodeSpace : Normal::IsCSpace;
+  void NormalSpaceOut(
+    const CodePoints& input, Out& output,
+    vector<Index>& mapBegin, vector<Index>& mapEnd,
+    bool ignoreSpaceUnicode) {
+    auto isSpace = ignoreSpaceUnicode ?
+      Normal::IsUnicodeSpace : Normal::IsCSpace;
     // outer (right) trim
     size_t end = input.size();
     while (end > 0 && isSpace(input[end - 1]))
