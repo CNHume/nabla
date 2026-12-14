@@ -33,7 +33,7 @@
 
 #include <cstdint>                      // for int64_t
 #include <memory>                       // for shared_ptr
-#include <string>                       // for u32string
+#include <string>                       // for string
 #include <vector>                       // for vector
 
 namespace lcs::algorithms {
@@ -48,9 +48,6 @@ namespace lcs::algorithms {
     // required.  It throws when the edit distance exceeds the memory-derived
     // budget rather than spending O(N*D) time on a dissimilar input.
     //
-    static Length Find(
-      std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
-      const std::u32string& s1, const std::u32string& s2);
     static Length Find(
       std::shared_ptr<Pair>* pairs, metrics::Statistics* statistics,
       const files::CodePoints& s1, const files::CodePoints& s2);
@@ -68,9 +65,6 @@ namespace lcs::algorithms {
     // to test whether Myers is in its fast range before committing to its
     // O(D^2) reconstruction history.
     //
-    static std::int64_t ProbeDistance(
-      const std::u32string& s1, const std::u32string& s2,
-      std::int64_t budget);
     static std::int64_t ProbeDistance(
       const files::CodePoints& s1, const files::CodePoints& s2,
       std::int64_t budget);

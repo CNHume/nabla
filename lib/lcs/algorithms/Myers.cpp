@@ -279,12 +279,6 @@ namespace lcs::algorithms {
 
   Length Myers::Find(
     shared_ptr<Pair>* pairs, Statistics* statistics,
-    const u32string& s1, const u32string& s2) {
-    return MyersFind(pairs, statistics, s1, s2);
-  }
-
-  Length Myers::Find(
-    shared_ptr<Pair>* pairs, Statistics* statistics,
     const CodePoints& s1, const CodePoints& s2) {
     return MyersFind(pairs, statistics, s1, s2);
   }
@@ -293,12 +287,6 @@ namespace lcs::algorithms {
     shared_ptr<Pair>* pairs, Statistics* statistics,
     const vector<string>& r1, const vector<string>& r2) {
     return MyersFind(pairs, statistics, r1, r2);
-  }
-
-  int64_t Myers::ProbeDistance(
-    const u32string& s1, const u32string& s2,
-    int64_t budget) {
-    return ProbeDistanceCore(s1, s2, budget);
   }
 
   int64_t Myers::ProbeDistance(
