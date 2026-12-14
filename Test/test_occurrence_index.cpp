@@ -216,13 +216,13 @@ TEST_CASE("BitPlaneIndex agrees with DenseIndex") {
 
   // Empty index never matches.
   {
-    BitPlaneIndex plane({}, 0, 0);
+    BitPlaneIndex plane(std::vector<Index>{}, 0, 0);
     CHECK(plane.next(0, 0) == 0);
     CHECK(plane.prev(0, 0) == NoIndex);
   }
   // Single-symbol alphabet (no bitplanes): every position is symbol 0.
   {
-    BitPlaneIndex plane({ 0, 0, 0 }, 3, 1);
+    BitPlaneIndex plane(std::vector<Index>{ 0, 0, 0 }, 3, 1);
     CHECK(plane.next(0, 0) == 0);
     CHECK(plane.next(0, 2) == 2);
     CHECK(plane.next(0, 3) == 3);
@@ -231,7 +231,7 @@ TEST_CASE("BitPlaneIndex agrees with DenseIndex") {
   }
   // All-NoIndex positions never match a real symbol.
   {
-    BitPlaneIndex plane({ NoIndex, NoIndex }, 2, 1);
+    BitPlaneIndex plane(std::vector<Index>{ NoIndex, NoIndex }, 2, 1);
     CHECK(plane.next(0, 0) == 2);
     CHECK(plane.prev(0, 0) == NoIndex);
   }

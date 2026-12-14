@@ -33,8 +33,9 @@ namespace lcs::algorithms {
     return "Unknown";
   }
 
+  template<typename Id>
   DenseIndex::DenseIndex(
-    const std::vector<Index>& symbolIds, size_t length, size_t symbols)
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols)
     : OccurrenceIndex((Index)length, (Index)symbols) {
     //
     // next_[s][p] = first position >= p holding symbol s; length if none.
@@ -46,7 +47,7 @@ namespace lcs::algorithms {
       for (size_t s = 0; s < symbols; s++)
         next_[s][(size_t)p] = next_[s][(size_t)p + 1];
       auto symbol = symbolIds[(size_t)p];
-      if (symbol != NoIndex)
+      if (symbol != IdNoIndex<Id>())
         next_[(size_t)symbol][(size_t)p] = (Index)p;
     }
 
@@ -58,13 +59,14 @@ namespace lcs::algorithms {
       for (size_t s = 0; s < symbols; s++)
         prev_[s][p] = p > 0 ? prev_[s][p - 1] : NoIndex;
       auto symbol = symbolIds[p];
-      if (symbol != NoIndex)
+      if (symbol != IdNoIndex<Id>())
         prev_[(size_t)symbol][p] = (Index)p;
     }
   }
 
+  template<typename Id>
   BitVectorIndex::BitVectorIndex(
-    const std::vector<Index>& symbolIds, size_t length, size_t symbols)
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols)
     : OccurrenceIndex((Index)length, (Index)symbols) {
     //
     // Collect each symbol's positions, then pack one BitVector per symbol.
@@ -72,7 +74,7 @@ namespace lcs::algorithms {
     std::vector<std::vector<Index>> positions(symbols);
     for (size_t p = 0; p < length; p++) {
       auto symbol = symbolIds[p];
-      if (symbol != NoIndex)
+      if (symbol != IdNoIndex<Id>())
         positions[(size_t)symbol].push_back((Index)p);
     }
     bit_.reserve(symbols);
@@ -94,8 +96,9 @@ namespace lcs::algorithms {
     return r > 0 ? (Index)b.select(r - 1) : NoIndex;
   }
 
+  template<typename Id>
   BitPlaneIndex::BitPlaneIndex(
-    const std::vector<Index>& symbolIds, size_t length, size_t symbols)
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols)
     : OccurrenceIndex((Index)length, (Index)symbols) {
     //
     // Map NoIndex to a sentinel id == symbols so it occupies a bit-pattern no
@@ -107,7 +110,7 @@ namespace lcs::algorithms {
     bool hasNoIndex = false;
     for (size_t p = 0; p < length; p++) {
       auto id = symbolIds[p];
-      if (id == NoIndex) {
+      if (id == IdNoIndex<Id>()) {
         hasNoIndex = true;
         mapped[p] = (Index)symbols;
       }
@@ -231,8 +234,9 @@ namespace lcs::algorithms {
     }
   }
 
+  template<typename Id>
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
-    const std::vector<Index>& symbolIds, size_t length, size_t symbols,
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols,
     OccurrenceIndex::Type type) {
     //
     // Automatic resolves to the fastest representation that fits the budget.
@@ -271,5 +275,20 @@ namespace lcs::algorithms {
       return nullptr;                   // unreachable
     }
   }
+
+  //
+  // Explicit instantiations for the two symbol-id widths: the narrow uint8_t
+  // ids used for small alphabets and the Index-width ids used otherwise.
+  //
+  template DenseIndex::DenseIndex(const std::vector<uint8_t>&, size_t, size_t);
+  template DenseIndex::DenseIndex(const std::vector<Index>&, size_t, size_t);
+  template BitVectorIndex::BitVectorIndex(const std::vector<uint8_t>&, size_t, size_t);
+  template BitVectorIndex::BitVectorIndex(const std::vector<Index>&, size_t, size_t);
+  template BitPlaneIndex::BitPlaneIndex(const std::vector<uint8_t>&, size_t, size_t);
+  template BitPlaneIndex::BitPlaneIndex(const std::vector<Index>&, size_t, size_t);
+  template std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex<uint8_t>(
+    const std::vector<uint8_t>&, size_t, size_t, OccurrenceIndex::Type);
+  template std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex<Index>(
+    const std::vector<Index>&, size_t, size_t, OccurrenceIndex::Type);
 
 } // namespace lcs::algorithms

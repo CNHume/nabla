@@ -30,6 +30,7 @@
 #include <iterator>                     // for back_inserter
 #include <memory>                       // for make_shared
 #include <unordered_map>                // for pointer -> symbol id
+#include <unordered_set>                // for code-point width pre-pass
 #include <utility>                      // for move
 #include <vector>                       // for vector
 
@@ -61,7 +62,8 @@ namespace lcs::algorithms {
   // One line per comparison: RickSpace tables the shorter (s1) and longer
   // (s2) strings independently, so the two may differ.
   //
-  void RickSpace::ReportIndex(const OccurrenceTable& occ) {
+  template<typename Id>
+  void RickSpace::ReportIndex(const OccurrenceTable<Id>& occ) {
     if (isverbose)
       cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
         OccurrenceIndex::Name(occ.index1->type()),
@@ -74,7 +76,8 @@ namespace lcs::algorithms {
   // pMax sweeps; once it fixes the actual LCS length p, FindMidpoint refines
   // the bound toward the true total (see the crossing test below).
   //
-  void RickSpace::SetContourBound(OccurrenceTable& occ, uint64_t pMax) {
+  template<typename Id>
+  void RickSpace::SetContourBound(OccurrenceTable<Id>& occ, uint64_t pMax) {
     occ.contourBound = pMax;
   }
 
@@ -84,7 +87,8 @@ namespace lcs::algorithms {
   // null only the length is wanted, so one forward/backward contour alternation
   // (FindMidpoint) suffices and the recursion is skipped.
   //
-  Length RickSpace::Solve(shared_ptr<Pair>* pairs, const OccurrenceTable& occ,
+  template<typename Id>
+  Length RickSpace::Solve(shared_ptr<Pair>* pairs, const OccurrenceTable<Id>& occ,
     size_t size1, size_t size2, Progress* progress) {
     if (pairs == nullptr)
       return FindMidpoint(occ, 0, size1, 0, size2, progress).length;
@@ -122,9 +126,9 @@ namespace lcs::algorithms {
   // This is the "LeftPos/TopPos" preprocessing that lets each contour scan jump
   // straight to the next (or previous) occurrence vs. binary-searching a list.
   //
-  RickSpace::OccurrenceTable RickSpace::BuildOccurrenceTable(
+  RickSpace::OccurrenceTable<Index> RickSpace::BuildOccurrenceTable(
     const MATCHES& matches, size_t size1, size_t size2) {
-    OccurrenceTable occ;
+    OccurrenceTable<Index> occ;
     occ.rows = (int64_t)size1;
     occ.columns = (int64_t)size2;
 
@@ -196,21 +200,22 @@ namespace lcs::algorithms {
   // points in s2.  No match lists are materialized, so the preprocessing stays
   // linear even when the number of matches r would be quadratic.
   //
-  RickSpace::OccurrenceTable RickSpace::BuildOccurrenceTable(
+  template<typename Id>
+  RickSpace::OccurrenceTable<Id> RickSpace::BuildOccurrenceTable(
     const u32string& s1, const u32string& s2) {
-    OccurrenceTable occ;
+    OccurrenceTable<Id> occ;
     occ.rows = (int64_t)s1.size();
     occ.columns = (int64_t)s2.size();
 
     // Compress the code points of s2 (the tabled string) to dense ids.
-    unordered_map<char32_t, Index> charToId;
-    vector<Index> s2Id(s2.size(), NoIndex);
+    unordered_map<char32_t, Id> charToId;
+    vector<Id> s2Id(s2.size(), IdNoIndex<Id>());
     for (size_t columnIndex = 0; columnIndex < s2.size(); columnIndex++) {
       auto codePoint = s2[columnIndex];
       auto found = charToId.find(codePoint);
-      Index symbolId;
+      Id symbolId;
       if (found == charToId.end()) {
-        symbolId = (Index)charToId.size();
+        symbolId = (Id)charToId.size();
         charToId.emplace(codePoint, symbolId);
       }
       else {
@@ -236,8 +241,8 @@ namespace lcs::algorithms {
     for (auto columnSymbol : occ.colId)
       count2[columnSymbol]++;
 
-    // rowId[i] = symbol id of s1[i], or NoIndex when it never occurs in s2.
-    occ.rowId.assign(s1.size(), NoIndex);
+    // rowId[i] = symbol id of s1[i], or IdNoIndex when it never occurs in s2.
+    occ.rowId.assign(s1.size(), IdNoIndex<Id>());
     for (size_t rowIndex = 0; rowIndex < s1.size(); rowIndex++) {
       auto found = charToId.find(s1[rowIndex]);
       if (found != charToId.end()) {
@@ -266,7 +271,8 @@ namespace lcs::algorithms {
   // only.  Symbols compare by compressed id (occ.rowId == occ.colId), so the scan
   // is O(1) per position and the no-affix case costs a single comparison.
   //
-  void RickSpace::Trim(const OccurrenceTable& occ,
+  template<typename Id>
+  void RickSpace::Trim(const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1,
     size_t& prefix, size_t& suffix) {
     auto rowCount = row1 - row0;
@@ -288,8 +294,9 @@ namespace lcs::algorithms {
   // This mirrors modes::TrimAndCompare(), which trims and reattaches in delta
   // space; here the affix matches are emitted directly as (row, column) pairs.
   //
+  template<typename Id>
   void RickSpace::Hirschberg(
-    const OccurrenceTable& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    const OccurrenceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
     vector<Match>& out, Progress* progress) {
     if (row0 >= row1 || column0 >= column1)
       return;
@@ -311,8 +318,9 @@ namespace lcs::algorithms {
     }
   }
 
+  template<typename Id>
   void RickSpace::HirschbergCore(
-    const OccurrenceTable& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    const OccurrenceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
     vector<Match>& out, Progress* progress) {
     if (row0 >= row1 || column0 >= column1)
       return;
@@ -360,7 +368,8 @@ namespace lcs::algorithms {
     Hirschberg(occ, rowIndex + 1, row1, columnIndex + 1, column1, out, progress);
   }
 
-  RickSpace::Result RickSpace::FindMidpoint(const OccurrenceTable& occ,
+  template<typename Id>
+  RickSpace::Result RickSpace::FindMidpoint(const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1,
     Progress* progress) {
     Result result;
@@ -501,7 +510,8 @@ namespace lcs::algorithms {
   // FC[1]: dominant rank-1 matches of the sub-problem [row0, row1) x [column0, column1).
   // This is the dual diagonal sweep with no predecessor contour.
   //
-  RickSpace::Contour RickSpace::FirstForward(const OccurrenceTable& occ,
+  template<typename Id>
+  RickSpace::Contour RickSpace::FirstForward(const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     return NextForward(Contour{}, occ, row0, row1, column0, column1);
   }
@@ -514,8 +524,9 @@ namespace lcs::algorithms {
   // stopped by the lmin completeness test once a dominant match has both components
   // within the current diagonal.  This bounds each contour's work at O(min{m, n-p}).
   //
+  template<typename Id>
   RickSpace::Contour RickSpace::NextForward(
-    const Contour& contour, const OccurrenceTable& occ,
+    const Contour& contour, const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     Contour rowMatches;
     Contour colMatches;
@@ -567,7 +578,7 @@ namespace lcs::algorithms {
       while (matchesAbove < contour.size() && contour[matchesAbove].row < (Index)rowIndex)
         matchesAbove++;
       auto rowId = occ.rowId[(size_t)rowIndex];
-      if (rowId != NoIndex && (contour.empty() || matchesAbove > 0)) {
+      if (rowId != IdNoIndex<Id>() && (contour.empty() || matchesAbove > 0)) {
         auto lower = columnIndex;       // first occurrence at/after the diagonal column (horizontal)
         if (matchesAbove > 0)
           lower = max(lower, (size_t)contour[matchesAbove - 1].column + 1);
@@ -587,7 +598,7 @@ namespace lcs::algorithms {
       while (leftSources > 0 && contour[leftSources - 1].column < (Index)columnIndex)
         leftSources--;
       auto colId = occ.colId[(size_t)columnIndex];
-      if (colId != NoIndex && (contour.empty() || leftSources < contour.size())) {
+      if (colId != IdNoIndex<Id>() && (contour.empty() || leftSources < contour.size())) {
         auto lower = rowIndex + 1;      // first occurrence below the diagonal row (vertical)
         if (leftSources < contour.size())
           lower = max(lower, (size_t)contour[leftSources].row + 1);
@@ -629,7 +640,8 @@ namespace lcs::algorithms {
   // BC[1]: dominant (maximal) rank-1 matches,
   // the backward dual sweep applied with no predecessor contour.
   //
-  RickSpace::Contour RickSpace::FirstBackward(const OccurrenceTable& occ,
+  template<typename Id>
+  RickSpace::Contour RickSpace::FirstBackward(const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     return NextBackward(Contour{}, occ, row0, row1, column0, column1);
   }
@@ -642,8 +654,9 @@ namespace lcs::algorithms {
   // and a column sweep for the backward vertical stripe, interleaved over
   // the anti-diagonal and stopped by the symmetric completeness test.
   //
+  template<typename Id>
   RickSpace::Contour RickSpace::NextBackward(
-    const Contour& contour, const OccurrenceTable& occ,
+    const Contour& contour, const OccurrenceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     Contour rowMatches;
     Contour colMatches;
@@ -694,7 +707,7 @@ namespace lcs::algorithms {
       while (matchesBelow > 0 && contour[matchesBelow - 1].row > (Index)rowIndex)
         matchesBelow--;
       auto rowId = occ.rowId[(size_t)rowIndex];
-      if (rowId != NoIndex && (contour.empty() || matchesBelow < contour.size())) {
+      if (rowId != IdNoIndex<Id>() && (contour.empty() || matchesBelow < contour.size())) {
         bool active = true;
         auto upper = columnIndex;       // rank 1: rightmost occurrence at/left of the diagonal column
         if (matchesBelow < contour.size()) {
@@ -721,7 +734,7 @@ namespace lcs::algorithms {
       while (rightSources < contour.size() && contour[rightSources].column > (Index)columnIndex)
         rightSources++;
       auto colId = occ.colId[(size_t)columnIndex];
-      if (colId != NoIndex && (contour.empty() || rightSources > 0) && rowIndex > row0) {
+      if (colId != IdNoIndex<Id>() && (contour.empty() || rightSources > 0) && rowIndex > row0) {
         bool active = true;
         auto upper = (int64_t)rowIndex - 1;     // rank 1: bottommost occurrence above the diagonal row
         if (rightSources > 0) {
@@ -835,17 +848,28 @@ namespace lcs::algorithms {
     // materialized, so this path stays feasible for very long strings.
     //
     ResetCounters();
-    auto occ = BuildOccurrenceTable(s1, s2);
-    ReportIndex(occ);
-    auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);
-    if (statistics) {
-      statistics->algorithm = Algorithm::RickSpace;
-      statistics->candidates = Candidates;
-      statistics->rows = Rows;
-      statistics->contours = Contours;
-      statistics->symbols = (uint64_t)occ.symbols;
-    }
-    return length;
+    //
+    // Count the distinct code points of s2 to choose the symbol-id width:
+    // uint8_t when the alphabet fits (the genome/ASCII case), Index otherwise.
+    //
+    unordered_set<char32_t> distinct;
+    for (auto c : s2)
+      distinct.insert(c);
+    auto run = [&](auto occ) {
+      ReportIndex(occ);
+      auto length = Solve(pairs, occ, s1.size(), s2.size(), progress);
+      if (statistics) {
+        statistics->algorithm = Algorithm::RickSpace;
+        statistics->candidates = Candidates;
+        statistics->rows = Rows;
+        statistics->contours = Contours;
+        statistics->symbols = (uint64_t)occ.symbols;
+      }
+      return length;
+    };
+    return distinct.size() < 256 ?
+      run(BuildOccurrenceTable<uint8_t>(s1, s2)) :
+      run(BuildOccurrenceTable<Index>(s1, s2));
   }
 
 } // namespace lcs::algorithms

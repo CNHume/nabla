@@ -41,10 +41,20 @@
 #include "lcs/algorithms/BitVector.h"
 
 #include <cstddef>                      // for size_t
+#include <limits>                       // for numeric_limits
 #include <memory>                       // for unique_ptr
 #include <vector>                       // for vector
 
 namespace lcs::algorithms {
+
+  //
+  // NoIndex sentinel for an id type: the type's maximum value.  The dense
+  // symbol ids are widened to Index only when handed to an OccurrenceIndex
+  // query, so a narrow id type (uint8_t) uses 0xFF as its sentinel instead of
+  // the Index-width NoIndex.
+  //
+  template<typename Id>
+  constexpr Id IdNoIndex() { return std::numeric_limits<Id>::max(); }
 
   //
   // Answers, per symbol id, the first (or last) position at/after (or at/before)
@@ -76,7 +86,8 @@ namespace lcs::algorithms {
   //
   class DenseIndex : public OccurrenceIndex {
   public:
-    DenseIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    template<typename Id>
+    DenseIndex(const std::vector<Id>& symbolIds, size_t length, size_t symbols);
     Index next(Index symbol, Index pos) const override {
       return next_[(size_t)symbol][(size_t)pos];
     }
@@ -94,7 +105,8 @@ namespace lcs::algorithms {
   //
   class BitVectorIndex : public OccurrenceIndex {
   public:
-    BitVectorIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    template<typename Id>
+    BitVectorIndex(const std::vector<Id>& symbolIds, size_t length, size_t symbols);
     Index next(Index symbol, Index pos) const override;
     Index prev(Index symbol, Index pos) const override;
     Type type() const override { return Type::BitVector; }
@@ -109,7 +121,8 @@ namespace lcs::algorithms {
   //
   class BitPlaneIndex : public OccurrenceIndex {
   public:
-    BitPlaneIndex(const std::vector<Index>& symbolIds, size_t length, size_t symbols);
+    template<typename Id>
+    BitPlaneIndex(const std::vector<Id>& symbolIds, size_t length, size_t symbols);
     Index next(Index symbol, Index pos) const override;
     Index prev(Index symbol, Index pos) const override;
     Type type() const override { return Type::BitPlane; }
@@ -127,8 +140,9 @@ namespace lcs::algorithms {
   // that fits a memory budget — Dense, then BitVector, then BitPlane for the
   // large-input, large-alphabet regime.
   //
+  template<typename Id>
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
-    const std::vector<Index>& symbolIds, size_t length, size_t symbols,
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols,
     OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic);
 
 } // namespace lcs::algorithms

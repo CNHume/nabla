@@ -97,13 +97,15 @@ namespace lcs::algorithms {
 
     //
     // O(1) next/previous occurrence tables over both strings.  rowId[row] is
-    // the symbol id of s1[row] and colId[column] that of s2[column] (NoIndex
+    // the symbol id of s1[row] and colId[column] that of s2[column] (IdNoIndex
     // when the symbol never occurs); index1/index2 answer the next/previous
-    // occurrence queries over s1/s2.
+    // occurrence queries over s1/s2.  Id is the symbol-id width: uint8_t for
+    // small alphabets, Index otherwise.
     //
+    template<typename Id>
     struct OccurrenceTable {
-      std::vector<Index> rowId;         // symbol id of each s1 position
-      std::vector<Index> colId;         // symbol id of each s2 position
+      std::vector<Id> rowId;            // symbol id of each s1 position
+      std::vector<Id> colId;            // symbol id of each s2 position
       std::unique_ptr<OccurrenceIndex> index1;  // next/prev over s1 (rows)
       std::unique_ptr<OccurrenceIndex> index2;  // next/prev over s2 (columns)
       int64_t rows = 0;                 // size1
@@ -112,36 +114,48 @@ namespace lcs::algorithms {
       mutable uint64_t contourBound = 0;// estimated contour sweeps, for progress
     };
 
-    void ReportIndex(const OccurrenceTable& occ);
-    Length Solve(std::shared_ptr<Pair>* pairs, const OccurrenceTable& occ,
+    template<typename Id>
+    void ReportIndex(const OccurrenceTable<Id>& occ);
+    template<typename Id>
+    Length Solve(std::shared_ptr<Pair>* pairs, const OccurrenceTable<Id>& occ,
       size_t size1, size_t size2, metrics::Progress* progress);
-    OccurrenceTable BuildOccurrenceTable(const MATCHES& matches, size_t size1, size_t size2);
-    OccurrenceTable BuildOccurrenceTable(const std::u32string& s1, const std::u32string& s2);
-    void Trim(const OccurrenceTable& occ,
+    OccurrenceTable<Index> BuildOccurrenceTable(const MATCHES& matches, size_t size1, size_t size2);
+    template<typename Id>
+    OccurrenceTable<Id> BuildOccurrenceTable(const std::u32string& s1, const std::u32string& s2);
+    template<typename Id>
+    void Trim(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
       size_t& prefix, size_t& suffix);
-    void Hirschberg(const OccurrenceTable& occ,
+    template<typename Id>
+    void Hirschberg(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
       std::vector<Match>& out, metrics::Progress* progress);
-    void HirschbergCore(const OccurrenceTable& occ,
+    template<typename Id>
+    void HirschbergCore(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
       std::vector<Match>& out, metrics::Progress* progress);
-    Result FindMidpoint(const OccurrenceTable& occ,
+    template<typename Id>
+    Result FindMidpoint(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1,
       metrics::Progress* progress);
     Contour CutForward(const Contour& forward, const Contour& backward);
     Contour CutBackward(const Contour& backward, const Contour& forward);
-    Contour FirstForward(const OccurrenceTable& occ,
+    template<typename Id>
+    Contour FirstForward(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1);
-    Contour NextForward(const Contour& contour, const OccurrenceTable& occ,
+    template<typename Id>
+    Contour NextForward(const Contour& contour, const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1);
-    Contour FirstBackward(const OccurrenceTable& occ,
+    template<typename Id>
+    Contour FirstBackward(const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1);
-    Contour NextBackward(const Contour& contour, const OccurrenceTable& occ,
+    template<typename Id>
+    Contour NextBackward(const Contour& contour, const OccurrenceTable<Id>& occ,
       size_t row0, size_t row1, size_t column0, size_t column1);
     bool Crossed(const Contour& forward, const Contour& backward);
     Match Midpoint(const Contour& forward, const Contour& backward);
-    void SetContourBound(OccurrenceTable& occ, uint64_t pMax);
+    template<typename Id>
+    void SetContourBound(OccurrenceTable<Id>& occ, uint64_t pMax);
   };
 
 } // namespace lcs::algorithms
