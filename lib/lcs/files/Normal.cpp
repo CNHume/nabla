@@ -21,6 +21,7 @@
 
 using namespace std;
 using namespace lcs::files;
+using lcs::Index;                       // for the file-local normalize helpers
 
 //
 // Normalize() applies the ignoreCase and ignoreSpaceStandard options,
@@ -65,21 +66,6 @@ void Normal::NormalSpace(const string& input, string& output) {
       allowSpace = false;
     }
   }
-}
-
-//
-// Code-point normalization for modes::Text character comparison.
-//
-
-void Normal::Normalize(const u32string& input, u32string& output,
-  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
-  if (ignoreSpaceStandard || ignoreSpaceUnicode)
-    NormalSpace(input, output, ignoreSpaceUnicode);
-  else
-    output = input;
-
-  if (ignoreCase)
-    NormalCase(output);
 }
 
 char32_t Normal::ToLower(char32_t c) {
@@ -146,78 +132,100 @@ bool Normal::IsUnicodeSpace(char32_t c) {
     || c == U'\u202F' || c == U'\u205F' || c == U'\u3000';
 }
 
-void Normal::NormalCase(u32string& input) {
-  for (auto& c : input)
-    c = ToLower(c);
+//
+// Code-point normalization for modes::Text character comparison, preserving
+// the source width.  A narrow (one-byte) input normalizes to narrow output
+// because case folding and the < 256 space points never widen a byte; only
+// the output container type differs between the narrow and wide paths.
+//
+namespace {
+  template<typename Out>
+  void NormalCaseOut(Out& output) {
+    for (auto& c : output)
+      c = (typename Out::value_type)Normal::ToLower((char32_t)c);
+  }
+
+  template<typename Out>
+  void NormalSpaceOut(const CodePoints& input, Out& output,
+    vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
+    auto isSpace = ignoreSpaceUnicode ? Normal::IsUnicodeSpace : Normal::IsCSpace;
+    // outer (right) trim
+    size_t end = input.size();
+    while (end > 0 && isSpace(input[end - 1]))
+      end--;
+
+    output.clear();
+    mapBegin.clear();
+    mapEnd.clear();
+    output.reserve(end);
+    mapBegin.reserve(end);
+    mapEnd.reserve(end);
+
+    // Skip leading whitespace.
+    size_t i = 0;
+    while (i < end && isSpace(input[i]))
+      i++;
+
+    while (i < end) {
+      if (!isSpace(input[i])) {
+        output.push_back((typename Out::value_type)input[i]);
+        mapBegin.push_back((Index)i);
+        mapEnd.push_back((Index)i + 1);
+        i++;
+      }
+      else {
+        //
+        // Collapse an internal whitespace run to a single space
+        // whose original span is the whole run [runStart, i).
+        //
+        auto runStart = i;
+        while (i < end && isSpace(input[i]))
+          i++;
+        output.push_back((typename Out::value_type)U' ');
+        mapBegin.push_back((Index)runStart);
+        mapEnd.push_back((Index)i);
+      }
+    }
+  }
 }
 
-void Normal::NormalSpace(const u32string& input, u32string& output,
+void Normal::Normalize(const CodePoints& input, CodePoints& output,
+  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+  auto run = [&](auto out) {
+    using Out = decltype(out);
+    if (ignoreSpaceStandard || ignoreSpaceUnicode) {
+      vector<Index> mapBegin, mapEnd;
+      NormalSpaceOut(input, out, mapBegin, mapEnd, ignoreSpaceUnicode);
+    }
+    else {
+      out.reserve(input.size());
+      for (size_t i = 0; i < input.size(); i++)
+        out.push_back((typename Out::value_type)input[i]);
+    }
+    if (ignoreCase)
+      NormalCaseOut(out);
+    return out;
+  };
+  output = input.narrow() ?
+    CodePoints(run(ByteCodePoints{})) :
+    CodePoints(run(u32string{}));
+}
+
+void Normal::NormalSpace(const CodePoints& input, CodePoints& output,
   bool ignoreSpaceUnicode) {
   vector<Index> mapBegin, mapEnd;
   NormalSpace(input, output, mapBegin, mapEnd, ignoreSpaceUnicode);
 }
 
-void Normal::NormalSpace(const u32string& input, u32string& output,
+void Normal::NormalSpace(const CodePoints& input, CodePoints& output,
   vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
-  auto isSpace = ignoreSpaceUnicode ? IsUnicodeSpace : IsCSpace;
-  // outer (right) trim
-  size_t end = input.size();
-  while (end > 0 && isSpace(input[end - 1]))
-    end--;
-
-  output.clear();
-  mapBegin.clear();
-  mapEnd.clear();
-  output.reserve(end);
-  mapBegin.reserve(end);
-  mapEnd.reserve(end);
-
-  // Skip leading whitespace.
-  size_t i = 0;
-  while (i < end && isSpace(input[i]))
-    i++;
-
-  while (i < end) {
-    if (!isSpace(input[i])) {
-      output.push_back(input[i]);
-      mapBegin.push_back((Index)i);
-      mapEnd.push_back((Index)i + 1);
-      i++;
-    }
-    else {
-      //
-      // Collapse an internal whitespace run to a single space
-      // whose original span is the whole run [runStart, i).
-      //
-      auto runStart = i;
-      while (i < end && isSpace(input[i]))
-        i++;
-      output.push_back(U' ');
-      mapBegin.push_back((Index)runStart);
-      mapEnd.push_back((Index)i);
-    }
-  }
-}
-
-//
-// CodePoints overloads widen to 32-bit code points and delegate.  Normalization
-// always produces 32-bit output; the no-op fast path (NormalizeIfNeeded) returns
-// the narrow input unchanged, so the widening copy here is only paid when a
-// normalization option is actually requested.
-//
-void Normal::Normalize(const CodePoints& input, u32string& output,
-  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
-  Normalize(input.AsWide(), output, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-}
-
-void Normal::NormalSpace(const CodePoints& input, u32string& output,
-  bool ignoreSpaceUnicode) {
-  NormalSpace(input.AsWide(), output, ignoreSpaceUnicode);
-}
-
-void Normal::NormalSpace(const CodePoints& input, u32string& output,
-  vector<Index>& mapBegin, vector<Index>& mapEnd, bool ignoreSpaceUnicode) {
-  NormalSpace(input.AsWide(), output, mapBegin, mapEnd, ignoreSpaceUnicode);
+  auto run = [&](auto out) {
+    NormalSpaceOut(input, out, mapBegin, mapEnd, ignoreSpaceUnicode);
+    return out;
+  };
+  output = input.narrow() ?
+    CodePoints(run(ByteCodePoints{})) :
+    CodePoints(run(u32string{}));
 }
 
 //

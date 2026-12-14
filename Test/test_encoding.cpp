@@ -13,6 +13,7 @@
 // points.
 //
 #include "doctest/doctest.h"
+#include "lcs/files/Normal.h"
 #include "lcs/modes/Text.h"
 
 #include <string>
@@ -23,6 +24,7 @@ using namespace lcs;
 using namespace std;
 using files::CodePoints;
 using files::Encoding;
+using files::Normal;
 using modes::Text;
 
 namespace {
@@ -80,5 +82,33 @@ TEST_CASE("UTF-8 decode picks the narrowest representation") {
     CHECK(wide.size() == 2);
     CHECK(wide[0] == U'a');
     CHECK(wide[1] == U'\u20AC');
+  }
+}
+
+TEST_CASE("normalization preserves the code-point width") {
+  // Case folding stays in byte range, so a narrow input normalizes narrow.
+  {
+    CodePoints in = Encoding::DecodeUtf8("Hello World");
+    CodePoints out;
+    Normal::Normalize(in, out, true, false, false);      // -i only
+    CHECK(in.narrow());
+    CHECK(out.narrow());
+    CHECK(out == CodePoints(u32string(U"hello world")));
+  }
+  // Space collapse stays in byte range, so a narrow input normalizes narrow.
+  {
+    CodePoints in = Encoding::DecodeUtf8("a\t b");
+    CodePoints out;
+    Normal::Normalize(in, out, false, true, false);      // -b only
+    CHECK(out.narrow());
+    CHECK(out == CodePoints(u32string(U"a b")));
+  }
+  // A wide input stays wide.
+  {
+    CodePoints in = Encoding::DecodeUtf8("a\xE2\x82\xAC" "b");  // 'a', U+20AC, 'b'
+    CodePoints out;
+    Normal::Normalize(in, out, true, false, false);      // -i only
+    CHECK(!in.narrow());
+    CHECK(!out.narrow());
   }
 }

@@ -62,14 +62,14 @@ namespace lcs::modes {
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
     Index index = 0;
-    u32string buffer;
+    CodePoints buffer;
     Normal::Normalize(s2, buffer, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-    for (const auto& it : buffer)
-      columnsMatchedByChar[it].push_back(index++);
+    for (size_t i = 0; i < buffer.size(); i++)
+      columnsMatchedByChar[buffer[i]].push_back(index++);
 
     Normal::Normalize(s1, buffer, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-    for (const auto& it : buffer) {
-      auto& dq2 = columnsMatchedByChar[it];
+    for (size_t i = 0; i < buffer.size(); i++) {
+      auto& dq2 = columnsMatchedByChar[buffer[i]];
       columnsMatchedByRow.push_back(&dq2);
       count += dq2.size();
     }
@@ -107,16 +107,15 @@ namespace lcs::modes {
       // spans back to the original strings.  The number of code points
       // changes under collapse, so indices must be remapped.
       //
-      u32string t1, t2;
+      CodePoints t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
       auto size1 = t1.size();
       auto size2 = t2.size();
-      CodePoints c1(std::move(t1)), c2(std::move(t2));
       auto length = (this->*compare)(
         intervals, statistics, progress,
-        c1, c2, algorithm,
+        t1, t2, algorithm,
         ignoreCase, false, false);
       Delta::Context(*intervals, size1, size2, prefix, suffix);
       if (isjoin)
@@ -158,16 +157,15 @@ namespace lcs::modes {
         ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
 
     if (ignoreSpaceStandard) {
-      u32string t1, t2;
+      CodePoints t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
       Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
       Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
       auto size1 = t1.size();
       auto size2 = t2.size();
-      CodePoints c1(std::move(t1)), c2(std::move(t2));
       auto length = (this->*compare)(
         intervals, statistics, progress,
-        c1, c2, algorithm,
+        t1, t2, algorithm,
         ignoreCase, false, false);
       auto deltas = Delta::Complement(*intervals, size1, size2);
       Delta::Context(deltas, size1, size2, prefix, suffix);
@@ -207,9 +205,7 @@ namespace lcs::modes {
     const CodePoints& s, CodePoints& scratch,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
     if (ignoreCase || ignoreSpaceStandard || ignoreSpaceUnicode) {
-      u32string wide;
-      Normal::Normalize(s, wide, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      scratch = CodePoints(std::move(wide));
+      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       return scratch;
     }
     return s;

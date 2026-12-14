@@ -36,23 +36,14 @@ namespace lcs::files {
     static bool IsCSpace(char32_t c);       // C locale: six ASCII whitespace
     static bool IsUnicodeSpace(char32_t c); // all 25 Unicode White_Space points
 
-    // Code-point overloads used by modes::Text character comparison.
-    static void Normalize(const std::u32string& input, std::u32string& output,
+    // Code-point normalization used by modes::Text character comparison.
+    // Width-preserving: a narrow (one-byte) input normalizes to narrow output,
+    // because case folding and the < 256 space points never widen a byte.
+    static void Normalize(const CodePoints& input, CodePoints& output,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
-    static void NormalCase(std::u32string& input);
-    static void NormalSpace(const std::u32string& input, std::u32string& output,
+    static void NormalSpace(const CodePoints& input, CodePoints& output,
       bool ignoreSpaceUnicode = false);
-    static void NormalSpace(const std::u32string& input, std::u32string& output,
-      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreSpaceUnicode = false);
-    //
-    // CodePoints overloads delegate by widening: normalization always produces
-    // 32-bit output, and the caller's no-op fast path never reaches here.
-    //
-    static void Normalize(const CodePoints& input, std::u32string& output,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
-    static void NormalSpace(const CodePoints& input, std::u32string& output,
-      bool ignoreSpaceUnicode = false);
-    static void NormalSpace(const CodePoints& input, std::u32string& output,
+    static void NormalSpace(const CodePoints& input, CodePoints& output,
       std::vector<Index>& mapBegin, std::vector<Index>& mapEnd, bool ignoreSpaceUnicode = false);
     static char32_t ToLower(char32_t c);
 
