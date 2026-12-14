@@ -190,6 +190,14 @@ namespace lcs::modes {
   }
 
   //
+  // -v diagnostic label: "single-byte" announces the narrow (1 byte per code
+  // point) representation, "32-bit" the wide fallback.
+  //
+  static const char* WidthLabel(const CodePoints& s) {
+    return s.narrow() ? "single-byte" : "32-bit";
+  }
+
+  //
   // Returns `s` unchanged when no normalization was requested, otherwise the
   // normalized copy in `scratch`.  Skipping the copy keeps the genome-scale
   // path from holding a second copy of each input when normalization is a
@@ -211,8 +219,11 @@ namespace lcs::modes {
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
-    if (isverbose_)
+    if (isverbose_) {
       cerr << format("Started at {}\n", Duration::WallClock());
+      cerr << format("Code points: {} over s1 and {} over s2.\n",
+        WidthLabel(s1), WidthLabel(s2));
+    }
     Duration duration;                    // time the algorithm
     //
     // A null delta pointer is the length-only flag: forward it to the
