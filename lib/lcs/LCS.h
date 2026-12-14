@@ -33,10 +33,8 @@
 #include "lcs/Types.h"
 #include "lcs/Delta.h"
 
-#include <cstdint>                      // for uint32_t
 #include <deque>
 #include <memory>                       // for shared_ptr
-#include <string>
 
 namespace lcs {
 
