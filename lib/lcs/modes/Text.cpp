@@ -186,6 +186,22 @@ namespace lcs::modes {
     return length;
   }
 
+  //
+  // Returns `s` unchanged when no normalization was requested, otherwise the
+  // normalized copy in `scratch`.  Skipping the copy keeps the genome-scale
+  // path from holding a second copy of each input when normalization is a
+  // no-op (the common case for FASTA sequences).
+  //
+  static const u32string& NormalizeIfNeeded(
+    const u32string& s, u32string& scratch,
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+    if (ignoreCase || ignoreSpaceStandard || ignoreSpaceUnicode) {
+      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      return scratch;
+    }
+    return s;
+  }
+
   Length Text::Compare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const u32string& s1, const u32string& s2, Algorithm algorithm,
@@ -261,9 +277,9 @@ namespace lcs::modes {
       // sweep.  Find() guards the D budget and aborts on a dissimilar input.
       //
       u32string ns1, ns2;
-      Normal::Normalize(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      Normal::Normalize(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      length = Myers::Find(ppairs, statistics, ns1, ns2);
+      const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      length = Myers::Find(ppairs, statistics, a1, a2);
       break;
     }
     case Algorithm::Matches: {
@@ -289,11 +305,11 @@ namespace lcs::modes {
       //
       RickSpace rick(isverbose_);
       u32string ns1, ns2;
-      Normal::Normalize(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      Normal::Normalize(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      auto isswapped = ns2.size() < ns1.size();
-      const auto& shorter = isswapped ? ns2 : ns1;
-      const auto& longer = isswapped ? ns1 : ns2;
+      const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      auto isswapped = a2.size() < a1.size();
+      const auto& shorter = isswapped ? a2 : a1;
+      const auto& longer = isswapped ? a1 : a2;
       if (algorithm == Algorithm::RickTime) {
         try {
           length = RickTime::Find(ppairs, statistics, progress, shorter, longer);
