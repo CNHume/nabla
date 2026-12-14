@@ -27,15 +27,17 @@
 #include <string>                       // for u32string
 #include <utility>                      // for move
 #include <variant>                      // for variant
+#include <vector>                       // for vector
 
 namespace lcs::files {
 
   //
   // Code points stored one per byte — only valid when every code point < 256.
-  // This is a basic_string<uint8_t> rather than a std::u8string because the
-  // elements are code points, not UTF-8 encoded bytes.
+  // A vector<uint8_t> rather than a std::basic_string<uint8_t>: the standard
+  // does not require char_traits<unsigned char>, so libc++ rejects the string
+  // form, and the elements are code points, not UTF-8 encoded bytes.
   //
-  using ByteCodePoints = std::basic_string<uint8_t>;
+  using ByteCodePoints = std::vector<uint8_t>;
 
   class CodePoints {
   public:
