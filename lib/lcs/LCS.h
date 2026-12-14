@@ -37,7 +37,6 @@
 #include <deque>
 #include <memory>                       // for shared_ptr
 #include <string>
-#include <unordered_map>                //[C++11]
 
 namespace lcs {
 
