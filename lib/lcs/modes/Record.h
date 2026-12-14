@@ -82,7 +82,7 @@ namespace lcs::modes {
 
   protected:
     static std::uint64_t Match(
-      MATCHES& columnsMatchedByRow, STRING_TO_INDEXES_MAP& columnsMatchedByString,
+      MATCHES& columnsMatchedByRow, MATCH_LISTS& matchLists,
       const RECORDS& r1, const RECORDS& r2,
       bool ignoreCase = false, bool ignoreSpaceStandard = false);
 

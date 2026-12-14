@@ -56,29 +56,36 @@ namespace lcs::modes {
   //
   // Find Matches
   //
-  // Match() avoids m*n comparisons by using STRING_TO_INDEXES_MAP to
-  // achieve O(m+n) performance, where m and n are the input lengths.
-  //
-  // The symbol space is larger for records, so the lookup time is
-  // O(log(m+n)), at most.
+  // Match() avoids m*n comparisons by interning each distinct normalized
+  // record to a dense id and storing the match lists keyed by that id.  The
+  // record-string keys live only in the transient interning table and are
+  // released when Match() returns; matchLists outlives it because
+  // columnsMatchedByRow holds pointers into it.
   //
   uint64_t Record::Match(
-    MATCHES& columnsMatchedByRow, STRING_TO_INDEXES_MAP& columnsMatchedByString,
+    MATCHES& columnsMatchedByRow, MATCH_LISTS& matchLists,
     const RECORDS& r1, const RECORDS& r2,
     bool ignoreCase, bool ignoreSpaceStandard) {
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
-    Index index = 0;
+    unordered_map<string, Index> stringToId;
     string buffer;
+    Index index = 0;
     for (const auto& it : r2) {
       Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-      columnsMatchedByString[buffer].push_back(index++);
+      auto [found, inserted] = stringToId.try_emplace(buffer, (Index)matchLists.size());
+      if (inserted)
+        matchLists.emplace_back();
+      matchLists[(size_t)found->second].push_back(index++);
     }
 
     for (const auto& it : r1) {
       Normal::Normalize(it, buffer, ignoreCase, ignoreSpaceStandard);
-      auto& dq2 = columnsMatchedByString[buffer];
+      auto [found, inserted] = stringToId.try_emplace(buffer, (Index)matchLists.size());
+      if (inserted)
+        matchLists.emplace_back();
+      auto& dq2 = matchLists[(size_t)found->second];
       columnsMatchedByRow.push_back(&dq2);
       count += dq2.size();
     }
@@ -268,10 +275,10 @@ namespace lcs::modes {
       isswapped = algorithm != Algorithm::Matches && r2.size() < r1.size();
       const auto& shorter = isswapped ? r2 : r1;
       const auto& longer = isswapped ? r1 : r2;
-      STRING_TO_INDEXES_MAP columnsMatchedByString;
-      MATCHES columnsMatchedByRow;      // holds references into columnsMatchedByString
+      MATCH_LISTS matchLists;
+      MATCHES columnsMatchedByRow;      // holds pointers into matchLists
       auto count = Match(
-        columnsMatchedByRow, columnsMatchedByString,
+        columnsMatchedByRow, matchLists,
         shorter, longer, ignoreCase, ignoreSpaceStandard);
       if (algorithm == Algorithm::Matches) {
         Analysis::WarnMatchCount(count, shorter.size(), longer.size());

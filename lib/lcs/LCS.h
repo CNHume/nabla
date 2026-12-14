@@ -53,7 +53,7 @@ namespace lcs {
 
   typedef std::deque<std::shared_ptr<Pair>> PAIRS;
   typedef std::deque<Index> INDEXES;
-  typedef std::unordered_map<std::string, INDEXES> STRING_TO_INDEXES_MAP;
+  typedef std::deque<INDEXES> MATCH_LISTS;      // match lists keyed by dense id
   typedef std::deque<INDEXES*> MATCHES;
 
 } // namespace lcs
