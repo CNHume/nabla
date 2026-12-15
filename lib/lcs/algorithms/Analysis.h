@@ -78,11 +78,12 @@ namespace lcs::algorithms {
     //
     // The edit distance below which an EXPLICIT -Ad length-only find runs.
     // Length-only Myers keeps only the previous frontier (O(D) memory), so the
-    // budget is bounded by the probe's O(D^2) allocation churn, not memory:
-    // 100,000 probes in tens of seconds even on divergent input.  Beyond this
-    // the probe itself dominates, so the find bails to -As/-At instead.
+    // budget is bounded by its O(N*D) sweep time, not memory: 1,000,000 costs
+    // minutes at chromosome scale and is still far faster than the Rick
+    // engines' O(p(n-p)) sweep at the same divergence.  Beyond it the find
+    // bails to -As/-At instead.
     //
-    static constexpr std::uint64_t FindBudget = 100000;
+    static constexpr std::uint64_t FindBudget = 1000000;
     // Match-count bound below which Hunt-Szymanski is preferred: r / shortest
     // ≤ SparseMatchCount means the matches are sparse; above it they are dense
     // and the dispatcher chooses RickTime for the length-only find or RickSpace
