@@ -206,6 +206,10 @@ namespace lcs::algorithms {
     colThresh[0] = NoIndex;
     int64_t low = 1;                      // smallest class not yet complete
 
+    // findlength (traceLCS == false): superseded under -Aa — the dispatch
+    // defers length-only to Myers (dense) or Hunt-Szymanski (sparse); see its
+    // two-walls map.  Retained for a direct null-pairs call.
+    //
     // Recorded dominant matches, grouped by rank.
     auto traceLCS = pairs != nullptr;
     vector<vector<DomMatch>> byRank;

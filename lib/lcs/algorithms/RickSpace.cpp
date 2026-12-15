@@ -91,6 +91,9 @@ namespace lcs::algorithms {
   template<typename Id>
   Length RickSpace::Solve(shared_ptr<Pair>* pairs, const OccurrenceTable<Id>& occ,
     size_t size1, size_t size2, Progress* progress) {
+    // findlength: superseded under -Aa — the dispatch defers length-only to
+    // Myers (dense) or Hunt-Szymanski (sparse); see its two-walls map.  This
+    // branch is retained for a direct null-pairs call.
     if (pairs == nullptr)
       return FindMidpoint(occ, 0, size1, 0, size2, progress).length;
 

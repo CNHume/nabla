@@ -220,9 +220,12 @@ namespace lcs::modes {
 
     if (algorithm == Algorithm::Automatic) {
       //
-      // Heuristic dispatch over records: probe Myers with a tight band, then
-      // choose among Hunt-Szymanski (sparse), RickTime (dense length-only), and
-      // RickSpace (dense reconstruction), with record strings as the symbols.
+      // Heuristic dispatch over records.  The findlength feasibility map has
+      // two walls and no third owner: N*D (Myers, dense) and r*log n
+      // (Hunt-Szymanski, sparse).  The dispatch probes Myers against the N*D
+      // wall, then routes sparse inputs to Hunt-Szymanski and the dense
+      // remainder to RickTime (length-only) or RickSpace (reconstruction) —
+      // the marginal, superseded dense-divergent fallback.
       //
       unordered_map<string, uint64_t> count1, count2;
       for (const auto& rec : r1)
