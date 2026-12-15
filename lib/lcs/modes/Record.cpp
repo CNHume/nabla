@@ -222,12 +222,14 @@ namespace lcs::modes {
           matches += count * found->second;
       }
       string reason;
+      auto threshold = intervals == nullptr ?
+        Analysis::FindThreshold : Analysis::EditThreshold;
       auto d = Myers::ProbeDistance(
-        r1, r2, (int64_t)Analysis::EditThreshold);
+        r1, r2, (int64_t)threshold);
       if (d >= 0) {
         algorithm = Algorithm::EditDistance;
         reason = format("Myers edit distance {} is within the {} threshold",
-          d, Analysis::EditThreshold);
+          d, threshold);
       }
       else {
         auto shorter = min(r1.size(), r2.size());

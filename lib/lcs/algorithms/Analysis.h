@@ -67,6 +67,14 @@ namespace lcs::algorithms {
     // from symbol counts, which is far too weak for balanced alphabets.
     //
     static constexpr std::uint64_t EditThreshold = 2000;
+    //
+    // The edit distance below which Myers is preferred by the -Aa dispatch for
+    // the LENGTH-ONLY find.  Length-only Myers keeps only the previous frontier
+    // (O(D) memory), not the O(D^2) reconstruction history, so the budget can be
+    // far higher.  It is bounded by the probe's O(D^2) cost rather than memory:
+    // 10,000 keeps the dispatch probe sub-second even on divergent input.
+    //
+    static constexpr std::uint64_t FindThreshold = 10000;
     // Match-count bound below which Hunt-Szymanski is preferred: r / shortest
     // ≤ SparseMatchCount means the matches are sparse; above it they are dense
     // and the dispatcher chooses RickTime for the length-only find or RickSpace
