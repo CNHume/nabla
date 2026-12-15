@@ -203,6 +203,7 @@ namespace lcs::modes {
     auto ppairs = intervals != nullptr ? &pairs : nullptr;
     Length length;
     bool isswapped = false;
+    int64_t findDistance = -1;            // D from the dispatch probe, when known
 
     if (algorithm == Algorithm::Automatic) {
       //
@@ -228,6 +229,7 @@ namespace lcs::modes {
         r1, r2, (int64_t)threshold);
       if (d >= 0) {
         algorithm = Algorithm::EditDistance;
+        findDistance = d;
         reason = format("Myers edit distance {} is within the {} threshold",
           d, threshold);
       }
@@ -278,7 +280,14 @@ namespace lcs::modes {
         length = Myers::Find(ppairs, statistics, nr1, nr2);
       }
       else {
-        length = Myers::Find(ppairs, statistics, r1, r2);
+        //
+        // Reuse the dispatch probe's D when no normalization was requested
+        // (the probe ran on r1/r2, which are compared in place here).
+        //
+        if (intervals == nullptr && findDistance >= 0)
+          length = Myers::FindLength(statistics, (Length)r1.size(), (Length)r2.size(), findDistance);
+        else
+          length = Myers::Find(ppairs, statistics, r1, r2);
       }
       break;
     }

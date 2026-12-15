@@ -71,6 +71,13 @@ namespace lcs::algorithms {
     static std::int64_t ProbeDistance(
       const std::vector<std::string>& r1, const std::vector<std::string>& r2,
       std::int64_t budget);
+    //
+    // The length from a known edit distance, without re-running the O(D^2)
+    // sweep.  The -Aa dispatch calls this for the length-only find once its
+    // probe has already determined D, so the sweep is not done twice.
+    //
+    static Length FindLength(
+      metrics::Statistics* statistics, Length m, Length n, std::int64_t distance);
   };
 
 } // namespace lcs::algorithms

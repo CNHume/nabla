@@ -306,4 +306,14 @@ namespace lcs::algorithms {
     return ProbeDistanceCore(r1, r2, budget);
   }
 
+  Length Myers::FindLength(
+    Statistics* statistics, Length m, Length n, int64_t distance) {
+    auto length = (Length)((m + n - (size_t)distance) / 2);
+    if (statistics) {
+      statistics->algorithm = Algorithm::EditDistance;
+      statistics->edits = (uint64_t)distance;
+    }
+    return length;
+  }
+
 } // namespace lcs::algorithms

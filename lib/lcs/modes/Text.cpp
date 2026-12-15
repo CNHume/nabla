@@ -228,6 +228,7 @@ namespace lcs::modes {
     shared_ptr<Pair> pairs;
     auto ppairs = deltas != nullptr ? &pairs : nullptr;
     Length length;
+    int64_t findDistance = -1;            // D from the dispatch probe, when known
 
     if (algorithm == Algorithm::Automatic) {
       //
@@ -253,6 +254,7 @@ namespace lcs::modes {
         s1, s2, (int64_t)threshold);
       if (d >= 0) {
         algorithm = Algorithm::EditDistance;
+        findDistance = d;
         reason = format("Myers edit distance {} is within the {} threshold",
           d, threshold);
       }
@@ -293,7 +295,15 @@ namespace lcs::modes {
       CodePoints ns1, ns2;
       const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      length = Myers::Find(ppairs, statistics, a1, a2);
+      //
+      // Reuse the dispatch probe's D when normalization was a no-op (the probe
+      // ran on s1/s2, so its D only matches a1/a2 when they are unchanged).
+      //
+      if (deltas == nullptr && findDistance >= 0 &&
+          !ignoreCase && !ignoreSpaceStandard && !ignoreSpaceUnicode)
+        length = Myers::FindLength(statistics, (Length)a1.size(), (Length)a2.size(), findDistance);
+      else
+        length = Myers::Find(ppairs, statistics, a1, a2);
       break;
     }
     case Algorithm::Matches: {
