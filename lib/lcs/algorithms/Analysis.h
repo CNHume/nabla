@@ -69,12 +69,13 @@ namespace lcs::algorithms {
     static constexpr std::uint64_t EditThreshold = 2000;
     //
     // The edit distance below which Myers is preferred by the -Aa dispatch for
-    // the LENGTH-ONLY find.  Length-only Myers keeps only the previous frontier
-    // (O(D) memory), not the O(D^2) reconstruction history, so the budget can be
-    // far higher.  It is bounded by the probe's O(D^2) cost rather than memory:
-    // 10,000 keeps the dispatch probe sub-second even on divergent input.
+    // the LENGTH-ONLY find.  Myers wins clearly over RickTime up to D ~ 250K
+    // (5.7x at 4% divergence, 4 Mbp); beyond that the margin shrinks toward
+    // parity, so the dispatch hands off to RickTime rather than chase a marginal
+    // win.  The cap also bounds the dispatch probe, whose cost is O(D^2/rate):
+    // 500,000 probes in a few minutes on divergent input.
     //
-    static constexpr std::uint64_t FindThreshold = 10000;
+    static constexpr std::uint64_t FindThreshold = 500000;
     //
     // The edit distance below which an EXPLICIT -Ad length-only find runs.
     // Length-only Myers keeps only the previous frontier (O(D) memory), so the
