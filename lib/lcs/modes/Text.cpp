@@ -230,6 +230,19 @@ namespace lcs::modes {
     Length length;
     int64_t findDistance = -1;            // D from the dispatch probe, when known
 
+    //
+    // Length-only: the Rick engines' findlength is superseded by Myers (dense)
+    // and Hunt-Szymanski (sparse), so an explicit -As/-At defers to the
+    // automatic findlength dispatch, which announces its choice under -v.
+    //
+    if (deltas == nullptr &&
+        (algorithm == Algorithm::RickSpace || algorithm == Algorithm::RickTime)) {
+      if (isverbose_)
+        cerr << format("Length-only: {} defers to the automatic findlength dispatch.\n",
+          Statistics::NameOf(algorithm));
+      algorithm = Algorithm::Automatic;
+    }
+
     if (algorithm == Algorithm::Automatic) {
       //
       // Heuristic dispatch: probe Myers with a tight band, then choose among
