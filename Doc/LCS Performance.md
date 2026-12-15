@@ -115,6 +115,59 @@ Measured at 40% edit: RickTime's recording is 3.9 GB at 100 Kbp and overflows at
 
 ---
 
+## Genome-scale memory
+
+The Rick engines' memory is linear in the input, so genome scale is a question of
+the *constant* — bytes per base pair — not the algorithm.  Three representations
+set that constant, and `v1.6.4` narrowed each one:
+
+- **Input code points** (`F3`): decoded text is one byte per code point when
+  every point is `< 256`, instead of 32-bit `char32_t`.
+- **Symbol ids** (`F2`): RickSpace's per-position `rowId`/`colId` are one byte
+  when the alphabet has `< 256` symbols, instead of `Index` (8 bytes under
+  nabla64).
+- **Normalization copy** (`F1`): no second, normalized copy is materialized when
+  no `-i`/`-b`/`-B` option is set.
+
+Measured at 46 Mbp (chr21, length-only, near-identical, `-X` so the full sequence
+is tabled), the same input on the pre-narrowing build (`d82f5ec`) and on `v1.6.4`:
+
+| engine | before | after | reduction |
+|---|---|---|---|
+| Myers (input only) | 706 MB · 2.0s | 156 MB · 1.6s | 4.5× |
+| RickSpace (input + tables) | 1836 MB · 13.4s | 608 MB · 12.8s | 3.0× |
+
+The wall time is unchanged — in fact slightly faster, since the narrow arrays move
+less memory.  The ~1.2 GB saved on RickSpace breaks down across the three
+narrowings above; no algorithm logic changed.
+
+### Scaling
+
+Length-only, near-identical, `-X` (Compare All) at increasing length:
+
+| length | Myers | RickSpace | RickTime |
+|---|---|---|---|
+| 46 Mbp | 156 MB · 1.6s | 608 MB · 12.8s | 5006 MB · 7.0s |
+| 100 Mbp | 323 MB · 3.4s | 1338 MB · 29.4s | 10 877 MB · 23.8s |
+| 250 Mbp | 737 MB · 8.2s | 3284 MB · 73.5s | OOM |
+
+Myers is input-bound (≈3 bytes/bp); RickSpace adds the `rowId`/`colId` and the
+occurrence index (≈13 bytes/bp).  Extrapolating RickSpace's 13 bytes/bp to a
+3 Gbp pair gives ~40 GB, versus ~120 GB for the pre-narrowing build — the ≈3×
+the same ratio measured at 46 Mbp.  (The host here has 12 GB, so 3 Gbp is an
+extrapolation, not a run.)
+
+### What the narrowing left untouched
+
+RickTime's find phase still builds **dense** `Index`-width next-occurrence tables
+(`s × (m + n) × 8 bytes` under nabla64) rather than the tiered
+Dense→BitVector→BitPlane index RickSpace uses, so it is the memory outlier: ~5 GB
+at 46 Mbp (versus RickSpace's 608 MB) and OOM past ~100 Mbp on a 12 GB host.
+Folding RickTime's tables into the same bit-packed occurrence index is the
+remaining memory frontier.
+
+---
+
 ## Affix Trimming
 
 Every table above uses random input, whose common prefix and suffix are
