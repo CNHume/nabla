@@ -128,7 +128,12 @@ namespace lcs::algorithms {
         throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
       auto m = s1.size();
       auto n = s2.size();
-      auto budget = Analysis::MyersBudget(m, n);
+      //
+      // Length-only keeps only the previous frontier (O(D) memory), so it can
+      // afford a far larger budget than reconstruction's O(D^2) history.
+      //
+      auto budget = pairs == nullptr ?
+        Analysis::FindBudget : Analysis::MyersBudget(m, n);
 
       //
       // Composition pre-filter: when the count-based lower bound already exceeds

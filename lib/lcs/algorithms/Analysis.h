@@ -75,6 +75,14 @@ namespace lcs::algorithms {
     // 10,000 keeps the dispatch probe sub-second even on divergent input.
     //
     static constexpr std::uint64_t FindThreshold = 10000;
+    //
+    // The edit distance below which an EXPLICIT -Ad length-only find runs.
+    // Length-only Myers keeps only the previous frontier (O(D) memory), so the
+    // budget is bounded by the probe's O(D^2) allocation churn, not memory:
+    // 100,000 probes in tens of seconds even on divergent input.  Beyond this
+    // the probe itself dominates, so the find bails to -As/-At instead.
+    //
+    static constexpr std::uint64_t FindBudget = 100000;
     // Match-count bound below which Hunt-Szymanski is preferred: r / shortest
     // ≤ SparseMatchCount means the matches are sparse; above it they are dense
     // and the dispatcher chooses RickTime for the length-only find or RickSpace
