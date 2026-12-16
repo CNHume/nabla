@@ -19,12 +19,14 @@
 //
 #include "lcs/algorithms/RickTime.h"
 #include "lcs/algorithms/Analysis.h"
+#include "lcs/algorithms/OccurrenceIndex.h"
 
 #include <algorithm>                    // for lower_bound, sort
 #include <cstdint>                      // for uint64_t
 #include <memory>                       // for make_shared
 #include <stdexcept>                    // for runtime_error
 #include <unordered_map>                // for symbol-id compression
+#include <unordered_set>                // for distinct-symbol counting
 #include <vector>
 
 using namespace std;
@@ -47,13 +49,15 @@ namespace lcs::algorithms {
     // The extra sentinel column keeps a "first occurrence > j" probe at a length
     // bound within range.
     //
+    template<typename Id>
     struct FlexTables {
-      vector<Index> id1;               // symbol id of s1[i]
-      vector<Index> id2;               // symbol id of s2[j]
-      vector<vector<Index>> next1;     // next1[id][j] over s1, j in [0, m]
-      vector<vector<Index>> next2;     // next2[id][j] over s2, j in [0, n]
+      vector<Id> id1;                  // symbol id of s1[i]
+      vector<Id> id2;                  // symbol id of s2[j]
+      unique_ptr<OccurrenceIndex> index1;  // next occurrence over s1
+      unique_ptr<OccurrenceIndex> index2;  // next occurrence over s2
       int64_t m = 0;
       int64_t n = 0;
+      int64_t symbols = 0;             // distinct symbols
     };
 
     // A recorded dominant match (coordinates in the shorter/longer strings).
@@ -65,21 +69,23 @@ namespace lcs::algorithms {
     //
     // Assign dense symbol ids to distinct code points.
     //
-    Index SymbolId(unordered_map<char32_t, Index>& charToId, char32_t c) {
+    template<typename Id>
+    Id SymbolId(unordered_map<char32_t, Id>& charToId, char32_t c) {
       auto it = charToId.find(c);
       if (it != charToId.end())
         return it->second;
-      auto id = (Index)charToId.size();
+      auto id = (Id)charToId.size();
       charToId.emplace(c, id);
       return id;
     }
 
-    FlexTables BuildTables(const CodePoints& s1, const CodePoints& s2) {
-      FlexTables t;
+    template<typename Id>
+    FlexTables<Id> BuildTables(const CodePoints& s1, const CodePoints& s2) {
+      FlexTables<Id> t;
       t.m = (int64_t)s1.size();
       t.n = (int64_t)s2.size();
 
-      unordered_map<char32_t, Index> charToId;
+      unordered_map<char32_t, Id> charToId;
       t.id1.assign((size_t)t.m, 0);
       for (int64_t i = 0; i < t.m; i++)
         t.id1[(size_t)i] = SymbolId(charToId, s1[(size_t)i]);
@@ -88,35 +94,21 @@ namespace lcs::algorithms {
         t.id2[(size_t)j] = SymbolId(charToId, s2[(size_t)j]);
 
       auto s = charToId.size();
+      t.symbols = (int64_t)s;
       //
-      // Warn before allocating the dense next tables, reusing the symbol count
-      // already gathered above rather than counting distinct symbols again.
+      // Warn at the dense worst case, then build the occurrence index, whose
+      // Automatic tier degrades to the bit-packed representations that fit.
       //
       Analysis::WarnTableSize(
         sizeof(Index) * (uint64_t)s * ((uint64_t)t.m + (uint64_t)t.n + 4),
         (uint64_t)s, (uint64_t)t.m, (uint64_t)t.n, "RickTime");
-      //
-      // One extra sentinel slot so "first occurrence > j" at j == length (the
-      // threshold sentinel) stays in bounds and returns length.
-      //
-      t.next1.assign(s, vector<Index>((size_t)t.m + 2, (Index)t.m));
-      for (int64_t j = t.m - 1; j >= 0; j--) {
-        for (size_t id = 0; id < s; id++)
-          t.next1[id][(size_t)j] = t.next1[id][(size_t)j + 1];
-        t.next1[(size_t)t.id1[(size_t)j]][(size_t)j] = (Index)j;
-      }
-
-      t.next2.assign(s, vector<Index>((size_t)t.n + 2, (Index)t.n));
-      for (int64_t j = t.n - 1; j >= 0; j--) {
-        for (size_t id = 0; id < s; id++)
-          t.next2[id][(size_t)j] = t.next2[id][(size_t)j + 1];
-        t.next2[(size_t)t.id2[(size_t)j]][(size_t)j] = (Index)j;
-      }
+      t.index1 = MakeOccurrenceIndex(t.id1, (size_t)t.m, s);
+      t.index2 = MakeOccurrenceIndex(t.id2, (size_t)t.n, s);
       return t;
     }
 
-    FlexTables BuildTables(const MATCHES& matches, size_t size1, size_t size2) {
-      FlexTables t;
+    FlexTables<Index> BuildTables(const MATCHES& matches, size_t size1, size_t size2) {
+      FlexTables<Index> t;
       t.m = (int64_t)size1;
       t.n = (int64_t)size2;
 
@@ -143,6 +135,7 @@ namespace lcs::algorithms {
       }
 
       auto s = lists.size();
+      t.symbols = (int64_t)s;
       Analysis::WarnTableSize(
         sizeof(Index) * (uint64_t)s * ((uint64_t)t.m + (uint64_t)t.n + 4),
         (uint64_t)s, (uint64_t)t.m, (uint64_t)t.n, "RickTime");
@@ -152,37 +145,22 @@ namespace lcs::algorithms {
       // symbol never occurs in s1 stays NoIndex; the sweep skips those.
       //
       t.id2.assign(size2, NoIndex);
-
-      // next2[id][j] = first position >= j in s2 holding symbol id.
-      t.next2.assign(s, vector<Index>((size_t)size2 + 2, (Index)t.n));
       for (size_t symbolId = 0; symbolId < s; symbolId++) {
-        const auto& list = *lists[symbolId];   // sorted positions, ascending
-        auto& nextTable = t.next2[symbolId];
-        size_t listIndex = 0;
-        for (int64_t j = 0; j <= t.n; j++) {
-          while (listIndex < list.size() && (int64_t)list[listIndex] < j)
-            listIndex++;
-          nextTable[(size_t)j] = listIndex < list.size() ?
-            list[listIndex] : (Index)t.n;
-        }
+        const auto& list = *lists[symbolId];
         for (auto columnIndex : list)
           t.id2[(size_t)columnIndex] = (Index)symbolId;
       }
 
-      // next1[id][i] = first position >= i in s1 holding symbol id.
-      t.next1.assign(s, vector<Index>((size_t)size1 + 2, (Index)t.m));
-      for (int64_t i = t.m - 1; i >= 0; i--) {
-        for (size_t id = 0; id < s; id++)
-          t.next1[id][(size_t)i] = t.next1[id][(size_t)i + 1];
-        t.next1[(size_t)t.id1[(size_t)i]][(size_t)i] = (Index)i;
-      }
+      t.index1 = MakeOccurrenceIndex(t.id1, size1, s);
+      t.index2 = MakeOccurrenceIndex(t.id2, size2, s);
       return t;
     }
   }
 
+  template<typename Id>
   static Length Sweep(
     shared_ptr<Pair>* pairs, Statistics* statistics,
-    Progress* progress, const FlexTables& t) {
+    Progress* progress, const FlexTables<Id>& t) {
     auto m = t.m;
     auto n = t.n;
 
@@ -226,7 +204,7 @@ namespace lcs::algorithms {
     uint64_t recordBudget = 0;
     if (traceLCS)
       recordBudget = Analysis::RecordingBudget(
-        (uint64_t)m, (uint64_t)n, t.next1.size());
+        (uint64_t)m, (uint64_t)n, (uint64_t)t.symbols);
 
     //
     // Forward-only pass: one pass over the m diagonals.  At each
@@ -257,11 +235,11 @@ namespace lcs::algorithms {
       int64_t j;
       if (colThresh[(size_t)low] == (Index)l) {
         // Class C_low is complete: resume from its leftmost column.
-        j = t.next2[(size_t)t.id1[(size_t)l]][(size_t)(rowThresh[(size_t)low] + 1)];
+        j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(rowThresh[(size_t)low] + 1));
         low++;
       }
       else {
-        j = t.next2[(size_t)t.id1[(size_t)l]][(size_t)l];
+        j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)l);
       }
       auto k = low;
       while (j != n) {
@@ -279,10 +257,10 @@ namespace lcs::algorithms {
                 "RickTime: match recording would exhaust memory; use -As (RickSpace)");
             }
           }
-          j = t.next2[(size_t)t.id1[(size_t)l]][(size_t)(temp + 1)];
+          j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(temp + 1));
         }
         if ((Index)j == rowThresh[(size_t)k])
-          j = t.next2[(size_t)t.id1[(size_t)l]][(size_t)(j + 1)];
+          j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(j + 1));
         k++;
       }
 
@@ -293,13 +271,13 @@ namespace lcs::algorithms {
       auto colSymbol = t.id2[(size_t)l];
       if (rowThresh[(size_t)low] == (Index)l) {
         // Class C_low is complete: resume from its topmost row.
-        i = colSymbol == NoIndex ?
-          m : (int64_t)t.next1[(size_t)colSymbol][(size_t)(colThresh[(size_t)low] + 1)];
+        i = colSymbol == IdNoIndex<Id>() ?
+          m : (int64_t)t.index1->next(colSymbol, (Index)(colThresh[(size_t)low] + 1));
         low++;
       }
       else {
-        i = colSymbol == NoIndex ?
-          m : (int64_t)t.next1[(size_t)colSymbol][(size_t)(l + 1)];
+        i = colSymbol == IdNoIndex<Id>() ?
+          m : (int64_t)t.index1->next(colSymbol, (Index)(l + 1));
       }
       k = low;
       while (i != m) {
@@ -317,10 +295,10 @@ namespace lcs::algorithms {
                 "RickTime: match recording would exhaust memory; use -As (RickSpace)");
             }
           }
-          i = t.next1[(size_t)t.id2[(size_t)l]][(size_t)(temp + 1)];
+          i = (int64_t)t.index1->next(t.id2[(size_t)l], (Index)(temp + 1));
         }
         if ((Index)i == colThresh[(size_t)k])
-          i = t.next1[(size_t)t.id2[(size_t)l]][(size_t)(i + 1)];
+          i = (int64_t)t.index1->next(t.id2[(size_t)l], (Index)(i + 1));
         k++;
       }
     }
@@ -377,8 +355,21 @@ namespace lcs::algorithms {
     shared_ptr<Pair>* pairs, Statistics* statistics,
     Progress* progress,
     const CodePoints& s1, const CodePoints& s2) {
-    auto t = BuildTables(s1, s2);
-    return Sweep(pairs, statistics, progress, t);
+    //
+    // Count the distinct code points of the union to choose the symbol-id width:
+    // uint8_t when the alphabet fits (the genome/ASCII case), Index otherwise.
+    //
+    unordered_set<char32_t> distinct;
+    for (size_t i = 0; i < s1.size(); i++)
+      distinct.insert(s1[i]);
+    for (size_t i = 0; i < s2.size(); i++)
+      distinct.insert(s2[i]);
+    auto run = [&](auto t) {
+      return Sweep(pairs, statistics, progress, t);
+    };
+    return distinct.size() < 256 ?
+      run(BuildTables<uint8_t>(s1, s2)) :
+      run(BuildTables<Index>(s1, s2));
   }
 
   Length RickTime::Find(

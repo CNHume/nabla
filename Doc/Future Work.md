@@ -6,13 +6,14 @@ thread.
 
 ## Memory
 
-- **Flatten the RickTime/RickSpace dense occurrence tables.**  The tables are
-  `std::vector<std::vector<Index>>`; a single contiguous `std::vector<Index>`
-  with stride indexing would remove ~48·s bytes of per-row vector/malloc
-  overhead per table and collapse s allocations into one.  The byte savings are
-  negligible relative to the table data (about 12/(m+n) of the footprint), so
-  this is allocator hygiene, not a real memory lever.  Safe for long sequences.
-  Low priority.
+- **Flatten the `DenseIndex` occurrence tables.**  `DenseIndex` — the dense tier
+  of the shared `OccurrenceIndex` that both Rick engines now use — still stores
+  its `next_`/`prev_` answers as `std::vector<std::vector<Index>>`; a single
+  contiguous `std::vector<Index>` with stride indexing would remove ~48·s bytes
+  of per-row vector/malloc overhead per table and collapse s allocations into
+  one.  The byte savings are negligible relative to the table data (about
+  12/(m+n) of the footprint), so this is allocator hygiene, not a real memory
+  lever.  Safe for long sequences.  Low priority.
 
 - **RickSpace `prev`/`prev1` tables — deliberately kept.**  Dropping the backward
   occurrence tables and deriving backward queries by binary-searching the sorted

@@ -157,14 +157,17 @@ occurrence index (≈13 bytes/bp).  Extrapolating RickSpace's 13 bytes/bp to a
 the same ratio measured at 46 Mbp.  (The host here has 12 GB, so 3 Gbp is an
 extrapolation, not a run.)
 
-### What the narrowing left untouched
+### RickTime folded in
 
-RickTime's findLength still builds **dense** `Index`-width next-occurrence tables
-(`s × (m + n) × 8 bytes` under nabla64) rather than the tiered
-Dense→BitVector→BitPlane index RickSpace uses, so it is the memory outlier: ~5 GB
-at 46 Mbp (versus RickSpace's 608 MB) and OOM past ~100 Mbp on a 12 GB host.
-Folding RickTime's tables into the same bit-packed occurrence index is the
-remaining memory frontier.
+RickTime's findLength originally built **dense** `Index`-width next-occurrence
+tables (`s × (m + n) × 8 bytes` under nabla64), making it the memory outlier:
+~5 GB at 46 Mbp (versus RickSpace's 608 MB) and OOM past ~100 Mbp on a 12 GB
+host.  It now builds the same tiered Dense→BitVector→BitPlane `OccurrenceIndex`
+as RickSpace, and narrows its per-position symbol ids to one byte for small
+alphabets, so its footprint tracks RickSpace's instead of diverging.  What
+remains is the `DenseIndex` representation itself (still a vector-of-vectors;
+see Future Work) and the CIPR bit-vector engine as a candidate to replace the
+findLength sweep outright.
 
 ---
 
