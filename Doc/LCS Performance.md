@@ -222,6 +222,32 @@ so the win scales with the affix fraction, not with the algorithm.
 
 ---
 
+## Genomic Applications — assembly gaps
+
+Genome assemblies mark unsequenced or low-confidence regions with runs of `N`
+(IUPAC "any base").  These runs are gaps, not sequence: human chr21 is 14.2% N —
+a 5 Mbp leading run plus 50 internal runs up to 150 Kbp — and a gap's *length*
+is the least reproducible property of an assembly, because it depends on the
+assembler, not the biology.
+
+`-R N` condenses each run to a single instance before the comparison, so the LCS
+treats a gap shared by both inputs as **one** match however long it is, and a gap
+present on only one side as one full-span difference.  Gap *presence* is the
+signal; gap *length* is noise.  This is an LCS-level (match-count) notion,
+expressed through `-l` and the textual difference/correspondence views, and it is
+deliberately excluded from `-G` (CIGAR): a CIGAR must span the original bases, so
+an alignment tool scores `N` (minimap2's `--score-N` discounts it) rather than
+collapsing it.
+
+The genome-scale effect is twofold.  Semantically, `-R N -l` yields a
+gap-length-insensitive similarity score — the quantity that varies least between
+two assemblies of the same genome.  Mechanically, condensing shrinks `m + n` and
+the match count `r`, so the algorithms and the `-Aa` dispatch see realistic
+input, and the feasibility benchmark no longer has to `lstrip("N")` chr21 by
+hand to keep its 5 Mbp leading run from skewing the numbers.
+
+---
+
 ## Summary
 
 `-Aa` never runs a pathological algorithm.  Each boundary condition — divergence
