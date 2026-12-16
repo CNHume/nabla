@@ -231,21 +231,21 @@ namespace lcs::modes {
     int64_t findDistance = -1;            // D from the dispatch probe, when known
 
     //
-    // Length-only: the Rick engines' findlength is superseded by Myers (dense)
+    // Length-only: the Rick engines' findLength is superseded by Myers (dense)
     // and Hunt-Szymanski (sparse), so an explicit -As/-At defers to the
-    // automatic findlength dispatch, which announces its choice under -v.
+    // automatic findLength dispatch, which announces its choice under -v.
     //
     if (deltas == nullptr &&
         (algorithm == Algorithm::RickSpace || algorithm == Algorithm::RickTime)) {
       if (isverbose_)
-        cerr << format("Length-only: {} defers to the automatic findlength dispatch.\n",
+        cerr << format("Length-only {} defers to automatic findLength dispatch.\n",
           Statistics::NameOf(algorithm));
       algorithm = Algorithm::Automatic;
     }
 
     if (algorithm == Algorithm::Automatic) {
       //
-      // Heuristic dispatch.  The findlength feasibility map has two walls and
+      // Heuristic dispatch.  The findLength feasibility map has two walls and
       // no third owner: N*D (Myers, dense) and r*log n (Hunt-Szymanski, sparse).
       // The dispatch probes Myers against the N*D wall (FindThreshold for
       // length-only, EditThreshold for reconstruction), then routes sparse
