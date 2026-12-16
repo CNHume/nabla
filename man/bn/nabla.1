@@ -203,12 +203,13 @@ FASTA রেকর্ডের নাম দেয়।  যদি \fB\-r\fP �
 স্ট্যান্ডার্ড এররে তালিকাভুক্ত হয়।
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to a single instance before
-comparison, so a run of any length is treated as one symbol: it matches a
-single instance or a run of any length of the same symbol, but never a
-different symbol.  This is useful for treating IUPAC ambiguity codes such as
-\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
-signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+Condense runs of the characters in \fIsymbols\fP to single instances of their
+respective character before comparison, so runs of any length greater than
+one are treated as runs of length one.  Condensed runs match their
+respective symbols, but never a different symbol.  Useful for treating IUPAC
+ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
+is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
 .TP 
 \fB\-s\fP\fI suffix\fP
 প্রতিটি পার্থক্যের পরে \fIsuffix\fP প্রসঙ্গ লাইন মুদ্রণ করুন।  প্রিফিক্স এবং
@@ -365,11 +366,19 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
-assembly gap of any length counts as a single symbol:
+Compare two FASTA .seq files:
 .nf
 .RS
-nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+.RE
+.fi
+.TP 
+Compare two scaffolds identical except for the length of an internal N gap,
+condensing each N run so the gap counts once (\-X compares the full sequence,
+keeping the gap internal rather than trimming it as a shared affix):
+.nf
+.RS
+nabla \-F \-l \-X \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 

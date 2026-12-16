@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.6.5\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-16 00:44-0800\n"
+"POT-Creation-Date: 2026-12-16 06:10-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -574,13 +574,13 @@ msgstr ""
 #. type: Plain text
 #: nabla.1:307
 msgid ""
-"Condense runs of the characters in I<symbols> to a single instance before "
-"comparison, so a run of any length is treated as one symbol: it matches a "
-"single instance or a run of any length of the same symbol, but never a "
-"different symbol.  This is useful for treating IUPAC ambiguity codes such as "
-"B<N> (unknown base) as an assembly gap whose length is noise rather than "
-"signal.  When B<-i> is also given, the run symbols are case-folded, so B<-R "
-"N> then condenses runs of B<n> as well."
+"Condense runs of the characters in I<symbols> to single instances of their "
+"respective character before comparison, so runs of any length greater than "
+"one are treated as runs of length one.  Condensed runs match their "
+"respective symbols, but never a different symbol.  Useful for treating IUPAC "
+"ambiguity codes such as B<N> (unknown base) as an assembly gap whose length "
+"is noise rather than signal.  When B<-i> is given, the run symbols are "
+"case-folded, and B<-R N> will condense runs of B<n> as well."
 msgstr ""
 
 #. type: TP
@@ -1002,22 +1002,36 @@ msgstr ""
 #. type: TP
 #: nabla.1:522
 #, no-wrap
-msgid "Compare two FASTA .seq files, condensing runs of the ambiguity code N so an"
+msgid "Compare two FASTA .seq files:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:525
-msgid "assembly gap of any length counts as a single symbol:"
-msgstr ""
-
-#. type: Plain text
-#: nabla.1:528
+#: nabla.1:527
 #, no-wrap
-msgid "nabla -F -G -R N ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
+msgid "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n"
 msgstr ""
 
 #. type: TP
-#: nabla.1:530
+#: nabla.1:529
+#, no-wrap
+msgid "Compare two scaffolds identical except for the length of an internal N gap,"
+msgstr ""
+
+#. type: Plain text
+#: nabla.1:533
+msgid ""
+"condensing each N run so the gap counts once (-X compares the full sequence, "
+"keeping the gap internal rather than trimming it as a shared affix):"
+msgstr ""
+
+#. type: Plain text
+#: nabla.1:536
+#, no-wrap
+msgid "nabla -F -l -X -R N gap5n.fna gap2n.fna\n"
+msgstr ""
+
+#. type: TP
+#: nabla.1:538
 #, no-wrap
 msgid ""
 "Compare one record from the variants .fna archive: the \"100\" reference vs "
@@ -1025,12 +1039,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:533
+#: nabla.1:541
 msgid "writing the CIGAR alignment to a file:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:536
+#: nabla.1:544
 #, no-wrap
 msgid ""
 "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> "
@@ -1038,7 +1052,7 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: nabla.1:538
+#: nabla.1:546
 #, no-wrap
 msgid ""
 "Compare two records of the variants .fna archive: the \"100\" reference vs "
@@ -1046,12 +1060,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:541
+#: nabla.1:549
 msgid "reporting progress and timing, writing the CIGAR alignment to a file:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:544
+#: nabla.1:552
 #, no-wrap
 msgid ""
 "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna "
@@ -1059,7 +1073,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:550
+#: nabla.1:558
 msgid ""
 "With -v, nabla reports the FASTA records read, the number of affix "
 "characters trimmed, the algorithm chosen by automatic dispatch and the "
@@ -1067,55 +1081,55 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: nabla.1:550
+#: nabla.1:558
 #, no-wrap
 msgid "Compare two single-word literals (rather than files):"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:555
+#: nabla.1:563
 #, no-wrap
 msgid "nabla -Q interrogated kindergarten\n"
 msgstr ""
 
 #. type: TP
-#: nabla.1:557
+#: nabla.1:565
 #, no-wrap
 msgid "Compare two literal strings:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:562
+#: nabla.1:570
 #, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr ""
 
 #. type: SH
-#: nabla.1:564
+#: nabla.1:572
 #, no-wrap
 msgid "SEE ALSO"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:567
+#: nabla.1:575
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:573
+#: nabla.1:581
 msgid ""
 "The LCS algorithms and their performance bounds are described in I<LCS "
 "Algorithms.md> and I<LCS Performance.md> in the project documentation."
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:577
+#: nabla.1:585
 msgid ""
 "The authoritative list of the 25 Unicode White_Space code points ignored by "
 "B<-B> is the White_Space property of the Unicode Character Database:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:580
+#: nabla.1:588
 msgid "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>"
 msgstr ""

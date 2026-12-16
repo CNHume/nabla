@@ -291,21 +291,6 @@ namespace cli {
           }
           break;
 
-        case 'R':                       // the condense-runs switch
-        {
-          const char* symbols = nullptr;
-          if (len > 2)                  // whitespace optional
-            symbols = &token[2];
-          else if (n + 1 < argc)        // whitespace allowed
-            symbols = argv[++n];
-          else
-            usage = true;               // -R requires a symbol string
-
-          if (symbols != nullptr)
-            runSymbols = symbols;
-        }
-        break;
-
         case 'r':                       // the reference (file1) FASTA record switch
         {
           const char* id = nullptr;
@@ -321,6 +306,21 @@ namespace cli {
           istext = true;                // -F implies -T
           if (id != nullptr)
             ParseRecordId(id, referenceName, referenceIndex);
+        }
+        break;
+
+        case 'R':                       // the condense-runs switch
+        {
+          const char* symbols = nullptr;
+          if (len > 2)                  // whitespace optional
+            symbols = &token[2];
+          else if (n + 1 < argc)        // whitespace allowed
+            symbols = argv[++n];
+          else
+            usage = true;               // -R requires a symbol string
+
+          if (symbols != nullptr)
+            runSymbols = symbols;
         }
         break;
 

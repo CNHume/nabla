@@ -40,8 +40,7 @@ namespace lcs::files {
     std::string filename2;              // a.k.a., query file
     bool ignoreCase = false;
     bool ignoreSpaceStandard = false;
-    bool ignoreSpaceUnicode = false;       // -B ignore Unicode White_Space (25)
-    std::string runSymbols;             // -R condense runs of these symbols
+    bool ignoreSpaceUnicode = false;    // -B ignore Unicode White_Space (25)
     bool isaffix = false;               // pass common affixes into Compare()
     bool isfasta = false;
     bool isjoin = false;
@@ -60,6 +59,8 @@ namespace lcs::files {
     bool hasReferenceId = false;
     std::string referenceName;          // -r record name for reference file (filename1)
     std::uint32_t referenceIndex = 0;   // -r record index for reference file (1-based)
+
+    std::string runSymbols;             // -R symbols for which runs are to be condensed
 
     std::uint32_t join = 0;
     std::uint32_t prefix = 0;
