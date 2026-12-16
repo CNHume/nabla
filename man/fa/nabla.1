@@ -135,8 +135,10 @@ FASTA را تجزیه می‌کند؛ \fB\-T\fP را در بر دارد.  تنه
 نشود، هر رکورد نادیده‌گرفته‌شدهٔ آن پرونده با یک هشدار گزارش می‌شود.
 .TP 
 \fB\-G\fP
-رشتهٔ هم‌ترازی CIGAR (شکاف‌دار) را تولید می‌کند؛ file1 برابر \fIreference\fP و
-file2 برابر \fIquery.\fP است.  با \fB\-C\fP، \fB\-u\fP یا \fB\-y\fP ناسازگار است.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 چکیدهٔ نحوهٔ استفاده را چاپ می‌کند و سپس خارج می‌شود.
@@ -202,7 +204,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 پس از هر تفاوت، \fIsuffix\fP خط زمینه چاپ می‌کند.  برای تنظیم هم‌زمان پیشوند و

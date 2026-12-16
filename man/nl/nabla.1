@@ -144,8 +144,10 @@ genegeerd.  Wanneer voor een bestand geen \fIrecord_id\fP is opgegeven, wordt
 elk genegeerd record van dat bestand met een waarschuwing gerapporteerd.
 .TP 
 \fB\-G\fP
-Geef de (met gaps) CIGAR\-uitlijningsstring uit; file1 is de \fIreference\fP en
-file2 is de \fIquery.\fP Onverenigbaar met \fB\-C\fP, \fB\-u\fP of \fB\-y\fP.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 Druk het gebruiksoverzicht af; sluit dan af.
@@ -218,7 +220,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Druk \fIsuffix\fP contextregels af na elk verschil.  Zie \fB\-a\fP om zowel prefix

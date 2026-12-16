@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Wed Dec 16 14:11:12 2026 -->
+<!-- CreationDate: Wed Dec 16 16:48:33 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -359,7 +359,9 @@ that file is reported with a warning.</p></td></tr>
 
 <p>Emit the (gapped) CIGAR alignment string; file1 is the
 <i>reference</i> and file2 is the <i>query.</i> Incompatible
-with <b>-C</b>, <b>-u</b>, or <b>-y</b>.</p></td></tr>
+with <b>-C</b>, <b>-u</b>, or <b>-y</b>. Also incompatible
+with <b>-b</b>, <b>-B</b>, or <b>-R</b>, which collapse
+input symbols and change their spans.</p></td></tr>
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -508,7 +510,7 @@ symbol. Useful for treating IUPAC ambiguity codes such as
 <b>N</b> (unknown base) as an assembly gap whose length is
 noise rather than signal. When <b>-i</b> is given, the run
 symbols are case-folded, and <b>-R N</b> will condense runs
-of <b>n</b> as well.</p>
+of <b>n</b> as well. Incompatible with <b>-G</b>.</p>
 
 <p style="margin-left:9%;"><b>-s</b> <i>suffix</i></p>
 

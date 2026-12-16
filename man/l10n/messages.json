@@ -736,8 +736,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>.",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "message": "Emit the (gapped) CIGAR alignment string; file1 is the I<reference> and file2 is the I<query.> Incompatible with B<-C>, B<-u>, or B<-y>.  Also incompatible with B<-b>, B<-B>, or B<-R>, which collapse input symbols and change their spans.",
+      "updated": "2026-12-16T18:00:17.450685+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -1002,8 +1002,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "Condense runs of the characters in I<symbols> to single instances of their respective character before comparison, so runs of any length greater than one are treated as runs of length one.  Condensed runs match their respective symbols, but never a different symbol.  Useful for treating IUPAC ambiguity codes such as B<N> (unknown base) as an assembly gap whose length is noise rather than signal.  When B<-i> is given, the run symbols are case-folded, and B<-R N> will condense runs of B<n> as well.",
-      "updated": "2026-12-16T14:10:03.560344+00:00",
+      "message": "Condense runs of the characters in I<symbols> to single instances of their respective character before comparison, so runs of any length greater than one are treated as runs of length one.  Condensed runs match their respective symbols, but never a different symbol.  Useful for treating IUPAC ambiguity codes such as B<N> (unknown base) as an assembly gap whose length is noise rather than signal.  When B<-i> is given, the run symbols are case-folded, and B<-R N> will condense runs of B<n> as well.  Incompatible with B<-G>.",
+      "updated": "2026-12-16T18:00:17.450685+00:00",
       "updatedBy": "cnhume"
     },
     {

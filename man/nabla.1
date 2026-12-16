@@ -192,6 +192,12 @@ Incompatible with
 .BR -u ,
 or
 .BR -y .
+Also incompatible with
+.BR -b ,
+.BR -B ,
+or
+.BR -R ,
+which collapse input symbols and change their spans.
 .TP
 .B -h
 Print the usage synopsis; then exit.
@@ -303,7 +309,8 @@ is given, the run symbols are case-folded, and
 .B \-R N
 will condense runs of
 .B n
-as well.
+as well.  Incompatible with
+.BR -G .
 .TP
 .BI -s " suffix"
 Print

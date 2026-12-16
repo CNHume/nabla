@@ -139,8 +139,10 @@ UTF\-32BE    big\-endian
 नोंदवला जातो.
 .TP 
 \fB\-G\fP
-(अंतर असलेली) CIGAR संरेखन स्ट्रिंग उत्सर्जित करा; file1 हा \fIreference\fP आणि
-file2 ही \fIquery.\fP आहे.  \fB\-C\fP, \fB\-u\fP, किंवा \fB\-y\fP शी विसंगत.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 वापराचा सारांश छापा; नंतर बाहेर पडा.
@@ -205,7 +207,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 प्रत्येक फरकानंतर \fIsuffix\fP संदर्भ ओळी छापा.  उपसर्ग आणि प्रत्यय दोन्ही एकाच

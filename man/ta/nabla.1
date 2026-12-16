@@ -150,8 +150,10 @@ UTF\-32BE    big\-endian
 அறிவிக்கப்படும்.
 .TP 
 \fB\-G\fP
-(இடைவெளியுடன் கூடிய) CIGAR சீரமைப்பு சரத்தை வெளியிடவும்; file1 \fIreference\fP
-ஆகும், file2 \fIquery.\fP ஆகும்.  \fB\-C\fP, \fB\-u\fP, அல்லது \fB\-y\fP உடன் இணங்காது.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 பயன்பாட்டுச் சுருக்கத்தை அச்சிடவும்; பின்னர் வெளியேறவும்.
@@ -225,7 +227,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 ஒவ்வொரு வேறுபாட்டிற்குப் பிறகு \fIsuffix\fP சூழல் வரிகளை அச்சிடவும்.

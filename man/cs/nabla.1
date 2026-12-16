@@ -137,8 +137,10 @@ ostatní záznamy FASTA budou ignorovány.  Pokud pro soubor není zadáno žád
 \fIrecord_id\fP, je každý ignorovaný záznam daného souboru ohlášen s varováním.
 .TP 
 \fB\-G\fP
-Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je
-\fIreference\fP a file2 je \fIquery.\fP Nekompatibilní s \fB\-C\fP, \fB\-u\fP nebo \fB\-y\fP.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 Vypíše souhrn použití; potom skončí.
@@ -204,7 +206,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Vypíše \fIsuffix\fP řádků kontextu za každým rozdílem.  Viz \fB\-a\fP pro nastavení

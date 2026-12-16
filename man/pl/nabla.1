@@ -142,8 +142,10 @@ Gdy dla pliku nie podano \fIrecord_id\fP, każdy zignorowany rekord tego pliku
 jest zgłaszany z ostrzeżeniem.
 .TP 
 \fB\-G\fP
-Emituje (z przerwami) ciąg wyrównania CIGAR; file1 to \fIreference\fP, a file2
-to \fIquery.\fP Niekompatybilne z \fB\-C\fP, \fB\-u\fP lub \fB\-y\fP.
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 Wypisuje skróconą składnię; następnie kończy działanie.
@@ -212,7 +214,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Wypisuje \fIsuffix\fP wierszy kontekstu po każdej różnicy.  Zobacz \fB\-a\fP, aby

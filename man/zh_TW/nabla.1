@@ -109,8 +109,10 @@ UTF\-32BE    big\-endian
 記錄一律忽略。若未為某個檔案指定 \fIrecord_id\fP，則該檔案中每一筆被忽略的記錄都會以警告回報。
 .TP 
 \fB\-G\fP
-輸出（含空位的）CIGAR 比對字串；file1 為 \fIreference\fP，file2 為 \fIquery.\fP。與 \fB\-C\fP、\fB\-u\fP 或
-\fB\-y\fP 不相容。
+Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
+file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
+incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
+change their spans.
 .TP 
 \fB\-h\fP
 列印用法概要；然後退出。
@@ -160,7 +162,8 @@ one are treated as runs of length one.  Condensed runs match their
 respective symbols, but never a different symbol.  Useful for treating IUPAC
 ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
 is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.
+case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
+with \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 在每個差異之後列印 \fIsuffix\fP 行上下文。要同時設定字首與字尾，請參見 \fB\-a\fP。
