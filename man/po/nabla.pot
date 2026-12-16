@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.6.5\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-16 06:10-0800\n"
+"POT-Creation-Date: 2026-12-16 08:47-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1014,24 +1014,22 @@ msgstr ""
 #. type: TP
 #: nabla.1:529
 #, no-wrap
-msgid "Compare two scaffolds identical except for the length of an internal N gap,"
+msgid "Compare two scaffolds with different flank bases and gap length, condensing"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:533
-msgid ""
-"condensing each N run so the gap counts once (-X compares the full sequence, "
-"keeping the gap internal rather than trimming it as a shared affix):"
+#: nabla.1:532
+msgid "each N run so the gap counts once:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:536
+#: nabla.1:535
 #, no-wrap
-msgid "nabla -F -l -X -R N gap5n.fna gap2n.fna\n"
+msgid "nabla -F -l -R N gap5n.fna gap2n.fna\n"
 msgstr ""
 
 #. type: TP
-#: nabla.1:538
+#: nabla.1:537
 #, no-wrap
 msgid ""
 "Compare one record from the variants .fna archive: the \"100\" reference vs "
@@ -1039,12 +1037,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:541
+#: nabla.1:540
 msgid "writing the CIGAR alignment to a file:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:544
+#: nabla.1:543
 #, no-wrap
 msgid ""
 "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> "
@@ -1052,7 +1050,7 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: nabla.1:546
+#: nabla.1:545
 #, no-wrap
 msgid ""
 "Compare two records of the variants .fna archive: the \"100\" reference vs "
@@ -1060,12 +1058,12 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:549
+#: nabla.1:548
 msgid "reporting progress and timing, writing the CIGAR alignment to a file:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:552
+#: nabla.1:551
 #, no-wrap
 msgid ""
 "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna "
@@ -1073,7 +1071,7 @@ msgid ""
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:558
+#: nabla.1:557
 msgid ""
 "With -v, nabla reports the FASTA records read, the number of affix "
 "characters trimmed, the algorithm chosen by automatic dispatch and the "
@@ -1081,55 +1079,55 @@ msgid ""
 msgstr ""
 
 #. type: TP
-#: nabla.1:558
+#: nabla.1:557
 #, no-wrap
 msgid "Compare two single-word literals (rather than files):"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:563
+#: nabla.1:562
 #, no-wrap
 msgid "nabla -Q interrogated kindergarten\n"
 msgstr ""
 
 #. type: TP
-#: nabla.1:565
+#: nabla.1:564
 #, no-wrap
 msgid "Compare two literal strings:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:570
+#: nabla.1:569
 #, no-wrap
 msgid "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n"
 msgstr ""
 
 #. type: SH
-#: nabla.1:572
+#: nabla.1:571
 #, no-wrap
 msgid "SEE ALSO"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:575
+#: nabla.1:574
 msgid "B<diff>(1), B<cmp>(1)"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:581
+#: nabla.1:580
 msgid ""
 "The LCS algorithms and their performance bounds are described in I<LCS "
 "Algorithms.md> and I<LCS Performance.md> in the project documentation."
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:585
+#: nabla.1:584
 msgid ""
 "The authoritative list of the 25 Unicode White_Space code points ignored by "
 "B<-B> is the White_Space property of the Unicode Character Database:"
 msgstr ""
 
 #. type: Plain text
-#: nabla.1:588
+#: nabla.1:587
 msgid "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>"
 msgstr ""

@@ -442,6 +442,11 @@ namespace cli {
       throw invalid_argument(
         "-C (correspondence) cannot be combined with -G (gapped)");
 
+    if (isgapped && (ignoreSpaceStandard || !runSymbols.empty()))
+      throw invalid_argument(
+        "-G (CIGAR) cannot be combined with -b, -B, or -R, which collapse "
+        "input symbols and change their spans");
+
     if (isquote && isfasta)
       throw invalid_argument(
         "-Q (quote) cannot be combined with -q <record_id>, -r <record_id>, or -F");

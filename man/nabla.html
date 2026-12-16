@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Wed Dec 16 08:49:54 2026 -->
+<!-- CreationDate: Wed Dec 16 14:11:12 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -881,15 +881,13 @@ files:</p>
 <p style="margin-left:18%;">nabla -F -G
 ecoli_mg1655_400K.seq ecoli_mg1655.seq</p>
 
-<p style="margin-left:9%;">Compare two scaffolds identical
-except for the length of an internal N <br>
-gap,</p>
+<p style="margin-left:9%;">Compare two scaffolds with
+different flank bases and gap length, <br>
+condensing</p>
 
-<p style="margin-left:18%;">condensing each N run so the
-gap counts once (-X compares the full sequence, keeping the
-gap internal rather than trimming it as a shared affix):
-<br>
-nabla -F -l -X -R N gap5n.fna gap2n.fna</p>
+<p style="margin-left:18%;">each N run so the gap counts
+once: <br>
+nabla -F -l -R N gap5n.fna gap2n.fna</p>
 
 <p style="margin-left:9%;">Compare one record from the
 variants .fna archive: the &quot;100&quot; reference <br>

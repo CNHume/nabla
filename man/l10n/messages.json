@@ -1935,7 +1935,7 @@
           },
           {
             "type": "entry",
-            "name": "compare-two-scaffolds-identical-except-for-the-length-of-an-internal-n-gap"
+            "name": "compare-two-scaffolds-with-different-flank-bases-and-gap-length-condensing"
           },
           {
             "type": "tag",
@@ -1945,8 +1945,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "Compare two scaffolds identical except for the length of an internal N gap,",
-      "updated": "2026-12-16T14:10:03.560344+00:00",
+      "message": "Compare two scaffolds with different flank bases and gap length, condensing",
+      "updated": "2026-12-16T16:47:43.400809+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -1958,14 +1958,14 @@
           },
           {
             "type": "entry",
-            "name": "compare-two-scaffolds-identical-except-for-the-length-of-an-internal-n-gap"
+            "name": "compare-two-scaffolds-with-different-flank-bases-and-gap-length-condensing"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "condensing each N run so the gap counts once (-X compares the full sequence, keeping the gap internal rather than trimming it as a shared affix):",
-      "updated": "2026-12-16T14:10:03.560344+00:00",
+      "message": "each N run so the gap counts once:",
+      "updated": "2026-12-16T16:47:43.400809+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -1983,8 +1983,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "nabla -F -l -X -R N gap5n.fna gap2n.fna\n",
-      "updated": "2026-12-16T14:10:03.560344+00:00",
+      "message": "nabla -F -l -R N gap5n.fna gap2n.fna\n",
+      "updated": "2026-12-16T16:47:43.400809+00:00",
       "updatedBy": "cnhume"
     },
     {

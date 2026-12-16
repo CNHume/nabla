@@ -367,12 +367,11 @@ nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds identical except for the length of an internal N gap,
-condensing each N run so the gap counts once (\-X compares the full sequence,
-keeping the gap internal rather than trimming it as a shared affix):
+Compare two scaffolds with different flank bases and gap length, condensing
+each N run so the gap counts once:
 .nf
 .RS
-nabla \-F \-l \-X \-R N gap5n.fna gap2n.fna
+nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
