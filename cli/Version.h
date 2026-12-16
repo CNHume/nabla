@@ -43,7 +43,7 @@ namespace cli {
     static constexpr const char* programName = "nabla";
     static constexpr const char* buildFlavor = "";
 #endif
-    static constexpr const char* programVersion = "1.6.4";
+    static constexpr const char* programVersion = "1.6.5";
     static constexpr const char* buildId = BUILD_ID;
     static constexpr const char* copyrightYears = "2017-2026";
     static constexpr const char* author = "Christopher N. Hume";
