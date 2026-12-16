@@ -144,10 +144,10 @@ UTF\-32BE    big\-endian
 предупреждением.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Вывести строку выравнивания CIGAR (с пропусками); file1 — это \fIreference\fP,
+а file2 — \fIquery.\fP  Несовместим с \fB\-C\fP, \fB\-u\fP или \fB\-y\fP.  Также
+несовместимо с \fB\-b\fP, \fB\-B\fP или \fB\-R\fP, которые сжимают входные символы,
+изменяя их диапазоны.
 .TP 
 \fB\-h\fP
 Вывести краткую справку по использованию; затем завершить работу.
@@ -210,14 +210,15 @@ FASTA, как описано ниже.  Если параметр \fB\-q\fP не
 обработанных записей выводятся в стандартный поток ошибок.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Сжимает последовательности символов из \fIsymbols\fP до одиночных экземпляров
+соответствующего символа перед сравнением, так что последовательности длиной
+больше одного обрабатываются как последовательности длины один. Сжатые
+последовательности совпадают со своими символами, но никогда с другим
+символом. Полезно для обработки кодов неоднозначности IUPAC, таких как \fBN\fP
+(неизвестное основание), как сборочного пропуска, длина которого является
+шумом, а не сигналом. Если задан \fB\-i\fP, регистр символов последовательностей
+приводится к единому виду, и \fB\-R N\fP также сожмёт последовательности
+\fBn\fP. Несовместимо с \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Вывести \fIsuffix\fP строк контекста после каждого различия.  См. \fB\-a\fP, чтобы
@@ -378,15 +379,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Сравнить два файла FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Сравните два скаффолда с разными фланкирующими основаниями и длиной пропуска,
+сжимая каждую последовательность N так, чтобы пропуск считался один раз:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -409,9 +410,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+С параметром \-v nabla сообщает прочитанные записи FASTA, количество
+обрезанных символов аффиксов, алгоритм, выбранный автоматически, и причину
+выбора, длину LCS и сводку по времени.
 .TP 
 Сравнить два однословных литерала (вместо файлов):
 .nf

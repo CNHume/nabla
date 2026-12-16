@@ -444,8 +444,8 @@ namespace cli {
 
     if (isgapped && (ignoreSpaceStandard || !runSymbols.empty()))
       throw invalid_argument(
-        "-G (CIGAR) cannot be combined with -b, -B, or -R, which collapse "
-        "input symbols and change their spans");
+        "-G (CIGAR) cannot be combined with -b, -B, or -R, "
+        "which condense input symbols, altering their spans");
 
     if (isquote && isfasta)
       throw invalid_argument(

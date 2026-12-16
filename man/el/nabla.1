@@ -147,10 +147,10 @@ UTF\-32BE    big\-endian
 αρχείου αναφέρεται με προειδοποίηση.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Εκπέμπει τη συμβολοσειρά στοίχισης CIGAR (με κενά)· το file1 είναι η
+\fIreference\fP και το file2 το \fIquery.\fP Ασύμβατο με τα \fB\-C\fP, \fB\-u\fP ή \fB\-y\fP.
+Επίσης ασύμβατο με \fB\-b\fP, \fB\-B\fP ή \fB\-R\fP, που συμπυκνώνουν σύμβολα εισόδου
+και μεταβάλλουν τις εκτάσεις τους.
 .TP 
 \fB\-h\fP
 Εκτυπώνει τη σύνοψη χρήσης· και μετά εξέρχεται.
@@ -216,14 +216,15 @@ FASTA, όπως περιγράφεται παρακάτω.  Εάν η επιλο
 επεξεργασία παρατίθενται στο πρότυπο σφάλμα.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Συμπυκνώνει ακολουθίες των χαρακτήρων στο \fIsymbols\fP σε μεμονωμένες
+εμφανίσεις του αντίστοιχου χαρακτήρα πριν από τη σύγκριση, ώστε ακολουθίες
+μήκους μεγαλύτερου του ενός να αντιμετωπίζονται ως ακολουθίες μήκους ένα. Οι
+συμπυκνωμένες ακολουθίες ταιριάζουν με τα αντίστοιχα σύμβολά τους, αλλά ποτέ
+με διαφορετικό σύμβολο. Χρήσιμο για την αντιμετώπιση κωδικών ασάφειας IUPAC
+όπως το \fBN\fP (άγνωστη βάση) ως κενό συναρμολόγησης του οποίου το μήκος είναι
+θόρυβος και όχι σήμα. Όταν δίνεται το \fB\-i\fP, τα σύμβολα των ακολουθιών
+διπλώνονται ως προς το πεζό/κεφαλαίο, και το \fB\-R N\fP θα συμπυκνώσει επίσης
+ακολουθίες του \fBn\fP. Ασύμβατο με το \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Εκτυπώνει \fIsuffix\fP γραμμές συμφραζομένων μετά από κάθε διαφορά.  Δείτε το
@@ -389,15 +390,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Συγκρίνει δύο αρχεία FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Συγκρίνετε δύο scaffolds με διαφορετικές πλευρικές βάσεις και μήκος κενού,
+συμπυκνώνοντας κάθε ακολουθία N ώστε το κενό να μετρά μία φορά:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -421,9 +422,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+Με το \-v, το nabla αναφέρει τις εγγραφές FASTA που διαβάστηκαν, τον αριθμό
+των χαρακτήρων προσφύματος που περικόπηκαν, τον αλγόριθμο που επέλεξε η
+αυτόματη κατανομή και τον λόγο, το μήκος LCS και μια σύνοψη χρονισμού.
 .TP 
 Συγκρίνει δύο κυριολεκτικά μίας λέξης (αντί αρχείων):
 .nf

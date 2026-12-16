@@ -150,10 +150,10 @@ pentru un fișier, fiecare înregistrare ignorată a acelui fișier este
 raportată cu un avertisment.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Emite șirul de aliniere CIGAR (cu goluri); file1 este \fIreference\fP, iar
+file2 este \fIquery.\fP Incompatibil cu \fB\-C\fP, \fB\-u\fP sau \fB\-y\fP.  De asemenea
+incompatibil cu \fB\-b\fP, \fB\-B\fP sau \fB\-R\fP, care condensează simbolurile de
+intrare, modificându\-le întinderea.
 .TP 
 \fB\-h\fP
 Afișează rezumatul utilizării; apoi iese.
@@ -218,14 +218,15 @@ fișierului, numele și descrierea înregistrărilor efectiv procesate sunt
 listate pe eroarea standard.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Condensează secvențele caracterelor din \fIsymbols\fP în instanțe unice ale
+caracterului respectiv înainte de comparare, astfel încât secvențele cu
+lungime mai mare de unu să fie tratate ca secvențe de lungime
+unu. Secvențele condensate se potrivesc cu simbolurile lor respective, dar
+niciodată cu un simbol diferit. Util pentru a trata codurile de ambiguitate
+IUPAC, cum ar fi \fBN\fP (bază necunoscută), ca un gol de asamblare a cărui
+lungime este zgomot, nu semnal. Când se dă \fB\-i\fP, simbolurile secvențelor
+sunt normalizate ca majuscule/minuscule, iar \fB\-R N\fP va condensa și
+secvențele de \fBn\fP. Incompatibil cu \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Afișează \fIsuffix\fP linii de context după fiecare diferență.  Vezi \fB\-a\fP
@@ -387,15 +388,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Compară două fișiere FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Compară două schele cu baze de flanc și lungimi de gol diferite,
+condensând fiecare secvență de N pentru ca golul să conteze o singură dată:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -418,9 +419,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+Cu \-v, nabla raportează înregistrările FASTA citite, numărul de caractere de
+afix tăiate, algoritmul ales prin selecția automată și motivul, lungimea LCS
+și un rezumat al timpilor.
 .TP 
 Compară două literale de un singur cuvânt (în loc de fișiere):
 .nf

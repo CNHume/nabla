@@ -133,10 +133,9 @@ UTF\-32BE    big\-endian
 ما، يُبلَّغ عن كل سجل متجاهل من ذلك الملف بتحذير.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+أصدر سلسلة محاذاة CIGAR (ذات الفجوات)؛ حيث يكون file1 هو \fIreference\fP و
+file2 هو \fIquery.\fP  غير متوافق مع \fB\-C\fP أو \fB\-u\fP أو \fB\-y\fP.  كما أنه غير
+متوافق مع \fB\-b\fP أو \fB\-B\fP أو \fB\-R\fP، التي تدمج رموز الإدخال وتغيّر امتداداتها.
 .TP 
 \fB\-h\fP
 اطبع ملخصًا للاستخدام ثم اخرج.
@@ -191,14 +190,12 @@ change their spans.
 أسماء الملفات وأسماء وأوصاف السجلات المعالجة فعلًا إلى الخطأ المعياري.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+دمج تتابعات الأحرف في \fIsymbols\fP إلى نسخ مفردة من كل حرف قبل المقارنة، بحيث
+تُعامل التتابعات التي يزيد طولها عن واحد على أنها تتابعات طولها
+واحد. التتابعات المدمجة تطابق رموزها المقابلة، ولا تطابق أي رمز مختلف
+أبدًا. مفيد لمعاملة رموز الغموض في IUPAC مثل \fBN\fP (قاعدة غير معروفة) كفجوة
+تجميع يكون طولها ضجيجًا وليس إشارة. عند إعطاء \fB\-i\fP، تُطوى حالة أحرف رموز
+التتابع، وسيدمج \fB\-R N\fP تتابعات \fBn\fP أيضًا. غير متوافق مع \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 اطبع \fIsuffix\fP سطرًا من السياق بعد كل اختلاف.  انظر \fB\-a\fP لتعيين البادئة
@@ -347,15 +344,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+قارن ملفي FASTA بامتداد .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+قارن بين سقالتين مختلفتين في قواعد الأطراف وطول الفجوة، مع دمج
+كل تتابع N بحيث تُحسب الفجوة مرة واحدة:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -378,9 +375,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+مع \-v، يبلغ nabla عن سجلات FASTA المقروءة، وعدد أحرف اللواصق المقتطعة،
+والخوارزمية التي اختارها الإرسال التلقائي وسبب اختيارها، وطول LCS، وملخص
+التوقيت.
 .TP 
 قارن بين حرفيين من كلمة واحدة (بدلًا من الملفات):
 .nf

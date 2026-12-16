@@ -109,10 +109,8 @@ UTF\-32BE    big\-endian
 記錄一律忽略。若未為某個檔案指定 \fIrecord_id\fP，則該檔案中每一筆被忽略的記錄都會以警告回報。
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+輸出（含空位的）CIGAR 比對字串；file1 為 \fIreference\fP，file2 為 \fIquery.\fP。與 \fB\-C\fP、\fB\-u\fP 或
+\fB\-y\fP 不相容。  也與 \fB\-b\fP、\fB\-B\fP 或 \fB\-R\fP 不相容，這些選項會壓縮輸入符號並改變其範圍。
 .TP 
 \fB\-h\fP
 列印用法概要；然後退出。
@@ -156,14 +154,10 @@ FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數
 若未匹配任何記錄即為錯誤。在 \fB\-v\fP 下，實際處理之記錄的檔名、名稱與描述會列於標準錯誤輸出。
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+在比較之前，將 \fIsymbols\fP
+中字元的連續串壓縮為相應字元的單一實例，使長度大於一的串視為長度為一的串。壓縮後的串與其各自符號相符，但絕不會與不同符號相符。可用於將
+\fBN\fP（未知鹼基）等 IUPAC 歧義碼視為長度是雜訊而非訊號的組裝缺口。若給出 \fB\-i\fP，串符號會進行大小寫折疊，且 \fB\-R N\fP 也會壓縮
+\fBn\fP 的串。與 \fB\-G\fP 不相容。
 .TP 
 \fB\-s\fP\fI suffix\fP
 在每個差異之後列印 \fIsuffix\fP 行上下文。要同時設定字首與字尾，請參見 \fB\-a\fP。
@@ -284,15 +278,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+比較兩個 FASTA .seq 檔案：
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+比較側翼鹼基與缺口長度不同的兩個支架，壓縮每個
+N 串，使缺口只計一次：
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -315,9 +309,7 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+使用 \-v 時，nabla 會報告讀取到的 FASTA 記錄、修剪掉的詞綴字元數、自動分派所選的演算法及其原因、LCS 長度，以及耗時摘要。
 .TP 
 比較兩個單字字面量（而非檔案）：
 .nf

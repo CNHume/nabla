@@ -138,10 +138,10 @@ bị bỏ qua.  Khi không có \fIrecord_id\fP nào được đưa ra cho một 
 ghi bị bỏ qua của tệp đó được báo cáo kèm theo cảnh báo.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Xuất chuỗi căn chỉnh CIGAR (có khoảng trống); file1 là \fItham chiếu\fP và
+file2 là \fItruy vấn.\fP  Không tương thích với \fB\-C\fP, \fB\-u\fP hoặc \fB\-y\fP.  Cũng
+không tương thích với \fB\-b\fP, \fB\-B\fP hoặc \fB\-R\fP, những tùy chọn thu gọn ký
+hiệu đầu vào và làm thay đổi phạm vi của chúng.
 .TP 
 \fB\-h\fP
 In phần tóm tắt cách dùng; sau đó thoát.
@@ -201,14 +201,14 @@ Với \fB\-v\fP, tên tệp, tên và mô tả của các bản ghi thực sự 
 liệt kê ra lỗi chuẩn.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Thu gọn các chuỗi ký tự trong \fIsymbols\fP thành các thể hiện đơn lẻ của ký tự
+tương ứng trước khi so sánh, sao cho các chuỗi có độ dài lớn hơn một được
+coi như chuỗi độ dài một. Các chuỗi đã thu gọn khớp với ký hiệu tương ứng
+của chúng, nhưng không bao giờ khớp với một ký hiệu khác. Hữu ích để coi các
+mã mơ hồ IUPAC như \fBN\fP (base chưa biết) là một khoảng trống lắp ráp mà độ
+dài của nó là nhiễu chứ không phải tín hiệu. Khi có \fB\-i\fP, các ký hiệu chuỗi
+được gập kiểu chữ hoa/thường, và \fB\-R N\fP cũng sẽ thu gọn các chuỗi
+\fBn\fP. Không tương thích với \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 In \fIsuffix\fP dòng ngữ cảnh sau mỗi khác biệt.  Xem \fB\-a\fP để đặt cả tiền tố
@@ -364,15 +364,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+So sánh hai tệp FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+So sánh hai khung với base bên sườn và độ dài khoảng trống khác nhau,
+thu gọn từng chuỗi N để khoảng trống được đếm một lần:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -395,9 +395,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+Với \-v, nabla báo cáo các bản ghi FASTA đã đọc, số ký tự phụ tố đã cắt tỉa,
+thuật toán được chọn bởi điều phối tự động và lý do, độ dài LCS, và một bản
+tóm tắt thời gian.
 .TP 
 So sánh hai chuỗi nghĩa đen một từ (thay vì các tệp):
 .nf

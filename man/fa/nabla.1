@@ -135,10 +135,10 @@ FASTA را تجزیه می‌کند؛ \fB\-T\fP را در بر دارد.  تنه
 نشود، هر رکورد نادیده‌گرفته‌شدهٔ آن پرونده با یک هشدار گزارش می‌شود.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+رشتهٔ هم‌ترازی CIGAR (شکاف‌دار) را تولید می‌کند؛ file1 برابر \fIreference\fP و
+file2 برابر \fIquery.\fP است.  با \fB\-C\fP، \fB\-u\fP یا \fB\-y\fP ناسازگار است.  همچنین
+با \fB\-b\fP، \fB\-B\fP یا \fB\-R\fP ناسازگار است که نمادهای ورودی را فشرده و بازه‌های
+آنها را تغییر می‌دهند.
 .TP 
 \fB\-h\fP
 چکیدهٔ نحوهٔ استفاده را چاپ می‌کند و سپس خارج می‌شود.
@@ -198,14 +198,14 @@ change their spans.
 استاندارد فهرست می‌شوند.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+توالی‌های نویسه‌های موجود در \fIsymbols\fP را پیش از مقایسه به نمونه‌های تکی از
+همان نویسه فشرده کنید، به‌طوری که توالی‌های با طول بیش از یک، مانند
+توالی‌های با طول یک رفتار شوند. توالی‌های فشرده با نمادهای متناظر خود مطابقت
+دارند، اما هرگز با نمادی متفاوت. برای رفتار با کدهای ابهام IUPAC مانند \fBN\fP
+(باز ناشناخته) به‌عنوان شکاف سرهم‌بندی که طولش نویز است نه سیگنال، مفید
+است. وقتی \fB\-i\fP داده شود، نمادهای توالی از نظر بزرگی/کوچکی حروف یکسان
+می‌شوند و \fB\-R N\fP توالی‌های \fBn\fP را نیز فشرده خواهد کرد. با \fB\-G\fP ناسازگار
+است.
 .TP 
 \fB\-s\fP\fI suffix\fP
 پس از هر تفاوت، \fIsuffix\fP خط زمینه چاپ می‌کند.  برای تنظیم هم‌زمان پیشوند و
@@ -359,15 +359,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+مقایسهٔ دو پروندهٔ FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+دو داربست با بازهای جانبی و طول شکاف متفاوت را مقایسه کنید،
+با فشرده‌سازی هر توالی N تا شکاف یک بار شمرده شود:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -390,9 +390,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+با \-v، nabla رکوردهای FASTA خوانده‌شده، تعداد نویسه‌های پیوند پیرایش‌شده،
+الگوریتم انتخاب‌شده توسط توزیع خودکار و دلیل آن، طول LCS و یک خلاصهٔ
+زمان‌سنجی را گزارش می‌دهد.
 .TP 
 مقایسهٔ دو تحت‌اللفظی تک‌واژه‌ای (به‌جای پرونده‌ها):
 .nf

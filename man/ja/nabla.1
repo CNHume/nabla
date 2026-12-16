@@ -115,10 +115,9 @@ UTF\-32BE    big\-endian
 が指定されていない場合、そのファイルで無視された各レコードは警告付きで報告されます。
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+(ギャップ付きの) CIGAR アラインメント文字列を出力します。file1 が \fIreference\fP、file2 が \fIquery.\fP
+になります。\fB\-C\fP、\fB\-u\fP、\fB\-y\fP とは互換性がありません。  また、入力シンボルを圧縮してその範囲を変える \fB\-b\fP、\fB\-B\fP、または
+\fB\-R\fP とも互換性がありません。
 .TP 
 \fB\-h\fP
 使用法の概要を出力して終了します。
@@ -166,14 +165,10 @@ FASTA の \fIrecord_id\fP
 はエラーです。\fB\-v\fP を指定すると、実際に処理されたレコードのファイル名、名前、説明が標準エラーに一覧表示されます。
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+比較の前に、\fIsymbols\fP 内の文字の連なりを各文字の単一のインスタンスに圧縮し、長さが 1 を超える連なりは長さ 1
+の連なりとして扱います。圧縮された連なりはそれぞれの記号とだけ一致し、異なる記号とは決して一致しません。\fBN\fP(不明な塩基)のような IUPAC
+あいまいコードを、その長さがシグナルではなくノイズであるアセンブリギャップとして扱うのに役立ちます。\fB\-i\fP
+が指定された場合、連なりの記号は大文字小文字が折り畳まれ、\fB\-R N\fP は \fBn\fP の連なりも圧縮します。\fB\-G\fP とは互換性がありません。
 .TP 
 \fB\-s\fP\fI suffix\fP
 各差分の後に \fIsuffix\fP 行のコンテキストを出力します。接頭辞と接尾辞を一度に設定するには \fB\-a\fP を参照してください。
@@ -301,15 +296,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+2つの FASTA .seq ファイルを比較します:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+側方塩基とギャップ長の異なる 2 つのスキャフォールドを比較します。
+各 N の連なりを圧縮し、ギャップを 1 回だけ数えます:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -332,9 +327,8 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+\-v を指定すると、nabla は読み取った FASTA
+レコード、トリミングされた接辞文字の数、自動ディスパッチで選択されたアルゴリズムとその理由、LCS の長さ、およびタイミングの要約を報告します。
 .TP 
 ファイルではなく2つの単一単語リテラルを比較します:
 .nf

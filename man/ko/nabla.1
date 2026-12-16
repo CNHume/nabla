@@ -115,10 +115,9 @@ UTF\-32BE    big\-endian
 레코드가 경고와 함께 보고된다.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+(갭이 있는) CIGAR 정렬 문자열을 출력한다. file1이 \fIreference\fP이고 file2가 \fIquery.\fP이다.
+\fB\-C\fP, \fB\-u\fP, \fB\-y\fP와 호환되지 않는다.  입력 기호를 압축하여 그 범위를 바꾸는 \fB\-b\fP, \fB\-B\fP, 또는
+\fB\-R\fP과도 호환되지 않는다.
 .TP 
 \fB\-h\fP
 사용법 요약을 출력하고 종료한다.
@@ -165,14 +164,10 @@ FASTA \fIrecord_id\fP는 두 가지 방식 중 하나로 레코드를 식별한�
 파일명, 이름, 설명이 표준 오류에 나열된다.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+비교 전에 \fIsymbols\fP에 있는 문자의 연속 구간을 각 문자의 단일 인스턴스로 압축하여, 길이가 1보다 큰 구간을 길이 1의
+구간으로 취급한다. 압축된 구간은 각자의 기호와 일치하지만 다른 기호와는 결코 일치하지 않는다. \fBN\fP(미지의 염기)과 같은 IUPAC
+모호성 코드를 길이가 신호가 아니라 잡음인 조립 간격으로 취급하는 데 유용하다. \fB\-i\fP가 주어지면 구간 기호의 대소문자가 접히고,
+\fB\-R N\fP은 \fBn\fP의 구간도 압축한다. \fB\-G\fP와 호환되지 않는다.
 .TP 
 \fB\-s\fP\fI suffix\fP
 각 차이 뒤에 \fIsuffix\fP 줄의 문맥을 출력한다.  접두사와 접미사를 한 번에 설정하려면 \fB\-a\fP를 참조하라.
@@ -298,15 +293,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+두 개의 FASTA .seq 파일을 비교한다:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+측면 염기와 간격 길이가 다른 두 스캐폴드를 비교하되,
+각 N 구간을 압축하여 간격이 한 번만 세어지게 한다:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -329,9 +324,8 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+\-v를 사용하면 nabla가 읽은 FASTA 레코드, 잘라낸 접사 문자의 수, 자동 디스패치로 선택된 알고리즘과 그 이유, LCS 길이,
+그리고 타이밍 요약을 보고한다.
 .TP 
 파일 대신 두 단일 단어 리터럴을 비교한다:
 .nf

@@ -140,10 +140,10 @@ berkas referensi).  Rekaman FASTA lainnya akan diabaikan.  Ketika tidak ada
 diabaikan dari berkas tersebut dilaporkan dengan peringatan.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Keluarkan string penjajaran CIGAR (bergap); file1 adalah \fIreferensi\fP dan
+file2 adalah \fIkueri.\fP Tidak kompatibel dengan \fB\-C\fP, \fB\-u\fP, atau \fB\-y\fP.
+Juga tidak kompatibel dengan \fB\-b\fP, \fB\-B\fP, atau \fB\-R\fP, yang memadatkan
+simbol masukan dan mengubah rentangnya.
 .TP 
 \fB\-h\fP
 Cetak ringkasan penggunaan; lalu keluar.
@@ -206,14 +206,15 @@ deskripsi dari rekaman yang benar\-benar diproses dicantumkan ke galat
 standar.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Padatkan runtunan karakter dalam \fIsymbols\fP menjadi satu instans dari
+karakternya masing\-masing sebelum perbandingan, sehingga runtunan yang
+panjangnya lebih dari satu diperlakukan sebagai runtunan panjang
+satu. Runtunan yang dipadatkan cocok dengan simbolnya masing\-masing, tetapi
+tidak pernah dengan simbol yang berbeda. Berguna untuk memperlakukan kode
+ambiguitas IUPAC seperti \fBN\fP (basa tak dikenal) sebagai celah perakitan
+yang panjangnya adalah derau, bukan sinyal. Jika \fB\-i\fP diberikan, simbol
+runtunan dilipat huruf besar/kecilnya, dan \fB\-R N\fP juga akan memadatkan
+runtunan \fBn\fP. Tidak kompatibel dengan \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Cetak \fIsuffix\fP baris konteks setelah setiap perbedaan.  Lihat \fB\-a\fP untuk
@@ -371,15 +372,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Bandingkan dua berkas FASTA .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Bandingkan dua scaffold dengan basa sisi dan panjang celah yang berbeda,
+dengan memadatkan setiap runtunan N agar celah dihitung sekali:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -403,9 +404,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+Dengan \-v, nabla melaporkan rekaman FASTA yang dibaca, jumlah karakter afiks
+yang dipangkas, algoritma yang dipilih oleh pemilihan otomatis dan
+alasannya, panjang LCS, serta ringkasan waktu.
 .TP 
 Bandingkan dua literal satu kata (alih\-alih berkas):
 .nf

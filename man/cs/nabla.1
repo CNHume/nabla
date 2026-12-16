@@ -137,10 +137,10 @@ ostatní záznamy FASTA budou ignorovány.  Pokud pro soubor není zadáno žád
 \fIrecord_id\fP, je každý ignorovaný záznam daného souboru ohlášen s varováním.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Vygeneruje (mezerovaný) řetězec zarovnání CIGAR; soubor file1 je
+\fIreference\fP a file2 je \fIquery.\fP Nekompatibilní s \fB\-C\fP, \fB\-u\fP nebo \fB\-y\fP.
+Rovněž nekompatibilní s \fB\-b\fP, \fB\-B\fP nebo \fB\-R\fP, které kondenzují vstupní
+symboly a mění jejich rozsahy.
 .TP 
 \fB\-h\fP
 Vypíše souhrn použití; potom skončí.
@@ -200,14 +200,14 @@ chybou.  S přepínačem \fB\-v\fP se na standardní chybový výstup vypíší 
 souboru, název a popis skutečně zpracovaných záznamů.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Před porovnáním kondenzuje souvislé úseky znaků v \fIsymbols\fP na jednotlivé
+instance příslušného znaku, takže úseky delší než jeden znak jsou považovány
+za úseky délky jedna. Kondenzované úseky odpovídají svým příslušným
+symbolům, ale nikdy jinému symbolu. Užitečné pro zpracování IUPAC kódů
+nejednoznačnosti, jako je \fBN\fP (neznámá báze), jako mezery v sestavení,
+jejichž délka je spíše šum než signál. Při zadání \fB\-i\fP se u symbolů úseků
+provede skládání velikosti písmen a \fB\-R N\fP kondenzuje také úseky
+\fBn\fP. Nekompatibilní s \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Vypíše \fIsuffix\fP řádků kontextu za každým rozdílem.  Viz \fB\-a\fP pro nastavení
@@ -363,15 +363,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Porovná dva FASTA soubory .seq:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Porovnejte dva skafoldy s různými bázemi na okrajích a délkou mezery,
+přičemž každý úsek N kondenzujte, aby se mezera započítala jednou:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -394,9 +394,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+S přepínačem \-v nabla hlásí načtené FASTA záznamy, počet ořezaných znaků
+afixů, algoritmus zvolený automatickým výběrem a důvod, délku LCS a souhrn
+časování.
 .TP 
 Porovná dva jednoslovné literály (namísto souborů):
 .nf

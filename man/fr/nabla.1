@@ -150,10 +150,10 @@ sera ignoré.  Lorsqu'aucun \fIrecord_id\fP n'est fourni pour un fichier, chaque
 enregistrement ignoré de ce fichier est signalé par un avertissement.
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+Émet la chaîne d'alignement CIGAR (avec trous) ; file1 est la \fIréférence\fP
+et file2 la \fIrequête.\fP Incompatible avec \fB\-C\fP, \fB\-u\fP ou \fB\-y\fP.  Également
+incompatible avec \fB\-b\fP, \fB\-B\fP ou \fB\-R\fP, qui condensent les symboles
+d'entrée et modifient leurs étendues.
 .TP 
 \fB\-h\fP
 Affiche le synopsis d'utilisation, puis quitte.
@@ -219,14 +219,15 @@ nom et la description des enregistrements réellement traités sont listés sur
 la sortie d'erreur standard.
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+Condense les séquences des caractères de \fIsymbols\fP en instances uniques de
+leur caractère respectif avant la comparaison, de sorte que les séquences de
+longueur supérieure à un soient traitées comme des séquences de longueur
+un. Les séquences condensées correspondent à leurs symboles respectifs, mais
+jamais à un symbole différent. Utile pour traiter les codes d'ambiguïté
+IUPAC tels que \fBN\fP (base inconnue) comme un trou d'assemblage dont la
+longueur est du bruit plutôt qu'un signal. Lorsque \fB\-i\fP est donné, les
+symboles des séquences sont repliés en casse, et \fB\-R N\fP condensera
+également les séquences de \fBn\fP. Incompatible avec \fB\-G\fP.
 .TP 
 \fB\-s\fP\fI suffix\fP
 Affiche \fIsuffix\fP lignes de contexte après chaque différence.  Voir \fB\-a\fP
@@ -396,15 +397,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+Compare deux fichiers FASTA .seq :
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+Comparez deux échafaudages aux bases flanquantes et longueurs de trou différentes,
+en condensant chaque séquence de N pour que le trou compte une fois :
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -428,9 +429,10 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+Avec \-v, nabla signale les enregistrements FASTA lus, le nombre de
+caractères d'affixe élagués, l'algorithme choisi par la sélection
+automatique et la raison, la longueur de la LCS et un récapitulatif des
+temps.
 .TP 
 Compare deux littéraux d'un seul mot (plutôt que des fichiers) :
 .nf

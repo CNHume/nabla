@@ -141,10 +141,10 @@ UTF\-32BE    big\-endian
 रिकॉर्ड की चेतावनी के साथ सूचना दी जाती है।
 .TP 
 \fB\-G\fP
-Emit the (gapped) CIGAR alignment string; file1 is the \fIreference\fP and
-file2 is the \fIquery.\fP Incompatible with \fB\-C\fP, \fB\-u\fP, or \fB\-y\fP.  Also
-incompatible with \fB\-b\fP, \fB\-B\fP, or \fB\-R\fP, which collapse input symbols and
-change their spans.
+(गैप वाली) CIGAR संरेखण स्ट्रिंग उत्सर्जित करें; file1 \fIreference\fP है और
+file2 \fIquery.\fP है।  \fB\-C\fP, \fB\-u\fP, या \fB\-y\fP के साथ असंगत।  \fB\-b\fP, \fB\-B\fP, या
+\fB\-R\fP के साथ भी असंगत, जो इनपुट प्रतीकों को संघनित करते हैं और उनके विस्तार
+बदल देते हैं।
 .TP 
 \fB\-h\fP
 उपयोग सारांश प्रिंट करें; फिर बाहर निकलें।
@@ -204,14 +204,13 @@ LCS की गणना के दौरान प्रगति की नि�
 पर सूचीबद्ध किया जाता है।
 .TP 
 \fB\-R\fP\fI symbols\fP
-Condense runs of the characters in \fIsymbols\fP to single instances of their
-respective character before comparison, so runs of any length greater than
-one are treated as runs of length one.  Condensed runs match their
-respective symbols, but never a different symbol.  Useful for treating IUPAC
-ambiguity codes such as \fBN\fP (unknown base) as an assembly gap whose length
-is noise rather than signal.  When \fB\-i\fP is given, the run symbols are
-case\-folded, and \fB\-R N\fP will condense runs of \fBn\fP as well.  Incompatible
-with \fB\-G\fP.
+\fIsymbols\fP में वर्णों के रनों को तुलना से पहले संबंधित वर्ण के एकल उदाहरणों
+में संघनित करें, ताकि एक से अधिक लंबाई वाले रन एक लंबाई के रन माने जाएं।
+संघनित रन अपने संबंधित प्रतीकों से मेल खाते हैं, लेकिन कभी भी किसी भिन्न
+प्रतीक से नहीं। \fBN\fP (अज्ञात बेस) जैसे IUPAC अस्पष्टता कोड को एक असेंबली
+अंतराल के रूप में मानने के लिए उपयोगी है जिसकी लंबाई संकेत के बजाय शोर है।
+\fB\-i\fP दिए जाने पर, रन प्रतीकों की केस\-फोल्डिंग होती है, और \fB\-R N\fP \fBn\fP के
+रनों को भी संघनित करेगा। \fB\-G\fP के साथ असंगत।
 .TP 
 \fB\-s\fP\fI suffix\fP
 प्रत्येक अंतर के बाद \fIsuffix\fP संदर्भ पंक्तियाँ प्रिंट करें।  दोनों उपसर्ग
@@ -367,15 +366,15 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Compare two FASTA .seq files:
+दो FASTA .seq फ़ाइलों की तुलना करें:
 .nf
 .RS
 nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
-Compare two scaffolds with different flank bases and gap length, condensing
-each N run so the gap counts once:
+भिन्न पार्श्व क्षार और अंतराल लंबाई वाले दो स्कैफोल्ड की तुलना करें, प्रत्येक
+N रन को संघनित करके ताकि अंतराल एक बार गिना जाए:
 .nf
 .RS
 nabla \-F \-l \-R N gap5n.fna gap2n.fna
@@ -398,9 +397,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-With \-v, nabla reports the FASTA records read, the number of affix
-characters trimmed, the algorithm chosen by automatic dispatch and the
-reason why, the LCS length, and a timing summary.
+\-v के साथ, nabla पढ़े गए FASTA रिकॉर्ड, काटे गए एफ़िक्स वर्णों की संख्या,
+स्वचालित प्रेषण द्वारा चुना गया एल्गोरिदम और उसका कारण, LCS लंबाई, और एक समय
+सारांश की सूचना देता है।
 .TP 
 दो एकल\-शब्द लिटरल की तुलना करें (फ़ाइलों के बजाय):
 .nf
