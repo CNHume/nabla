@@ -52,7 +52,7 @@ pass with `-X`.
    apply.  The choice depends on whether reconstruction is requested:
 
    - **Length-only** (`-l`): RickTime — its single diagonal sweep is the
-     fastest find.  The dispatch runs it speculatively and falls back to
+     fastest findLength.  The dispatch runs it speculatively and falls back to
      RickSpace if its recording exceeds `Analysis::RecordingBudget`.
    - **Interval reconstruction**: RickSpace — RickTime's `O(d log d)`
      dominant-match sort is more expensive than RickSpace's divide-and-conquer

@@ -15,7 +15,7 @@ is the alphabet size (number of distinct symbols).
 | Myers (1986) | `O(ND)` | `O(D²)` history (`O(D)` length-only) | near-identical (`D` small) | `-Ad` |
 | Hunt–Szymanski (1977) | `O((r+n) log n)` | `O(r)` | sparse matches (`r` small) | `-Am` |
 | RickSpace (2000) | `O(ns + min{pm, p(n−p)})` | `O(ns)` linear | general, never OOMs | `-As` |
-| RickTime (1995) | `O(ns + min{pm, p(n−p)})` | `O(ns + d)` | dense, fastest find | `-At` |
+| RickTime (1995) | `O(ns + min{pm, p(n−p)})` | `O(ns + d)` | dense, fastest findLength | `-At` |
 
 The first two are parameterized by the *edit distance* and the *match count*
 respectively, so each has a hard failure mode (Myers degrades as `D` grows;

@@ -31,7 +31,7 @@ Dense DNA (`s = 4`, so `r ≈ n²/4 ≈ 626M` at every edit rate — Hunt–Szym
 ineligible throughout, at 125× its sparse threshold).  As the edit rate climbs,
 `D` grows, and `-Aa` moves off Myers.
 
-### Length-only (the find phase)
+### Length-only (findLength)
 
 | rate | D | Myers `-Ad` | H-S `-Am` | RickSpace `-As` | RickTime `-At` | Auto `-Aa` |
 |---|---|---|---|---|---|---|
@@ -43,9 +43,9 @@ ineligible throughout, at 125× its sparse threshold).  As the edit rate climbs,
 
 The hand-off is at the `D = 2000` probe: at 1% (`D = 851`) `-Aa` picks Myers
 instantly; from 5% up it stays on RickTime, whose single diagonal sweep is the
-fastest find.  Myers, left to itself, degrades `O(ND)` — 2.06s by 40%.
+fastest findLength.  Myers, left to itself, degrades `O(ND)` — 2.06s by 40%.
 
-### Interval reconstruction (the full LCS)
+### Interval reconstruction (findTrace)
 
 | rate | D | Myers `-Ad` | H-S `-Am` | RickSpace `-As` | RickTime `-At` | Auto `-Aa` |
 |---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Reconstruction changes the picture in two ways the dispatcher exploits:
   RickSpace, whose **11 MB** is flat across the whole range.
 
 The same input therefore picks a different Rick engine by phase: **RickTime for
-the find, RickSpace for the reconstruction** — and `-Aa` tracks the best in both
+findLength, RickSpace for findTrace** — and `-Aa` tracks the best in both
 columns.
 
 ---
@@ -159,7 +159,7 @@ extrapolation, not a run.)
 
 ### What the narrowing left untouched
 
-RickTime's find phase still builds **dense** `Index`-width next-occurrence tables
+RickTime's findLength still builds **dense** `Index`-width next-occurrence tables
 (`s × (m + n) × 8 bytes` under nabla64) rather than the tiered
 Dense→BitVector→BitPlane index RickSpace uses, so it is the memory outlier: ~5 GB
 at 46 Mbp (versus RickSpace's 608 MB) and OOM past ~100 Mbp on a 12 GB host.
@@ -193,7 +193,7 @@ each engine with Affix Trimming (default) and without it (`-X`):
 
 Hunt–Szymanski times out in both columns (its `r` is ≈ 15.7B on DNA at
 250 Kbp).  The `-X` cost is the whole affix length fed to the algorithm.  It is
-largest for RickTime — the length-only find slows ~7× (0.02s → 0.14s) and the
+largest for RickTime — findLength slows ~7× (0.02s → 0.14s) and the
 reconstruction recording grows 71 MB → 348 MB — and for Myers reconstruction,
 which slows ~4× (0.01s → 0.04s) while doubling memory (13 MB → 28 MB).
 RickSpace's `O(ns)` tables grow ~3× (14 MB → 42 MB) because `-X` tables the
