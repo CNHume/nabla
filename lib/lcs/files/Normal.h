@@ -29,9 +29,12 @@ namespace lcs::files {
   class Normal {
   public:
     static void Normalize(const std::string& input, std::string& output,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      const std::string& runSet = "");
     static void NormalCase(std::string& input);
     static void NormalSpace(const std::string& input, std::string& output);
+    static void NormalRun(const std::string& input, std::string& output,
+      const std::string& runSet);
     static bool IsSpace(char32_t c);        // ASCII + NBSP (word splitting)
     static bool IsCSpace(char32_t c);       // C locale: six ASCII whitespace
     static bool IsUnicodeSpace(char32_t c); // all 25 Unicode White_Space points
@@ -40,7 +43,12 @@ namespace lcs::files {
     // Width-preserving: a narrow (one-byte) input normalizes to narrow output,
     // because case folding and the < 256 space points never widen a byte.
     static void Normalize(const CodePoints& input, CodePoints& output,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      bool ignoreSpaceUnicode = false, const CodePoints& runSet = {});
+    static void Normalize(const CodePoints& input, CodePoints& output,
+      std::vector<Index>& mapBegin, std::vector<Index>& mapEnd,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      bool ignoreSpaceUnicode = false, const CodePoints& runSet = {});
     static void NormalSpace(const CodePoints& input, CodePoints& output,
       bool ignoreSpaceUnicode = false);
     static void NormalSpace(const CodePoints& input, CodePoints& output,
@@ -54,8 +62,10 @@ namespace lcs::files {
     //
     class Equal {
     public:
-      explicit Equal(bool ignoreCase = false, bool ignoreSpaceStandard = false)
-        : ignoreCase(ignoreCase), ignoreSpaceStandard(ignoreSpaceStandard) {}
+      explicit Equal(bool ignoreCase = false, bool ignoreSpaceStandard = false,
+        const std::string& runSet = "")
+        : ignoreCase(ignoreCase), ignoreSpaceStandard(ignoreSpaceStandard),
+          runSet(runSet) {}
 
       bool operator()(char32_t x, char32_t y) const;             // code points
       bool operator()(const std::string& x, const std::string& y);  // records
@@ -63,6 +73,7 @@ namespace lcs::files {
     private:
       bool ignoreCase;
       bool ignoreSpaceStandard;
+      std::string runSet;               // -R run symbols, folded by the record trim
       std::string nx, ny;               // scratch buffers reused across calls
     };
   };

@@ -45,19 +45,22 @@ namespace lcs::modes {
       const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
-      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
+      const files::CodePoints& runSet = {});
 
     Length Difference(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
-      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
+      const files::CodePoints& runSet = {});
 
     Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
+      const files::CodePoints& runSet = {});
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
@@ -66,7 +69,8 @@ namespace lcs::modes {
     Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
+      const files::CodePoints& runSet = {});
 
     static files::CodePoints Read(const std::string& filename,
       const files::Encoding::Kind* overrideKind = nullptr);

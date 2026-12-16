@@ -218,6 +218,14 @@ LCS கணக்கிடப்படும் போது முன்னே�
 செயலாக்கப்பட்ட பதிவுகளின் கோப்புப் பெயர், பெயர் மற்றும் விளக்கம் நிலையான
 பிழைக்கு பட்டியலிடப்படும்.
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 ஒவ்வொரு வேறுபாட்டிற்குப் பிறகு \fIsuffix\fP சூழல் வரிகளை அச்சிடவும்.
 முன்னொட்டையும் பின்னொட்டையும் ஒரே நேரத்தில் அமைக்க \fB\-a\fP ஐப் பார்க்கவும்.
@@ -381,10 +389,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-இரு FASTA .seq கோப்புகளை ஒப்பிடவும்:
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -404,9 +413,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-\-v உடன், nabla படிக்கப்பட்ட FASTA பதிவுகள், நீக்கப்பட்ட ஒட்டு எழுத்துகளின்
-எண்ணிக்கை, தானியங்கு அனுப்புதலால் தேர்ந்தெடுக்கப்பட்ட வழிமுறை மற்றும்
-அதற்கான காரணம், LCS நீளம், மற்றும் நேரச் சுருக்கம் ஆகியவற்றை அறிவிக்கிறது.
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 இரு ஒற்றைச் சொல் நேரடிகளை (கோப்புகளுக்குப் பதிலாக) ஒப்பிடவும்:
 .nf

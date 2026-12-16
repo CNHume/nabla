@@ -82,7 +82,8 @@ namespace lcs::modes {
     const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix) {
+    uint32_t join, uint32_t prefix, uint32_t suffix,
+    const CodePoints& runSet) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -97,24 +98,26 @@ namespace lcs::modes {
       return (this->*compare)(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
 
-    if (ignoreSpaceStandard) {
+    if (ignoreSpaceStandard || !runSet.empty()) {
       //
-      // Compare whitespace-collapsed strings, then expand the reported
-      // spans back to the original strings.  The number of code points
-      // changes under collapse, so indices must be remapped.
+      // Compare whitespace-collapsed and/or run-condensed strings, then
+      // expand the reported spans back to the original strings.  The number
+      // of code points changes under collapse, so indices must be remapped.
       //
       CodePoints t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
-      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
-      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
+      Normal::Normalize(s1, t1, mapBegin1, mapEnd1,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+      Normal::Normalize(s2, t2, mapBegin2, mapEnd2,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
       auto size1 = t1.size();
       auto size2 = t2.size();
       auto length = (this->*compare)(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignoreCase, false, false);
+        false, false, false, CodePoints{});
       Delta::Context(*intervals, size1, size2, prefix, suffix);
       if (isjoin)
         *intervals = Delta::Coalesce(*intervals, join);
@@ -126,7 +129,7 @@ namespace lcs::modes {
     auto length = (this->*compare)(
       intervals, statistics, progress,
       s1, s2, algorithm,
-      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -140,7 +143,8 @@ namespace lcs::modes {
     const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix) {
+    uint32_t join, uint32_t prefix, uint32_t suffix,
+    const CodePoints& runSet) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -152,19 +156,21 @@ namespace lcs::modes {
       return (this->*compare)(
         nullptr, statistics, progress,
         s1, s2, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
 
-    if (ignoreSpaceStandard) {
+    if (ignoreSpaceStandard || !runSet.empty()) {
       CodePoints t1, t2;
       vector<Index> mapBegin1, mapEnd1, mapBegin2, mapEnd2;
-      Normal::NormalSpace(s1, t1, mapBegin1, mapEnd1, ignoreSpaceUnicode);
-      Normal::NormalSpace(s2, t2, mapBegin2, mapEnd2, ignoreSpaceUnicode);
+      Normal::Normalize(s1, t1, mapBegin1, mapEnd1,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+      Normal::Normalize(s2, t2, mapBegin2, mapEnd2,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
       auto size1 = t1.size();
       auto size2 = t2.size();
       auto length = (this->*compare)(
         intervals, statistics, progress,
         t1, t2, algorithm,
-        ignoreCase, false, false);
+        false, false, false, CodePoints{});
       auto deltas = Delta::Complement(*intervals, size1, size2);
       Delta::Context(deltas, size1, size2, prefix, suffix);
       deltas = isjoin ? Delta::Coalesce(deltas, join) : deltas;
@@ -176,7 +182,7 @@ namespace lcs::modes {
 
     auto length = (this->*compare)(
       intervals, statistics, progress, s1, s2,
-      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     auto size1 = s1.size();               // input size
     auto size2 = s2.size();
     auto deltas = Delta::Complement(*intervals, size1, size2);
@@ -201,9 +207,10 @@ namespace lcs::modes {
   //
   static const CodePoints& NormalizeIfNeeded(
     const CodePoints& s, CodePoints& scratch,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
-    if (ignoreCase || ignoreSpaceStandard || ignoreSpaceUnicode) {
-      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+    const CodePoints& runSet) {
+    if (ignoreCase || ignoreSpaceStandard || ignoreSpaceUnicode || !runSet.empty()) {
+      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
       return scratch;
     }
     return s;
@@ -212,7 +219,8 @@ namespace lcs::modes {
   Length Text::Compare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+    const CodePoints& runSet) {
     if (isverbose_) {
       cerr << format("Started at {}\n", Duration::WallClock());
       cerr << format("Code points: {} over s1 and {} over s2.\n",
@@ -247,8 +255,8 @@ namespace lcs::modes {
     // requested a1/a2 alias s1/s2, so the genome path holds no second copy.
     //
     CodePoints ns1, ns2;
-    const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-    const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+    const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+    const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
 
     if (algorithm == Algorithm::Automatic) {
       //
@@ -394,7 +402,8 @@ namespace lcs::modes {
   Length Text::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const CodePoints& s1, const CodePoints& s2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+    const CodePoints& runSet) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the
@@ -406,10 +415,26 @@ namespace lcs::modes {
     // Equal() compares code points with case folding only.
     // Whitespace was collapsed prior to this method being called.
     //
-    if (ExceedsIndex(s1.size()) || ExceedsIndex(s2.size()))
+    // -R condenses runs of run symbols to a single instance.  Condense before
+    // trimming so a run in a common affix is counted once, not once per symbol.
+    // Length-only calls take this path; reconstruction pre-condenses in
+    // Correspondence/Difference with remapping, so runSet arrives empty there.
+    //
+    CodePoints cr1, cr2;
+    const CodePoints* p1 = &s1;
+    const CodePoints* p2 = &s2;
+    const auto condense = !runSet.empty();
+    if (condense) {
+      Normal::Normalize(s1, cr1, ignoreCase, false, false, runSet);
+      Normal::Normalize(s2, cr2, ignoreCase, false, false, runSet);
+      p1 = &cr1;
+      p2 = &cr2;
+    }
+    const auto effIgnoreCase = condense ? false : ignoreCase;
+    if (ExceedsIndex(p1->size()) || ExceedsIndex(p2->size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     Index prefix = 0, suffix = 0;
-    Trim(s1, s2, Normal::Equal(ignoreCase), prefix, suffix);
+    Trim(*p1, *p2, Normal::Equal(effIgnoreCase), prefix, suffix);
 
     if (statistics) {
       statistics->trimmed = prefix + suffix;
@@ -427,11 +452,11 @@ namespace lcs::modes {
     //
     CodePoints m1, m2;
     if (prefix > 0 || suffix > 0) {
-      m1 = s1.substr((size_t)prefix, s1.size() - (size_t)prefix - (size_t)suffix);
-      m2 = s2.substr((size_t)prefix, s2.size() - (size_t)prefix - (size_t)suffix);
+      m1 = p1->substr((size_t)prefix, p1->size() - (size_t)prefix - (size_t)suffix);
+      m2 = p2->substr((size_t)prefix, p2->size() - (size_t)prefix - (size_t)suffix);
     }
-    const CodePoints& a1 = prefix > 0 || suffix > 0 ? m1 : s1;
-    const CodePoints& a2 = prefix > 0 || suffix > 0 ? m2 : s2;
+    const CodePoints& a1 = prefix > 0 || suffix > 0 ? m1 : *p1;
+    const CodePoints& a2 = prefix > 0 || suffix > 0 ? m2 : *p2;
 
     //
     // If an empty input, or affix trimming results in an empty middle,
@@ -445,14 +470,14 @@ namespace lcs::modes {
           "Skipping compare.\n";
       Length length = prefix + suffix;
       if (deltas != nullptr)
-        Delta::Restore(*deltas, prefix, suffix, s1.size(), s2.size());
+        Delta::Restore(*deltas, prefix, suffix, p1->size(), p2->size());
       return length;
     }
 
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+      effIgnoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and
@@ -461,7 +486,7 @@ namespace lcs::modes {
     //
     length += prefix + suffix;
     if (deltas != nullptr)
-      Delta::Restore(*deltas, prefix, suffix, s1.size(), s2.size());
+      Delta::Restore(*deltas, prefix, suffix, p1->size(), p2->size());
     return length;
   }
 

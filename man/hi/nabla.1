@@ -201,6 +201,14 @@ LCS की गणना के दौरान प्रगति की नि�
 अंतर्गत, वास्तव में संसाधित रिकॉर्डों का फ़ाइलनाम, नाम और विवरण मानक त्रुटि
 पर सूचीबद्ध किया जाता है।
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 प्रत्येक अंतर के बाद \fIsuffix\fP संदर्भ पंक्तियाँ प्रिंट करें।  दोनों उपसर्ग
 और प्रत्यय एक साथ सेट करने के लिए \fB\-a\fP देखें।
@@ -355,10 +363,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-दो FASTA .seq फ़ाइलों की तुलना करें:
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -378,9 +387,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-\-v के साथ, nabla पढ़े गए FASTA रिकॉर्ड, काटे गए एफ़िक्स वर्णों की संख्या,
-स्वचालित प्रेषण द्वारा चुना गया एल्गोरिदम और उसका कारण, LCS लंबाई, और एक समय
-सारांश की सूचना देता है।
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 दो एकल\-शब्द लिटरल की तुलना करें (फ़ाइलों के बजाय):
 .nf

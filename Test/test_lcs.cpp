@@ -175,6 +175,29 @@ TEST_CASE("algorithms agree on larger dense inputs") {
   }
 }
 
+TEST_CASE("-R condenses runs of the given symbols") {
+  // A run of any length collapses to one instance, matching a single instance
+  // or a run of any length of the same symbol, and nothing else.
+  const CodePoints n = toU32("N");
+  auto checkLength = [&](const string& a, const string& b, uint32_t expected,
+                         bool ignoreCase = false) {
+    auto u1 = toU32(a);
+    auto u2 = toU32(b);
+    Text text;
+    auto length = text.Correspondence(
+      nullptr, nullptr, nullptr, u1, u2, Algorithm::Automatic,
+      ignoreCase, false, false, false, false, 0, 0, 0, n);
+    CAPTURE(a);
+    CAPTURE(b);
+    CHECK(length == expected);
+  };
+  checkLength("NNNACGT", "NNACGT", 5);        // common-affix run counts once
+  checkLength("ACGTNNNACGT", "ACGTACGT", 8);  // internal run is a lone gap
+  checkLength("NNN", "NNN", 1);               // a shared run is one match
+  checkLength("NNN", "AAA", 0);               // N never matches another symbol
+  checkLength("nnnACGT", "NNACGT", 5, true);  // -i folds before condensing
+}
+
 TEST_CASE("string fixtures load and reconstruct validly") {
   auto u1 = Text::Read(
     string(TEST_DATA_DIR) + "/Test/String/demanoeuvre.txt");

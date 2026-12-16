@@ -153,6 +153,14 @@ FASTA 的 \fIrecord_id\fP 以下列兩種方式之一來識別記錄：若是數
 有效的記錄名稱必須與識別碼（即 '>' 定義行（defline）中第一個以空白分隔的語彙單元）完全且區分大小寫地匹配。\fIrecord_id\fP
 若未匹配任何記錄即為錯誤。在 \fB\-v\fP 下，實際處理之記錄的檔名、名稱與描述會列於標準錯誤輸出。
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 在每個差異之後列印 \fIsuffix\fP 行上下文。要同時設定字首與字尾，請參見 \fB\-a\fP。
 .TP 
@@ -272,10 +280,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-比較兩個 FASTA .seq 檔案：
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -295,7 +304,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-使用 \-v 時，nabla 會報告讀取到的 FASTA 記錄、修剪掉的詞綴字元數、自動分派所選的演算法及其原因、LCS 長度，以及耗時摘要。
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 比較兩個單字字面量（而非檔案）：
 .nf

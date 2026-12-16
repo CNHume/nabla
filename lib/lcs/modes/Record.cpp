@@ -60,9 +60,10 @@ namespace lcs::modes {
   // to the text-path normalization fast path).
   //
   static const string& NormalizeIfNeeded(
-    const string& s, string& scratch, bool ignoreCase, bool ignoreSpaceStandard) {
-    if (ignoreCase || ignoreSpaceStandard) {
-      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard);
+    const string& s, string& scratch, bool ignoreCase, bool ignoreSpaceStandard,
+    const string& runSet) {
+    if (ignoreCase || ignoreSpaceStandard || !runSet.empty()) {
+      Normal::Normalize(s, scratch, ignoreCase, ignoreSpaceStandard, runSet);
       return scratch;
     }
     return s;
@@ -112,7 +113,7 @@ namespace lcs::modes {
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard,
     bool isjoin, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix) {
+    uint32_t join, uint32_t prefix, uint32_t suffix, const string& runSet) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -123,12 +124,12 @@ namespace lcs::modes {
       return (this->*compare)(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignoreCase, ignoreSpaceStandard);
+        ignoreCase, ignoreSpaceStandard, runSet);
 
     auto length = (this->*compare)(
       intervals, statistics, progress,
       r1, r2, algorithm,
-      ignoreCase, ignoreSpaceStandard);
+      ignoreCase, ignoreSpaceStandard, runSet);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
     Delta::Context(*intervals, size1, size2, prefix, suffix);
@@ -145,7 +146,8 @@ namespace lcs::modes {
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard,
     bool isjoin, bool isaffix,
-    uint32_t join, uint32_t prefix, uint32_t suffix, bool merge) {
+    uint32_t join, uint32_t prefix, uint32_t suffix, bool merge,
+    const string& runSet) {
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -156,13 +158,13 @@ namespace lcs::modes {
       return (this->*compare)(
         nullptr, statistics, progress,
         r1, r2, algorithm,
-        ignoreCase, ignoreSpaceStandard);
+        ignoreCase, ignoreSpaceStandard, runSet);
 
     shared_ptr<Delta> localMatches;
     auto length = (this->*compare)(
       &localMatches, statistics, progress,
       r1, r2, algorithm,
-      ignoreCase, ignoreSpaceStandard);
+      ignoreCase, ignoreSpaceStandard, runSet);
     auto size1 = r1.size();               // input size
     auto size2 = r2.size();
     auto deltas = Delta::Complement(localMatches, size1, size2);
@@ -191,7 +193,7 @@ namespace lcs::modes {
   Length Record::Compare(
     shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard) {
+    bool ignoreCase, bool ignoreSpaceStandard, const string& runSet) {
     if (isverbose_)
       cerr << format("Started at {}\n", Duration::WallClock());
     Duration duration;                    // time the algorithm
@@ -223,14 +225,14 @@ namespace lcs::modes {
     RECORDS nr1, nr2;
     const RECORDS* p1 = &r1;
     const RECORDS* p2 = &r2;
-    if (ignoreCase || ignoreSpaceStandard) {
+    if (ignoreCase || ignoreSpaceStandard || !runSet.empty()) {
       nr1.reserve(r1.size());
       nr2.reserve(r2.size());
       string buffer;
       for (const auto& it : r1)
-        nr1.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+        nr1.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard, runSet));
       for (const auto& it : r2)
-        nr2.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+        nr2.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard, runSet));
       p1 = &nr1;
       p2 = &nr2;
     }
@@ -376,7 +378,7 @@ namespace lcs::modes {
   Length Record::TrimAndCompare(
     shared_ptr<Delta>* deltas, Statistics* statistics, Progress* progress,
     const RECORDS& r1, const RECORDS& r2, Algorithm algorithm,
-    bool ignoreCase, bool ignoreSpaceStandard) {
+    bool ignoreCase, bool ignoreSpaceStandard, const string& runSet) {
     //
     // Affix Trimming: strip the maximal common prefix and suffix,
     // run Compare() on what remains in-between, then restore the
@@ -391,7 +393,7 @@ namespace lcs::modes {
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     Index prefix = 0, suffix = 0;
-    Trim(r1, r2, Normal::Equal(ignoreCase, ignoreSpaceStandard), prefix, suffix);
+    Trim(r1, r2, Normal::Equal(ignoreCase, ignoreSpaceStandard, runSet), prefix, suffix);
 
     if (statistics) {
       statistics->trimmed = prefix + suffix;
@@ -434,7 +436,7 @@ namespace lcs::modes {
     auto length = Compare(
       deltas, statistics, progress,
       a1, a2, algorithm,
-      ignoreCase, ignoreSpaceStandard);
+      ignoreCase, ignoreSpaceStandard, runSet);
 
     //
     // Restore the affixes: shift the middle match runs right by prefix and

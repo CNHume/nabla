@@ -100,7 +100,8 @@ Length File::Correspondence(
       options.algorithm, options.ignoreCase,
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isaffix,
-      options.join, options.prefix, options.suffix);
+      options.join, options.prefix, options.suffix,
+      Encoding::DecodeUtf8(options.runSymbols));
     if (intervals != nullptr)
       TextDriver::Show(
         *format, *intervals, s1, s2, label1, label2);
@@ -113,7 +114,7 @@ Length File::Correspondence(
       intervals, statistics, progress, r1, r2,
       options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
       options.isjoin, options.isaffix,
-      options.join, options.prefix, options.suffix);
+      options.join, options.prefix, options.suffix, options.runSymbols);
     if (intervals != nullptr)
       RecordDriver::Show(
         *format, *intervals, r1, r2, label1, label2, options.tabsize);
@@ -181,7 +182,8 @@ Length File::Difference(
       options.algorithm, options.ignoreCase,
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isaffix,
-      options.join, options.prefix, options.suffix);
+      options.join, options.prefix, options.suffix,
+      Encoding::DecodeUtf8(options.runSymbols));
     if (intervals != nullptr)
       TextDriver::Show(
         *format, *intervals, s1, s2, label1, label2);
@@ -203,7 +205,7 @@ Length File::Difference(
         pintervals, statistics, progress, pmatches, r1, r2,
         options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
         options.isjoin, options.isaffix,
-        options.join, options.prefix, options.suffix, merge);
+        options.join, options.prefix, options.suffix, merge, options.runSymbols);
       if (intervals != nullptr) {
         auto editIntervals = Edit::BuildIntervals(
           matches, differences, options.prefix, options.suffix);
@@ -221,7 +223,7 @@ Length File::Difference(
         intervals, statistics, progress, nullptr, r1, r2,
         options.algorithm, options.ignoreCase, options.ignoreSpaceStandard,
         options.isjoin, options.isaffix,
-        options.join, options.prefix, options.suffix);
+        options.join, options.prefix, options.suffix, false, options.runSymbols);
       if (intervals != nullptr)
         RecordDriver::Show(
           *format, *intervals, r1, r2, label1, label2, options.tabsize);

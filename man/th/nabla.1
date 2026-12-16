@@ -196,6 +196,14 @@ file2 คือ \fIคิวรี.\fP  เข้ากันไม่ได้�
 \fIrecord_id\fP ที่ไม่ตรงกับระเบียนใดถือเป็นข้อผิดพลาด  ภายใต้ \fB\-v\fP ชื่อไฟล์
 ชื่อ และคำอธิบายของระเบียนที่ถูกประมวลผลจริงจะถูกแสดงไปยังข้อผิดพลาดมาตรฐาน
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 แสดงบรรทัดบริบท \fIsuffix\fP บรรทัดหลังความแตกต่างแต่ละรายการ  ดู \fB\-a\fP
 เพื่อกำหนดทั้งคำนำหน้าและคำต่อท้ายพร้อมกัน
@@ -350,10 +358,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-เปรียบเทียบไฟล์ FASTA .seq สองไฟล์:
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -373,8 +382,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-ด้วย \-v นั้น nabla จะรายงานระเบียน FASTA ที่อ่าน จำนวนอักขระส่วนต่อที่ถูกตัด
-อัลกอริทึมที่เลือกโดยการจัดส่งอัตโนมัติและเหตุผล ความยาว LCS และสรุปเวลา
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 เปรียบเทียบค่าตามตัวอักษรแบบคำเดียวสองค่า (แทนที่จะเป็นไฟล์):
 .nf

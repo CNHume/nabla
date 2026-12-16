@@ -497,7 +497,19 @@ identifier, the first whitespace-delimited token of the
 <b>-v</b>, the filename, name, and description of those
 records actually processed are listed to standard error.
 <b><br>
--s</b> <i>suffix</i></p>
+-R</b> <i>symbols</i></p>
+
+<p style="margin-left:18%;">Condense runs of the characters
+in <i>symbols</i> to a single instance before comparison, so
+a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol,
+but never a different symbol. This is useful for treating
+IUPAC ambiguity codes such as <b>N</b> (unknown base) as an
+assembly gap whose length is noise rather than signal. When
+<b>-i</b> is also given, the run symbols are case-folded, so
+<b>-R N</b> then condenses runs of <b>n</b> as well.</p>
+
+<p style="margin-left:9%;"><b>-s</b> <i>suffix</i></p>
 
 <p style="margin-left:18%;">Print <i>suffix</i> lines of
 context after each difference. See <b>-a</b> to set both
@@ -862,11 +874,13 @@ showing only the length:</p>
 
 <p style="margin-left:18%;">nabla -l -T a.fa b.fa</p>
 
-<p style="margin-left:9%;">Compare two FASTA .seq
-files:</p>
+<p style="margin-left:9%;">Compare two FASTA .seq files,
+condensing runs of the ambiguity code N <br>
+so an</p>
 
-<p style="margin-left:18%;">nabla -F -G
-ecoli_mg1655_400K.seq ecoli_mg1655.seq</p>
+<p style="margin-left:18%;">assembly gap of any length
+counts as a single symbol: <br>
+nabla -F -G -R N ecoli_mg1655_400K.seq ecoli_mg1655.seq</p>
 
 <p style="margin-left:9%;">Compare one record from the
 variants .fna archive: the &quot;100&quot; reference <br>

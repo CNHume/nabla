@@ -28,7 +28,7 @@ using lcs::Index;                       // for the file-local normalize helpers
 // normalizing records prior to their comparison in Match()
 //
 void Normal::Normalize(const string& input, string& output,
-  bool ignoreCase, bool ignoreSpaceStandard) {
+  bool ignoreCase, bool ignoreSpaceStandard, const string& runSet) {
   if (ignoreSpaceStandard)
     NormalSpace(input, output);
   else
@@ -36,11 +36,34 @@ void Normal::Normalize(const string& input, string& output,
 
   if (ignoreCase)
     NormalCase(output);
+
+  if (!runSet.empty()) {
+    string condensed;
+    NormalRun(output, condensed, runSet);
+    output = move(condensed);
+  }
 }
 
 void Normal::NormalCase(string& input) {
   for (auto& c : input)
     c = (char)tolower((unsigned char)c);                     // normal case
+}
+
+void Normal::NormalRun(const string& input, string& output, const string& runSet) {
+  output.clear();
+  output.reserve(input.size());
+  for (size_t i = 0; i < input.size();) {
+    auto c = input[i];
+    output.push_back(c);
+    if (runSet.find(c) != string::npos) {
+      // Condense a run of run symbols to a single instance.
+      while (i < input.size() && runSet.find(input[i]) != string::npos)
+        i++;
+    }
+    else {
+      i++;
+    }
+  }
 }
 
 void Normal::NormalSpace(const string& input, string& output) {
@@ -132,6 +155,8 @@ bool Normal::IsUnicodeSpace(char32_t c) {
     || c == U'\u202F' || c == U'\u205F' || c == U'\u3000';
 }
 
+
+
 //
 // Code-point normalization for modes::Text character comparison, preserving
 // the source width.  A narrow (one-byte) input normalizes to narrow output
@@ -139,12 +164,6 @@ bool Normal::IsUnicodeSpace(char32_t c) {
 // the output container type differs between the narrow and wide paths.
 //
 namespace {
-  template<typename Out>
-  void NormalCaseOut(Out& output) {
-    for (auto& c : output)
-      c = (typename Out::value_type)Normal::ToLower((char32_t)c);
-  }
-
   template<typename Out>
   void NormalSpaceOut(
     const CodePoints& input, Out& output,
@@ -190,23 +209,112 @@ namespace {
       }
     }
   }
+
+  //
+  // Combined case/space/run fold over code points.  Case folds first (so the
+  // run set is matched against folded symbols), then condenses whitespace
+  // (-b/-B) and -R runs.  mapBegin/mapEnd record, for each output position,
+  // the original input span it represents, so reconstruction can remap spans.
+  //
+  template<typename Out>
+  void NormalFoldOut(
+    const CodePoints& input, Out& output,
+    vector<Index>& mapBegin, vector<Index>& mapEnd,
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+    const CodePoints& runSet) {
+    const auto doSpace = ignoreSpaceStandard || ignoreSpaceUnicode;
+    auto isSpace = ignoreSpaceUnicode ?
+      Normal::IsUnicodeSpace : Normal::IsCSpace;
+    auto fold = [&](char32_t c) {
+      return ignoreCase ? Normal::ToLower(c) : c;
+    };
+    //
+    // Fold the run set too, so -R N with -i matches a lowercase n once case
+    // folding has lowered it.  The set is tiny, so a linear scan suffices.
+    //
+    vector<char32_t> foldedRunSet;
+    if (!runSet.empty()) {
+      foldedRunSet.reserve(runSet.size());
+      for (size_t i = 0; i < runSet.size(); i++)
+        foldedRunSet.push_back(fold(runSet[i]));
+    }
+    auto inRunSet = [&](char32_t c) {
+      for (auto r : foldedRunSet)
+        if (r == c)
+          return true;
+      return false;
+    };
+
+    output.clear();
+    mapBegin.clear();
+    mapEnd.clear();
+    output.reserve(input.size());
+    mapBegin.reserve(input.size());
+    mapEnd.reserve(input.size());
+
+    // outer (right) whitespace trim
+    size_t end = input.size();
+    if (doSpace)
+      while (end > 0 && isSpace(input[end - 1]))
+        end--;
+
+    // Skip leading whitespace.
+    size_t i = 0;
+    if (doSpace)
+      while (i < end && isSpace(input[i]))
+        i++;
+
+    while (i < end) {
+      auto c = fold(input[i]);
+      if (doSpace && isSpace(input[i])) {
+        // Collapse an internal whitespace run to a single space.
+        auto runStart = i;
+        while (i < end && isSpace(input[i]))
+          i++;
+        output.push_back((typename Out::value_type)U' ');
+        mapBegin.push_back((Index)runStart);
+        mapEnd.push_back((Index)i);
+      }
+      else if (!foldedRunSet.empty() && inRunSet(c)) {
+        // Condense a run of -R symbols to a single instance.
+        auto runStart = i;
+        while (i < end && inRunSet(fold(input[i])))
+          i++;
+        output.push_back((typename Out::value_type)c);
+        mapBegin.push_back((Index)runStart);
+        mapEnd.push_back((Index)i);
+      }
+      else {
+        output.push_back((typename Out::value_type)c);
+        mapBegin.push_back((Index)i);
+        mapEnd.push_back((Index)i + 1);
+        i++;
+      }
+    }
+  }
 }
 
 void Normal::Normalize(const CodePoints& input, CodePoints& output,
-  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+  const CodePoints& runSet) {
   auto run = [&](auto out) {
-    using Out = decltype(out);
-    if (ignoreSpaceStandard || ignoreSpaceUnicode) {
-      vector<Index> mapBegin, mapEnd;
-      NormalSpaceOut(input, out, mapBegin, mapEnd, ignoreSpaceUnicode);
-    }
-    else {
-      out.reserve(input.size());
-      for (size_t i = 0; i < input.size(); i++)
-        out.push_back((typename Out::value_type)input[i]);
-    }
-    if (ignoreCase)
-      NormalCaseOut(out);
+    vector<Index> mapBegin, mapEnd;
+    NormalFoldOut(input, out, mapBegin, mapEnd,
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+    return out;
+  };
+  output = input.narrow() ?
+    CodePoints(run(ByteCodePoints{})) :
+    CodePoints(run(u32string{}));
+}
+
+void Normal::Normalize(const CodePoints& input, CodePoints& output,
+  vector<Index>& mapBegin, vector<Index>& mapEnd,
+  bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+  const CodePoints& runSet) {
+  auto run = [&](auto out) {
+    NormalFoldOut(input, out, mapBegin, mapEnd,
+      ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     return out;
   };
   output = input.narrow() ?
@@ -241,7 +349,7 @@ bool Normal::Equal::operator()(char32_t x, char32_t y) const {
 }
 
 bool Normal::Equal::operator()(const string& x, const string& y) {
-  Normal::Normalize(x, nx, ignoreCase, ignoreSpaceStandard);
-  Normal::Normalize(y, ny, ignoreCase, ignoreSpaceStandard);
+  Normal::Normalize(x, nx, ignoreCase, ignoreSpaceStandard, runSet);
+  Normal::Normalize(y, ny, ignoreCase, ignoreSpaceStandard, runSet);
   return nx == ny;
 }

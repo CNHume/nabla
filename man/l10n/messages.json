@@ -996,6 +996,25 @@
           },
           {
             "type": "entry",
+            "name": "R"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "Condense runs of the characters in I<symbols> to a single instance before comparison, so a run of any length is treated as one symbol: it matches a single instance or a run of any length of the same symbol, but never a different symbol.  This is useful for treating IUPAC ambiguity codes such as B<N> (unknown base) as an assembly gap whose length is noise rather than signal.  When B<-i> is also given, the run symbols are case-folded, so B<-R N> then condenses runs of B<n> as well.",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
             "name": "s"
           }
         ]
@@ -1874,7 +1893,7 @@
           },
           {
             "type": "entry",
-            "name": "compare-two-fasta-seq-files"
+            "name": "compare-two-fasta-seq-files-condensing-runs-of-the-ambiguity-code-n-so-an"
           },
           {
             "type": "tag",
@@ -1884,8 +1903,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "Compare two FASTA .seq files:",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "message": "Compare two FASTA .seq files, condensing runs of the ambiguity code N so an",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -1897,14 +1916,33 @@
           },
           {
             "type": "entry",
-            "name": "compare-two-fasta-seq-files"
+            "name": "compare-two-fasta-seq-files-condensing-runs-of-the-ambiguity-code-n-so-an"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "message": "assembly gap of any length counts as a single symbol:",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "paragraph",
+            "name": "1"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "nabla -F -G -R N ecoli_mg1655_400K.seq ecoli_mg1655.seq\n",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -1958,14 +1996,14 @@
           },
           {
             "type": "paragraph",
-            "name": "1"
+            "name": "2"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_US",
       "message": "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -2019,14 +2057,14 @@
           },
           {
             "type": "paragraph",
-            "name": "2"
+            "name": "3"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_US",
       "message": "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -2038,14 +2076,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "4"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_US",
       "message": "With -v, nabla reports the FASTA records read, the number of affix characters trimmed, the algorithm chosen by automatic dispatch and the reason why, the LCS length, and a timing summary.",
-      "updated": "2026-12-11T17:11:59-08:00",
+      "updated": "2026-12-16T08:44:48.169380+00:00",
       "updatedBy": "cnhume"
     },
     {

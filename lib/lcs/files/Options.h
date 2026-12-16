@@ -41,6 +41,7 @@ namespace lcs::files {
     bool ignoreCase = false;
     bool ignoreSpaceStandard = false;
     bool ignoreSpaceUnicode = false;       // -B ignore Unicode White_Space (25)
+    std::string runSymbols;             // -R condense runs of these symbols
     bool isaffix = false;               // pass common affixes into Compare()
     bool isfasta = false;
     bool isjoin = false;

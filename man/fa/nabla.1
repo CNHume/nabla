@@ -195,6 +195,14 @@ file2 برابر \fIquery.\fP است.  با \fB\-C\fP، \fB\-u\fP یا \fB\-y\fP
 نام پرونده، نام و شرح آن رکوردهایی که واقعاً پردازش شده‌اند در خروجی خطای
 استاندارد فهرست می‌شوند.
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 پس از هر تفاوت، \fIsuffix\fP خط زمینه چاپ می‌کند.  برای تنظیم هم‌زمان پیشوند و
 پسوند، \fB\-a\fP را ببینید.
@@ -347,10 +355,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-مقایسهٔ دو پروندهٔ FASTA .seq:
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -370,9 +379,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-با \-v، nabla رکوردهای FASTA خوانده‌شده، تعداد نویسه‌های پیوند پیرایش‌شده،
-الگوریتم انتخاب‌شده توسط توزیع خودکار و دلیل آن، طول LCS و یک خلاصهٔ
-زمان‌سنجی را گزارش می‌دهد.
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 مقایسهٔ دو تحت‌اللفظی تک‌واژه‌ای (به‌جای پرونده‌ها):
 .nf

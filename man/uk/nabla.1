@@ -201,6 +201,14 @@ FASTA \fIrecord_id\fP визначає запис одним із двох сп�
 помилкою.  За \fB\-v\fP назва файлу, ім'я та опис фактично оброблених записів
 виводяться у стандартний потік помилок.
 .TP 
+\fB\-R\fP\fI symbols\fP
+Condense runs of the characters in \fIsymbols\fP to a single instance before
+comparison, so a run of any length is treated as one symbol: it matches a
+single instance or a run of any length of the same symbol, but never a
+different symbol.  This is useful for treating IUPAC ambiguity codes such as
+\fBN\fP (unknown base) as an assembly gap whose length is noise rather than
+signal.  When \fB\-i\fP is also given, the run symbols are case\-folded, so \fB\-R N\fP then condenses runs of \fBn\fP as well.
+.TP 
 \fB\-s\fP\fI suffix\fP
 Вивести \fIsuffix\fP рядків контексту після кожної відмінності.  Див. \fB\-a\fP,
 щоб задати префікс і суфікс одночасно.
@@ -355,10 +363,11 @@ nabla \-l \-T a.fa b.fa
 .RE
 .fi
 .TP 
-Порівняти два файли FASTA .seq:
+Compare two FASTA .seq files, condensing runs of the ambiguity code N so an
+assembly gap of any length counts as a single symbol:
 .nf
 .RS
-nabla \-F \-G ecoli_mg1655_400K.seq ecoli_mg1655.seq
+nabla \-F \-G \-R N ecoli_mg1655_400K.seq ecoli_mg1655.seq
 .RE
 .fi
 .TP 
@@ -378,9 +387,9 @@ nabla \-G \-P \-q =10000 \-r =100 \-v ecoli_mg1655_variants.fna ecoli_mg1655_var
 .RE
 .fi
 .PP
-З параметром \-v nabla повідомляє прочитані записи FASTA, кількість обрізаних
-символів афіксів, алгоритм, вибраний автоматичним розподілом, і причину
-вибору, довжину LCS та підсумок за часом.
+With \-v, nabla reports the FASTA records read, the number of affix
+characters trimmed, the algorithm chosen by automatic dispatch and the
+reason why, the LCS length, and a timing summary.
 .TP 
 Порівняти два однослівні літерали (замість файлів):
 .nf

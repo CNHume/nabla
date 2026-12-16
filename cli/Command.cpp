@@ -43,8 +43,8 @@ namespace {
   constexpr const char* usageSynopsis =
     "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-C] [-E <encoding>] "
     "[-F] [-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
-    "[-Q] [-r <record_id>] [-s <suffix>] [-t <tabsize>] [-T] [-u] [-v] [-V] "
-    "[-w] [-X] [-y] [-Y <width>] file1 file2";
+    "[-Q] [-r <record_id>] [-R <symbols>] [-s <suffix>] [-t <tabsize>] [-T] [-u] "
+    "[-v] [-V] [-w] [-X] [-y] [-Y <width>] file1 file2";
 
   // -u default context
   constexpr uint32_t edit_context_affix = 3;
@@ -290,6 +290,21 @@ namespace cli {
             istext = true;              // -Q implies -T
           }
           break;
+
+        case 'R':                       // the condense-runs switch
+        {
+          const char* symbols = nullptr;
+          if (len > 2)                  // whitespace optional
+            symbols = &token[2];
+          else if (n + 1 < argc)        // whitespace allowed
+            symbols = argv[++n];
+          else
+            usage = true;               // -R requires a symbol string
+
+          if (symbols != nullptr)
+            runSymbols = symbols;
+        }
+        break;
 
         case 'r':                       // the reference (file1) FASTA record switch
         {

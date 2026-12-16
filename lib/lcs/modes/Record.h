@@ -43,8 +43,10 @@ namespace lcs::modes {
     Length Correspondence(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false,
-      bool isaffix = false, std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      bool isjoin = false, bool isaffix = false,
+      std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
+      const std::string& runSet = "");
 
     //
     // Difference() returns the difference intervals; matches (optional) is the
@@ -58,15 +60,16 @@ namespace lcs::modes {
       metrics::Progress* progress,
       std::shared_ptr<Delta>* matches,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool isjoin = false,
-      bool isaffix = false,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      bool isjoin = false, bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
-      bool merge = false);
+      bool merge = false, const std::string& runSet = "");
 
     Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      const std::string& runSet = "");
 
     //
     // Affix Trimming first pass: strip the common prefix and suffix, run
@@ -75,7 +78,8 @@ namespace lcs::modes {
     Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const RECORDS& r1, const RECORDS& r2, Algorithm algorithm = Algorithm::Automatic,
-      bool ignoreCase = false, bool ignoreSpaceStandard = false);
+      bool ignoreCase = false, bool ignoreSpaceStandard = false,
+      const std::string& runSet = "");
 
     static RECORDS Read(const std::string& filename, bool isword,
       const files::Encoding::Kind* overrideKind = nullptr);
