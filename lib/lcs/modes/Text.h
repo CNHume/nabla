@@ -81,8 +81,7 @@ namespace lcs::modes {
 
     static std::uint64_t Match(
       MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
-      const files::CodePoints& s1, const files::CodePoints& s2,
-      bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode);
+      const files::CodePoints& s1, const files::CodePoints& s2);
 
   private:
     bool isverbose_;

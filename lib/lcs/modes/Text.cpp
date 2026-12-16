@@ -52,24 +52,22 @@ using metrics::Statistics;
 namespace lcs::modes {
 
   //
-  // Compare with CHAR_TO_INDEXES_MAP over Unicode code points
+  // Builds the Hunt-Szymanski occurrence tables (a CHAR_TO_INDEXES_MAP over
+  // Unicode code points) from already-normalized code points: the caller
+  // normalizes once, so Match must not fold again.
   //
   uint64_t Text::Match(
     MATCHES& columnsMatchedByRow, CHAR_TO_INDEXES_MAP& columnsMatchedByChar,
-    const CodePoints& s1, const CodePoints& s2,
-    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode) {
+    const CodePoints& s1, const CodePoints& s2) {
     if (ExceedsIndex(s1.size()) || ExceedsIndex(s2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
     Index index = 0;
-    CodePoints buffer;
-    Normal::Normalize(s2, buffer, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-    for (size_t i = 0; i < buffer.size(); i++)
-      columnsMatchedByChar[buffer[i]].push_back(index++);
+    for (size_t i = 0; i < s2.size(); i++)
+      columnsMatchedByChar[s2[i]].push_back(index++);
 
-    Normal::Normalize(s1, buffer, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-    for (size_t i = 0; i < buffer.size(); i++) {
-      auto& dq2 = columnsMatchedByChar[buffer[i]];
+    for (size_t i = 0; i < s1.size(); i++) {
+      auto& dq2 = columnsMatchedByChar[s1[i]];
       columnsMatchedByRow.push_back(&dq2);
       count += dq2.size();
     }
@@ -243,6 +241,15 @@ namespace lcs::modes {
       algorithm = Algorithm::Automatic;
     }
 
+    //
+    // Normalize once, before the dispatch: the probe, the match count, and the
+    // chosen algorithm must all see the same code points.  With no folding
+    // requested a1/a2 alias s1/s2, so the genome path holds no second copy.
+    //
+    CodePoints ns1, ns2;
+    const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+    const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
+
     if (algorithm == Algorithm::Automatic) {
       //
       // Heuristic dispatch.  The findLength feasibility map has two walls and
@@ -254,10 +261,10 @@ namespace lcs::modes {
       // dense-divergent fallback.
       //
       unordered_map<char32_t, uint64_t> count1, count2;
-      for (size_t i = 0; i < s1.size(); i++)
-        count1[s1[i]]++;
-      for (size_t i = 0; i < s2.size(); i++)
-        count2[s2[i]]++;
+      for (size_t i = 0; i < a1.size(); i++)
+        count1[a1[i]]++;
+      for (size_t i = 0; i < a2.size(); i++)
+        count2[a2[i]]++;
       uint64_t matches = 0;
       for (const auto& [symbol, count] : count1) {
         auto found = count2.find(symbol);
@@ -268,7 +275,7 @@ namespace lcs::modes {
       auto threshold = deltas == nullptr ?
         Analysis::FindThreshold : Analysis::EditThreshold;
       auto d = Myers::ProbeDistance(
-        s1, s2, (int64_t)threshold);
+        a1, a2, (int64_t)threshold);
       if (d >= 0) {
         algorithm = Algorithm::EditDistance;
         findDistance = d;
@@ -276,7 +283,7 @@ namespace lcs::modes {
           d, threshold);
       }
       else {
-        auto shorter = min(s1.size(), s2.size());
+        auto shorter = min(a1.size(), a2.size());
         if (matches <= Analysis::SparseMatchCount * shorter) {
           algorithm = Algorithm::Matches;
           reason = format("{} matches are sparse", matches);
@@ -306,18 +313,10 @@ namespace lcs::modes {
     case Algorithm::EditDistance: {
       //
       // Myers is symmetric in its two strings, so no shorter-first swap and no
-      // occurrence tables; normalize for case/space, then run the edit-graph
-      // sweep.  Find() guards the D budget and aborts on a dissimilar input.
+      // occurrence tables; a1/a2 were normalized above, so run the edit-graph
+      // sweep directly.  Find() guards the D budget and aborts on dissimilar input.
       //
-      CodePoints ns1, ns2;
-      const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      //
-      // Reuse the dispatch probe's D when normalization was a no-op (the probe
-      // ran on s1/s2, so its D only matches a1/a2 when they are unchanged).
-      //
-      if (deltas == nullptr && findDistance >= 0 &&
-          !ignoreCase && !ignoreSpaceStandard && !ignoreSpaceUnicode)
+      if (deltas == nullptr && findDistance >= 0)
         length = Myers::FindLength(statistics, (Length)a1.size(), (Length)a2.size(), findDistance);
       else
         length = Myers::Find(ppairs, statistics, a1, a2);
@@ -326,10 +325,8 @@ namespace lcs::modes {
     case Algorithm::Matches: {
       CHAR_TO_INDEXES_MAP columnsMatchedByChar;
       MATCHES columnsMatchedByRow;        // holds references into columnsMatchedByChar
-      auto count = Match(
-        columnsMatchedByRow, columnsMatchedByChar, s1, s2,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      Analysis::WarnMatchCount(count, s1.size(), s2.size());
+      auto count = Match(columnsMatchedByRow, columnsMatchedByChar, a1, a2);
+      Analysis::WarnMatchCount(count, a1.size(), a2.size());
       length = HuntSzymanski::Find(ppairs, progress, columnsMatchedByRow);
       if (statistics) {
         statistics->algorithm = Algorithm::Matches;
@@ -341,13 +338,10 @@ namespace lcs::modes {
     case Algorithm::RickTime: {
       //
       // Both Rick variants assume m <= n: scan the shorter string, table the longer.
-      // Normalize both strings first, then swap on the normalized lengths because
+      // a1/a2 were normalized above, so swap on the normalized lengths because
       // whitespace collapse can change which is shorter.
       //
       RickSpace rick(isverbose_);
-      CodePoints ns1, ns2;
-      const auto& a1 = NormalizeIfNeeded(s1, ns1, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
-      const auto& a2 = NormalizeIfNeeded(s2, ns2, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode);
       auto isswapped = a2.size() < a1.size();
       const auto& shorter = isswapped ? a2 : a1;
       const auto& longer = isswapped ? a1 : a2;

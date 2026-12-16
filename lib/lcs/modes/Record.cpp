@@ -71,32 +71,28 @@ namespace lcs::modes {
   //
   // Find Matches
   //
-  // Match() avoids m*n comparisons by interning each distinct normalized
-  // record to a dense id and storing the match lists keyed by that id.  The
-  // record-string keys live only in the transient interning table and are
-  // released when Match() returns; matchLists outlives it because
+  // Match() avoids m*n comparisons by interning each distinct (already
+  // normalized) record to a dense id and storing the match lists keyed by that
+  // id.  The record-string keys live only in the transient interning table and
+  // are released when Match() returns; matchLists outlives it because
   // columnsMatchedByRow holds pointers into it.
   //
   uint64_t Record::Match(
     MATCHES& columnsMatchedByRow, MATCH_LISTS& matchLists,
-    const RECORDS& r1, const RECORDS& r2,
-    bool ignoreCase, bool ignoreSpaceStandard) {
+    const RECORDS& r1, const RECORDS& r2) {
     if (ExceedsIndex(r1.size()) || ExceedsIndex(r2.size()))
       throw runtime_error("input exceeds the 32-bit position limit; use nabla64");
     uint64_t count = 0;
     unordered_map<string, Index> stringToId;
-    string buffer;
     Index index = 0;
-    for (const auto& it : r2) {
-      const string& key = NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard);
+    for (const auto& key : r2) {
       auto [found, inserted] = stringToId.try_emplace(key, (Index)matchLists.size());
       if (inserted)
         matchLists.emplace_back();
       matchLists[(size_t)found->second].push_back(index++);
     }
 
-    for (const auto& it : r1) {
-      const string& key = NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard);
+    for (const auto& key : r1) {
       auto [found, inserted] = stringToId.try_emplace(key, (Index)matchLists.size());
       if (inserted)
         matchLists.emplace_back();
@@ -218,6 +214,29 @@ namespace lcs::modes {
       algorithm = Algorithm::Automatic;
     }
 
+    //
+    // Normalize once, before the dispatch: the probe, the match count, and the
+    // chosen algorithm must all see the same records.  Normalization preserves
+    // record indices, so positions map 1:1 back to r1/r2.  With no folding
+    // requested a1/a2 alias r1/r2, so no copy is made.
+    //
+    RECORDS nr1, nr2;
+    const RECORDS* p1 = &r1;
+    const RECORDS* p2 = &r2;
+    if (ignoreCase || ignoreSpaceStandard) {
+      nr1.reserve(r1.size());
+      nr2.reserve(r2.size());
+      string buffer;
+      for (const auto& it : r1)
+        nr1.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+      for (const auto& it : r2)
+        nr2.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
+      p1 = &nr1;
+      p2 = &nr2;
+    }
+    const RECORDS& a1 = *p1;
+    const RECORDS& a2 = *p2;
+
     if (algorithm == Algorithm::Automatic) {
       //
       // Heuristic dispatch over records.  The findLength feasibility map
@@ -228,9 +247,9 @@ namespace lcs::modes {
       // the marginal, superseded dense-divergent fallback.
       //
       unordered_map<string, uint64_t> count1, count2;
-      for (const auto& rec : r1)
+      for (const auto& rec : a1)
         count1[rec]++;
-      for (const auto& rec : r2)
+      for (const auto& rec : a2)
         count2[rec]++;
       uint64_t matches = 0;
       for (const auto& [symbol, count] : count1) {
@@ -242,7 +261,7 @@ namespace lcs::modes {
       auto threshold = intervals == nullptr ?
         Analysis::FindThreshold : Analysis::EditThreshold;
       auto d = Myers::ProbeDistance(
-        r1, r2, (int64_t)threshold);
+        a1, a2, (int64_t)threshold);
       if (d >= 0) {
         algorithm = Algorithm::EditDistance;
         findDistance = d;
@@ -250,7 +269,7 @@ namespace lcs::modes {
           d, threshold);
       }
       else {
-        auto shorter = min(r1.size(), r2.size());
+        auto shorter = min(a1.size(), a2.size());
         if (matches <= Analysis::SparseMatchCount * shorter) {
           algorithm = Algorithm::Matches;
           reason = format("{} matches are sparse", matches);
@@ -279,32 +298,14 @@ namespace lcs::modes {
     switch (algorithm) {
     case Algorithm::EditDistance: {
       //
-      // Myers is symmetric and needs no match lists.  Normalize each record for
-      // case/space only when an option is set; otherwise compare the records in
-      // place, skipping the normalized copy entirely.  Normalization preserves
-      // record indices, so the positions map 1:1 back to r1/r2.
+      // Myers is symmetric and needs no match lists; a1/a2 were normalized
+      // above, so positions map 1:1 back to r1/r2.  findLength reuses the
+      // dispatch probe's D; findTrace runs the full sweep.
       //
-      if (ignoreCase || ignoreSpaceStandard) {
-        RECORDS nr1, nr2;
-        nr1.reserve(r1.size());
-        nr2.reserve(r2.size());
-        string buffer;
-        for (const auto& it : r1)
-          nr1.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
-        for (const auto& it : r2)
-          nr2.push_back(NormalizeIfNeeded(it, buffer, ignoreCase, ignoreSpaceStandard));
-        length = Myers::Find(ppairs, statistics, nr1, nr2);
-      }
-      else {
-        //
-        // Reuse the dispatch probe's D when no normalization was requested
-        // (the probe ran on r1/r2, which are compared in place here).
-        //
-        if (intervals == nullptr && findDistance >= 0)
-          length = Myers::FindLength(statistics, (Length)r1.size(), (Length)r2.size(), findDistance);
-        else
-          length = Myers::Find(ppairs, statistics, r1, r2);
-      }
+      if (intervals == nullptr && findDistance >= 0)
+        length = Myers::FindLength(statistics, (Length)a1.size(), (Length)a2.size(), findDistance);
+      else
+        length = Myers::Find(ppairs, statistics, a1, a2);
       break;
     }
     case Algorithm::Matches:
@@ -313,17 +314,16 @@ namespace lcs::modes {
       //
       // The Rick variants assume m <= n, so swap for them; Hunt-Szymanski
       // is symmetric.  Match() consumes the (possibly swapped) inputs, so
-      // the swap must precede the shared match-list build.
+      // the swap must precede the shared match-list build.  a1/a2 are the
+      // normalized records, so Match() must not fold again.
       //
       RickSpace rick(isverbose_);
-      isswapped = algorithm != Algorithm::Matches && r2.size() < r1.size();
-      const auto& shorter = isswapped ? r2 : r1;
-      const auto& longer = isswapped ? r1 : r2;
+      isswapped = algorithm != Algorithm::Matches && a2.size() < a1.size();
+      const auto& shorter = isswapped ? a2 : a1;
+      const auto& longer = isswapped ? a1 : a2;
       MATCH_LISTS matchLists;
       MATCHES columnsMatchedByRow;      // holds pointers into matchLists
-      auto count = Match(
-        columnsMatchedByRow, matchLists,
-        shorter, longer, ignoreCase, ignoreSpaceStandard);
+      auto count = Match(columnsMatchedByRow, matchLists, shorter, longer);
       if (algorithm == Algorithm::Matches) {
         Analysis::WarnMatchCount(count, shorter.size(), longer.size());
         length = HuntSzymanski::Find(ppairs, progress, columnsMatchedByRow);
