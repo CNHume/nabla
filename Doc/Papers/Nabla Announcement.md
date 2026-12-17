@@ -183,7 +183,8 @@ T  │              ●       ●   │
 
 - **Signature dependencies: `s`, `p`, `d`** (dominant matches).  Time
   `O(ns + min{pm, p(n−p)})`, space `O(ns + d)`.
-- **Fastest** at the dense, length-only *find* — the fastest find.
+- **Fastest** at the dense, length-only *find* — the fastest find, reached by
+  the selector only at `D > 500,000` (§3.3).
   **Degrades** on divergent reconstruction, where recording the `d` dominant
   matches overflows its RAM budget.
 
@@ -228,14 +229,24 @@ T  │              ○       ○   │
 algorithm:
 
 ```
-              ┌─ D ≤ 2000 ───────────────────── Myers         (near-identical)
-  input ──────┤
-              │        ┌─ r ≤ 100·min(m,n) ──── Hunt–Szymanski (sparse matches)
-              └─ dense ┤
-                       │        ┌─ length-only ─ RickTime      (fastest find)
-                       └─ phase ┤
-                                └─ reconstruct ─ RickSpace     (linear space)
+  input
+    │
+    ├─ Myers probe (cap: 500,000 for find, 2,000 for reconstruct)
+    │     └─ D ≤ cap ────────────────────── Myers         (near-identical)
+    │
+    └─ if Myers bails
+          │
+          ├─ r ≤ 100·min(m,n) ───────────── Hunt–Szymanski (sparse matches)
+          │
+          └─ dense
+                ├─ find (length-only) ───── RickTime       (fastest find)
+                └─ reconstruct ──────────── RickSpace      (linear space)
 ```
+
+An explicit `-As` or `-At` with `-l` defers to this findLength dispatch: the
+Rick engines' own length-only pass is superseded by Myers (dense) and
+Hunt–Szymanski (sparse), so `-As -l` and `-At -l` measure the dispatch, not the
+Rick engine.
 
 | Algorithm | Reads | Signature dependency |
 |---|---|---|
