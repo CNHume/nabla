@@ -64,7 +64,7 @@ namespace lcs::algorithms {
   // (s2) strings independently, so the two may differ.
   //
   template<typename Id>
-  void RickSpace::ReportIndex(const OccurrenceTable<Id>& occ) {
+  void RickSpace::ReportIndex(const RickSpaceTable<Id>& occ) {
     if (isverbose)
       cerr << format("Occurrence Types: Selected {} over s1 and {} over s2.\n",
         OccurrenceIndex::Name(occ.index1->type()),
@@ -78,7 +78,7 @@ namespace lcs::algorithms {
   // the bound toward the true total (see the crossing test below).
   //
   template<typename Id>
-  void RickSpace::SetContourBound(OccurrenceTable<Id>& occ, uint64_t pMax) {
+  void RickSpace::SetContourBound(RickSpaceTable<Id>& occ, uint64_t pMax) {
     occ.contourBound = pMax;
   }
 
@@ -89,7 +89,7 @@ namespace lcs::algorithms {
   // (FindMidpoint) suffices and the recursion is skipped.
   //
   template<typename Id>
-  Length RickSpace::Solve(shared_ptr<Pair>* pairs, const OccurrenceTable<Id>& occ,
+  Length RickSpace::Solve(shared_ptr<Pair>* pairs, const RickSpaceTable<Id>& occ,
     size_t size1, size_t size2, Progress* progress) {
     // findLength: superseded under -Aa — the dispatch defers length-only to
     // Myers (dense) or Hunt-Szymanski (sparse); see its two-walls map.  This
@@ -130,9 +130,9 @@ namespace lcs::algorithms {
   // This is the "LeftPos/TopPos" preprocessing that lets each contour scan jump
   // straight to the next (or previous) occurrence vs. binary-searching a list.
   //
-  RickSpace::OccurrenceTable<Index> RickSpace::BuildOccurrenceTable(
+  RickSpace::RickSpaceTable<Index> RickSpace::BuildOccurrenceTable(
     const MATCHES& matches, size_t size1, size_t size2) {
-    OccurrenceTable<Index> occ;
+    RickSpaceTable<Index> occ;
     occ.rows = (int64_t)size1;
     occ.columns = (int64_t)size2;
 
@@ -205,9 +205,9 @@ namespace lcs::algorithms {
   // linear even when the number of matches r would be quadratic.
   //
   template<typename Id>
-  RickSpace::OccurrenceTable<Id> RickSpace::BuildOccurrenceTable(
+  RickSpace::RickSpaceTable<Id> RickSpace::BuildOccurrenceTable(
     const CodePoints& s1, const CodePoints& s2) {
-    OccurrenceTable<Id> occ;
+    RickSpaceTable<Id> occ;
     occ.rows = (int64_t)s1.size();
     occ.columns = (int64_t)s2.size();
 
@@ -276,7 +276,7 @@ namespace lcs::algorithms {
   // is O(1) per position and the no-affix case costs a single comparison.
   //
   template<typename Id>
-  void RickSpace::Trim(const OccurrenceTable<Id>& occ,
+  void RickSpace::Trim(const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1,
     size_t& prefix, size_t& suffix) {
     auto rowCount = row1 - row0;
@@ -300,7 +300,7 @@ namespace lcs::algorithms {
   //
   template<typename Id>
   void RickSpace::Hirschberg(
-    const OccurrenceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    const RickSpaceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
     vector<Match>& out, Progress* progress) {
     if (row0 >= row1 || column0 >= column1)
       return;
@@ -324,7 +324,7 @@ namespace lcs::algorithms {
 
   template<typename Id>
   void RickSpace::HirschbergCore(
-    const OccurrenceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
+    const RickSpaceTable<Id>& occ, size_t row0, size_t row1, size_t column0, size_t column1,
     vector<Match>& out, Progress* progress) {
     if (row0 >= row1 || column0 >= column1)
       return;
@@ -373,7 +373,7 @@ namespace lcs::algorithms {
   }
 
   template<typename Id>
-  RickSpace::Result RickSpace::FindMidpoint(const OccurrenceTable<Id>& occ,
+  RickSpace::Result RickSpace::FindMidpoint(const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1,
     Progress* progress) {
     Result result;
@@ -515,7 +515,7 @@ namespace lcs::algorithms {
   // This is the dual diagonal sweep with no predecessor contour.
   //
   template<typename Id>
-  RickSpace::Contour RickSpace::FirstForward(const OccurrenceTable<Id>& occ,
+  RickSpace::Contour RickSpace::FirstForward(const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     return NextForward(Contour{}, occ, row0, row1, column0, column1);
   }
@@ -530,7 +530,7 @@ namespace lcs::algorithms {
   //
   template<typename Id>
   RickSpace::Contour RickSpace::NextForward(
-    const Contour& contour, const OccurrenceTable<Id>& occ,
+    const Contour& contour, const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     Contour rowMatches;
     Contour colMatches;
@@ -645,7 +645,7 @@ namespace lcs::algorithms {
   // the backward dual sweep applied with no predecessor contour.
   //
   template<typename Id>
-  RickSpace::Contour RickSpace::FirstBackward(const OccurrenceTable<Id>& occ,
+  RickSpace::Contour RickSpace::FirstBackward(const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     return NextBackward(Contour{}, occ, row0, row1, column0, column1);
   }
@@ -660,7 +660,7 @@ namespace lcs::algorithms {
   //
   template<typename Id>
   RickSpace::Contour RickSpace::NextBackward(
-    const Contour& contour, const OccurrenceTable<Id>& occ,
+    const Contour& contour, const RickSpaceTable<Id>& occ,
     size_t row0, size_t row1, size_t column0, size_t column1) {
     Contour rowMatches;
     Contour colMatches;

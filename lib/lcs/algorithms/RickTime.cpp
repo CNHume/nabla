@@ -20,6 +20,7 @@
 #include "lcs/algorithms/RickTime.h"
 #include "lcs/algorithms/Analysis.h"
 #include "lcs/algorithms/OccurrenceIndex.h"
+#include "lcs/algorithms/OccurrenceTable.h"
 
 #include <algorithm>                    // for lower_bound, sort
 #include <cstdint>                      // for uint64_t
@@ -39,26 +40,10 @@ namespace lcs::algorithms {
 
   namespace {
     //
-    // Dense "next occurrence" tables for both strings, with a shared symbol-id
-    // compression over the union of their code points.  This is the O(ns)
-    // preprocessing (s = distinct symbols) that the sweep queries in O(1).
+    // The sweep queries the shared OccurrenceTable (see OccurrenceTable.h),
+    // built next-only (needPrev = false) because the forward pass never
+    // queries prev.
     //
-    //[Assert]next1[id][i] is the first position >= i in s1 holding symbol id
-    // (m if none) and next2[id][j] the first position >= j in s2 (n if none).
-    //
-    // The extra sentinel column keeps a "first occurrence > j" probe at a length
-    // bound within range.
-    //
-    template<typename Id>
-    struct FlexTables {
-      vector<Id> id1;                  // symbol id of s1[i]
-      vector<Id> id2;                  // symbol id of s2[j]
-      unique_ptr<OccurrenceIndex> index1;  // next occurrence over s1
-      unique_ptr<OccurrenceIndex> index2;  // next occurrence over s2
-      int64_t m = 0;
-      int64_t n = 0;
-      int64_t symbols = 0;             // distinct symbols
-    };
 
     // A recorded dominant match (coordinates in the shorter/longer strings).
     struct DomMatch {
@@ -80,37 +65,40 @@ namespace lcs::algorithms {
     }
 
     template<typename Id>
-    FlexTables<Id> BuildTables(const CodePoints& s1, const CodePoints& s2) {
-      FlexTables<Id> t;
-      t.m = (int64_t)s1.size();
-      t.n = (int64_t)s2.size();
+    OccurrenceTable<Id> BuildTables(const CodePoints& s1, const CodePoints& s2) {
+      OccurrenceTable<Id> t;
+      t.rows = (int64_t)s1.size();
+      t.columns = (int64_t)s2.size();
 
       unordered_map<char32_t, Id> charToId;
-      t.id1.assign((size_t)t.m, 0);
-      for (int64_t i = 0; i < t.m; i++)
-        t.id1[(size_t)i] = SymbolId(charToId, s1[(size_t)i]);
-      t.id2.assign((size_t)t.n, 0);
-      for (int64_t j = 0; j < t.n; j++)
-        t.id2[(size_t)j] = SymbolId(charToId, s2[(size_t)j]);
+      t.rowId.assign((size_t)t.rows, 0);
+      for (int64_t i = 0; i < t.rows; i++)
+        t.rowId[(size_t)i] = SymbolId(charToId, s1[(size_t)i]);
+      t.colId.assign((size_t)t.columns, 0);
+      for (int64_t j = 0; j < t.columns; j++)
+        t.colId[(size_t)j] = SymbolId(charToId, s2[(size_t)j]);
 
       auto s = charToId.size();
       t.symbols = (int64_t)s;
       //
       // Warn at the dense worst case, then build the occurrence index, whose
       // Automatic tier degrades to the bit-packed representations that fit.
+      // The forward-only sweep builds it next-only (needPrev = false).
       //
       Analysis::WarnTableSize(
-        sizeof(Index) * (uint64_t)s * ((uint64_t)t.m + (uint64_t)t.n + 4),
-        (uint64_t)s, (uint64_t)t.m, (uint64_t)t.n, "RickTime");
-      t.index1 = MakeOccurrenceIndex(t.id1, (size_t)t.m, s);
-      t.index2 = MakeOccurrenceIndex(t.id2, (size_t)t.n, s);
+        sizeof(Index) * (uint64_t)s * ((uint64_t)t.rows + (uint64_t)t.columns + 4),
+        (uint64_t)s, (uint64_t)t.rows, (uint64_t)t.columns, "RickTime");
+      t.index1 = MakeOccurrenceIndex(t.rowId, (size_t)t.rows, s,
+        OccurrenceIndex::Type::Automatic, false);
+      t.index2 = MakeOccurrenceIndex(t.colId, (size_t)t.columns, s,
+        OccurrenceIndex::Type::Automatic, false);
       return t;
     }
 
-    FlexTables<Index> BuildTables(const MATCHES& matches, size_t size1, size_t size2) {
-      FlexTables<Index> t;
-      t.m = (int64_t)size1;
-      t.n = (int64_t)size2;
+    OccurrenceTable<Index> BuildTables(const MATCHES& matches, size_t size1, size_t size2) {
+      OccurrenceTable<Index> t;
+      t.rows = (int64_t)size1;
+      t.columns = (int64_t)size2;
 
       //
       // Pointer identity compresses symbols: two rows sharing a symbol share the
@@ -118,7 +106,7 @@ namespace lcs::algorithms {
       //
       unordered_map<const INDEXES*, Index> pointerToId;
       vector<const INDEXES*> lists;   // lists[id] = sorted positions of symbol id
-      t.id1.assign(size1, NoIndex);
+      t.rowId.assign(size1, NoIndex);
       for (size_t i = 0; i < size1; i++) {
         const auto* matchList = matches[i];
         auto found = pointerToId.find(matchList);
@@ -131,28 +119,30 @@ namespace lcs::algorithms {
         else {
           symbolId = found->second;
         }
-        t.id1[i] = symbolId;
+        t.rowId[i] = symbolId;
       }
 
       auto s = lists.size();
       t.symbols = (int64_t)s;
       Analysis::WarnTableSize(
-        sizeof(Index) * (uint64_t)s * ((uint64_t)t.m + (uint64_t)t.n + 4),
-        (uint64_t)s, (uint64_t)t.m, (uint64_t)t.n, "RickTime");
+        sizeof(Index) * (uint64_t)s * ((uint64_t)t.rows + (uint64_t)t.columns + 4),
+        (uint64_t)s, (uint64_t)t.rows, (uint64_t)t.columns, "RickTime");
 
       //
-      // id2[j] = symbol id of s2[j], inverting the match lists.  A position whose
-      // symbol never occurs in s1 stays NoIndex; the sweep skips those.
+      // colId[j] = symbol id of s2[j], inverting the match lists.  A position
+      // whose symbol never occurs in s1 stays NoIndex; the sweep skips those.
       //
-      t.id2.assign(size2, NoIndex);
+      t.colId.assign(size2, NoIndex);
       for (size_t symbolId = 0; symbolId < s; symbolId++) {
         const auto& list = *lists[symbolId];
         for (auto columnIndex : list)
-          t.id2[(size_t)columnIndex] = (Index)symbolId;
+          t.colId[(size_t)columnIndex] = (Index)symbolId;
       }
 
-      t.index1 = MakeOccurrenceIndex(t.id1, size1, s);
-      t.index2 = MakeOccurrenceIndex(t.id2, size2, s);
+      t.index1 = MakeOccurrenceIndex(t.rowId, size1, s,
+        OccurrenceIndex::Type::Automatic, false);
+      t.index2 = MakeOccurrenceIndex(t.colId, size2, s,
+        OccurrenceIndex::Type::Automatic, false);
       return t;
     }
   }
@@ -160,9 +150,9 @@ namespace lcs::algorithms {
   template<typename Id>
   static Length Sweep(
     shared_ptr<Pair>* pairs, Statistics* statistics,
-    Progress* progress, const FlexTables<Id>& t) {
-    auto m = t.m;
-    auto n = t.n;
+    Progress* progress, const OccurrenceTable<Id>& t) {
+    auto m = t.rows;
+    auto n = t.columns;
 
     //
     //[Assert]For each class k, rowThresh[k] is the leftmost column of
@@ -235,11 +225,11 @@ namespace lcs::algorithms {
       int64_t j;
       if (colThresh[(size_t)low] == (Index)l) {
         // Class C_low is complete: resume from its leftmost column.
-        j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(rowThresh[(size_t)low] + 1));
+        j = (int64_t)t.index2->next(t.rowId[(size_t)l], (Index)(rowThresh[(size_t)low] + 1));
         low++;
       }
       else {
-        j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)l);
+        j = (int64_t)t.index2->next(t.rowId[(size_t)l], (Index)l);
       }
       auto k = low;
       while (j != n) {
@@ -257,10 +247,10 @@ namespace lcs::algorithms {
                 "RickTime: match recording would exhaust memory; use -As (RickSpace)");
             }
           }
-          j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(temp + 1));
+          j = (int64_t)t.index2->next(t.rowId[(size_t)l], (Index)(temp + 1));
         }
         if ((Index)j == rowThresh[(size_t)k])
-          j = (int64_t)t.index2->next(t.id1[(size_t)l], (Index)(j + 1));
+          j = (int64_t)t.index2->next(t.rowId[(size_t)l], (Index)(j + 1));
         k++;
       }
 
@@ -268,7 +258,7 @@ namespace lcs::algorithms {
       // Column l: dominant matches (i, l) with i > l.
       //
       int64_t i;
-      auto colSymbol = t.id2[(size_t)l];
+      auto colSymbol = t.colId[(size_t)l];
       if (rowThresh[(size_t)low] == (Index)l) {
         // Class C_low is complete: resume from its topmost row.
         i = colSymbol == IdNoIndex<Id>() ?
@@ -295,10 +285,10 @@ namespace lcs::algorithms {
                 "RickTime: match recording would exhaust memory; use -As (RickSpace)");
             }
           }
-          i = (int64_t)t.index1->next(t.id2[(size_t)l], (Index)(temp + 1));
+          i = (int64_t)t.index1->next(t.colId[(size_t)l], (Index)(temp + 1));
         }
         if ((Index)i == colThresh[(size_t)k])
-          i = (int64_t)t.index1->next(t.id2[(size_t)l], (Index)(i + 1));
+          i = (int64_t)t.index1->next(t.colId[(size_t)l], (Index)(i + 1));
         k++;
       }
     }
