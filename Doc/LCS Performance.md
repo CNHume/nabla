@@ -1,27 +1,34 @@
 # LCS Performance
 
-This file shows how `-Aa` (Automatic) seamlessly moves between the four LCS
-algorithms as the input crosses each boundary condition.  Every table lists all
-four engines plus `-Aa`, so the reader can see that `-Aa` tracks the winner
-without any user intervention.
+This file shows how `-Aa` (Automatic) moves between the four LCS engines as
+the input crosses each boundary condition.  Every table lists the engines plus
+`-Aa`, so the reader can see that `-Aa` tracks the winner without any user
+intervention.
 
 Notation: `D` = edit distance, `r` = match count (matched position pairs),
-`η = r/(mn)` = match density (matching efficiency, in `[0,1]`), `s` = alphabet size (distinct
-symbols), `p` = LCS length.  Cells are `wall-time · peak-RSS`;
-the `-Aa` cell also names the algorithm it selected in brackets.
-`TIMEOUT` = exceeded the timeout; `abort` = the algorithm bailed out on its own
-budget.
+`η = r/(mn)` = match density (matching efficiency, in `[0,1]`), `s` = alphabet
+size (distinct symbols), `p` = LCS length.  Cells are `wall-time · peak-RSS`;
+the `-Aa` cell also names the engine it selected in brackets.  `TIMEOUT` =
+exceeded the timeout; `abort` = the engine bailed out on its own budget.
 
-The dispatch itself is documented in `LCS Algorithm Selection.md`.  In one line:
+The dispatch is documented in `LCS Algorithm Selection.md`.  In one line it is a
+Myers probe against a per-phase threshold, then a sparse/dense split on `r`:
 
 ```
-D ≤ 2000                → Myers          (-Ad)
-else r ≤ 100·min(m,n)   → Hunt-Szymanski (-Am)
-else dense, length-only → RickTime       (-At)
-else dense, reconstruct → RickSpace      (-As)
+findLength (length-only, -l)               findTrace (reconstruction)
+  D ≤ 500,000            → Myers             D ≤ 2,000             → Myers
+  else r ≤ 100·min(m,n)  → Hunt-Szymanski    else r ≤ 100·min(m,n) → Hunt-Szymanski
+  else dense             → RickTime          else dense             → RickSpace
 ```
 
-There are three boundary conditions, each with a measured table below.
+A length-only compare tolerates far more divergence than a reconstruction does,
+because Myers' `O(D²)` history is only materialized when the trace is wanted —
+hence the 500,000 vs 2,000 threshold split.  An explicit `-As` or `-At` with
+`-l` **defers** to the findLength dispatch: the Rick engines' own length-only
+pass is superseded by Myers (dense) and Hunt–Szymanski (sparse), so `-As -l`
+and `-At -l` measure the dispatch, not the Rick engine.  The two Rick engines
+are therefore compared in the reconstruction phase; their length-only pass
+survives only as the dense `D > 500,000` fallback.
 
 ---
 
@@ -31,68 +38,64 @@ Dense DNA (`s = 4`, so `r ≈ n²/4 ≈ 626M` at every edit rate — Hunt–Szym
 ineligible throughout, at 125× its sparse threshold).  As the edit rate climbs,
 `D` grows, and `-Aa` moves off Myers.
 
-### Length-only (findLength)
+### Reconstruction (findTrace)
 
 | rate | D | Myers `-Ad` | H-S `-Am` | RickSpace `-As` | RickTime `-At` | Auto `-Aa` |
 |---|---|---|---|---|---|---|
-| 1% | 851 | **0.00s** · 5MB | TIMEOUT | 0.06s · 9MB | 0.01s · 8MB | **0.00s** · 5MB [Myers] |
-| 5% | 3,695 | 0.04s · 5MB | TIMEOUT | 0.25s · 9MB | **0.05s** · 8MB | **0.07s** · 8MB [RickTime] |
-| 10% | 7,557 | 0.15s · 5MB | TIMEOUT | 0.52s · 9MB | **0.12s** · 8MB | **0.14s** · 8MB [RickTime] |
-| 20% | 14,712 | 0.60s · 5MB | TIMEOUT | 1.02s · 9MB | **0.34s** · 7MB | **0.34s** · 8MB [RickTime] |
-| 40% | 25,373 | 2.06s · 6MB | TIMEOUT | 1.97s · 9MB | **0.85s** · 7MB | **0.87s** · 7MB [RickTime] |
+| 1% | 851 | **0.01s** · 11MB | TIMEOUT | 0.17s · 11MB | 0.10s · 68MB | **0.01s** · 11MB [Myers] |
+| 5% | 3,695 | 0.06s · 60MB | TIMEOUT | **0.65s** · 11MB | 0.69s · 240MB | **0.67s** · 11MB [RickSpace] |
+| 10% | 7,557 | 0.32s · 226MB | TIMEOUT | **1.40s** · 11MB | 1.44s · 449MB | **1.31s** · 11MB [RickSpace] |
+| 20% | 14,712 | 1.29s · 834MB | TIMEOUT | **2.64s** · 11MB | 3.31s · 761MB | **2.71s** · 11MB [RickSpace] |
+| 40% | 25,373 | 4.21s · 2.4GB | TIMEOUT | **5.08s** · 10MB | 7.35s · 1.1GB | **4.90s** · 10MB [RickSpace] |
 
 The hand-off is at the `D = 2000` probe: at 1% (`D = 851`) `-Aa` picks Myers
-instantly; from 5% up it stays on RickTime, whose single diagonal sweep is the
-fastest findLength.  Myers, left to itself, degrades `O(ND)` — 2.06s by 40%.
+instantly; from 5% up it stays on RickSpace, whose 11 MB is flat across the
+whole range.  Myers, left to itself, balloons to 2.4 GB by 40% as its `O(D²)`
+history grows; RickTime's `O(d log d)` dominant-match recording reaches 1.1 GB
+and is slower than RickSpace's linear-space divide-and-conquer, which is why
+`-Aa` routes reconstruction to RickSpace.
 
-### Interval reconstruction (findTrace)
+### Length-only (findLength)
 
-| rate | D | Myers `-Ad` | H-S `-Am` | RickSpace `-As` | RickTime `-At` | Auto `-Aa` |
+Myers wins every row at this scale: the length-only threshold is `D = 500,000`,
+and 50 Kbp caps `D` near 50,000 even when fully divergent, so the dispatch never
+reaches RickTime.  `-As -l` and `-At -l` defer to the dispatch, so the measured
+table collapses onto Myers:
+
+| rate | D | `-Ad` | `-Am` | `-As -l` | `-At -l` | `-Aa` |
 |---|---|---|---|---|---|---|
-| 1% | 851 | **0.01s** · 12MB | TIMEOUT | 0.15s · 12MB | 0.11s · 69MB | **0.01s** · 12MB [Myers] |
-| 5% | 3,695 | 0.08s · 61MB | TIMEOUT | **0.55s** · 12MB | 0.74s · 241MB | **0.57s** · 12MB [RickSpace] |
-| 10% | 7,557 | 0.29s · 227MB | TIMEOUT | **1.11s** · 12MB | 1.39s · 450MB | **1.14s** · 12MB [RickSpace] |
-| 20% | 14,712 | 1.40s · 835MB | TIMEOUT | **2.33s** · 12MB | 3.40s · 762MB | **2.49s** · 12MB [RickSpace] |
-| 40% | 25,373 | 4.62s · 2.4GB | TIMEOUT | **4.09s** · 11MB | 5.93s · 1.1GB | **4.16s** · 11MB [RickSpace] |
+| 1% | 851 | **0.00s** · 5MB | TIMEOUT | 0.00s · 5MB | 0.00s · 5MB | **0.00s** · 5MB [Myers] |
+| 40% | 25,373 | 2.58s · 5MB | TIMEOUT | 2.57s · 5MB | 2.64s · 5MB | **2.53s** · 5MB [Myers] |
 
-Reconstruction changes the picture in two ways the dispatcher exploits:
-
-- **Myers** is fast at low `D` but its `O(D²)` history balloons to **2.4 GB** by
-  40% — so `-Aa` leaves it as soon as `D` passes 2000.
-- **RickTime's** `O(d log d)` dominant-match sort makes it *slower than RickSpace*
-  once the sequences diverge — so `-Aa` routes reconstruction straight to
-  RickSpace, whose **11 MB** is flat across the whole range.
-
-The same input therefore picks a different Rick engine by phase: **RickTime for
-findLength, RickSpace for findTrace** — and `-Aa` tracks the best in both
-columns.
+RickTime's findLength is the dense `D > 500,000` fallback — reachable only at
+longer inputs (roughly 1 Mbp at 40% edit) — and is discussed under
+"Genome-scale memory" below.  The same input therefore picks a different engine
+by phase: **Myers for findLength, RickSpace for findTrace**.
 
 ---
 
 ## Boundary 2 — match count (`r`)
 
-Divergent input (40% edit), length-only, as the alphabet grows and the matches
-thin out:
+Divergent input (40% edit), **reconstruction**, as the alphabet grows and the
+matches thin out.  (The `r` hand-off is only reachable once Myers bails at
+`D > 2000`, so this boundary lives in the reconstruction phase; in the
+length-only phase Myers absorbs it up to `D = 500,000`.)
 
 | `s` | r | Myers `-Ad` | H-S `-Am` | RickSpace `-As` | RickTime `-At` | Auto `-Aa` |
 |---|---|---|---|---|---|---|
-| 4 | 624M | 2.07s · 6MB | TIMEOUT | 2.09s · 9MB | **0.91s** · 8MB | **0.91s** · 8MB [RickTime] |
-| 20 | 125M | 2.06s · 6MB | 5.96s · 6MB | 1.16s · 21MB | **0.26s** · 14MB | **0.26s** · 14MB [RickTime] |
-| 100 | 25M | 1.82s · 6MB | 1.25s · 6MB | 0.43s · 82MB | **0.13s** · 44MB | **0.13s** · 44MB [RickTime] |
-| 1,000 | 2.5M | 1.84s · 6MB | **0.15s** · 6MB | 0.85s · 768MB | 0.28s · 388MB | **0.15s** · 6MB [Hunt-Szymanski] |
-| 10,000 | 284K | 1.46s · 6MB | **0.04s** · 12MB | TIMEOUT | TIMEOUT | **0.06s** · 12MB [Hunt-Szymanski] |
+| 4 | 624M | 4.68s · 2.4GB | TIMEOUT | 4.67s · 11MB | 6.71s · 1.1GB | **4.81s** · 11MB [RickSpace] |
+| 20 | 125M | 5.58s · 3.5GB | 6.37s · 774MB | 2.26s · 23MB | 1.51s · 369MB | **2.26s** · 23MB [RickSpace] |
+| 100 | 25M | 7.31s · 3.8GB | 1.44s · 102MB | 1.12s · 84MB | **0.45s** · 132MB | **1.02s** · 84MB [RickSpace] |
+| 1,000 | 2.5M | 4.91s · 3.8GB | **0.18s** · 18MB | 0.95s · 771MB | 0.52s · 401MB | **0.19s** · 19MB [Hunt-Szymanski] |
+| 10,000 | 284K | 7.72s · 3.8GB | **0.04s** · 16MB | 2.88s · 174MB | 0.27s · 178MB | **0.04s** · 16MB [Hunt-Szymanski] |
 
-The hand-off is at the `r = 100·min(m,n)` boundary (5M at this length) — a
-match density of `η = 100/max(m,n) = 0.002` here, swept from `η ≈ 1/4` (DNA)
-down to `η ≈ 10⁻⁴` (`s = 10,000`):
-
-- **Dense** (`s ≤ 100`): `r` is huge, Hunt–Szymanski times out, and `-Aa` stays
-  on RickTime.
-- **Sparse** (`s ≥ 1000`): `r` falls below the threshold, Hunt–Szymanski becomes
-  the winner (0.04s at `s=10,000`), and `-Aa` moves onto it — *just as* the Rick
-  engines' `O(ns)` tables blow up (RickSpace/RickTime TIMEOUT at `s=10,000`,
-  where the tables are ~4 GB).  `-Aa` dodges that blow-up by switching to the
-  match-list algorithm.
+The hand-off is at `r = 100·min(m,n)` (5M at this length).  Dense (`s ≤ 100`)
+keeps `-Aa` on RickSpace; sparse (`s ≥ 1000`) drops `r` below the threshold and
+`-Aa` moves onto Hunt–Szymanski — *just as* the Rick engines' `O(ns)` tables
+grow (RickSpace needs 771 MB at `s = 1000`).  The tiered `OccurrenceIndex`
+demotes to the bit-packed BitVector representation, so the Rick engines still
+finish at `s = 10,000` rather than overflowing, but they are far slower than
+Hunt–Szymanski there — and `-Aa` switches to the match-list algorithm.
 
 ---
 
@@ -101,17 +104,18 @@ down to `η ≈ 10⁻⁴` (`s = 10,000`):
 RickSpace is the only engine with flat memory, so `-Aa`'s choices are
 memory-safe by construction:
 
-- **Length-only** → RickTime needs no recording (memory `O(ns)`), so it never
-  overflows.
-- **Reconstruction** → RickSpace is `O(ns)` linear space, so it never overflows
+- **findLength** → Myers needs no history (memory `O(N)` input-only); the dense
+  `D > 500,000` fallback is RickTime, whose tiered index records nothing (memory
+  `O(ns)`), so it never overflows.
+- **findTrace** → RickSpace is `O(ns)` linear space, so it never overflows
   either.
 
-The only overflow left is an *explicit* `-At` on a large, divergent input: its
-`O(d)` dominant-match recording grows past `Analysis::RecordingBudget` (0.75×
-available RAM), and it aborts with "use `-As` (RickSpace)" rather than OOMing.
-Measured at 40% edit: RickTime's recording is 3.9 GB at 100 Kbp and overflows at
-~150 Kbp (on a host with 9.7 GB available; the point scales with available RAM)
-— the point at which `-As` is mandatory.
+The only overflow left is an *explicit* `-At` reconstruction on a large,
+divergent input: its `O(d)` dominant-match recording grows past
+`Analysis::RecordingBudget` (0.75× available RAM), and it aborts with "use `-As`
+(RickSpace)" rather than OOMing.  Measured at 40% edit: RickTime's recording is
+3.9 GB at 100 Kbp and overflows at ~150 Kbp (on a host with 9.7 GB available;
+the point scales with available RAM) — the point at which `-As` is mandatory.
 
 ---
 
@@ -129,8 +133,8 @@ set that constant, and `v1.6.4` narrowed each one:
 - **Normalization copy** (`F1`): no second, normalized copy is materialized when
   no `-i`/`-b`/`-B` option is set.
 
-Measured at 46 Mbp (chr21, length-only, near-identical, `-X` so the full sequence
-is tabled), the same input on the pre-narrowing build (`d82f5ec`) and on `v1.6.4`:
+The narrowing was measured at 46 Mbp on the pre-deferral length-only path
+(build `d82f5ec` vs `v1.6.4`), where the occurrence tables were still built:
 
 | engine | before | after | reduction |
 |---|---|---|---|
@@ -139,23 +143,11 @@ is tabled), the same input on the pre-narrowing build (`d82f5ec`) and on `v1.6.4
 
 The wall time is unchanged — in fact slightly faster, since the narrow arrays move
 less memory.  The ~1.2 GB saved on RickSpace breaks down across the three
-narrowings above; no algorithm logic changed.
-
-### Scaling
-
-Length-only, near-identical, `-X` (Compare All) at increasing length:
-
-| length | Myers | RickSpace | RickTime |
-|---|---|---|---|
-| 46 Mbp | 156 MB · 1.6s | 608 MB · 12.8s | 5006 MB · 7.0s |
-| 100 Mbp | 323 MB · 3.4s | 1338 MB · 29.4s | 10 877 MB · 23.8s |
-| 250 Mbp | 737 MB · 8.2s | 3284 MB · 73.5s | OOM |
-
-Myers is input-bound (≈3 bytes/bp); RickSpace adds the `rowId`/`colId` and the
-occurrence index (≈13 bytes/bp).  Extrapolating RickSpace's 13 bytes/bp to a
-3 Gbp pair gives ~40 GB, versus ~120 GB for the pre-narrowing build — the ≈3×
-the same ratio measured at 46 Mbp.  (The host here has 12 GB, so 3 Gbp is an
-extrapolation, not a run.)
+narrowings above; no algorithm logic changed.  Today that same near-identical
+46 Mbp compare runs Myers (findLength defers before any occurrence table is
+built), so the table cost is paid only by reconstruction or by the dense
+`D > 500,000` findLength fallback — both of which still use the narrowed
+representations above.
 
 ### RickTime folded in
 
@@ -164,10 +156,11 @@ tables (`s × (m + n) × 8 bytes` under nabla64), making it the memory outlier:
 ~5 GB at 46 Mbp (versus RickSpace's 608 MB) and OOM past ~100 Mbp on a 12 GB
 host.  It now builds the same tiered Dense→BitVector→BitPlane `OccurrenceIndex`
 as RickSpace, and narrows its per-position symbol ids to one byte for small
-alphabets, so its footprint tracks RickSpace's instead of diverging.  What
-remains is the `DenseIndex` representation itself (still a vector-of-vectors;
-see Future Work) and the CIPR bit-vector engine as a candidate to replace the
-findLength sweep outright.
+alphabets, so its footprint tracks RickSpace's instead of diverging.  A
+next-only flag (`needPrev = false`) further halves the Dense tier, since the
+forward-only sweep never queries `prev`.  What remains is the `DenseIndex`
+representation itself (still a vector-of-vectors; see Future Work) and the CIPR
+bit-vector engine as a candidate to replace the findLength sweep outright.
 
 ---
 
@@ -185,24 +178,23 @@ each engine with Affix Trimming (default) and without it (`-X`):
 
 | phase | engine | trimmed | `-X` (Compare All) |
 |---|---|---|---|
-| length-only | Myers | 0.01s · 7MB | 0.02s · 8MB |
-| length-only | RickSpace | 0.07s · 10MB | 0.12s · 26MB |
-| length-only | RickTime | 0.02s · 9MB | 0.14s · 19MB |
-| length-only | Auto | 0.01s · 7MB [Myers] | 0.02s · 8MB [Myers] |
 | reconstruction | Myers | 0.01s · 13MB | 0.04s · 28MB |
 | reconstruction | RickSpace | 0.31s · 14MB | 0.18s · 42MB |
 | reconstruction | RickTime | 0.43s · 71MB | 0.73s · 348MB |
 | reconstruction | Auto | 0.01s · 13MB [Myers] | 0.03s · 28MB [Myers] |
 
+(The length-only rows are omitted: `-As -l`/`-At -l` defer to the dispatch,
+which selects Myers here, so length-only trims to the same `0.01s · 7MB` as
+Myers whether or not `-X` is set.)
+
 Hunt–Szymanski times out in both columns (its `r` is ≈ 15.7B on DNA at
 250 Kbp).  The `-X` cost is the whole affix length fed to the algorithm.  It is
-largest for RickTime — findLength slows ~7× (0.02s → 0.14s) and the
-reconstruction recording grows 71 MB → 348 MB — and for Myers reconstruction,
-which slows ~4× (0.01s → 0.04s) while doubling memory (13 MB → 28 MB).
-RickSpace's `O(ns)` tables grow ~3× (14 MB → 42 MB) because `-X` tables the
-full 250 Kbp instead of the 50 Kbp middle.  Trimming strips the 200 Kbp of
-affixes first, so the algorithm sees `N = m + n` = 100 K instead of 500 K at
-the same `D`.
+largest for RickTime — the reconstruction recording grows 71 MB → 348 MB — and
+for Myers reconstruction, which slows ~4× (0.01s → 0.04s) while doubling memory
+(13 MB → 28 MB).  RickSpace's `O(ns)` tables grow ~3× (14 MB → 42 MB) because
+`-X` tables the full 250 Kbp instead of the 50 Kbp middle.  Trimming strips the
+200 Kbp of affixes first, so the algorithm sees `N = m + n` = 100 K instead of
+500 K at the same `D`.
 
 The same applies to the sparse-match regime, where Hunt–Szymanski is at home.
 With a 40 Kbp prefix and 40 Kbp suffix around a 10 Kbp middle over `s = 1000`,
@@ -254,15 +246,18 @@ hand to keep its 5 Mbp leading run from skewing the numbers.
 ## Summary
 
 `-Aa` never runs a pathological algorithm.  Each boundary condition — divergence
-(`D = 2000`), match count (`r = 100·min`), and the output phase (length-only vs
+(`D`), match count (`r = 100·min`), and the output phase (length-only vs
 reconstruction) — is tested up front or routed by phase, and `-Aa` lands on the
 winner every time:
 
-- near-identical → **Myers**;
-- sparse matches → **Hunt–Szymanski**;
-- dense, length-only → **RickTime**;
-- dense, reconstruction → **RickSpace**.
+- near-identical (findLength or findTrace) → **Myers**;
+- divergent but sparse → **Hunt–Szymanski**;
+- divergent and dense, findLength → **RickTime**;
+- divergent and dense, findTrace → **RickSpace**.
 
-Because the two Rick engines are parameterized by LCS length and alphabet size
-rather than edit distance or match count, there is no input for which all four
-engines are pathological — and `-Aa` finds the one that is not.
+The two Myers thresholds — `D = 500,000` for findLength, `D = 2,000` for
+findTrace — are what keep the `O(D²)` reconstruction history out of the
+length-only path.  Because the two Rick engines are parameterized by LCS length
+and alphabet size rather than edit distance or match count, there is no input
+for which all four engines are pathological — and `-Aa` finds the one that is
+not.
