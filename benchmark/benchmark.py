@@ -78,7 +78,7 @@ def match_count(seq1, seq2):
 def measure(flag, fa, fb, timeout, length_only, no_trim):
   cmd = ["/usr/bin/time", "-v", NABLA, "-T", flag]
   if no_trim:
-    cmd.append("-a")            # Compare All: skip Affix Trimming
+    cmd.append("-X")            # Compare All: skip Affix Trimming
   if flag == "-Aa":
     cmd.append("-v")             # report which algorithm Automatic chose
   if length_only:
