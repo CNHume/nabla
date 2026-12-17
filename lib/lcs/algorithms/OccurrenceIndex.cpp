@@ -35,8 +35,9 @@ namespace lcs::algorithms {
 
   template<typename Id>
   DenseIndex::DenseIndex(
-    const std::vector<Id>& symbolIds, size_t length, size_t symbols)
-    : OccurrenceIndex((Index)length, (Index)symbols) {
+    const std::vector<Id>& symbolIds, size_t length, size_t symbols,
+    bool needPrev)
+    : OccurrenceIndex((Index)length, (Index)symbols, needPrev) {
     //
     // next_[s][p] = first position >= p holding symbol s; length if none.
     // Sized length + 2 so a "first occurrence > p" probe at p == length stays
@@ -51,16 +52,20 @@ namespace lcs::algorithms {
         next_[(size_t)symbol][(size_t)p] = (Index)p;
     }
 
-    //
-    // prev_[s][p] = last position <= p holding symbol s; NoIndex if none.
-    //
-    prev_.assign(symbols, std::vector<Index>(length, NoIndex));
-    for (size_t p = 0; p < length; p++) {
-      for (size_t s = 0; s < symbols; s++)
-        prev_[s][p] = p > 0 ? prev_[s][p - 1] : NoIndex;
-      auto symbol = symbolIds[p];
-      if (symbol != IdNoIndex<Id>())
-        prev_[(size_t)symbol][p] = (Index)p;
+    if (needPrev) {
+      //
+      // prev_[s][p] = last position <= p holding symbol s; NoIndex if none.
+      // A next-only index (needPrev == false) skips this table, halving the
+      // dense footprint for forward-only consumers such as RickTime.
+      //
+      prev_.assign(symbols, std::vector<Index>(length, NoIndex));
+      for (size_t p = 0; p < length; p++) {
+        for (size_t s = 0; s < symbols; s++)
+          prev_[s][p] = p > 0 ? prev_[s][p - 1] : NoIndex;
+        auto symbol = symbolIds[p];
+        if (symbol != IdNoIndex<Id>())
+          prev_[(size_t)symbol][p] = (Index)p;
+      }
     }
   }
 
@@ -240,7 +245,7 @@ namespace lcs::algorithms {
   template<typename Id>
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Id>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type) {
+    OccurrenceIndex::Type type, bool needPrev) {
     //
     // Automatic resolves to the fastest representation that fits the budget.
     //
@@ -258,8 +263,8 @@ namespace lcs::algorithms {
       // would require.
       //
       constexpr uint64_t budget = 1ull << 30;   // 1 GB
-      const uint64_t denseBytes =
-        2 * sizeof(Index) * (uint64_t)symbols * ((uint64_t)length + 1);
+      const uint64_t denseBytes = (needPrev ? 2 : 1)
+        * sizeof(Index) * (uint64_t)symbols * ((uint64_t)length + 1);
       if (denseBytes <= budget)
         selected = OccurrenceIndex::Type::Dense;
       else if ((uint64_t)symbols * BitVectorFootprint(length) <= budget)
@@ -269,7 +274,7 @@ namespace lcs::algorithms {
     }
     switch (selected) {
     case OccurrenceIndex::Type::Dense:
-      return std::make_unique<DenseIndex>(symbolIds, length, symbols);
+      return std::make_unique<DenseIndex>(symbolIds, length, symbols, needPrev);
     case OccurrenceIndex::Type::BitVector:
       return std::make_unique<BitVectorIndex>(symbolIds, length, symbols);
     case OccurrenceIndex::Type::BitPlane:
@@ -283,15 +288,15 @@ namespace lcs::algorithms {
   // Explicit instantiations for the two symbol-id widths: the narrow uint8_t
   // ids used for small alphabets and the Index-width ids used otherwise.
   //
-  template DenseIndex::DenseIndex(const std::vector<uint8_t>&, size_t, size_t);
-  template DenseIndex::DenseIndex(const std::vector<Index>&, size_t, size_t);
+  template DenseIndex::DenseIndex(const std::vector<uint8_t>&, size_t, size_t, bool);
+  template DenseIndex::DenseIndex(const std::vector<Index>&, size_t, size_t, bool);
   template BitVectorIndex::BitVectorIndex(const std::vector<uint8_t>&, size_t, size_t);
   template BitVectorIndex::BitVectorIndex(const std::vector<Index>&, size_t, size_t);
   template BitPlaneIndex::BitPlaneIndex(const std::vector<uint8_t>&, size_t, size_t);
   template BitPlaneIndex::BitPlaneIndex(const std::vector<Index>&, size_t, size_t);
   template std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex<uint8_t>(
-    const std::vector<uint8_t>&, size_t, size_t, OccurrenceIndex::Type);
+    const std::vector<uint8_t>&, size_t, size_t, OccurrenceIndex::Type, bool);
   template std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex<Index>(
-    const std::vector<Index>&, size_t, size_t, OccurrenceIndex::Type);
+    const std::vector<Index>&, size_t, size_t, OccurrenceIndex::Type, bool);
 
 } // namespace lcs::algorithms

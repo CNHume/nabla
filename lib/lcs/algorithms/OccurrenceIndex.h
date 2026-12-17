@@ -66,18 +66,22 @@ namespace lcs::algorithms {
     enum class Type { Automatic, Dense, BitVector, BitPlane };
     // Printable name of a representation, for the verbose selection message.
     static const char* Name(Type type);
-    OccurrenceIndex(Index length, Index symbols) : length_(length), symbols_(symbols) {}
+    OccurrenceIndex(Index length, Index symbols, bool needPrev = true)
+      : length_(length), symbols_(symbols), needPrev_(needPrev) {}
     virtual ~OccurrenceIndex() = default;
     // First position >= pos holding `symbol`; length() if none.
     virtual Index next(Index symbol, Index pos) const = 0;
-    // Last position <= pos holding `symbol`; NoIndex if none.
+    // Last position <= pos holding `symbol`; NoIndex if none.  Only valid when
+    // needPrev() is true; a next-only index leaves it unanswered.
     virtual Index prev(Index symbol, Index pos) const = 0;
     // Concrete representation, for diagnostics.
     virtual Type type() const = 0;
     Index length() const { return length_; }
     Index symbols() const { return symbols_; }
+    bool needPrev() const { return needPrev_; }
   protected:
     Index length_, symbols_;
+    bool needPrev_;
   };
 
   //
@@ -87,7 +91,8 @@ namespace lcs::algorithms {
   class DenseIndex : public OccurrenceIndex {
   public:
     template<typename Id>
-    DenseIndex(const std::vector<Id>& symbolIds, size_t length, size_t symbols);
+    DenseIndex(const std::vector<Id>& symbolIds, size_t length, size_t symbols,
+      bool needPrev = true);
     Index next(Index symbol, Index pos) const override {
       return next_[(size_t)symbol][(size_t)pos];
     }
@@ -143,6 +148,7 @@ namespace lcs::algorithms {
   template<typename Id>
   std::unique_ptr<OccurrenceIndex> MakeOccurrenceIndex(
     const std::vector<Id>& symbolIds, size_t length, size_t symbols,
-    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic);
+    OccurrenceIndex::Type type = OccurrenceIndex::Type::Automatic,
+    bool needPrev = true);
 
 } // namespace lcs::algorithms
