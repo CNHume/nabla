@@ -151,22 +151,32 @@ when that frontier is short.  "Route to whichever parameter is favorable" is
 therefore the same sentence as "route to whichever contour representation is
 cheap."
 
-One honest caveat stays attached to the theme.  AHU's bound lives in the
-equal-unequal decision-tree model, and these algorithms depart from it — they
-sort, hash, and index by symbol value to build match lists and occurrence
-tables, none of which the model permits.  The lower bound therefore names `s` a
-first-class difficulty parameter — an independent axis, like the length `n`,
-that changes the cost on its own (the bound runs from ~2n on a binary alphabet
-to n² once `s ≥ 4n/3`) — rather than literally bounding these algorithms, which
-leave the model behind.  The contour theme, by contrast, needs no model:
-Dilworth's theorem is a fact about the match poset, not about which operations
-compute over it, so it holds whether the algorithms compare, hash, or index.
+### The AHU axes of difficulty: n and s
 
-The two are the same fact from opposite ends.  `s` is first-class *because* it
-sizes the match poset — it sets the match density `r ≈ mn/s` and the `O(ns)`
-table cost — and the match poset is the model-independent object the contour
-theme is about.  The comparison model reveals `s` as first-class in the form of
-a bound; the contour theme states it in a form that survives leaving the model.
+AHU's bound is written `T(n, s)` — a function of two independent axes, the
+length `n` and the alphabet size `s`.  The classical `O(mn)` dynamic program
+sees only `n`: its cost is the same whether `s` is 2 or `n`.  AHU's central
+contribution is to show that `s` is a hardness coordinate in its own right —
+keep `n` fixed and vary `s`, and the cost moves from ~2n on a binary alphabet to
+n² once `s ≥ 4n/3`.  That is what "first-class" means: `s` is not a constant to
+absorb but an axis that, on its own, changes the cost.
+
+### The bounds are symptoms, stated inside a model
+
+A *model of computation* is a menu of the operations an algorithm may perform.
+AHU's bound is stated in the equal-unequal decision-tree model, which permits
+one question — "is `A[i] = B[j]`?" — and forbids hashing, sorting, and indexing.
+Real programs run in the RAM model — the model of actual machines, where any
+cell is indexed in `O(1)` and hashing is legal — while dynamic programming is an
+algorithm *technique*, not a model.  The bound is a symptom: it shows that `s`
+matters, but only inside a model that nabla's algorithms have already left.
+
+The lower bound therefore names `s` a first-class difficulty parameter rather
+than literally bounding these algorithms.  The contour theme, by contrast,
+needs no model: Dilworth's theorem is a fact about the match poset itself.  The
+two are the same fact from opposite ends — `s` is first-class *because* it sizes
+the match poset (it sets the density `r ≈ mn/s` and the `O(ns)` table cost), and
+the match poset is the model-independent object the contour theme is about.
 
 Two refinements close the loop.  First, even the analysis cannot remain inside
 the model: the hash that counts symbols and the banded probe that estimates D

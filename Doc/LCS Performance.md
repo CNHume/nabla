@@ -44,8 +44,7 @@ are noise (RickSpace's flat memory is the reproducibility check that a run is
 clean).  The *peak-RSS* is the maximum resident set size — the high-water mark
 of physical RAM the process touched, as reported by `/usr/bin/time -v` — and it
 is the number that predicts whether a run will exhaust RAM and be OOM-killed.
-The `[engine]` tag on the `-Aa` cell names the engine the dispatcher chose, and
-`TIMEOUT` marks a run that did not finish within the cap.
+The `[engine]` tag on the `-Aa` cell names the engine the dispatcher chose.
 
 **What the memory number means — four signatures.**  The memory column is four
 curves, one per engine, and each curve *is* that algorithm's asymptotic
