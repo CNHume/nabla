@@ -53,14 +53,16 @@ one is the immediate successor of the other under the unit step `(+1, +1)`.
 **Shape and difficulty.**  An instance is described at two granularities.  Its
 **shape** is `(m, n, s)`; its **difficulty** is `(D, r, s)`, the pair `(D, r)`
 being measured and `s` shared.  For a fixed shape the **box** is the set of
-reachable difficulties, and a **regime** is the region of the box over which
+reachable difficulties.
+A **regime** is the region of the box over which
 one algorithm is fastest; §3.3 partitions the box into four regimes by reading
 the difficulty.  These terms follow the glossary in `Doc/LCS Overview.md`.
 
 ### 3.2 The four algorithms
 
 The four engines compute the same object — the antichain decomposition of the
-match poset, the contours `FC[1..p]` of §3.1 — and differ only in how each
+match poset, the contours `FC[1..p]` of §3.1.
+They differ only in how each
 represents a contour.  That representation choice is what sets each engine's
 time, space, and the regime where it wins: Hunt–Szymanski keeps one scalar per
 rank (the threshold `T[k]`, the leftmost dominant match), Myers one
@@ -113,7 +115,8 @@ T  │                          │
 
 A snake is a *chain* object — the dense, local structure.  A contour is an
 *antichain* object — the sparse frontier.  Dilworth's theorem joins the two
-descriptions, and the two families of algorithms divide along it.
+descriptions.
+The two families of algorithms divide along it.
 
 #### Hunt–Szymanski (1977) — a chain through the matches
 
@@ -197,7 +200,8 @@ T  │              ●       ●   │
 #### RickSpace (2000) — meet in the middle, then split
 
 Forward and backward contours advance toward each other until they cross; the
-crossing fixes an LCS element, and Hirschberg recursion splits the prefix and
+crossing fixes an LCS element.
+Hirschberg recursion splits the prefix and
 suffix around it.  Only the two newest contours of each direction are retained.
 
 Forward- and backward-dominant matches advance from opposite corners and cross

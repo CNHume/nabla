@@ -17,7 +17,7 @@ We say ordered pairs p1 and p2 are *comparable* if either p1 &le; p2 or p1 &ge; 
 
 Define the *strict* product-order (&lt;), such that (i1, j1) &lt; (i2, j2) &hArr; i1 &lt; i2 and j1 &lt; j2.  We define (&gt;) similarly.
 
-A chain **C** is a subset of **M** consisting of at least one element; and where either m1 &lt; m2 or m1 &gt; m2 for any pair of distinct elements m1 and m2.  An antichain **D** is any subset of **M** in which every pair of distinct elements m1 and m2 are incomparable.
+A chain **C** is a subset of **M** consisting of at least one element, where either m1 &lt; m2 or m1 &gt; m2 for any pair of distinct elements m1 and m2.  An antichain **D** is any subset of **M** in which every pair of distinct elements m1 and m2 are incomparable.
 
 A chain can be visualized as a strictly increasing curve that passes through matches (i, j) in the m\*n coordinate space of **M**[i, j].
 
@@ -30,8 +30,8 @@ According to [Dilworth 1950][^1], this cardinality *p* is equal to the minimum n
 That one theorem — *p* is at once the longest chain and the minimum number of
 antichains — is the whole design.  The four practical LCS algorithms are four
 *different representations of the same antichain decomposition*: each computes
-the contours `FC[1..p]`, but each keeps a different amount of each contour, and
-that choice is exactly what sets its time, space, and the regime where it wins.
+the contours `FC[1..p]`, but each keeps a different amount of each contour.
+That choice is exactly what sets its time, space, and the regime where it wins.
 
 | Algorithm | What it keeps per contour | Time | Space | Regime |
 |---|---|---|---|---|
@@ -150,13 +150,13 @@ turns `O(mn)` into Hirschberg's `O(pn)` and Rick's
 
 ## Background
 
-Where the number of symbols appearing in matches is small relative to the length of the input strings, reuse of the symbols increases; and the number of matches will tend towards O(*m\*n*) quadratic growth.  This occurs, for example, in the Bioinformatics application of nucleotide and protein sequencing.
+Where the number of symbols appearing in matches is small relative to the length of the input strings, reuse of the symbols increases.  The number of matches will tend towards O(*m\*n*) quadratic growth.  This occurs, for example, in the Bioinformatics application of nucleotide and protein sequencing.
 
 The divide-and-conquer approach of [Hirschberg 1975][^3] limits the space required to O(*n*).  However, this approach requires O(*m\*n*) time even in the best case.
 
 This quadratic time dependency may become prohibitive, given very long input strings.  Thus, heuristics are often favored over optimal Dynamic Programming solutions.
 
-In the application of comparing file revisions, records from the input files form a large symbol space; and the number of symbols approaches the length of the LCS.  In this case the number of matches reduces to O(*n*) linear growth.
+In the application of comparing file revisions, records from the input files form a large symbol space.  The number of symbols approaches the length of the LCS.  In this case the number of matches reduces to O(*n*) linear growth.
 
 A binary search optimization due to [Hunt and Szymanski 1977][^5] can be applied to the basic Dynamic Programming approach, resulting in an expected performance of O(*n log m*).  Performance can degrade to O(*m\*n log m*) time in the worst case, as the number of matches grows to O(*m\*n*).
 
@@ -220,12 +220,13 @@ sides.
 On near-identical inputs the gap side dominates: each edit shifts the path off
 the diagonal for every rank above it, so `d ≈ p(n−p)/2`.  The dominant-match
 count is therefore `d = O(min{pm, p(n−p)} + p)` — the `+p` carrying the
-on-diagonal matches when the strings are identical — and the sweep adds `O(m)`,
-making the honest time `O(ns + m + min{pm, p(n−p)})`.
+on-diagonal matches when the strings are identical.
+The sweep adds `O(m)`, making the honest time `O(ns + m + min{pm, p(n−p)})`.
 
 RickTime pays for the same `d` in *space* — it records every dominant match so
-it can reconstruct the LCS, giving `O(ns + d)` — and on a large near-identical
-input `d ≈ p(n−p)/2` can exceed RAM even when the edit count is tiny.  `nabla`
+it can reconstruct the LCS, giving `O(ns + d)`.
+On a large near-identical input `d ≈ p(n−p)/2` can exceed RAM even when the
+edit count is tiny.  `nabla`
 therefore checks the recording budget against the dominant-match count RickSpace
 just measured before recommending `-at`.
 

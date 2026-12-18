@@ -2,8 +2,9 @@
 
 `nabla` ships four Longest Common Subsequence algorithms.  They are not four
 unrelated methods: each is a different *representation of the same antichain
-decomposition* — the contours `FC[1..p]` of `LCS Overview.md` — and the choice
-of representation is what sets each algorithm's time, space, and natural regime.
+decomposition* — the contours `FC[1..p]` of `LCS Overview.md`.
+The choice of representation is what sets each algorithm's time, space, and
+natural regime.
 How `-Aa` chooses among them is in `LCS Algorithm Selection.md`; the contour
 sweep itself is in `LCS Contours.md`.
 
@@ -72,8 +73,9 @@ Length-only (`-l`) uses the prev-only sweep, so its memory is `O(D)` rather than
 
 Hunt–Szymanski is the classic *sparse* LCS algorithm.  It builds the **match
 lists** — for each position `i` in the first sequence, the sorted list of
-positions in the second sequence that carry the same symbol — and then walks
-those lists maintaining a **threshold array** `T[k]`, the smallest column index
+positions in the second sequence that carry the same symbol.
+It then walks those lists maintaining a **threshold array** `T[k]`, the smallest
+column index
 at which a common subsequence of length `k` has been found.
 
 Each matched pair is examined once and either extends an existing subsequence
@@ -83,7 +85,8 @@ is `O((r + n) log n)`.
 The regime is exactly where the other algorithms struggle in reverse: when the
 alphabet is large and matches are sparse (`r` small), the match lists are short
 and the walk is nearly linear.  When the alphabet is small (e.g. DNA), every
-position matches ~`n/4` others, so `r ≈ n²/4` and the algorithm degenerates —
+position matches ~`n/4` others, so `r ≈ n²/4`.
+The algorithm degenerates —
 which is why `-Aa` never chooses it there (see `LCS Algorithm Selection.md`).
 
 ## RickSpace (2000) — contours + Hirschberg, linear space
@@ -116,8 +119,8 @@ needed to cover the match set.  See `LCS Overview.md` for the fuller history.
 
 Contours are computed in the alternating order `FC[1], BC[1], FC[2], BC[2], …`.
 When the two most recently computed contours first **cross** — no backward match
-is strictly below-right of any forward match — the LCS length is `p = f + b − 1`,
-and a midpoint of some LCS is any forward match having a backward match
+is strictly below-right of any forward match — the LCS length is `p = f + b − 1`.
+A midpoint of some LCS is any forward match having a backward match
 non-strictly below-right of it.
 
 `Hirschberg` then recurses on the prefix and suffix separated by that midpoint.
@@ -162,7 +165,7 @@ The method is Rick's *diagonal sweep* (Algorithm 2 in the paper):
 
 Reconstruction records each dominant match with its rank and walks back: each
 rank's dominant matches form an antichain, so sorting by ascending `i` forces
-descending `j`, and the largest-`i` `(k−1)`-match with `i < current.i` is
+descending `j`. The largest-`i` `(k−1)`-match with `i < current.i` is
 necessarily above-left of the current match.
 
 Because `d` can be `Θ(n²)` at intermediate `p`, interval reconstruction records

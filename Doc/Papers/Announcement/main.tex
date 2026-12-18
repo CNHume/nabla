@@ -68,8 +68,8 @@ step $(+1,+1)$.
 \paragraph{Shape and difficulty.}
 An instance is described at two granularities.  Its \emph{shape} is $(m,n,s)$;
 its \emph{difficulty} is $(D,r,s)$, the pair $(D,r)$ being measured and $s$
-shared.  For a fixed shape the \emph{box} is the set of reachable difficulties,
-and a \emph{regime} is the region of the box over which one algorithm is
+shared.  For a fixed shape the \emph{box} is the set of reachable difficulties.
+A \emph{regime} is the region of the box over which one algorithm is
 fastest; \S\ref{sec:selection} partitions the box into four regimes by reading
 the difficulty.  These terms follow the glossary in \texttt{Doc/LCS Overview.md}.
 
@@ -77,8 +77,8 @@ the difficulty.  These terms follow the glossary in \texttt{Doc/LCS Overview.md}
 \label{sec:algorithms}
 
 The four engines compute the same object --- the antichain decomposition of the
-match poset, the contours $FC[1..p]$ of \S\ref{sec:notation} --- and differ only
-in how each represents a contour.  That representation choice is what sets each
+match poset, the contours $FC[1..p]$ of \S\ref{sec:notation}.
+They differ only in how each represents a contour.  That representation choice is what sets each
 engine's time, space, and the regime where it wins: Hunt--Szymanski keeps one
 scalar per rank (the threshold $T[k]$, the leftmost dominant match), Myers one
 farthest-reaching point per diagonal (the same frontier re-indexed by edit
@@ -121,7 +121,8 @@ are adjacent.
 
 A snake is a \emph{chain} object --- the dense, local structure.  A contour is an
 \emph{antichain} object --- the sparse frontier.  Dilworth's theorem joins the
-two descriptions, and the two families of algorithms divide along it.
+two descriptions.
+The two families of algorithms divide along it.
 
 \subsubsection{Hunt--Szymanski (1977) --- a Chain Through the Matches}
 \label{sec:hunt}
@@ -186,8 +187,8 @@ steps --- the source of the $p(n-p)$ side of the bound.
 \label{sec:rickspace}
 
 Forward and backward contours advance toward each other until they cross; the
-crossing fixes an LCS element, and Hirschberg recursion splits the prefix and
-suffix around it~\cite{Rick2000}.  Only the two newest contours of each direction
+crossing fixes an LCS element.
+Hirschberg recursion splits the prefix and suffix around it~\cite{Rick2000}.  Only the two newest contours of each direction
 are retained.
 
 \begin{figure}[htbp]

@@ -120,9 +120,9 @@ the model wholesale — hashing, sorting, indexing by symbol value — not to do
 a quadratic comparison bound that does not apply to small alphabets, but to
 make time input-sensitive and to identify symbols in O(1) instead of Θ(s).
 
-Leaving the model, however, does not buy a single fast algorithm.  Each escape
-route carries a distinct load-bearing parameter and degenerates in its own
-regime:
+Leaving the model, however, does not buy a single fast algorithm.
+Each escape route carries a distinct load-bearing parameter and degenerates
+in its own regime:
 
 | Algorithm | Load-bearing parameter | Degenerate regime |
 |---|---|---|
@@ -135,42 +135,44 @@ regime:
 cheap, model-violating statistics — a banded Myers probe for D and a hash-built
 symbol count for r.
 It routes to whichever escape route's parameter is currently favorable,
-steering around each algorithm's degenerate region.  The
-AHU bound's own load-bearing variable, the alphabet size s, reappears as the
-same structure: dense matches r are the small-s regime (Hunt-Szymanski's worst
-case, Rick's best case).
-Sparse r is the large-s regime (Hunt-Szymanski's best case).
+steering around each algorithm's degenerate region.  The AHU bound's own
+load-bearing variable, the alphabet size s, reappears as the same structure:
+dense matches r are the small-s regime (Hunt-Szymanski's worst case, Rick's
+best case).  Sparse r is the large-s regime (Hunt-Szymanski's best case).
 
-The load-bearing parameter is the contour theme of `LCS Overview.md` seen from
-the selector's side.  Each algorithm is a different *representation of the same
-antichain decomposition* — Hunt–Szymanski keeps one scalar per rank (the
-threshold `T[k]`, the leftmost dominant match), Myers one farthest-reaching
+The load-bearing parameter is the contour theme of `LCS Overview.md` seen
+from the selector's side.  Each algorithm is a different *representation of
+the same antichain decomposition* — Hunt–Szymanski keeps one scalar per rank
+(the threshold `T[k]`, the leftmost dominant match), Myers farthest-reaching
 point per diagonal, RickTime two per-rank thresholds, RickSpace the full
-antichain. A representation is cheap exactly where its parameter is
-favorable: dense `r` is Hunt–Szymanski's degenerate regime because a
-one-scalar-per-rank representation forces a binary search per match.
-Small `D` is Myers' regime because its per-diagonal frontier is only worth
-walking when that frontier is short.
-"Route to whichever parameter is favorable" is
-therefore the same sentence as "route to whichever contour representation is
-cheap."
+antichain.
+
+A representation is cheap precisely where its parameter is favorable:
+dense `r` is Hunt–Szymanski's degenerate regime because the scalar-per-rank
+representation forces a binary search per match.  Small `D` is Myers' regime
+because its per-diagonal frontier is only worth walking when that frontier
+is short.
+
+Therefore "Route to whichever parameter is favorable" is the same as saying
+"route to whichever contour representation is cheap."
 
 ### The AHU axes of difficulty: n and s
 
 AHU's bound is written `T(n, s)` — a function of two independent axes, the
 length `n` and the alphabet size `s`.  The classical `O(mn)` dynamic program
-(DP) sees only `n`: its cost is the same whether `s` is 2 or `n`.  AHU's central
-contribution is to show that `s` is a hardness coordinate in its own right:
-keep `n` fixed and vary `s`, and the cost moves from ~2n on a binary alphabet
-to n² once `s ≥ 4n/3`.  `s` is not a constant but an axis that, on its own,
-changes the cost.
+(DP) sees only `n`: its cost is the same whether `s` is 2 or `n`.  AHU's
+central thesis is to show that `s` is a hardness coordinate in its own right:
+keep `n` fixed and vary `s`.  The cost moves from ~2n on a binary alphabet
+to n² once `s ≥ 4n/3`.  `s` is not a constant but an axis that changes the
+cost on its own.
 
-### The bounds are symptoms, stated within a model
+### The bounds are symptoms within a model of computation
 
 A *model of computation* is a menu of the operations an algorithm may perform.
 AHU's bound is stated in the equal-unequal decision-tree model, which permits
 one question — "is `A[i] = B[j]`?".  Hashing, sorting, and indexing are
 disallowed.
+
 Real programs run in the RAM model — the model of actual machines, where any
 cell is indexed in `O(1)` and hashing is legal — while DP is an algorithmic
 *technique*, not a model.  The bound shows that `s` matters, but only inside
@@ -180,8 +182,8 @@ The lower bound therefore names `s` a first-class difficulty parameter rather
 than literally bounding these algorithms.  The contour theme, by contrast,
 needs no model: Dilworth's theorem is a fact about the match poset itself.  The
 two are the same fact from opposite ends — `s` is first-class *because* it sizes
-the match poset (it sets the density `r ≈ mn/s` and the `O(ns)` table cost).
-The match poset is the model-independent object the contour theme is built upon.
+the match poset.  It sets the density `r ≈ mn/s` and the `O(ns)` table cost.
+The match poset is the model-independent object contours are built upon.
 
 Two refinements close the loop.  First, even the analysis cannot remain inside
 the model: the hash used to count symbols and the banded probe used to estimate
