@@ -13,9 +13,27 @@ Two real, public-domain reference genomes:
 |---|---|---|---|
 | `chr21.fa.gz` | human chromosome 21, GRCh38 (≈ 46.7 Mb) | `>chr21` | <https://hgdownload.soe.ucsc.edu/goldenPath/hg38/chromosomes/chr21.fa.gz> |
 | `ecoli_mg1655.fna` | *E. coli* str. K-12 MG1655, complete genome (≈ 4.64 Mb) | `>NC_000913.3 …` | <https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/005/845/GCF_000005845.2_ASM584v2/GCF_000005845.2_ASM584v2_genomic.fna.gz> |
+| `external/ptr21_chr21.fa` | chimpanzee chromosome 21, panTro6 (33.2 Mb) | `>chr21` | UCSC API `getData/sequence?genome=panTro6;chrom=chr21;start=0;end=33232379` |
+| `external/panTro6ToHg38.over.chain.gz` | chimp→human liftOver chain | — | <https://hgdownload.soe.ucsc.edu/goldenPath/panTro6/liftOver/panTro6ToHg38.over.chain.gz> |
 
 If a URL moves, the accessions (`chr21` / `NC_000913.3`) are the authoritative
 identifiers for locating the same sequence.
+
+## Human-vs-chimp comparison
+
+The paper's cross-species demonstration compares a 100 Kbp orthologous window of
+human chr21 against chimp chr21 — in panTro6 the ortholog of human chr21 is
+chimp *chr21* (the assembly numbers chromosomes to match human orthology).  The
+window is committed as a small fixture:
+
+| Fixture | Contents | Derivation |
+|---|---|---|
+| `fixtures/chr21_human_chimp_100kb.fna` | hg38 `chr21:34,450,001-34,550,000` ↔ panTro6 `chr21:21,027,455-21,127,206` | block-walking liftOver through `panTro6ToHg38.over.chain.gz` |
+
+The window is single-copy euchromatin, ~1.4–2.6% divergent, with no
+segmental-duplication breakpoints; its two FASTA records are the liftOver images
+of the human coordinates above.  Full chromosomes are not committed — regenerate
+them from the Sources table.
 
 ## Generating the derived files
 

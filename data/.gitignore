@@ -8,6 +8,10 @@
 !/Test/
 !/Test/**
 
+# The paper's human-vs-chimp fixture window is small and tracked.
+!/fixtures/
+!/fixtures/**
+
 # The data generator and this README are source/docs, not data: track them.
 !makedata.cpp
 !README.md
