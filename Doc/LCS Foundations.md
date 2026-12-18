@@ -155,9 +155,18 @@ One honest caveat stays attached to the theme.  AHU's bound lives in the
 equal-unequal decision-tree model, and these algorithms depart from it — they
 sort, hash, and index by symbol value to build match lists and occurrence
 tables, none of which the model permits.  The lower bound therefore names `s` a
-first-class difficulty parameter rather than literally bounding these
-algorithms.  The contour theme, by contrast, needs no model: it is a statement
-about the match poset itself.
+first-class difficulty parameter — an independent axis, like the length `n`,
+that changes the cost on its own (the bound runs from ~2n on a binary alphabet
+to n² once `s ≥ 4n/3`) — rather than literally bounding these algorithms, which
+leave the model behind.  The contour theme, by contrast, needs no model:
+Dilworth's theorem is a fact about the match poset, not about which operations
+compute over it, so it holds whether the algorithms compare, hash, or index.
+
+The two are the same fact from opposite ends.  `s` is first-class *because* it
+sizes the match poset — it sets the match density `r ≈ mn/s` and the `O(ns)`
+table cost — and the match poset is the model-independent object the contour
+theme is about.  The comparison model reveals `s` as first-class in the form of
+a bound; the contour theme states it in a form that survives leaving the model.
 
 Two refinements close the loop.  First, even the analysis cannot remain inside
 the model: the hash that counts symbols and the banded probe that estimates D
