@@ -1,27 +1,32 @@
 # LCS Algorithms
 
-`nabla` ships four Longest Common Subsequence algorithms, each with a regime
-where it is fastest.  This file documents the algorithms themselves; how `-Aa`
-chooses among them is in `LCS Algorithm Selection.md`.  The contour machinery
-that powers the two Rick algorithms is worked through in `LCS Contours.md`.
+`nabla` ships four Longest Common Subsequence algorithms.  They are not four
+unrelated methods: each is a different *representation of the same antichain
+decomposition* — the contours `FC[1..p]` of `LCS Overview.md` — and the choice
+of representation is what sets each algorithm's time, space, and natural regime.
+How `-Aa` chooses among them is in `LCS Algorithm Selection.md`; the contour
+sweep itself is in `LCS Contours.md`.
 
 Notation: `m, n` are the sequence lengths (`m ≤ n` after swap); `p` is the LCS
 length; `D = m + n − 2p` is the edit distance; `r` is the match count (the
 number of matched position pairs); `d` is the number of dominant matches; `s`
 is the alphabet size (number of distinct symbols).
 
-| Algorithm | Time | Space | Regime | Switch |
-|---|---|---|---|---|
-| Myers (1986) | `O(ND)` | `O(D²)` history (`O(D)` length-only) | near-identical (`D` small) | `-Ad` |
-| Hunt–Szymanski (1977) | `O((r+n) log n)` | `O(r)` | sparse matches (`r` small) | `-Am` |
-| RickSpace (2000) | `O(ns + min{pm, p(n−p)})` | `O(ns)` linear | general, never OOMs | `-As` |
-| RickTime (1995) | `O(ns + min{pm, p(n−p)})` | `O(ns + d)` | dense, fastest findLength | `-At` |
+| Algorithm | Represents each contour as | Time | Space | Regime | Switch |
+|---|---|---|---|---|---|
+| Hunt–Szymanski (1977) | one scalar `T[k]` — the leftmost dominant match | `O((r+n) log n)` | `O(r)` | sparse (`r` small) | `-Am` |
+| Myers (1986) | one farthest-reaching row per diagonal `V[k]` | `O(ND)` | `O(D²)` history (`O(D)` length-only) | near-identical (`D` small) | `-Ad` |
+| RickTime (1995) | two scalars `rowThresh[k]`, `colThresh[k]` | `O(ns + min{pm, p(n−p)})` | `O(ns + d)` | dense, findLength | `-At` |
+| RickSpace (2000) | the full antichain (all dominant matches) | `O(ns + min{pm, p(n−p)})` | `O(ns)` linear | dense, findTrace | `-As` |
 
-The first two are parameterized by the *edit distance* and the *match count*
-respectively, so each has a hard failure mode (Myers degrades as `D` grows;
-Hunt–Szymanski as `r` densifies).  The two Rick algorithms are parameterized by
-the *LCS length* and the *alphabet size*, so they stay bounded across the whole
-similarity spectrum.
+Reading the second column is the whole story: the four span a spectrum from
+"keep almost nothing per contour, pay to search" (Hunt–Szymanski's binary
+search, Myers' wavefront) to "keep the contour itself, precompute `O(ns)`
+tables so each step is `O(1)`" (the Rick engines).  The first two are
+parameterized by the *edit distance* and the *match count*, so each has a hard
+failure mode (Myers degrades as `D` grows; Hunt–Szymanski as `r` densifies); the
+two Rick algorithms are parameterized by the *LCS length* and the *alphabet
+size*, so they stay bounded across the similarity spectrum.
 
 ## Myers (1986) — minimal edit script
 

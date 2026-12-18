@@ -59,9 +59,15 @@ the difficulty.  These terms follow the glossary in `Doc/LCS Overview.md`.
 
 ### 3.2 The four algorithms
 
-The four engines traverse the same match poset but are each sensitive to a
-different quantity.  That sensitivity — not the asymptotic bound alone — is
-what the selector of §3.3 exploits.
+The four engines compute the same object — the antichain decomposition of the
+match poset, the contours `FC[1..p]` of §3.1 — and differ only in how each
+represents a contour.  That representation choice is what sets each engine's
+time, space, and the regime where it wins: Hunt–Szymanski keeps one scalar per
+rank (the threshold `T[k]`, the leftmost dominant match), Myers one
+farthest-reaching point per diagonal (the same frontier re-indexed by edit
+count), RickTime two per-rank thresholds, and RickSpace the full antichain.  It
+is this representation trade-off — not the asymptotic bound alone — that the
+selector of §3.3 exploits.
 
 #### Myers (1986) — the edit-distance wavefront
 

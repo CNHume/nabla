@@ -25,6 +25,33 @@ Every Common Sequence of length *q* corresponds to a chain of cardinality *q*, o
 
 According to [Dilworth 1950][^1], this cardinality *p* is equal to the minimum number of disjoint antichains into which **M** can be decomposed.  Note that such a decomposition of **M** into the minimum number of disjoint antichains may not be unique.
 
+## One decomposition, four encodings
+
+That one theorem — *p* is at once the longest chain and the minimum number of
+antichains — is the whole design.  The four practical LCS algorithms are four
+*different representations of the same antichain decomposition*: each computes
+the contours `FC[1..p]`, but each keeps a different amount of each contour, and
+that choice is exactly what sets its time, space, and the regime where it wins.
+
+| Algorithm | What it keeps per contour | Time | Space | Regime |
+|---|---|---|---|---|
+| Hunt–Szymanski | one scalar — `T[k]`, the leftmost dominant match's column | `O((r+n) log n)` | `O(r)` | sparse (`r` small) |
+| Myers | one farthest-reaching row per diagonal — `V[k]`, the frontier re-indexed by edit count | `O(ND)` | `O(D²)` (`O(D)` length-only) | near-identical (`D` small) |
+| RickTime | two scalars — `rowThresh[k]`, `colThresh[k]` | `O(ns + min{pm, p(n−p)})` | `O(ns + d)` | dense, findLength |
+| RickSpace | the full antichain — all dominant matches of `FC[k]` | `O(ns + min{pm, p(n−p)})` | `O(ns)` | dense, findTrace |
+
+The trade is *how much of each contour you keep*.  Hunt–Szymanski keeps a single
+scalar per rank — enough because its left-to-right scan only ever extends the
+leftmost match — but pays a binary search to place each of the `r` matches.
+Myers keeps one farthest-reaching point per *diagonal* — the same frontier
+re-indexed from rank to edit count — and pays `O(ND)` to walk it.  The two Rick
+engines keep more of each contour but precompute `O(ns)` occurrence tables so
+every contour step is `O(1)`: RickTime records each dominant match (`O(ns + d)`)
+to reconstruct in one forward pass, RickSpace retains only the two newest
+contours (`O(ns)`) and reconstructs by Hirschberg recursion.  The four
+algorithms in full are in `LCS Algorithms.md`; the sweep machinery is worked
+through in `LCS Contours.md`.
+
 ## Contours
 
 Forward Contours FC[*k*] of *class k* are defined inductively, as follows:
@@ -159,6 +186,17 @@ tables, and which is the parameterization of Aho, Hirschberg, and Ullman
 edit distance and the match count — the structural description measured by
 probing the strings; together with the shared `s`, `(D, r, s)` is the basis
 on which the automatic selector routes.
+
+The two descriptions act on the one object — the antichain decomposition.
+**Shape** *sizes* it: `(m, n)` bound the grid, hence the match count `r ≤ mn`
+and the number of contours `p ≤ min(m, n)`, while `s` sets the match density
+(`r ≈ mn/s` for uniform symbols) and the `O(ns)` occurrence-table cost.
+**Difficulty** *fills* that sized poset: `r` matches, ordered so that
+`p = (m + n − D)/2`.  AHU's lower bound is the theoretical statement that
+difficulty genuinely varies with shape — linear on a binary alphabet, quadratic
+once `s ≥ 4n/3` — which is *why* no single representation can win everywhere;
+the contour theme is the constructive statement that the four representations
+are four faces of the one algorithm.
 
 For a fixed shape, the **box** is the set of difficulties `(D, r)` attainable
 by some pair of strings of that shape; Aho, Hirschberg, and Ullman's bound is

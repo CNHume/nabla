@@ -29,6 +29,7 @@ genomic-scale data.
 \section{Methods}
 
 \subsection{Notation and the Partial-Order Formulation}
+\label{sec:notation}
 
 Let $A = A[0\ldots m-1]$ and $B = B[0\ldots n-1]$, $m \le n$, be sequences over
 an alphabet $\Sigma$ of $s$ distinct symbols.  A \emph{match} is an ordered pair
@@ -75,9 +76,15 @@ the difficulty.  These terms follow the glossary in \texttt{Doc/LCS Overview.md}
 \subsection{The Four Algorithms}
 \label{sec:algorithms}
 
-The four engines traverse the same match poset but are each sensitive to a
-different quantity.  That sensitivity --- not the asymptotic bound alone --- is
-what the selector of \S\ref{sec:selection} exploits.
+The four engines compute the same object --- the antichain decomposition of the
+match poset, the contours $FC[1..p]$ of \S\ref{sec:notation} --- and differ only
+in how each represents a contour.  That representation choice is what sets each
+engine's time, space, and the regime where it wins: Hunt--Szymanski keeps one
+scalar per rank (the threshold $T[k]$, the leftmost dominant match), Myers one
+farthest-reaching point per diagonal (the same frontier re-indexed by edit
+count), RickTime two per-rank thresholds, and RickSpace the full antichain.  It
+is this representation trade-off --- not the asymptotic bound alone --- that the
+selector of \S\ref{sec:selection} exploits.
 
 \subsubsection{Myers (1986) --- the Edit-Distance Wavefront}
 \label{sec:myers}
