@@ -1,8 +1,10 @@
 # LCS Algorithm Selection
 
 `nabla` ships four LCS algorithms, each with a regime where it is fastest
-(see `LCS Algorithms.md`).  The `-Aa` switch (Automatic, the default) picks
-among them at run time.  This documents the dispatch.
+(see `LCS Algorithms.md`).  They are four representations of one object — the
+antichain decomposition of `LCS Overview.md` — and the dispatch below routes to
+whichever representation is cheap.  The `-Aa` switch (Automatic, the default)
+picks among them at run time.  This documents the dispatch.
 
 ## The three metrics
 

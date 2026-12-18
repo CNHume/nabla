@@ -138,6 +138,27 @@ same structure: dense matches r are the small-s regime (Hunt-Szymanski's worst
 case, Rick's best case), and sparse r is the large-s regime (Hunt-Szymanski's
 best case).
 
+The load-bearing parameter is the contour theme of `LCS Overview.md` seen from
+the selector's side.  Each algorithm is a different *representation of the same
+antichain decomposition* — Hunt–Szymanski keeps one scalar per rank (the
+threshold `T[k]`, the leftmost dominant match), Myers one farthest-reaching
+point per diagonal, RickTime two per-rank thresholds, RickSpace the full
+antichain — and a representation is cheap exactly where its parameter is
+favorable: dense `r` is Hunt–Szymanski's degenerate regime because a
+one-scalar-per-rank representation forces a binary search per match, and small
+`D` is Myers' regime because its per-diagonal frontier is only worth walking
+when that frontier is short.  "Route to whichever parameter is favorable" is
+therefore the same sentence as "route to whichever contour representation is
+cheap."
+
+One honest caveat stays attached to the theme.  AHU's bound lives in the
+equal-unequal decision-tree model, and these algorithms depart from it — they
+sort, hash, and index by symbol value to build match lists and occurrence
+tables, none of which the model permits.  The lower bound therefore names `s` a
+first-class difficulty parameter rather than literally bounding these
+algorithms; what survives the departure from the model is exactly the contour
+theme.
+
 Two refinements close the loop.  First, even the analysis cannot remain inside
 the model: the hash that counts symbols and the banded probe that estimates D
 are themselves hashing and dynamic programming, so the dispatcher has already
