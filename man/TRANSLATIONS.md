@@ -20,7 +20,7 @@ translations total.
 | `de` | German | |
 | `el` | Greek | |
 | `en_GB` | English (British) | spelling-only variant of the source |
-| `es_ES` | Spanish | |
+| `es` | Spanish | all Spanish-speaking regions |
 | `fa` | Persian | right-to-left |
 | `fr` | French | |
 | `hi` | Hindi | Devanagari |
@@ -53,7 +53,7 @@ Locales are grouped by broad region rather than by priority.
 - **English:** `en` (source), `en_GB` (British spelling)
 - **East Asia:** `ja` (Japanese), `ko` (Korean), `zh_CN` (Simplified Chinese), `zh_TW` (Traditional Chinese)
 - **South Asia:** `bn` (Bengali), `hi` (Hindi), `mr` (Marathi), `ta` (Tamil), `ur` (Urdu)
-- **West Europe:** `cs` (Czech), `de` (German), `es_ES` (Spanish), `fr` (French), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
+- **West Europe:** `cs` (Czech), `de` (German), `es` (Spanish), `fr` (French), `it` (Italian), `nl` (Dutch), `pl` (Polish), `pt` (Portuguese)
 - **East Europe:** `el` (Greek), `ro` (Romanian), `ru` (Russian), `uk` (Ukrainian)
 - **Middle East & Africa:** `am` (Amharic), `ar` (Arabic), `fa` (Persian), `tr` (Turkish)
 - **Southeast Asia:** `id` (Indonesian), `th` (Thai), `vi` (Vietnamese)
@@ -82,7 +82,7 @@ Locales are grouped by broad region rather than by priority.
 | `de` | West Europe | draft |
 | `el` | East Europe | draft |
 | `en_GB` | English | complete |
-| `es_ES` | West Europe | draft |
+| `es` | West Europe | draft |
 | `fa` | Middle East & Africa | draft |
 | `fr` | West Europe | draft |
 | `hi` | South Asia | draft |

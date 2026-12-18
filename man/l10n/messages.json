@@ -11,7 +11,7 @@
     "el",
     "en_GB",
     "en_US",
-    "es_ES",
+    "es",
     "fa",
     "fr",
     "hi",
@@ -4364,7 +4364,7 @@
         ]
       },
       "isLiteral": true,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "NABLA",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4379,7 +4379,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Diciembre de 2026",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4394,7 +4394,7 @@
         ]
       },
       "isLiteral": true,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla 1.6",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4409,7 +4409,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Órdenes de usuario",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4424,7 +4424,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "NOMBRE",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4443,7 +4443,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla: halla la subsecuencia común más larga de dos archivos",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4458,7 +4458,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "SINOPSIS",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4477,7 +4477,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "B<nabla> [I<opciones>] [--] I<archivo1 archivo2>",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4492,7 +4492,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "DESCRIPCIÓN",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4511,7 +4511,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "B<nabla> calcula la subsecuencia común más larga (LCS) de I<archivo1> e I<archivo2>.  De forma predeterminada, imprime sus diferencias como una secuencia de ediciones.  Con la opción B<-C>, imprime la secuencia de registros comunes (coincidentes).  Con la opción B<-l>, solo se imprime la longitud, es decir, el número de pares coincidentes contenidos en la LCS.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4530,7 +4530,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "En el formato de salida secuencial predeterminado, las diferencias van precedidas de líneas de cabecera, como sigue:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4549,7 +4549,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "B<E<lt>E<lt>E<lt>E<lt>E<lt>> n I<archivo1> [I<inicio>:I<fin>] B<E<lt>E<lt>E<lt>E<lt>E<lt>>\n        (registros presentes solo en I<archivo1>)\nB<E<gt>E<gt>E<gt>E<gt>E<gt>> n I<archivo2> [I<inicio>:I<fin>] B<E<gt>E<gt>E<gt>E<gt>E<gt>>\n        (registros presentes solo en I<archivo2>)\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4568,7 +4568,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "donde I<n> es el número de diferencia en base uno e I<[inicio:fin]> el intervalo semiabierto de registros implicados.  Si se especifica la opción B<-v>, se muestran métricas de rendimiento adicionales, como:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4587,7 +4587,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "I<RickSpace: 28 operaciones en 9 \\[u00B5]s @3,111 MHz>\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4606,7 +4606,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Los dos archivos de entrada se leen y se comparan en uno de tres modos de procesamiento:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4625,7 +4625,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "(predeterminado) los archivos de entrada se procesan como una secuencia de registros;",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4644,7 +4644,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "(B<-T>)  todo el archivo se procesa como una secuencia de puntos de código Unicode;",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4663,7 +4663,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "(B<-w>)  Cada palabra delimitada por espacios en blanco se procesa como un registro único.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4682,7 +4682,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La opción B<-A> selecciona el despacho automático o uno de los cuatro algoritmos LCS, como sigue:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4701,7 +4701,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Automático, el predeterminado: heurística que selecciona el algoritmo de comparación más eficiente según la distancia de edición, el número de coincidencias y el tamaño del alfabeto de las dos entradas.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4720,7 +4720,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Myers (1986): el algoritmo de distancia de edición mínima O(ND) (donde N es la suma de las longitudes de las dos entradas e I<D> es la distancia de edición); el más rápido para entradas casi idénticas.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4739,7 +4739,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Hunt-Szymanski (1977): actualización de umbrales LCS candidatos sobre listas de coincidencias en tiempo O((r+n) log n), donde r es el número de coincidencias.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4758,7 +4758,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickSpace (Rick 2000): contornos directo e inverso más recursión de Hirschberg en espacio O(ns).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4777,7 +4777,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickTime (Rick 1995): pasada solo hacia delante que halla las coincidencias dominantes de contornos sucesivos, en espacio O(ns + d).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4796,7 +4796,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "El despacho automático elige Myers cuando la distancia de edición es pequeña, Hunt-Szymanski cuando las coincidencias son dispersas, RickTime cuando su registro de coincidencias cabe en la memoria disponible y RickSpace en caso contrario.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4811,7 +4811,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "VARIANTES",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4830,7 +4830,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La variante de posiciones de 32 bits predeterminada admite entradas de hasta 4 GB de longitud, incluidos los \\[ti]3,1 mil millones de pares de bases del genoma humano, almacenando cada posición en 4 bytes para maximizar la localidad de caché.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4849,7 +4849,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Una variante de posiciones de 64 bits para usar cuando la longitud de una o ambas entradas supera el límite de 32 bits (4 GB) de nabla.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4868,7 +4868,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Ambas variantes aceptan las mismas opciones y producen resultados idénticos para entradas que caben en el rango de 32 bits.  Al compilar desde el código fuente, el B<make -C cli> predeterminado produce B<nabla>, y B<make -C cli LENGTH_SIZE=64 BUILD_DIR=build64> produce B<nabla64>.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4883,7 +4883,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "OPCIONES",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4902,7 +4902,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Establece el contexto antes y después de cada diferencia en I<afijo> líneas; es una abreviatura para especificar tanto B<-p> como B<-s> con el mismo valor.  Con B<-u>, reproduce la opción B<-U> de B<diff>(1).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4921,7 +4921,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Especifica el algoritmo LCS: B<a> Automático (el predeterminado), B<d> Myers (1986), B<m> Hunt-Szymanski (1977), B<s> RickSpace (2000) o B<t> RickTime (1995).  Se puede especificar B<-Ad> o B<-A d>.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4940,7 +4940,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Ignora los espacios en blanco estándar (localización C): espacio, tabulador, avance de línea, tabulador vertical, avance de página y retorno de carro: condensa las secuencias de espacios en blanco a espacios únicos antes de la comparación.  Restaura los intervalos a sus posiciones originales para el informe posterior.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4959,7 +4959,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Ignora los 25 puntos de código White_Space de Unicode.  Condensa las secuencias a espacios únicos, igual que B<-b>, opción que esta implica.  Requiere el modo texto (-T, -F o -Q).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4978,7 +4978,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime la correspondencia (el registro común coincidente) en lugar de las diferencias.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -4997,7 +4997,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Especifica la codificación de entrada, desactivando la detección de marca de orden de bytes (BOM) para ambas entradas: no se elimina ninguna BOM inicial.  El nombre no distingue mayúsculas de minúsculas y admite guiones o guiones bajos.  Úselo cuando un archivo de texto empiece con bytes similares a una BOM que sean contenido real, o para archivos UTF-16/UTF-32 sin BOM.  Codificaciones admitidas:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5016,7 +5016,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Codificación    Orden de bytes\nUTF-8       n/a\nUTF-16LE    little-endian\nUTF-16BE    big-endian\nUTF-32LE    little-endian\nUTF-32BE    big-endian\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5035,7 +5035,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Interpreta los archivos de entrada como FASTA, analizando las cabeceras FASTA si están presentes.  Implica B<-T>.  Solo se usa un registro FASTA de cada archivo (el primero o el seleccionado por el I<record_id> especificado con B<-q> para el archivo de consulta o con B<-r> para el archivo de referencia).  Los demás registros FASTA se ignoran.  Cuando no se indica un I<record_id> para un archivo, cada registro ignorado de ese archivo se notifica con una advertencia.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5054,7 +5054,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime la sinopsis de uso y luego termina.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5073,7 +5073,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime información que describe el entorno del equipo: nombre de host, localización, tipo de procesador y memoria; luego termina.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5092,7 +5092,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Ignora las mayúsculas y minúsculas al comparar los elementos de las secuencias de entrada.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5111,7 +5111,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Fusiona diferencias cercanas que disten entre sí I<unión> elementos.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5130,7 +5130,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Informa solo de la longitud de la LCS.  Omite la reconstrucción y el formateo de las diferencias.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5149,7 +5149,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime I<prefijo> líneas de contexto antes de cada diferencia.  Véase B<-a> para fijar a la vez prefijo y sufijo.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5168,7 +5168,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Dibuja una barra en la salida de error estándar para supervisar el progreso mientras se calcula la LCS.  La barra de progreso solo se muestra cuando la salida de error estándar es un terminal.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5187,7 +5187,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Selecciona un registro FASTA concreto de I<archivo2> para usarlo como I<consulta>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, como se detalla más abajo.  Si no se especifica la opción B<-q>, se usa por defecto el primer registro de archivo2.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5206,7 +5206,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Trata los argumentos I<archivo1> e I<archivo2> de la línea de órdenes como cadenas literales en lugar de nombres de archivo; implica B<-T>.  Incompatible con B<-F>, B<-q> y B<-r>.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5225,7 +5225,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Selecciona un registro FASTA concreto de I<archivo1> para usarlo como I<referencia>; implica B<-F>.  Un I<record_id> nombra un registro FASTA, como se detalla más abajo.  Si no se especifica la opción B<-r>, se usa por defecto el primer registro de archivo1.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5244,7 +5244,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Un I<record_id> FASTA identifica un registro de una de dos maneras: si es una cadena numérica, se interpreta como un índice de registro en base uno.  En caso contrario, se interpreta como un nombre de registro.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5263,7 +5263,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Los nombres de registro pueden ir precedidos de un signo igual B<(=)> para indicar que la cadena siguiente debe interpretarse como nombre de registro, aunque parezca una cadena numérica.  Así, un registro cuyo nombre son solo dígitos se escribe B<-q> =42 o B<-r> =42B<,> a diferencia del registro número 42, B<-q> 42 o B<-r> 42B<.>",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5282,7 +5282,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Un nombre de registro válido debe coincidir de forma exacta y con distinción de mayúsculas y minúsculas con el identificador, el primer token delimitado por espacios en blanco de la línea de definición (defline) 'E<gt>'.  Un I<record_id> que no coincida con ningún registro es un error.  Con B<-v>, el nombre de archivo, el nombre y la descripción de los registros efectivamente procesados se listan en la salida de error estándar.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5301,7 +5301,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime I<sufijo> líneas de contexto después de cada diferencia.  Véase B<-a> para fijar a la vez prefijo y sufijo.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5320,7 +5320,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Establece el tamaño de tabulación (8 por defecto) usado para expandir los caracteres de tabulación en la salida del modo registro.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5339,7 +5339,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara todo el archivo en modo texto, como una secuencia de puntos de código Unicode en lugar de registros línea a línea.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5358,7 +5358,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Emite un parche diff unificado de GNU de los dos archivos (el formato Edit) en lugar de la vista de diferencias predeterminada.  Las líneas de contexto provienen de B<-p> (prefijo) y B<-s> (sufijo), con 3 por defecto para el que no se indique explícitamente.  Las diferencias que disten entre sí I<prefijo>+I<sufijo> registros se fusionan en un solo bloque; B<-j> aumenta esta distancia en su valor I<unión>.  B<-u> es incompatible con B<-C>, B<-F>, B<-G>, B<-l>, B<-Q>, B<-T> y B<-y>.  B<-u> no admite el modo palabra.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5377,7 +5377,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Activa la salida detallada: imprime la longitud de la LCS, las horas de inicio y fin de reloj y un resumen de tiempos; por defecto, solo se muestran las diferencias.  Con B<-F>, se informa del nombre y la descripción de los registros FASTA procesados.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5396,7 +5396,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Imprime la versión y luego termina.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5415,7 +5415,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Divide cada línea en palabras delimitadas por espacios en blanco y compara la secuencia completa de palabras en modo registro.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5434,7 +5434,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Omite el recorte de afijos.  De forma predeterminada, nabla elimina los afijos (prefijos y sufijos) comunes a las entradas, determina la LCS sobre lo que queda en medio y luego restaura los afijos comunes para reconstruir el resultado.  La opción B<-X> sirve para determinar el beneficio de rendimiento del recorte de afijos.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5453,7 +5453,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Emite salida en paralelo (lado a lado), de forma similar a la de B<diff>(1).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5472,7 +5472,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Establece el ancho de contenido por lado usado por el formato paralelo B<-y> (80 por defecto, 7 como mínimo).  El contenido se trunca a este ancho, de modo que la línea de salida total es 1 + 2 x ancho caracteres; implica B<-y>.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5491,7 +5491,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Las opciones B<-h>, B<-H> y B<-V> son de salida temprana: cada una imprime su informe y termina sin procesar los archivos de entrada.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5510,7 +5510,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Un doble guion B<--> sirve para terminar las opciones de la línea de órdenes.  Los argumentos restantes se consideran operandos, de modo que un archivo cuyo nombre empiece por un guion puede ir después de un doble guion.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5525,7 +5525,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "ALGORITMO",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5544,7 +5544,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La opción B<-A> elige entre cuatro algoritmos, cada uno el más rápido en su propio régimen.  Tres propiedades independientes de la entrada deciden qué régimen se aplica:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5567,7 +5567,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Distancia de edición",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5586,7 +5586,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "I<D>: inserciones más eliminaciones del guion de edición mínimo.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5609,7 +5609,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Número de coincidencias",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5628,7 +5628,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "I<r>: el número de pares de posiciones coincidentes; bajo para coincidencias dispersas, alto para alfabetos pequeños.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5651,7 +5651,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Tamaño del alfabeto",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5670,7 +5670,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "I<s>: número de símbolos distintos, que dimensiona las tablas que construye Rick.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5689,7 +5689,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Los algoritmos y sus regímenes:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5708,7 +5708,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Myers (distancia de edición); el más rápido en entradas casi idénticas (donde I<D> es pequeña).  El algoritmo de distancia de edición mínima O(ND) (B<N> la suma de las longitudes de las dos entradas).  Su historial de reconstrucción crece con el cuadrado de I<D>, por lo que está limitado por un presupuesto basado en memoria.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5727,7 +5727,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Hunt-Szymanski (coincidencias); el más rápido cuando las coincidencias son dispersas (I<r> bajo, alfabeto grande), el régimen para el que está pensada su matriz de umbrales.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5746,7 +5746,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickSpace (espacio): el respaldo de memoria lineal; espacio O(ns) mediante la recursión de Hirschberg, de modo que nunca agota la memoria y termina cuando ningún otro algoritmo lo hace.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5765,7 +5765,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickTime (tiempo); el más rápido cuando las coincidencias son densas (I<r> alto), siempre que su registro de coincidencias dominantes quepa en memoria.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5784,7 +5784,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "El despacho automático ( B<-Aa>, el predeterminado) estima I<D> e I<r> a partir de los recuentos de símbolos y selecciona en orden:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5803,7 +5803,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Myers cuando la cota inferior de la distancia de edición es como máximo 2000;",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5822,7 +5822,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Hunt-Szymanski cuando el número de coincidencias es como máximo 100 veces la longitud de la entrada más corta, es decir, cuando las coincidencias son dispersas;",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5841,7 +5841,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickTime cuando solo se desea la longitud de la LCS (-l);",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5860,7 +5860,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "RickSpace en caso contrario, para la reconstrucción.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5879,7 +5879,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "B<-v> informa de qué algoritmo selecciona el despacho automático y explica el motivo de esa selección.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5898,7 +5898,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Nota: todo algoritmo va precedido de una pasada de recorte de afijos que elimina los prefijos y sufijos comunes.  El beneficio crece en proporción a la longitud del afijo en todos los algoritmos.  El recorte reduce la longitud de entrada para Myers, el número de coincidencias para Hunt-Szymanski y el tamaño de las tablas de ocurrencias para los motores de Rick.  La opción B<-X> omite el recorte de afijos.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5913,7 +5913,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "ESTADO DE SALIDA",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5932,7 +5932,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Éxito (incluidos B<-h>, B<-V> y B<-H>).",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5951,7 +5951,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Error: fallo al analizar la línea de órdenes, archivo no encontrado o fallo del algoritmo.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5966,7 +5966,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "ENTORNO",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -5985,7 +5985,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La localización (en particular B<LANG>, B<LC_ALL> y B<LC_NUMERIC>) controla el separador de millares usado en los recuentos mostrados y el nombre de localización que muestra B<-H>.  En un sistema cuya localización define la agrupación de dígitos, los recuentos se imprimen con separadores de coma (por ejemplo B<LCS Length = 4.591.960>); en caso contrario, se imprimen sin agrupar.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6000,7 +6000,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "NOTAS",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6019,7 +6019,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La codificación de entrada se detecta a partir de una marca de orden de bytes (BOM); las entradas UTF-8, UTF-16 y UTF-32 se decodifican a puntos de código Unicode.  La opción B<-E> anula esta detección, declarando la codificación explícitamente.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6034,7 +6034,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "EJEMPLOS",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6057,7 +6057,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos archivos, mostrando sus diferencias en el formato predeterminado, línea a línea (secuencial):",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6076,7 +6076,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla old.txt new.txt\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6099,7 +6099,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos archivos, ignorando mayúsculas y minúsculas, mostrando sus diferencias en el formato en paralelo (lado a lado) con lados de 40 caracteres y tamaño de tabulación de 2 espacios:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6118,7 +6118,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -i -y -Y 40 -t 2 old.txt new.txt\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6141,7 +6141,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara como texto (puntos de código), mostrando solo la longitud:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6160,7 +6160,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -l -T a.fa b.fa\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6183,7 +6183,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara un registro del archivo .fna de variantes: la referencia \"100\" frente a una consulta FASTA .seq,",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6202,7 +6202,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "escribiendo el alineamiento CIGAR a un archivo:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6225,7 +6225,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos registros del archivo .fna de variantes: la referencia \"100\" frente a la consulta \"10000\",",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6244,7 +6244,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "informando del progreso y los tiempos y escribiendo el alineamiento CIGAR a un archivo:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6267,7 +6267,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos literales de una sola palabra (en lugar de archivos):",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6286,7 +6286,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -Q interrogated kindergarten\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6309,7 +6309,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos cadenas literales:",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6328,7 +6328,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -Q \"the quick sly fox jumped\" \"over the lazy brown dog\"\n",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6343,7 +6343,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "VÉASE TAMBIÉN",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6362,7 +6362,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "B<diff>(1), B<cmp>(1)",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6381,7 +6381,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Los algoritmos LCS y sus cotas de rendimiento se describen en I<LCS Algorithms.md> e I<LCS Performance.md> en la documentación del proyecto.",
       "updated": "2026-12-12T05:47:28.076596+00:00",
       "updatedBy": "agent"
@@ -6400,7 +6400,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "La lista autorizada de los 25 puntos de código White_Space de Unicode que ignora B<-B> es la propiedad White_Space de la base de datos de caracteres Unicode:",
       "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
@@ -61929,7 +61929,7 @@
         ]
       },
       "isLiteral": true,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
       "updated": "2026-12-12T16:29:10.672635+00:00",
       "updatedBy": "agent"
@@ -63733,7 +63733,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Condensa las secuencias de los caracteres de I<symbols> en instancias únicas de su carácter respectivo antes de la comparación, de modo que las secuencias de longitud mayor que uno se traten como secuencias de longitud uno. Las secuencias condensadas coinciden con sus respectivos símbolos, pero nunca con un símbolo diferente. Útil para tratar los códigos de ambigüedad IUPAC como B<N> (base desconocida) como un hueco de ensamblaje cuya longitud es ruido y no señal. Cuando se da B<-i>, los símbolos de las secuencias se pliegan en mayúsculas/minúsculas, y B<-R N> también condensará las secuencias de B<n>. Incompatible con B<-G>.",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63756,7 +63756,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos andamios con bases laterales y longitud de hueco diferentes,",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63775,7 +63775,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "condensando cada secuencia de N para que el hueco cuente una vez:",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63794,7 +63794,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Emite la cadena de alineamiento CIGAR (con huecos); archivo1 es la I<referencia> y archivo2 la I<consulta.> Incompatible con B<-C>, B<-u> o B<-y>.  También incompatible con B<-b>, B<-B> o B<-R>, que condensan los símbolos de entrada y alteran sus extensiones.",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63813,7 +63813,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Con -v, nabla informa de los registros FASTA leídos, el número de caracteres de afijo recortados, el algoritmo elegido por el despacho automático y el motivo, la longitud de la LCS y un resumen de tiempos.",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63832,7 +63832,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -F -l -R N gap5n.fna gap2n.fna\n",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63851,7 +63851,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -G -r =100 ecoli_mg1655_variants.fna ecoli_mg1655.seq E<gt> output.txt\n",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63870,7 +63870,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -G -P -q =10000 -r =100 -v ecoli_mg1655_variants.fna ecoli_mg1655_variants.fna E<gt> output.txt\n",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63893,7 +63893,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "Compara dos archivos FASTA .seq:",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"
@@ -63912,7 +63912,7 @@
         ]
       },
       "isLiteral": false,
-      "locale": "es_ES",
+      "locale": "es",
       "message": "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n",
       "updated": "2026-12-16T18:29:27.357879+00:00",
       "updatedBy": "agent"

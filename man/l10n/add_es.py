@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import es_ES (Spanish) translations into the l10n store.
+"""Import es (Spanish) translations into the l10n store.
 
 Surgical by design: it touches only the reference messages that are stale,
 stale-literal, or missing (per status.py), and only where the ES table below
@@ -15,7 +15,7 @@ import json
 from common import REFERENCE_LOCALE, STORE, fmt_path, path_key, utcnow, write_store
 from status import classify
 
-# en_US message -> es_ES message.  Keys are the exact reference strings (with
+# en_US message -> es message.  Keys are the exact reference strings (with
 # B<>/I<>/E<> markup preserved); literal messages are not listed (they copy).
 ES: dict[str, str] = {
     # .TH fields
@@ -257,7 +257,7 @@ def main() -> None:
     refreshed: list[dict] = []
     still: list[tuple] = []           # (kind, ref) needing a translation we lack
     n_ok = n_orphan = 0
-    for kind, rec in classify(en, records, "es_ES"):
+    for kind, rec in classify(en, records, "es"):
         if kind == "ok":
             n_ok += 1
             continue
@@ -269,17 +269,17 @@ def main() -> None:
         if msg is None:
             still.append((kind, rec))
             continue
-        refreshed.append(dict(rec, locale="es_ES", message=msg,
+        refreshed.append(dict(rec, locale="es", message=msg,
                               updated=now, updatedBy="agent"))
 
     refreshed_keys = {path_key(r["id"]["path"]) for r in refreshed}
     kept = [r for r in records
-            if r["locale"] == "es_ES" and path_key(r["id"]["path"]) not in refreshed_keys]
-    doc["messages"] = [r for r in records if r["locale"] != "es_ES"] + kept + refreshed
-    doc["locales"] = sorted(set(doc["locales"] + ["es_ES"]))
+            if r["locale"] == "es" and path_key(r["id"]["path"]) not in refreshed_keys]
+    doc["messages"] = [r for r in records if r["locale"] != "es"] + kept + refreshed
+    doc["locales"] = sorted(set(doc["locales"] + ["es"]))
     write_store(doc)
 
-    print(f"es_ES: refreshed {len(refreshed)}, {n_ok} already current, "
+    print(f"es: refreshed {len(refreshed)}, {n_ok} already current, "
           f"{n_orphan} orphan(s) left, {len(still)} still need a translation")
     for kind, ref in sorted(still, key=lambda kv: fmt_path(kv[1]["id"]["path"])):
         print(f"  {kind:<13} {fmt_path(ref['id']['path'])}: {ref['message'][:60]!r}")

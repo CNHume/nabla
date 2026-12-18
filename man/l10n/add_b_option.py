@@ -3,7 +3,7 @@
 
 Adds translations of the -B option description (section:options/entry:B) and
 the SEE ALSO "authoritative list" paragraph (section:see_also/paragraph:3) to
-the 27 legacy locales imported from po4a.  es_ES and en_GB already cover them.
+the 27 legacy locales imported from po4a.  es and en_GB already cover them.
 """
 
 from __future__ import annotations

@@ -16,7 +16,7 @@ exactly: *same path, new text ⇒ the translation is stale*.
 | `generate.py`  | render a locale man page via a po4a bridge; renders only fresh translations and falls back to the reference (with a warning) for stale/missing (msgid-keyed; to be replaced by a path-keyed roff walker) |
 | `import_po.py` | bulk-import the legacy `man/po/*.po` translations into the store (empty `msgstr` stays missing) |
 | `add_copy.py`  | add a locale whose records copy the reference verbatim (e.g. `en_GB`) |
-| `add_es.py`    | the `es_ES` translation table and importer |
+| `add_es.py`    | the `es` translation table and importer |
 | `messages.json`| the store |
 
 ## Store format
@@ -27,7 +27,7 @@ exactly: *same path, new text ⇒ the translation is stale*.
 {
   "id":        { "path": [ { "type": "options", "name": "entry" }, { "type": "entry", "name": "B" } ] },
   "isLiteral": false,
-  "locale":    "es_ES",
+  "locale":    "es",
   "message":   "Ignora los 25 puntos de código White_Space de Unicode. ...",
   "updated":   "2026-12-12T05:47:28.076596+00:00",
   "updatedBy": "agent"
@@ -64,13 +64,14 @@ python3 man/l10n/extract.py        # update en_US after an edit to man/nabla.1
 python3 man/l10n/status.py         # see what drifted; exit 1 when actionable
 python3 man/l10n/add_es.py         # (re)translate Spanish
 python3 man/l10n/add_copy.py en_GB # refresh a copy locale
-python3 man/l10n/generate.py es_ES # render the page (po4a bridge)
+python3 man/l10n/generate.py es   # render the page (po4a bridge)
 python3 man/l10n/status.py         # confirm: all ok
 ```
 
 `import_po.py` migrates the legacy `man/po/*.po` translations into the store.
 It imports every non-empty `msgstr` (empty ones stay `missing`), skips `en_GB`
-(already a copy) and `es` (superseded by `es_ES`), and stamps imported records
+(already a copy) and `es` (the legacy po, superseded by the store's `es`
+translation), and stamps imported records
 with the import time as the baseline for future drift tracking.
 
 `status.py` classifies each reference message per locale:

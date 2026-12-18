@@ -6,9 +6,10 @@ For each man/po/<lang>.po this copies its non-empty msgstr into the store as
 Empty msgstr entries (untranslated) are skipped, so they surface as `missing`
 in status.py rather than as an English fallback.
 
-Locale reconciliation: en_GB is already present in the store as a copy, and es
-is superseded by the es_ES pilot translation, so both are skipped; every other
-po4a locale is imported under its own code.  Imported records are stamped with
+Locale reconciliation: en_GB is already present in the store as a copy, and the
+legacy es.po is superseded by the store's es translation, so both are skipped;
+every other po4a locale is imported under its own code.  Imported records are
+stamped with
 the import time, establishing a baseline from which future reference changes
 are tracked.
 """
@@ -27,7 +28,7 @@ PO_DIR = "man/po"
 # po4a locale -> JSON locale (None = skip).
 MAP: dict[str, str | None] = {
     "en_GB": None,   # already present as a copy
-    "es": None,      # superseded by the es_ES pilot translation
+    "es": None,      # legacy es.po superseded by the store's es translation
 }
 
 
