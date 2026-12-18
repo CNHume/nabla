@@ -156,8 +156,8 @@ equal-unequal decision-tree model, and these algorithms depart from it — they
 sort, hash, and index by symbol value to build match lists and occurrence
 tables, none of which the model permits.  The lower bound therefore names `s` a
 first-class difficulty parameter rather than literally bounding these
-algorithms; what survives the departure from the model is exactly the contour
-theme.
+algorithms.  The contour theme, by contrast, needs no model: it is a statement
+about the match poset itself.
 
 Two refinements close the loop.  First, even the analysis cannot remain inside
 the model: the hash that counts symbols and the banded probe that estimates D
