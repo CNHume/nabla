@@ -166,7 +166,7 @@ keep `n` fixed and vary `s`.  The cost moves from ~2n on a binary alphabet
 to n² once `s ≥ 4n/3`.  `s` is not a constant but an axis that changes the
 cost on its own.
 
-### The bounds are symptoms within a model of computation
+### Bounds as symptoms of a computation model
 
 A *model of computation* is a menu of the operations an algorithm may perform.
 AHU's bound is stated in the equal-unequal decision-tree model, which permits
