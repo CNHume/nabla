@@ -27,8 +27,13 @@
 #pragma once
 
 #include <cstdint>                      // for uint64_t
+#include <memory>                       // for shared_ptr
 #include <string>                       // for string
 #include <vector>                       // for vector
+
+namespace lcs {
+  class Delta;                          // forward declaration for Restore()
+}
 
 namespace lcs::files {
 
@@ -46,6 +51,35 @@ namespace lcs::files {
   // One chain: a target/query alignment skeleton.
   //
   struct Chain {
+    //
+    // A half-open coordinate range [start, end).
+    //
+    struct Span {
+      std::uint64_t start = 0;
+      std::uint64_t end = 0;
+    };
+
+    //
+    // A walked chain segment: an aligned block (exact match) or a divergent
+    // gap, each with its global reference and query extents.  A block has
+    // refEnd - refStart == queryEnd - queryStart == size.
+    //
+    struct Segment {
+      bool isBlock = false;
+      std::uint64_t refStart = 0;
+      std::uint64_t refEnd = 0;
+      std::uint64_t queryStart = 0;
+      std::uint64_t queryEnd = 0;
+    };
+
+    //
+    // The regions of the reference and query that no chain covers.
+    //
+    struct Uncovered {
+      std::vector<Span> reference;
+      std::vector<Span> query;
+    };
+
     std::uint64_t score = 0;
     std::string tName;                  // target name (reference)
     std::uint64_t tSize = 0;
@@ -59,6 +93,33 @@ namespace lcs::files {
     std::uint64_t qEnd = 0;
     std::uint64_t id = 0;
     std::vector<ChainBlock> blocks;
+
+    //
+    // Walk the chain in order, yielding its blocks and gaps, each with its
+    // global reference and query coordinates.  This is the geometry that
+    // ChainAndCompare consumes.
+    //
+    std::vector<Segment> Segments() const;
+
+    //
+    // The divergent gaps only (Segments() filtered to !isBlock).
+    //
+    std::vector<Segment> Gaps() const;
+
+    //
+    // Shift a gap's locally-computed intervals back to the full-input
+    // coordinates.  `segment` must be a gap Segment of this chain; the
+    // intervals are 0-based within [segment.refStart, segment.refEnd) x
+    // [segment.queryStart, segment.queryEnd).
+    //
+    void Restore(const Segment& segment, std::shared_ptr<Delta>& intervals) const;
+
+    //
+    // The reference/query runs that no chain covers, in ascending order.
+    //
+    static Uncovered UncoveredRegions(
+      const std::vector<Chain>& chains,
+      std::uint64_t referenceSize, std::uint64_t querySize);
   };
 
   //

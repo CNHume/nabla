@@ -20,8 +20,10 @@
 // std::runtime_error.
 //
 #include "doctest/doctest.h"
+#include "lcs/Delta.h"
 #include "lcs/files/Chain.h"
 
+#include <memory>                       // for make_shared
 #include <stdexcept>                    // for runtime_error
 #include <string>                       // for string
 #include <vector>                       // for vector
@@ -160,4 +162,85 @@ TEST_CASE("chain errors carry the line number") {
   catch (const runtime_error& ex) {
     CHECK(string(ex.what()).find("line 3") != string::npos);
   }
+}
+
+TEST_CASE("chain segments walk blocks and gaps in order") {
+  const auto chain = ChainFile::Parse(ValidChain())[0];
+  const auto segments = chain.Segments();
+  REQUIRE(segments.size() == 3);
+  CHECK(segments[0].isBlock);
+  CHECK(segments[0].refStart == 0);
+  CHECK(segments[0].refEnd == 20);
+  CHECK(segments[0].queryStart == 0);
+  CHECK(segments[0].queryEnd == 20);
+  CHECK(!segments[1].isBlock);
+  CHECK(segments[1].refStart == 20);
+  CHECK(segments[1].refEnd == 25);
+  CHECK(segments[1].queryStart == 20);
+  CHECK(segments[1].queryEnd == 25);
+  CHECK(segments[2].isBlock);
+  CHECK(segments[2].refStart == 25);
+  CHECK(segments[2].refEnd == 50);
+  CHECK(segments[2].queryStart == 25);
+  CHECK(segments[2].queryEnd == 50);
+}
+
+TEST_CASE("chain gaps filter to the divergent segments") {
+  const auto chain = ChainFile::Parse(ValidChain())[0];
+  const auto gaps = chain.Gaps();
+  REQUIRE(gaps.size() == 1);
+  CHECK(!gaps[0].isBlock);
+  CHECK(gaps[0].refStart == 20);
+  CHECK(gaps[0].refEnd == 25);
+  CHECK(gaps[0].queryStart == 20);
+  CHECK(gaps[0].queryEnd == 25);
+}
+
+TEST_CASE("chain restore shifts local intervals asymmetrically") {
+  // Asymmetric chain: gap at reference [20,25), query [30,33).
+  const auto chain = ChainFile::Parse({
+    "chain 0 t 100 + 0 47 q 100 + 10 55 1",
+    "20 5 3",
+    "22",
+  })[0];
+  const auto gaps = chain.Gaps();
+  REQUIRE(gaps.size() == 1);
+  CHECK(gaps[0].refStart == 20);
+  CHECK(gaps[0].queryStart == 30);
+  auto delta = make_shared<Delta>(2, 1, 5, 4);   // local [2,5) x [1,4)
+  chain.Restore(gaps[0], delta);
+  CHECK(delta->begin1 == 22);   // 2 + 20
+  CHECK(delta->end1 == 25);     // 5 + 20
+  CHECK(delta->begin2 == 31);   // 1 + 30
+  CHECK(delta->end2 == 34);     // 4 + 30
+}
+
+TEST_CASE("chain uncovered regions complement the coverage") {
+  const auto chain = ChainFile::Parse({
+    "chain 0 t 100 + 0 47 q 100 + 10 55 1",
+    "20 5 3",
+    "22",
+  })[0];
+  const auto uncovered = Chain::UncoveredRegions({ chain }, 100, 100);
+  REQUIRE(uncovered.reference.size() == 1);
+  CHECK(uncovered.reference[0].start == 47);
+  CHECK(uncovered.reference[0].end == 100);
+  REQUIRE(uncovered.query.size() == 2);
+  CHECK(uncovered.query[0].start == 0);
+  CHECK(uncovered.query[0].end == 10);
+  CHECK(uncovered.query[1].start == 55);
+  CHECK(uncovered.query[1].end == 100);
+}
+
+TEST_CASE("chain uncovered regions merge overlapping chains") {
+  const auto chains = ChainFile::Parse({
+    "chain 0 t 100 + 0 30 q 100 + 0 30 1",
+    "30",
+    "chain 0 t 100 + 20 50 q 100 + 20 50 2",
+    "30",
+  });
+  const auto uncovered = Chain::UncoveredRegions(chains, 100, 100);
+  REQUIRE(uncovered.reference.size() == 1);
+  CHECK(uncovered.reference[0].start == 50);   // [0,30) U [20,50) = [0,50)
+  CHECK(uncovered.reference[0].end == 100);
 }

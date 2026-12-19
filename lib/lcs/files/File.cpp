@@ -27,6 +27,7 @@
 #include "lcs/modes/Text.h"
 
 #include <format>                       // for format
+#include <iostream>                     // for cerr
 #include <stdexcept>                    // for runtime_error
 #include <utility>                      // for move
 
@@ -102,6 +103,18 @@ Length File::Correspondence(
             throw runtime_error(std::format(
               "chain: query size {} does not match query length {}",
               chain.qSize, fasta2.Size()));
+        }
+        auto uncovered = Chain::UncoveredRegions(chains, fasta1.Size(), fasta2.Size());
+        if (options.isverbose) {
+          std::uint64_t referenceUncovered = 0;
+          std::uint64_t queryUncovered = 0;
+          for (const auto& span : uncovered.reference)
+            referenceUncovered += span.end - span.start;
+          for (const auto& span : uncovered.query)
+            queryUncovered += span.end - span.start;
+          cerr << std::format(
+            "anchored: {} chains; {} reference / {} query base pairs uncovered\n",
+            chains.size(), referenceUncovered, queryUncovered);
         }
         if (statistics)
           statistics->chainLabel = options.chainFilename;
@@ -200,6 +213,18 @@ Length File::Difference(
             throw runtime_error(std::format(
               "chain: query size {} does not match query length {}",
               chain.qSize, fasta2.Size()));
+        }
+        auto uncovered = Chain::UncoveredRegions(chains, fasta1.Size(), fasta2.Size());
+        if (options.isverbose) {
+          std::uint64_t referenceUncovered = 0;
+          std::uint64_t queryUncovered = 0;
+          for (const auto& span : uncovered.reference)
+            referenceUncovered += span.end - span.start;
+          for (const auto& span : uncovered.query)
+            queryUncovered += span.end - span.start;
+          cerr << std::format(
+            "anchored: {} chains; {} reference / {} query base pairs uncovered\n",
+            chains.size(), referenceUncovered, queryUncovered);
         }
         if (statistics)
           statistics->chainLabel = options.chainFilename;

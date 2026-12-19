@@ -16,7 +16,10 @@
 // 2026-12-18 CNHume  Created Chain class
 //
 #include "lcs/files/Chain.h"
+#include "lcs/Delta.h"
+#include "lcs/Types.h"
 
+#include <algorithm>                    // for sort
 #include <charconv>                     // for from_chars
 #include <format>                       // for format
 #include <sstream>                      // for istringstream
@@ -172,6 +175,86 @@ namespace lcs::files {
       throw std::runtime_error("chain: no chains found");
 
     return chains;
+  }
+
+  std::vector<Chain::Segment> Chain::Segments() const {
+    std::vector<Segment> segments;
+    std::uint64_t ref = tStart;
+    std::uint64_t query = qStart;
+    for (const auto& block : blocks) {
+      segments.push_back(Segment{
+        true, ref, ref + block.size, query, query + block.size });
+      ref += block.size;
+      query += block.size;
+      if (block.dt > 0 || block.dq > 0)
+        segments.push_back(Segment{
+          false, ref, ref + block.dt, query, query + block.dq });
+      ref += block.dt;
+      query += block.dq;
+    }
+    return segments;
+  }
+
+  std::vector<Chain::Segment> Chain::Gaps() const {
+    std::vector<Segment> gaps;
+    for (const auto& segment : Segments())
+      if (!segment.isBlock)
+        gaps.push_back(segment);
+    return gaps;
+  }
+
+  void Chain::Restore(
+    const Segment& segment, std::shared_ptr<Delta>& intervals) const {
+    const auto offset1 = static_cast<Index>(segment.refStart);
+    const auto offset2 = static_cast<Index>(segment.queryStart);
+    for (auto next = intervals; next != nullptr;
+         next = dynamic_pointer_cast<Delta>(next->next)) {
+      next->begin1 += offset1;
+      next->end1 += offset1;
+      next->begin2 += offset2;
+      next->end2 += offset2;
+    }
+  }
+
+  Chain::Uncovered Chain::UncoveredRegions(
+    const std::vector<Chain>& chains,
+    std::uint64_t referenceSize, std::uint64_t querySize) {
+    const auto complement =
+      [](const std::vector<Chain>& cs, bool isReference, std::uint64_t size) {
+        std::vector<Span> spans;
+        for (const auto& chain : cs)
+          if (isReference)
+            spans.push_back(Span{ chain.tStart, chain.tEnd });
+          else
+            spans.push_back(Span{ chain.qStart, chain.qEnd });
+        std::sort(spans.begin(), spans.end(),
+          [](const Span& a, const Span& b) {
+            return a.start < b.start ||
+              (a.start == b.start && a.end < b.end);
+          });
+        std::vector<Span> merged;
+        for (const auto& span : spans) {
+          if (merged.empty() || span.start > merged.back().end)
+            merged.push_back(span);
+          else if (span.end > merged.back().end)
+            merged.back().end = span.end;
+        }
+        std::vector<Span> uncovered;
+        std::uint64_t position = 0;
+        for (const auto& span : merged) {
+          if (position < span.start)
+            uncovered.push_back(Span{ position, span.start });
+          if (span.end > position)
+            position = span.end;
+        }
+        if (position < size)
+          uncovered.push_back(Span{ position, size });
+        return uncovered;
+      };
+    Uncovered uncovered;
+    uncovered.reference = complement(chains, true, referenceSize);
+    uncovered.query = complement(chains, false, querySize);
+    return uncovered;
   }
 
 } // namespace lcs::files
