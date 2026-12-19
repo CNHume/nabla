@@ -29,8 +29,7 @@ near-identical pair that is not the trivial identical case.
 
 - **LCS length p = 46,709,982**; `D = 1`.
 - **CIGAR**: `46709982=1D` — one 46.7 Mbp match run plus the single deletion.
-- **Myers** (`-Ad`): peak RSS **3,745,608 KB (3.57 GB)**, wall **7.86 s**
-  (6.401 s compute).
+- **Myers** (`-Ad`): peak RSS **3,745,568 KB (3.57 GB)**, wall **6.89 s**
+  (5.578 s compute).
 
-Peak RSS matches the paper's 3.57 GB; the wall time (7.86 s) is slightly under
-the draft's 8.89 s and was recorded while the 5 Mbp window run was in progress.
+Recorded on an idle host (the 5 Mbp run had completed).

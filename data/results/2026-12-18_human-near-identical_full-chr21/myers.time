@@ -1,18 +1,18 @@
 	Command being timed: "cli/build64/nabla64 -T -Ad -G -X -v /tmp/chr21_clean.seq /tmp/chr21_del1.seq"
-	User time (seconds): 4.19
-	System time (seconds): 3.66
+	User time (seconds): 3.97
+	System time (seconds): 2.90
 	Percent of CPU this job got: 99%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.86
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.89
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 3745608
+	Maximum resident set size (kbytes): 3745568
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
 	Minor (reclaiming a frame) page faults: 1252964
-	Voluntary context switches: 0
-	Involuntary context switches: 17
+	Voluntary context switches: 1
+	Involuntary context switches: 12
 	Swaps: 0
 	File system inputs: 0
 	File system outputs: 16

@@ -1,6 +1,6 @@
-Started at 2026-12-18 17:44:25.12
+Started at 2026-12-18 18:42:35.28
 Code points: single-byte over s1 and single-byte over s2.
 Occurrence Types: Selected Dense over s1 and Dense over s2.
-Finished at 2026-12-18 17:44:26.66
+Finished at 2026-12-18 18:42:36.46
 LCS Length = 98,282
-RickSpace: 57,001,916 operations in 1.54 sec @37.015 MHz
+RickSpace: 57,001,916 operations in 1.184 sec @48.131 MHz

@@ -26,4 +26,9 @@ captured via `/usr/bin/time -v`.
 
 ## Headline results
 
-*(run in progress — populated on completion)*
+- **RickSpace** (`-As -X`, full reconstruction): peak RSS **1,186,264 KB
+  (1.13 GB)**, wall **2:32:35** (2 h 32 min 35 s).
+
+The LCS length was not printed by this run (no `-v`), so `D` is not reported
+here; the paper's §4.2 carries the ~100 K estimate from the window's ~1.3–4.4%
+divergence.

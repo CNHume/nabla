@@ -36,11 +36,9 @@ extracted to header-free plain text with **no trailing newline** before running.
 - **LCS length p = 98,282**; edit distance
   `D = m + n − 2p = 100,000 + 99,752 − 2·98,282 = 3,188`.
 - **Dispatch** (`-Aa`): 2,531,797,080 matches → dense → **RickSpace**.
-- **RickSpace** (`-As`): peak RSS **25,752 KB (25.2 MB)**, wall **1.54 s**.
-- **RickTime** (`-At`): peak RSS **825,340 KB (806 MB)**, wall **1.93 s**.
+- **RickSpace** (`-As`): peak RSS **25,752 KB (25.2 MB)**, wall **1.19 s**.
+- **RickTime** (`-At`): peak RSS **825,440 KB (806 MB)**, wall **1.54 s**.
 - The 300 bp CIGAR (`cigar-300bp.txt`) parses to `=` + `D` = `=` + `I` = 300:
   294 matches, 6 deletions, 6 insertions.
 
-The wall-clock figures were recorded while the 5 Mbp window run (same host,
-`2026-12-18_human-vs-chimp_5mbp-window/`) was in progress; memory is
-load-independent, timing is not.
+Recorded on an idle host (the 5 Mbp run had completed).

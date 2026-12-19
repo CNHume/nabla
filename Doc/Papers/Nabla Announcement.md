@@ -273,7 +273,7 @@ selector only has to split them by phase and memory.
 
 ## 4. Results
 
-*Outline.  Numbers measured on a 12 GB / 8-core host, nabla 1.6.6; `-G` is
+*Outline.  Numbers measured on a 16 GB / 8-core host, nabla 1.6.6; `-G` is
 CIGAR.  Revisits the four-algorithm family of §3 with CIGAR reports from one
 application — comparing assemblies of the same genome, and one genome across
 species — to show why the `-Aa` dispatch matters.*
@@ -295,9 +295,9 @@ CIGAR (`-G`) report:
 
 | comparison | length | `D` | `-Aa` choice | time · RSS |
 |---|---|---|---|---|
-| human vs. human (near-identical) | 46.7 Mbp | 1 | Myers | **8.89 s · 3.57 GB** |
-| human vs. chimp, 100 Kbp window | 100 Kbp | 3,186 | **RickSpace** | **1.34 s · 28.7 MB** |
-| human vs. chimp, 5 Mbp window | 5 Mbp | ~100 K | RickSpace | *(running)* |
+| human vs. human (near-identical) | 46.7 Mbp | 1 | Myers | **6.89 s · 3.57 GB** |
+| human vs. chimp, 100 Kbp window | 100 Kbp | 3,188 | **RickSpace** | **1.19 s · 25.2 MB** |
+| human vs. chimp, 5 Mbp window | 5 Mbp | ~100 K | RickSpace | **2:32:35 · 1.13 GB** |
 | human vs. chimp, full chr21 | 33 / 47 Mbp | ~15 M | RickSpace | **infeasible (~22 days)** |
 
 The *scale* axis is the point: Myers reaches full-chromosome *near-identical*;
@@ -308,10 +308,10 @@ is already Rick territory.)
 
 ### 4.3 The RickTime / RickSpace memory trade-off
 
-At the 100 Kbp window (`D = 3,186`) the two Rick engines diverge sharply:
+At the 100 Kbp window (`D = 3,188`) the two Rick engines diverge sharply:
 
-- RickSpace (`-As`): **1.34 s, 28.7 MB** — linear space, Hirschberg recursion.
-- RickTime (`-At`): **1.67 s, 826 MB** — records the ~78 M dominant matches.
+- RickSpace (`-As`): **1.19 s, 25.2 MB** — linear space, Hirschberg recursion.
+- RickTime (`-At`): **1.54 s, 806 MB** — records the ~78 M dominant matches.
 
 One comparison, two orders of magnitude of memory.  RickTime is the time-optimal
 sibling; RickSpace is the linear-space fallback that never overflows — and `-Aa`
@@ -320,17 +320,18 @@ routes reconstruction to RickSpace for exactly this reason.
 ### 4.4 The CIGAR reports
 
 - The **easy CIGAR** — Myers on the near-identical full chromosome
-  (8.89 s · 3.57 GB, the `O(p)` matched-pair chain).
+  (6.89 s · 3.57 GB, the `O(p)` matched-pair chain).
 - The **hard CIGAR** — RickSpace on the cross-species window (linear space).
 - **`-R N`** — the gap-shifted pair collapses to gap-*presence* differences;
   gap length is noise, gap presence is signal.
 
 ### 4.5 Full potential
 
-A single 5 Mbp cross-species window (~1 h) demonstrates nabla's ceiling:
-RickSpace holds linear space where RickTime's `byRank` recording (≈ 2 × 10¹¹
-dominant matches at this divergence) would exhaust RAM — the concrete case of
-the recording-budget fallback that `-Aa` performs automatically.
+A single 5 Mbp cross-species window (2 h 32 min, 1.13 GB) demonstrates nabla's
+ceiling: RickSpace holds linear space where RickTime's `byRank` recording
+(≈ 2 × 10¹¹ dominant matches at this divergence) would exhaust RAM — the
+concrete case of the recording-budget fallback that `-Aa` performs
+automatically.
 
 ## 5. Discussion
 

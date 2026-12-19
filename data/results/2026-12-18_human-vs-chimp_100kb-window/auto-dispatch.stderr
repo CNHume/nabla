@@ -1,7 +1,7 @@
-Started at 2026-12-18 17:44:28.60
+Started at 2026-12-18 18:42:38.01
 Code points: single-byte over s1 and single-byte over s2.
 Selected RickSpace because 2531797080 matches are dense.  Trying RickSpace (for LCS Trace).
 Occurrence Types: Selected Dense over s1 and Dense over s2.
-Finished at 2026-12-18 17:44:30.20
+Finished at 2026-12-18 18:42:39.31
 LCS Length = 98,282
-RickSpace: 57,001,916 operations in 1.602 sec @35.585 MHz
+RickSpace: 57,001,916 operations in 1.302 sec @43.793 MHz
