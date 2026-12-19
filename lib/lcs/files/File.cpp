@@ -65,6 +65,7 @@ Length File::Correspondence(
     options.format, options.width);
   if (options.istext) {
     CodePoints s1, s2;
+    std::vector<Chain> chains;
     if (options.isquote) {
       // Treat filename arguments as literal strings.
       s1 = Encoding::DecodeUtf8(options.filename1);
@@ -93,7 +94,7 @@ Length File::Correspondence(
         fasta2.WarnIgnored();
       if (!options.chainFilename.empty()) {
         auto chainRecords = Record::Read(options.chainFilename, false, overrideKind);
-        auto chains = ChainFile::Parse(chainRecords);
+        chains = ChainFile::Parse(chainRecords);
         for (const auto& chain : chains) {
           if (chain.tSize != fasta1.Size())
             throw runtime_error(std::format(
@@ -133,7 +134,8 @@ Length File::Correspondence(
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isaffix,
       options.join, options.prefix, options.suffix,
-      Encoding::DecodeUtf8(options.runSymbols));
+      Encoding::DecodeUtf8(options.runSymbols),
+      chains.empty() ? nullptr : &chains);
     if (intervals != nullptr)
       TextDriver::Show(
         *format, *intervals, s1, s2, label1, label2);
@@ -175,6 +177,7 @@ Length File::Difference(
     auto format = Formatter::Make(
       options.format, options.width);
     CodePoints s1, s2;
+    std::vector<Chain> chains;
     if (options.isquote) {
       // Treat filename arguments as literal strings.
       s1 = Encoding::DecodeUtf8(options.filename1);
@@ -203,7 +206,7 @@ Length File::Difference(
         fasta2.WarnIgnored();
       if (!options.chainFilename.empty()) {
         auto chainRecords = Record::Read(options.chainFilename, false, overrideKind);
-        auto chains = ChainFile::Parse(chainRecords);
+        chains = ChainFile::Parse(chainRecords);
         for (const auto& chain : chains) {
           if (chain.tSize != fasta1.Size())
             throw runtime_error(std::format(
@@ -243,7 +246,8 @@ Length File::Difference(
       options.ignoreSpaceStandard, options.ignoreSpaceUnicode,
       options.isjoin, options.isaffix,
       options.join, options.prefix, options.suffix,
-      Encoding::DecodeUtf8(options.runSymbols));
+      Encoding::DecodeUtf8(options.runSymbols),
+      chains.empty() ? nullptr : &chains);
     if (intervals != nullptr)
       TextDriver::Show(
         *format, *intervals, s1, s2, label1, label2);

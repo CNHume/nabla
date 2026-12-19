@@ -19,6 +19,7 @@
 #pragma once
 
 #include "lcs/LCS.h"
+#include "lcs/files/Chain.h"
 #include "lcs/files/CodePoints.h"
 #include "lcs/files/Encoding.h"
 #include "lcs/metrics/Progress.h"
@@ -46,7 +47,8 @@ namespace lcs::modes {
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
-      const files::CodePoints& runSet = {});
+      const files::CodePoints& runSet = {},
+      const std::vector<files::Chain>* chains = nullptr);
 
     Length Difference(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
@@ -54,7 +56,8 @@ namespace lcs::modes {
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       bool isjoin = false, bool isaffix = false,
       std::uint32_t join = 0, std::uint32_t prefix = 0, std::uint32_t suffix = 0,
-      const files::CodePoints& runSet = {});
+      const files::CodePoints& runSet = {},
+      const std::vector<files::Chain>* chains = nullptr);
 
     Length Compare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
@@ -69,6 +72,18 @@ namespace lcs::modes {
     Length TrimAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
       const files::CodePoints& s1, const files::CodePoints& s2, Algorithm algorithm = Algorithm::Automatic,
+      bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
+      const files::CodePoints& runSet = {});
+
+    //
+    // Anchored decomposition: sum the block lengths and run Compare() on the
+    // inter-block gaps of each chain.  Length-only for now; reconstruction
+    // across anchors is not yet implemented.
+    //
+    Length ChainAndCompare(
+      std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,
+      const files::CodePoints& s1, const files::CodePoints& s2,
+      const std::vector<files::Chain>& chains, Algorithm algorithm = Algorithm::Automatic,
       bool ignoreCase = false, bool ignoreSpaceStandard = false, bool ignoreSpaceUnicode = false,
       const files::CodePoints& runSet = {});
 

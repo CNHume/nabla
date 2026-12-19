@@ -83,7 +83,12 @@ namespace lcs::modes {
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix,
-    const CodePoints& runSet) {
+    const CodePoints& runSet,
+    const std::vector<files::Chain>* chains) {
+    if (chains != nullptr && !chains->empty())
+      return ChainAndCompare(
+        intervals, statistics, progress, s1, s2, *chains, algorithm,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -144,7 +149,12 @@ namespace lcs::modes {
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     bool isjoin, bool isaffix,
     uint32_t join, uint32_t prefix, uint32_t suffix,
-    const CodePoints& runSet) {
+    const CodePoints& runSet,
+    const std::vector<files::Chain>* chains) {
+    if (chains != nullptr && !chains->empty())
+      return ChainAndCompare(
+        intervals, statistics, progress, s1, s2, *chains, algorithm,
+        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     //
     // -a (affix) passes common affixes to the compare algorithm;
     // otherwise common affixes are trimmed first.
@@ -189,6 +199,39 @@ namespace lcs::modes {
     Delta::Context(deltas, size1, size2, prefix, suffix);
     *intervals = isjoin ? Delta::Coalesce(deltas, join) : deltas;
     return length;
+  }
+
+  Length Text::ChainAndCompare(
+    shared_ptr<Delta>* intervals, Statistics* statistics, Progress* progress,
+    const CodePoints& s1, const CodePoints& s2,
+    const std::vector<files::Chain>& chains, Algorithm algorithm,
+    bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
+    const CodePoints& runSet) {
+    if (intervals != nullptr)
+      throw runtime_error(
+        "chain: reconstruction (-G, -y, -u) is not yet implemented");
+
+    Length total = 0;
+    const auto savedVerbose = isverbose_;
+    isverbose_ = false;                 // suppress per-gap Started/Finished lines
+    for (const auto& chain : chains) {
+      for (const auto& segment : chain.Segments()) {
+        if (segment.isBlock) {
+          total += segment.refEnd - segment.refStart;
+        }
+        else {
+          auto gap1 = s1.substr(
+            (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
+          auto gap2 = s2.substr(
+            (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
+          total += Compare(
+            nullptr, statistics, progress, gap1, gap2, algorithm,
+            ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+        }
+      }
+    }
+    isverbose_ = savedVerbose;
+    return total;
   }
 
   //
