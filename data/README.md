@@ -35,6 +35,23 @@ segmental-duplication breakpoints; its two FASTA records are the liftOver images
 of the human coordinates above.  Full chromosomes are not committed — regenerate
 them from the Sources table.
 
+## Results
+
+Run outputs that the paper cites are tracked under `results/`.  A folder is
+named `<YYYY-MM-DD>_<comparison>_<scale>` so its content reads from the name;
+each folder carries a `manifest.md` recording the exact inputs, command, and
+headline numbers.  Outputs stay uncompressed unless they exceed ~100 KB, in
+which case they are gzipped.
+
+| Folder | Inputs | Command | Headline |
+|---|---|---|---|
+| `results/2026-12-18_human-vs-chimp_100kb-window/` | `fixtures/chr21_human_chimp_100kb.fna` (hg38 `chr21:34,450,001-34,550,000` ↔ panTro6 `chr21:21,027,455-21,127,206`) | `-As/-At/-Aa -G -X` | p = 98,282, D = 3,188; RickSpace 25.2 MB, RickTime 806 MB |
+| `results/2026-12-18_human-vs-chimp_5mbp-window/` | hg38 `chr21:32,000,000-37,000,000` ↔ panTro6 `chr21:18,572,214-23,564,914` | `-As -X` (timing/RSS only) | *(running)* |
+| `results/2026-12-18_human-near-identical_full-chr21/` | `chr21.seq` vs itself minus one terminal base (D = 1) | `-Ad -G -X` | p = 46,709,982; 3.57 GB; CIGAR `46709982=1D` |
+
+The `D` figures are derived from the reported LCS length `p` via
+`D = m + n − 2p`; `m` and `n` are the two record lengths.
+
 ## Generating the derived files
 
 `makedata.cpp` extracts a sequence from a FASTA (or plain) file and applies

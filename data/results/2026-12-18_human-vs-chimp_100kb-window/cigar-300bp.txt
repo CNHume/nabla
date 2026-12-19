@@ -1,0 +1,9 @@
+300 bp slice: human[0:300] vs chimp[0:300] (clean, no trailing newline)
+command: nabla64 -T -As -G -X /tmp/h300.seq /tmp/c300.seq
+
+CIGAR:
+64=1D1I4=1D1I34=1D1I21=1D1I145=1D1I14=1D1I12=
+
+parse: matches '=' = 294, deletions 'D' = 6, insertions 'I' = 6
+reference strand (human)  = '=' + 'D' = 300  (expect 300)
+query     strand (chimp)  = '=' + 'I' = 300  (expect 300)

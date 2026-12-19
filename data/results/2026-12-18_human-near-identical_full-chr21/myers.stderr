@@ -1,0 +1,5 @@
+Started at 2026-12-18 17:54:04.07
+Code points: single-byte over s1 and single-byte over s2.
+Finished at 2026-12-18 17:54:10.47
+LCS Length = 46,709,982
+Myers: 1 operations in 6.401 sec @9.374 per minute

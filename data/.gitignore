@@ -12,6 +12,11 @@
 !/fixtures/
 !/fixtures/**
 
+# Run outputs cited by the paper/docs are small and tracked; their inputs are
+# documented in the per-folder manifests and in data/README.md.
+!/results/
+!/results/**
+
 # The data generator and this README are source/docs, not data: track them.
 !makedata.cpp
 !README.md

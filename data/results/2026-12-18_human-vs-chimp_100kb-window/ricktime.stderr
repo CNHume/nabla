@@ -1,0 +1,5 @@
+Started at 2026-12-18 17:44:26.66
+Code points: single-byte over s1 and single-byte over s2.
+Finished at 2026-12-18 17:44:28.57
+LCS Length = 98,282
+RickTime: 36,362,856 operations in 1.905 sec @19.089 MHz
