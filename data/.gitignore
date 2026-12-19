@@ -17,6 +17,7 @@
 !/results/
 !/results/**
 
-# The data generator and this README are source/docs, not data: track them.
+# The data generators and this README are source/docs, not data: track them.
 !makedata.cpp
+!anchored_lcs.py
 !README.md
