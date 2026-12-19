@@ -299,7 +299,7 @@ CIGAR (\texttt{-G}) report:
     \midrule
     human vs.\ human (near-identical) & 46.7\,Mbp & 1 & Myers & 6.89\,s $\cdot$ 3.57\,GB \\
     human vs.\ chimp, 100\,Kbp & 100\,Kbp & 3{,}188 & RickSpace & 1.19\,s $\cdot$ 25.2\,MB \\
-    human vs.\ chimp, 5\,Mbp & 5\,Mbp & $\sim$100\,K & RickSpace & 2:32:35 $\cdot$ 1.13\,GB \\
+    human vs.\ chimp, 5\,Mbp & 5\,Mbp & 235{,}524 & RickSpace & 2:32:35 $\cdot$ 1.13\,GB \\
     human vs.\ chimp, full chr21 & 33 / 47\,Mbp & $\sim$15\,M & RickSpace & infeasible ($\sim$22\,d) \\
     \bottomrule
   \end{tabular}
@@ -349,7 +349,8 @@ this reason.
 \subsection{Full Potential}
 \label{sec:fullpotential}
 
-A single 5\,Mbp cross-species window (2\,h\,32\,min, 1.13\,GB) demonstrates
+A single 5\,Mbp cross-species window ($D = 235{,}524$, 2.4\% divergent;
+2\,h\,32\,min, 1.13\,GB) demonstrates
 nabla's ceiling: RickSpace holds linear space where RickTime's \texttt{byRank}
 recording ($\approx 2 \times 10^{11}$ dominant matches at this divergence) would
 exhaust RAM --- the concrete case of the recording-budget fallback that

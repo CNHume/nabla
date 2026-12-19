@@ -297,7 +297,7 @@ CIGAR (`-G`) report:
 |---|---|---|---|---|
 | human vs. human (near-identical) | 46.7 Mbp | 1 | Myers | **6.89 s · 3.57 GB** |
 | human vs. chimp, 100 Kbp window | 100 Kbp | 3,188 | **RickSpace** | **1.19 s · 25.2 MB** |
-| human vs. chimp, 5 Mbp window | 5 Mbp | ~100 K | RickSpace | **2:32:35 · 1.13 GB** |
+| human vs. chimp, 5 Mbp window | 5 Mbp | 235,524 | RickSpace | **2:32:35 · 1.13 GB** |
 | human vs. chimp, full chr21 | 33 / 47 Mbp | ~15 M | RickSpace | **infeasible (~22 days)** |
 
 The *scale* axis is the point: Myers reaches full-chromosome *near-identical*;
@@ -330,8 +330,8 @@ routes reconstruction to RickSpace for exactly this reason.
 
 ### 4.5 Full potential
 
-A single 5 Mbp cross-species window (2 h 32 min, 1.13 GB) demonstrates nabla's
-ceiling: RickSpace holds linear space where RickTime's `byRank` recording
+A single 5 Mbp cross-species window (D = 235,524, 2.4% divergent; 2 h 32 min,
+1.13 GB) demonstrates nabla's ceiling: RickSpace holds linear space where RickTime's `byRank` recording
 (≈ 2 × 10¹¹ dominant matches at this divergence) would exhaust RAM — the
 concrete case of the recording-budget fallback that `-Aa` performs
 automatically.

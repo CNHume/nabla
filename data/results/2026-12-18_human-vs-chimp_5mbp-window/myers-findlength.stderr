@@ -1,0 +1,7 @@
+trimmed 16 prefix characters.
+trimmed 47 suffix characters.
+Started at 2026-12-18 20:15:49.54
+Code points: single-byte over s1 and single-byte over s2.
+Finished at 2026-12-18 20:19:29.48
+LCS Length = 4,878,588
+Myers: 235,524 operations in 3.666 min @1.071 KHz
