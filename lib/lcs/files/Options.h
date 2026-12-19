@@ -38,6 +38,7 @@ namespace lcs::files {
     formatters::Format format = formatters::Format::Sequential;
     std::string filename1;              // a.k.a., reference file
     std::string filename2;              // a.k.a., query file
+    std::string chainFilename;          // -c UCSC chain file (alignment skeleton)
     bool ignoreCase = false;
     bool ignoreSpaceStandard = false;
     bool ignoreSpaceUnicode = false;    // -B ignore Unicode White_Space (25)

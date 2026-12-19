@@ -184,6 +184,21 @@ namespace cli {
         }
         break;
 
+        case 'c':                       // the chain file switch
+        {
+          const char* filename = nullptr;
+          if (len > 2)                  // whitespace optional
+            filename = &token[2];
+          else if (n + 1 < argc)        // whitespace allowed
+            filename = argv[++n];
+          else
+            usage = true;               // -c requires a filename
+
+          if (filename != nullptr)
+            chainFilename = filename;
+        }
+        break;
+
         case 'C':                       // the correspondence switch
           if (len > 2)                  // superfluous value specified
             usage = true;
@@ -454,6 +469,10 @@ namespace cli {
     if (ignoreSpaceUnicode && !istext)
       throw invalid_argument(
         "-B (ignore Unicode White_Space) requires text mode (-T, -F, or -Q)");
+
+    if (!chainFilename.empty() && !isfasta)
+      throw invalid_argument(
+        "-c (chain) requires FASTA mode (-F, or -q/-r which imply -F)");
 
     // The output-format switches are mutually exclusive.
     if ((isgapped && isparallel) ||

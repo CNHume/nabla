@@ -17,6 +17,7 @@
 // 2017-07-09 CNHume  Created File class
 //
 #include "lcs/files/File.h"
+#include "lcs/files/Chain.h"
 #include "lcs/files/Encoding.h"
 #include "lcs/files/Fasta.h"
 #include "lcs/formatters/Edit.h"
@@ -25,6 +26,8 @@
 #include "lcs/modes/Record.h"
 #include "lcs/modes/Text.h"
 
+#include <format>                       // for format
+#include <stdexcept>                    // for runtime_error
 #include <utility>                      // for move
 
 using namespace std;
@@ -87,6 +90,22 @@ Length File::Correspondence(
         fasta1.WarnIgnored();
       if (!options.hasQueryId)
         fasta2.WarnIgnored();
+      if (!options.chainFilename.empty()) {
+        auto chainRecords = Record::Read(options.chainFilename, false, overrideKind);
+        auto chains = ChainFile::Parse(chainRecords);
+        for (const auto& chain : chains) {
+          if (chain.tSize != fasta1.Size())
+            throw runtime_error(std::format(
+              "chain: target size {} does not match reference length {}",
+              chain.tSize, fasta1.Size()));
+          if (chain.qSize != fasta2.Size())
+            throw runtime_error(std::format(
+              "chain: query size {} does not match query length {}",
+              chain.qSize, fasta2.Size()));
+        }
+        if (statistics)
+          statistics->chainLabel = options.chainFilename;
+      }
       s1 = fasta1.Sequence();
       s2 = fasta2.Sequence();
     }
@@ -169,6 +188,22 @@ Length File::Difference(
         fasta1.WarnIgnored();
       if (!options.hasQueryId)
         fasta2.WarnIgnored();
+      if (!options.chainFilename.empty()) {
+        auto chainRecords = Record::Read(options.chainFilename, false, overrideKind);
+        auto chains = ChainFile::Parse(chainRecords);
+        for (const auto& chain : chains) {
+          if (chain.tSize != fasta1.Size())
+            throw runtime_error(std::format(
+              "chain: target size {} does not match reference length {}",
+              chain.tSize, fasta1.Size()));
+          if (chain.qSize != fasta2.Size())
+            throw runtime_error(std::format(
+              "chain: query size {} does not match query length {}",
+              chain.qSize, fasta2.Size()));
+        }
+        if (statistics)
+          statistics->chainLabel = options.chainFilename;
+      }
       s1 = fasta1.Sequence();
       s2 = fasta2.Sequence();
     }

@@ -74,6 +74,11 @@ namespace lcs::files {
     CodePoints Sequence() { return std::move(sequence_); }
 
     //
+    // The selected record's sequence length, without consuming it.
+    //
+    std::size_t Size() const { return sequence_.size(); }
+
+    //
     // The label identifying the selected record: the filename, followed by
     // " >name" when a record was selected.  Shared by Show() and by the
     // File drivers that render comparison labels.
