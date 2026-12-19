@@ -320,8 +320,11 @@ routes reconstruction to RickSpace for exactly this reason.
 ### 4.4 The CIGAR reports
 
 - The **easy CIGAR** — Myers on the near-identical full chromosome
-  (6.89 s · 3.57 GB, the `O(p)` matched-pair chain).
-- The **hard CIGAR** — RickSpace on the cross-species window (linear space).
+  (6.89 s · 3.57 GB, the `O(p)` matched-pair chain): a single 46.7 Mbp match run
+  plus one deletion, `46709982=1D`.
+- The **hard CIGAR** — RickSpace on the cross-species window (linear space).  A
+  300 bp excerpt, `64=1D1I4=1D1I34=1D1I21=1D1I145=1D1I14=1D1I12=`, parses to 294
+  matches, 6 deletions, and 6 insertions — reference and query each sum to 300.
 - **`-R N`** — the gap-shifted pair collapses to gap-*presence* differences;
   gap length is noise, gap presence is signal.
 

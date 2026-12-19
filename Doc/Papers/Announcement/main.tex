@@ -255,9 +255,105 @@ bounded across the similarity spectrum; the selector only has to split them by
 phase and memory.
 
 \section{Results}
-\emph{Placeholder --- the measured crossover tables are planned in
-\texttt{Benchmark Plan.md} and currently sketched in
-\texttt{Doc/LCS Performance.md}.}
+\label{sec:results}
+
+Results are measured on a 16\,GB / 8-core host running nabla 1.6.6;
+\texttt{-G} selects the CIGAR alignment report.  This section revisits the
+four-algorithm family of \S\ref{sec:algorithms} with the CIGAR reports from one
+application --- comparing assemblies of the same genome, and one genome across
+species --- to show why the \texttt{-Aa} dispatch matters.  Raw timing and RSS
+captures, CIGAR reports, and dispatch logs are preserved under
+\texttt{data/results/} in the repository.
+
+\subsection{The Demonstration Datasets}
+\label{sec:datasets}
+
+Two demonstrations, each a pair of related FASTA sequences, each producing a
+CIGAR (\texttt{-G}) report:
+
+\begin{enumerate}
+\item \textbf{Assembly gaps.}  Human chr21 (hg38, 14.2\% \texttt{N}) against
+  derived variants (SNP-only, gap-shifted, one inversion); shows \texttt{-R N}
+  condensing gap \emph{length} to gap \emph{presence} (alignment vs.\ LCS
+  similarity).  \emph{In preparation.}
+\item \textbf{Cross-species.}  Human chr21 against chimp chr21 (panTro6): a
+  100\,Kbp orthologous window, hg38 \texttt{chr21:34,450,001-34,550,000}
+  $\leftrightarrow$ panTro6 \texttt{chr21:21,027,455-21,127,206},
+  $\sim$1.4--2.6\% divergent (single-copy, no segmental duplications).
+  Fixture: \path{data/fixtures/chr21_human_chimp_100kb.fna}.
+\end{enumerate}
+
+\subsection{The Dispatch, Measured}
+\label{sec:dispatch}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \caption{The \texttt{-Aa} dispatch on the demonstration pairs; time is wall
+  clock, RSS is peak resident set size.}
+  \label{tab:dispatch}
+  \begin{tabular}{llrll}
+    \toprule
+    Comparison & Length & $D$ & \texttt{-Aa} choice & time $\cdot$ RSS \\
+    \midrule
+    human vs.\ human (near-identical) & 46.7\,Mbp & 1 & Myers & 6.89\,s $\cdot$ 3.57\,GB \\
+    human vs.\ chimp, 100\,Kbp & 100\,Kbp & 3{,}188 & RickSpace & 1.19\,s $\cdot$ 25.2\,MB \\
+    human vs.\ chimp, 5\,Mbp & 5\,Mbp & $\sim$100\,K & RickSpace & 2:32:35 $\cdot$ 1.13\,GB \\
+    human vs.\ chimp, full chr21 & 33 / 47\,Mbp & $\sim$15\,M & RickSpace & infeasible ($\sim$22\,d) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The \emph{scale} axis is the point: Myers reaches full-chromosome
+\emph{near-identical}; the Rick engines reach \emph{divergent} but only at
+sub-chromosome scale --- exactly the regime split the dispatch encodes.  At
+1.6\% divergence $D$ crosses the $D = 2000$ reconstruction threshold at
+$\sim$62\,Kbp, so even the 100\,Kbp window is already Rick territory.
+
+\subsection{The RickTime / RickSpace Memory Trade-off}
+\label{sec:memory}
+
+At the 100\,Kbp window ($D = 3{,}188$) the two Rick engines diverge sharply:
+
+\begin{itemize}
+\item RickSpace (\texttt{-As}): \textbf{1.19\,s, 25.2\,MB} --- linear space,
+  Hirschberg recursion.
+\item RickTime (\texttt{-At}): \textbf{1.54\,s, 806\,MB} --- records the
+  $\sim$78\,M dominant matches.
+\end{itemize}
+
+One comparison, two orders of magnitude of memory.  RickTime is the
+time-optimal sibling; RickSpace is the linear-space fallback that never
+overflows --- and \texttt{-Aa} routes reconstruction to RickSpace for exactly
+this reason.
+
+\subsection{The CIGAR Reports}
+\label{sec:cigar}
+
+\begin{itemize}
+\item The \textbf{easy CIGAR} --- Myers on the near-identical full chromosome
+  (6.89\,s $\cdot$ 3.57\,GB, the $O(p)$ matched-pair chain).  The report is a
+  single 46.7\,Mbp match run plus one deletion: \texttt{46709982=1D}.
+\item The \textbf{hard CIGAR} --- RickSpace on the cross-species window (linear
+  space).  A 300\,bp excerpt parses to 294 matches, 6 deletions, and 6
+  insertions --- the reference and query strands each sum to 300:
+  \begin{center}
+    \small\texttt{64=1D1I4=1D1I34=1D1I21=1D1I145=1D1I14=1D1I12=}
+  \end{center}
+\item \textbf{\texttt{-R N}} --- the gap-shifted pair collapses to
+  gap-\emph{presence} differences; gap length is noise, gap presence is signal.
+  \emph{In preparation.}
+\end{itemize}
+
+\subsection{Full Potential}
+\label{sec:fullpotential}
+
+A single 5\,Mbp cross-species window (2\,h\,32\,min, 1.13\,GB) demonstrates
+nabla's ceiling: RickSpace holds linear space where RickTime's \texttt{byRank}
+recording ($\approx 2 \times 10^{11}$ dominant matches at this divergence) would
+exhaust RAM --- the concrete case of the recording-budget fallback that
+\texttt{-Aa} performs automatically.
 
 \section{Discussion}
 \emph{Placeholder.}
