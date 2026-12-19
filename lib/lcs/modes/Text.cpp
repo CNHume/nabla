@@ -85,22 +85,30 @@ namespace lcs::modes {
     uint32_t join, uint32_t prefix, uint32_t suffix,
     const CodePoints& runSet,
     const std::vector<files::Chain>* chains) {
-    if (chains != nullptr && !chains->empty())
-      return ChainAndCompare(
-        intervals, statistics, progress, s1, s2, *chains, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     //
-    // -a (affix) passes common affixes to the compare algorithm;
-    // otherwise common affixes are trimmed first.
+    // -a (affix) passes common affixes to the compare algorithm; otherwise
+    // common affixes are trimmed first.  A chain list routes to the anchored
+    // ChainAndCompare decomposition instead.
     //
     auto compare = isaffix ?
       &Text::Compare : &Text::TrimAndCompare;
+    const auto run = [&](shared_ptr<Delta>* iv, Statistics* st, Progress* pr,
+                         const CodePoints& a1, const CodePoints& a2, Algorithm alg,
+                         bool ic, bool iss, bool isu, const CodePoints& rs) {
+      if (chains != nullptr && !chains->empty())
+        return ChainAndCompare(iv, st, pr, a1, a2, *chains, alg, ic, iss, isu, rs);
+      return (this->*compare)(iv, st, pr, a1, a2, alg, ic, iss, isu, rs);
+    };
+    if (chains != nullptr && !chains->empty() &&
+        (ignoreSpaceStandard || ignoreSpaceUnicode || !runSet.empty()))
+      throw runtime_error(
+        "chain: -b, -B, and -R are not supported with a chain file");
     //
     // A null interval pointer requests length only: skip the span/context
     // construction and return the length directly.
     //
     if (intervals == nullptr)
-      return (this->*compare)(
+      return run(
         nullptr, statistics, progress,
         s1, s2, algorithm,
         ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
@@ -119,7 +127,7 @@ namespace lcs::modes {
         ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
       auto size1 = t1.size();
       auto size2 = t2.size();
-      auto length = (this->*compare)(
+      auto length = run(
         intervals, statistics, progress,
         t1, t2, algorithm,
         false, false, false, CodePoints{});
@@ -131,7 +139,7 @@ namespace lcs::modes {
       return length;
     }
 
-    auto length = (this->*compare)(
+    auto length = run(
       intervals, statistics, progress,
       s1, s2, algorithm,
       ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
@@ -151,19 +159,27 @@ namespace lcs::modes {
     uint32_t join, uint32_t prefix, uint32_t suffix,
     const CodePoints& runSet,
     const std::vector<files::Chain>* chains) {
-    if (chains != nullptr && !chains->empty())
-      return ChainAndCompare(
-        intervals, statistics, progress, s1, s2, *chains, algorithm,
-        ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     //
-    // -a (affix) passes common affixes to the compare algorithm;
-    // otherwise common affixes are trimmed first.
+    // -a (affix) passes common affixes to the compare algorithm; otherwise
+    // common affixes are trimmed first.  A chain list routes to the anchored
+    // ChainAndCompare decomposition instead.
     //
     auto compare = isaffix ?
       &Text::Compare : &Text::TrimAndCompare;
+    const auto run = [&](shared_ptr<Delta>* iv, Statistics* st, Progress* pr,
+                         const CodePoints& a1, const CodePoints& a2, Algorithm alg,
+                         bool ic, bool iss, bool isu, const CodePoints& rs) {
+      if (chains != nullptr && !chains->empty())
+        return ChainAndCompare(iv, st, pr, a1, a2, *chains, alg, ic, iss, isu, rs);
+      return (this->*compare)(iv, st, pr, a1, a2, alg, ic, iss, isu, rs);
+    };
+    if (chains != nullptr && !chains->empty() &&
+        (ignoreSpaceStandard || ignoreSpaceUnicode || !runSet.empty()))
+      throw runtime_error(
+        "chain: -b, -B, and -R are not supported with a chain file");
     // A null interval pointer requests length only.
     if (intervals == nullptr)
-      return (this->*compare)(
+      return run(
         nullptr, statistics, progress,
         s1, s2, algorithm,
         ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
@@ -177,7 +193,7 @@ namespace lcs::modes {
         ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
       auto size1 = t1.size();
       auto size2 = t2.size();
-      auto length = (this->*compare)(
+      auto length = run(
         intervals, statistics, progress,
         t1, t2, algorithm,
         false, false, false, CodePoints{});
@@ -190,7 +206,7 @@ namespace lcs::modes {
       return length;
     }
 
-    auto length = (this->*compare)(
+    auto length = run(
       intervals, statistics, progress, s1, s2,
       algorithm, ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
     auto size1 = s1.size();               // input size
@@ -207,29 +223,76 @@ namespace lcs::modes {
     const std::vector<files::Chain>& chains, Algorithm algorithm,
     bool ignoreCase, bool ignoreSpaceStandard, bool ignoreSpaceUnicode,
     const CodePoints& runSet) {
-    if (intervals != nullptr)
-      throw runtime_error(
-        "chain: reconstruction (-G, -y, -u) is not yet implemented");
-
     Length total = 0;
     const auto savedVerbose = isverbose_;
     isverbose_ = false;                 // suppress per-gap Started/Finished lines
-    for (const auto& chain : chains) {
-      for (const auto& segment : chain.Segments()) {
-        if (segment.isBlock) {
-          total += segment.refEnd - segment.refStart;
+
+    if (intervals != nullptr) {
+      //
+      // Reconstruction: concatenate the block matches and the restored
+      // per-gap matches into one global Delta of matched intervals.
+      //
+      shared_ptr<Delta> head = nullptr;
+      shared_ptr<Delta> tail = nullptr;
+      const auto append = [&](shared_ptr<Delta> delta) {
+        if (delta == nullptr)
+          return;
+        if (head == nullptr)
+          head = delta;
+        else
+          tail->next = delta;
+        tail = delta;
+        while (tail->next != nullptr)
+          tail = dynamic_pointer_cast<Delta>(tail->next);
+      };
+
+      for (const auto& chain : chains) {
+        for (const auto& segment : chain.Segments()) {
+          if (segment.isBlock) {
+            total += segment.refEnd - segment.refStart;
+            auto node = make_shared<Delta>(
+              (Index)segment.refStart, (Index)segment.queryStart,
+              (Index)segment.refEnd, (Index)segment.queryEnd);
+            node->kind = EditKind::Match;
+            append(node);
+          }
+          else {
+            auto gap1 = s1.substr(
+              (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
+            auto gap2 = s2.substr(
+              (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
+            shared_ptr<Delta> gapDeltas = nullptr;
+            total += Compare(
+              &gapDeltas, statistics, progress, gap1, gap2, algorithm,
+              ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+            if (gapDeltas != nullptr) {
+              chain.Restore(segment, gapDeltas);
+              append(gapDeltas);
+            }
+          }
         }
-        else {
-          auto gap1 = s1.substr(
-            (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
-          auto gap2 = s2.substr(
-            (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
-          total += Compare(
-            nullptr, statistics, progress, gap1, gap2, algorithm,
-            ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+      }
+      *intervals = head;
+    }
+    else {
+      for (const auto& chain : chains) {
+        for (const auto& segment : chain.Segments()) {
+          if (segment.isBlock) {
+            total += segment.refEnd - segment.refStart;
+          }
+          else {
+            auto gap1 = s1.substr(
+              (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
+            auto gap2 = s2.substr(
+              (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
+            total += Compare(
+              nullptr, statistics, progress, gap1, gap2, algorithm,
+              ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+          }
         }
       }
     }
+
     isverbose_ = savedVerbose;
     return total;
   }
