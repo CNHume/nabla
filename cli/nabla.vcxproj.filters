@@ -72,6 +72,9 @@
     <ClCompile Include="..\lib\lcs\formatters\Formatter.cpp">
       <Filter>formatters</Filter>
     </ClCompile>
+    <ClCompile Include="..\lib\lcs\files\Chain.cpp">
+      <Filter>files</Filter>
+    </ClCompile>
     <ClCompile Include="..\lib\lcs\files\Encoding.cpp">
       <Filter>files</Filter>
     </ClCompile>
@@ -163,6 +166,9 @@
     </ClInclude>
     <ClInclude Include="..\lib\lcs\formatters\Edit.h">
       <Filter>formatters</Filter>
+    </ClInclude>
+    <ClInclude Include="..\lib\lcs\files\Chain.h">
+      <Filter>files</Filter>
     </ClInclude>
     <ClInclude Include="..\lib\lcs\files\Encoding.h">
       <Filter>files</Filter>

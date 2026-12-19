@@ -171,6 +171,7 @@
     <ClCompile Include="..\lib\lcs\formatters\Cigar.cpp" />
     <ClCompile Include="..\lib\lcs\formatters\Edit.cpp" />
     <ClCompile Include="..\lib\lcs\formatters\Formatter.cpp" />
+    <ClCompile Include="..\lib\lcs\files\Chain.cpp" />
     <ClCompile Include="..\lib\lcs\files\Encoding.cpp" />
     <ClCompile Include="..\lib\lcs\files\Fasta.cpp" />
     <ClCompile Include="..\lib\lcs\files\File.cpp" />
@@ -203,6 +204,7 @@
     <ClInclude Include="..\lib\lcs\LCS.h" />
     <ClInclude Include="..\lib\lcs\formatters\Cigar.h" />
     <ClInclude Include="..\lib\lcs\formatters\Edit.h" />
+    <ClInclude Include="..\lib\lcs\files\Chain.h" />
     <ClInclude Include="..\lib\lcs\files\Encoding.h" />
     <ClInclude Include="..\lib\lcs\files\Fasta.h" />
     <ClInclude Include="..\lib\lcs\files\File.h" />
