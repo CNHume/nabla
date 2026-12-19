@@ -1,0 +1,6 @@
+gs [-R N:-plain]         LCS Length = 110,000
+gs [-R N]                LCS Length = 60,001
+snp [-R N:-plain]        LCS Length = 109,995
+snp [-R N]               LCS Length = 59,996
+inv [-R N:-plain]        LCS Length = 106,409
+inv [-R N]               LCS Length = 56,410

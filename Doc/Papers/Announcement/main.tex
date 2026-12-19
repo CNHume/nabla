@@ -273,9 +273,10 @@ CIGAR (\texttt{-G}) report:
 
 \begin{enumerate}
 \item \textbf{Assembly gaps.}  Human chr21 (hg38, 14.2\% \texttt{N}) against
-  derived variants (SNP-only, gap-shifted, one inversion); shows \texttt{-R N}
-  condensing gap \emph{length} to gap \emph{presence} (alignment vs.\ LCS
-  similarity).  \emph{In preparation.}
+  derived variants (SNP-only, gap-shifted, one inversion) on a 110\,Kbp window
+  around the first 50\,Kbp assembly gap (hg38
+  \texttt{chr21:5,136,246-5,246,246}).  Shows \texttt{-R N} condensing gap
+  \emph{length} to gap \emph{presence}.
 \item \textbf{Cross-species.}  Human chr21 against chimp chr21 (panTro6): a
   100\,Kbp orthologous window, hg38 \texttt{chr21:34,450,001-34,550,000}
   $\leftrightarrow$ panTro6 \texttt{chr21:21,027,455-21,127,206},
@@ -341,9 +342,10 @@ this reason.
   \begin{center}
     \small\texttt{64=1D1I4=1D1I34=1D1I21=1D1I145=1D1I14=1D1I12=}
   \end{center}
-\item \textbf{\texttt{-R N}} --- the gap-shifted pair collapses to
-  gap-\emph{presence} differences; gap length is noise, gap presence is signal.
-  \emph{In preparation.}
+\item \textbf{\texttt{-R N}} --- on the gap-shifted pair $D$ collapses
+  $50{,}000 \to 0$ (gap length to presence); on the SNP and inversion pairs $D$
+  is unchanged ($10$ and $7{,}182$), so gap length is noise while gap presence
+  and real differences are signal.
 \end{itemize}
 
 \subsection{Full Potential}

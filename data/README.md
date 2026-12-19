@@ -48,6 +48,7 @@ which case they are gzipped.
 | `results/2026-12-18_human-vs-chimp_100kb-window/` | `fixtures/chr21_human_chimp_100kb.fna` (hg38 `chr21:34,450,001-34,550,000` ↔ panTro6 `chr21:21,027,455-21,127,206`) | `-As/-At/-Aa -G -X` | p = 98,282, D = 3,188; RickSpace 25.2 MB, RickTime 806 MB |
 | `results/2026-12-18_human-vs-chimp_5mbp-window/` | hg38 `chr21:32,000,000-37,000,000` ↔ panTro6 `chr21:18,572,214-23,564,914` | `-As -X` (trace) and `-Ad -l` (find) | D = 235,524; RickSpace 1.13 GB, wall 2:32:35 |
 | `results/2026-12-18_human-near-identical_full-chr21/` | `chr21.seq` vs itself minus one terminal base (D = 1) | `-Ad -G -X` | p = 46,709,982; 3.57 GB; CIGAR `46709982=1D` |
+| `results/2026-12-18_human-assembly-gaps_110kb-window/` | hg38 `chr21:5,136,246-5,246,246` vs derived variants (gap-shifted / SNP / inversion) | `-l` ± `-R N` | D 50,000→0 (gap-shift), 10 (SNP), 7,182 (inversion) |
 
 The `D` figures are derived from the reported LCS length `p` via
 `D = m + n − 2p`; `m` and `n` are the two record lengths.

@@ -284,8 +284,9 @@ Two demonstrations, each a pair of related FASTA sequences, each producing a
 CIGAR (`-G`) report:
 
 1. **Assembly gaps** — human chr21 (hg38, 14.2% `N`) against derived variants
-   (SNP-only, gap-shifted, one inversion).  Shows `-R N` condensing gap *length*
-   to gap *presence* (alignment vs. LCS similarity).
+   (SNP-only, gap-shifted, one inversion) on a 110 Kbp window around the first
+   50 Kbp assembly gap (hg38 `chr21:5,136,246-5,246,246`).  Shows `-R N`
+   condensing gap *length* to gap *presence*.
 2. **Cross-species** — human chr21 against chimp chr21 (panTro6): a 100 Kbp
    orthologous window, hg38 `chr21:34,450,001-34,550,000` ↔ panTro6
    `chr21:21,027,455-21,127,206`, ~1.4–2.6% divergent (single-copy, no
@@ -325,8 +326,9 @@ routes reconstruction to RickSpace for exactly this reason.
 - The **hard CIGAR** — RickSpace on the cross-species window (linear space).  A
   300 bp excerpt, `64=1D1I4=1D1I34=1D1I21=1D1I145=1D1I14=1D1I12=`, parses to 294
   matches, 6 deletions, and 6 insertions — reference and query each sum to 300.
-- **`-R N`** — the gap-shifted pair collapses to gap-*presence* differences;
-  gap length is noise, gap presence is signal.
+- **`-R N`** — on the gap-shifted pair `D` collapses 50,000 → 0 (gap length →
+  presence); on the SNP and inversion pairs `D` is unchanged (10 and 7,182), so
+  gap length is noise while gap presence and real differences are signal.
 
 ### 4.5 Full potential
 
