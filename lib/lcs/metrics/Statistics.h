@@ -36,18 +36,18 @@ namespace lcs::metrics {
   public:
     Algorithm algorithm = Algorithm::Matches;
 
-    std::uint64_t matches = 0;            // r: Hunt-Szymanski match-list magnitude
-    std::uint64_t records = 0;            // d: RickTime dominant matches recorded
-    std::uint64_t candidates = 0;         // RickSpace dominant matches emitted
-    std::uint64_t rows = 0;               // RickSpace diagonal sweep steps
-    std::uint64_t contours = 0;           // RickSpace contour sweeps
-    std::uint64_t symbols = 0;            // s: distinct symbols
-    std::uint64_t trimmed = 0;            // prefix + suffix symbols stripped by Affix Trimming
-    std::string label1;                   // first input label, for -v reporting
-    std::string label2;                   // second input label, for -v reporting
-    std::string chainLabel;               // chain file label, for -v reporting
-    std::uint64_t edits = 0;              // D: Myers edit distance (insertions + deletions)
-    std::uint64_t elapsedMicroseconds = 0;// Compare() elapsed time
+    std::uint64_t matches = 0;          // r: Hunt-Szymanski match-list magnitude
+    std::uint64_t records = 0;          // d: RickTime dominant matches recorded
+    std::uint64_t candidates = 0;       // RickSpace dominant matches emitted
+    std::uint64_t rows = 0;             // RickSpace diagonal sweep steps
+    std::uint64_t contours = 0;         // RickSpace contour sweeps
+    std::uint64_t symbols = 0;          // s: distinct symbols
+    std::uint64_t trimmed = 0;          // prefix + suffix symbols stripped by Affix Trimming
+    std::string label1;                 // first input label, for -v reporting
+    std::string label2;                 // second input label, for -v reporting
+    std::string chainLabel;             // chainfile label, for -v reporting
+    std::uint64_t edits = 0;            // D: Myers edit distance (insertions + deletions)
+    std::uint64_t elapsedMicroseconds = 0;  // Compare() elapsed time
 
     // The salient work count for the algorithm that produced these statistics.
     std::uint64_t Operations() const {
@@ -60,7 +60,7 @@ namespace lcs::metrics {
         return candidates;
       case Algorithm::RickTime:
         return records;
-      default:                            // Matches (Hunt-Szymanski)
+      default:                          // Matches (Hunt-Szymanski)
         return matches;
       }
     }

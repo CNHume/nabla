@@ -41,10 +41,10 @@ using formatters::Format;
 
 namespace {
   constexpr const char* usageSynopsis =
-    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-C] [-E <encoding>] "
-    "[-F] [-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] [-P] [-q <record_id>] "
-    "[-Q] [-r <record_id>] [-R <symbols>] [-s <suffix>] [-t <tabsize>] [-T] [-u] "
-    "[-v] [-V] [-w] [-X] [-y] [-Y <width>] file1 file2";
+    "Usage: nabla [-a <affix>] [-A <a|d|m|s|t>] [-b] [-B] [-c chainfile] [-C] "
+    "[-E <encoding>] [-F] [-G] [-h] [-H] [-i] [-j <join>] [-l] [-p <prefix>] "
+    "[-P] [-q <record_id>] [-Q] [-r <record_id>] [-s <suffix>] [-t <tabsize>] "
+    "[-T] [-u] [-v] [-V] [-w] [-X] [-y] [-Y <width>] file1 file2";
 
   // -u default context
   constexpr uint32_t edit_context_affix = 3;
@@ -184,7 +184,7 @@ namespace cli {
         }
         break;
 
-        case 'c':                       // the chain file switch
+        case 'c':                       // the chainfile switch
         {
           const char* filename = nullptr;
           if (len > 2)                  // whitespace optional
