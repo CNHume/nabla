@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Wed Dec 16 18:00:22 2026 -->
+<!-- CreationDate: Wed Dec 16 18:31:08 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -298,6 +298,23 @@ afterwards.</p> </td></tr>
 <p>Ignore the 25 Unicode White_Space code points. Condense
 runs to single spaces as with <b>-b</b>, which this option
 implies. Requires text mode (-T, -F, or -Q).</p></td></tr>
+</table>
+
+<p style="margin-left:9%;"><b>-c</b> <i>chainfile</i></p>
+
+<p style="margin-left:18%;">Anchor the comparison on the
+UCSC chain-format alignment skeleton in <i>chainfile</i>:
+blocks are treated as exact matches, gaps are compared with
+the selected algorithm, and the regions no chain covers are
+treated as non-homologous. Requires FASTA mode (<b>-F</b>,
+or <b>-q</b> / <b>-r</b> which imply <b>-F</b>). The
+chain&rsquo;s target must match <i>file1</i> (the reference)
+and its query must match <i>file2</i> (the query), by name
+and size. Incompatible with <b>-b</b>, <b>-B</b>, and
+<b>-R</b>.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
 <td width="9%"></td>
 <td width="3%">
@@ -891,6 +908,13 @@ condensing</p>
 once: <br>
 nabla -F -l -R N gap5n.fna gap2n.fna</p>
 
+<p style="margin-left:9%;">Anchor a cross-species
+comparison on a UCSC chain file, emitting the <br>
+CIGAR:</p>
+
+<p style="margin-left:18%;">nabla -F -G -c
+panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa</p>
+
 <p style="margin-left:9%;">Compare one record from the
 variants .fna archive: the &quot;100&quot; reference <br>
 vs a FASTA .seq query,</p>
@@ -936,6 +960,10 @@ fox jumped&quot; &quot;over the lazy brown dog&quot;</p>
 algorithms and their performance bounds are described in
 <i>LCS Algorithms.md</i> and <i>LCS Performance.md</i> in
 the project documentation.</p>
+
+<p style="margin-left:9%; margin-top: 1em">The UCSC chain
+format used by <b>-c</b> is documented at:
+<a href="https://genome.ucsc.edu/goldenPath/help/chain.html">https://genome.ucsc.edu/goldenPath/help/chain.html</a></p>
 
 <p style="margin-left:9%; margin-top: 1em">The
 authoritative list of the 25 Unicode White_Space code points

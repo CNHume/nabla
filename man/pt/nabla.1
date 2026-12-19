@@ -118,6 +118,15 @@ Ignora os 25 pontos de código Unicode White_Space. Condensa as sequências em
 espaços simples, como em \fB\-b\fP, o que esta opção implica. Requer o modo de
 texto (\-T, \-F ou \-Q).
 .TP 
+\fB\-c\fP\fI chainfile\fP
+Anchor the comparison on the UCSC chain\-format alignment skeleton in
+\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
+the selected algorithm, and the regions no chain covers are treated as
+non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
+\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
+query must match \fIfile2\fP (the query), by name and size.  Incompatible with
+\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+.TP 
 \fB\-C\fP
 Imprime a correspondência (os registros comuns, coincidentes) em vez das
 diferenças.
@@ -401,6 +410,13 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
+Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+.nf
+.RS
+nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+.RE
+.fi
+.TP 
 Compara um registro do arquivo de variantes .fna: a referência "100" versus uma consulta FASTA .seq,
 gravando o alinhamento CIGAR em um arquivo:
 .nf
@@ -439,9 +455,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 Os algoritmos de LCS e seus limites de desempenho são descritos em \fILCS Algorithms.md\fP e \fILCS Performance.md\fP na documentação do projeto.
 .PP
-A lista autoritativa dos 25 pontos de código Unicode White_Space ignorados
-por \fB\-B\fP é a propriedade White_Space do Banco de Dados de Caracteres
-Unicode:
+The UCSC chain format used by \fB\-c\fP is documented at:
+.nh
+.UR https://genome.ucsc.edu/goldenPath/help/chain.html
+.UE
+.hy
+.PP
+The authoritative list of the 25 Unicode White_Space code points ignored by
+\fB\-B\fP is the White_Space property of the Unicode Character Database:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

@@ -149,6 +149,29 @@ as with
 .BR -b ,
 which this option implies.  Requires text mode (-T, -F, or -Q).
 .TP
+.BI \-c " chainfile"
+Anchor the comparison on the UCSC chain-format alignment skeleton in
+.IR chainfile :
+blocks are treated as exact matches, gaps are compared with the selected
+algorithm, and the regions no chain covers are treated as non-homologous.
+Requires FASTA mode
+.RB ( -F ,
+or
+.B -q
+/
+.B -r
+which imply
+.BR -F ).
+The chain's target must match
+.I file1
+(the reference) and its query must match
+.I file2
+(the query), by name and size.  Incompatible with
+.BR -b ,
+.BR -B ,
+and
+.BR -R .
+.TP
 .B -C
 Print the (the common, matching record) correspondence instead of differences.
 .TP
@@ -542,6 +565,13 @@ nabla -F -l -R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP
+Anchor a cross-species comparison on a UCSC chain file, emitting the CIGAR:
+.nf
+.RS
+nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+.RE
+.fi
+.TP
 Compare one record from the variants .fna archive: the "100" reference vs a FASTA .seq query,
 writing the CIGAR alignment to a file:
 .nf
@@ -584,6 +614,14 @@ The LCS algorithms and their performance bounds are described in
 and
 .I "LCS Performance.md"
 in the project documentation.
+.PP
+The UCSC chain format used by
+.B -c
+is documented at:
+.nh
+.UR https://genome.ucsc.edu/goldenPath/help/chain.html
+.UE
+.hy
 .PP
 The authoritative list of the 25 Unicode White_Space code points ignored by
 .B -B

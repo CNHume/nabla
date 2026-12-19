@@ -654,6 +654,25 @@
           },
           {
             "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are treated as exact matches, gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
             "name": "C"
           }
         ]
@@ -1996,6 +2015,48 @@
           },
           {
             "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "Anchor a cross-species comparison on a UCSC chain file, emitting the CIGAR:",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
             "name": "compare-one-record-from-the-variants-fna-archive-the-100-reference-vs-a-fasta-seq-query"
           },
           {
@@ -2280,8 +2341,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database:",
-      "updated": "2026-12-12T16:27:20.851791+00:00",
+      "message": "The UCSC chain format used by B<-c> is documented at:",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -2299,8 +2360,46 @@
       },
       "isLiteral": true,
       "locale": "en_US",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "5"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_US",
+      "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database:",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "updatedBy": "cnhume"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "6"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "en_US",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:27:20.851791+00:00",
+      "updated": "2026-12-19T23:28:18.415184+00:00",
       "updatedBy": "cnhume"
     },
     {

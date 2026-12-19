@@ -112,6 +112,15 @@ RickTime (1995)।  \fB\-Ad\fP অথবা \fB\-A d\fP যেকোনোটি
 স্পেসে ঘনীভূত করে, যা এই বিকল্পটি বোঝায়। টেক্সট মোড প্রয়োজন (\-T, \-F, বা
 \-Q)।
 .TP 
+\fB\-c\fP\fI chainfile\fP
+Anchor the comparison on the UCSC chain\-format alignment skeleton in
+\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
+the selected algorithm, and the regions no chain covers are treated as
+non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
+\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
+query must match \fIfile2\fP (the query), by name and size.  Incompatible with
+\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+.TP 
 \fB\-C\fP
 পার্থক্যগুলোর পরিবর্তে (সাধারণ, মিল রেকর্ডের) সঙ্গতি মুদ্রণ করুন।
 .TP 
@@ -383,6 +392,13 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
+Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+.nf
+.RS
+nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+.RE
+.fi
+.TP 
 ভ্যারিয়েন্ট .fna আর্কাইভের একটি রেকর্ড তুলনা করুন: "100" রেফারেন্স বনাম একটি FASTA .seq কোয়েরি,
 CIGAR অ্যালাইনমেন্ট একটি ফাইলে লিখে:
 .nf
@@ -421,8 +437,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS অ্যালগরিদমগুলো এবং তাদের কর্মক্ষমতা সীমা \fILCS Algorithms.md\fP এবং \fILCS Performance.md\fP\-এ প্রকল্পের ডকুমেন্টেশনে বর্ণিত আছে।
 .PP
-\fB\-B\fP দ্বারা উপেক্ষিত ২৫টি ইউনিকোড White_Space কোড পয়েন্টের প্রামাণিক
-তালিকা হলো ইউনিকোড ক্যারেক্টার ডেটাবেসের White_Space বৈশিষ্ট্য:
+The UCSC chain format used by \fB\-c\fP is documented at:
+.nh
+.UR https://genome.ucsc.edu/goldenPath/help/chain.html
+.UE
+.hy
+.PP
+The authoritative list of the 25 Unicode White_Space code points ignored by
+\fB\-B\fP is the White_Space property of the Unicode Character Database:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE
