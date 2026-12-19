@@ -338,6 +338,12 @@ A single 5 Mbp cross-species window (D = 235,524, 2.4% divergent; 2 h 32 min,
 concrete case of the recording-budget fallback that `-Aa` performs
 automatically.
 
+At full chromosome the pair is out of RickSpace's reach (~22 days), but the
+liftOver chain already localizes the 13.5 Mbp length difference; anchoring on
+its 54,207 blocks and running the engines only on the inter-block gaps computes
+`D ≈ 16 M` in ~4 minutes — an ~8,000× reduction (the ~2.8% over-count vs. a
+direct window measure is the chain's block-boundary granularity).
+
 ## 5. Discussion
 
 *Placeholder.*
