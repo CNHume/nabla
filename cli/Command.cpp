@@ -26,8 +26,8 @@
 #include "SuspectDash.h"
 #include "Version.h"
 
-#include <cerrno>                       // for errno
-#include <cstdlib>                      // for EXIT_SUCCESS, exit, strtoul
+#include <charconv>                     // for from_chars
+#include <cstdlib>                      // for EXIT_SUCCESS, exit
 #include <cstring>                      // for strlen
 #include <format>                       // for format
 #include <iostream>                     // for cout
@@ -57,18 +57,16 @@ namespace cli {
   }
 
   uint32_t Command::parse_uint32(const char* s, const string& name) {
-    char* pEnd;
     //
-    // Reset errno before strtoul(): strtoul() sets errno only on failure and
-    // leaves it unchanged on success, so a stale non-zero errno left by an
-    // earlier call (such as setlocale()) would otherwise make a valid numeric
-    // argument look like an overflow error.
+    // std::from_chars parses only digits: leading whitespace, a sign, and the
+    // empty string are all rejected, and overflow sets result_out_of_range.
     //
-    errno = 0;
-    auto result = strtoul(s, &pEnd, 10);
-    if (errno != 0 || *pEnd != '\0' || result > UINT32_MAX)
+    std::uint32_t value = 0;
+    const auto last = s + strlen(s);
+    auto [ptr, ec] = std::from_chars(s, last, value);
+    if (ec != std::errc() || ptr != last)
       throw invalid_argument(arg_msg(s, name));
-    return (uint32_t)result;
+    return value;
   }
 
   //
