@@ -61,10 +61,10 @@ namespace cli {
     // std::from_chars parses only digits: leading whitespace, a sign, and the
     // empty string are all rejected, and overflow sets result_out_of_range.
     //
-    std::uint32_t value = 0;
+    uint32_t value = 0;
     const auto last = s + strlen(s);
-    auto [ptr, ec] = std::from_chars(s, last, value);
-    if (ec != std::errc() || ptr != last)
+    auto [ptr, ec] = from_chars(s, last, value);
+    if (ec != errc() || ptr != last)
       throw invalid_argument(arg_msg(s, name));
     return value;
   }
