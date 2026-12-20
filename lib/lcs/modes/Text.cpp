@@ -269,7 +269,7 @@ namespace lcs::modes {
           inRun = false;
         }
       };
-      for (std::uint64_t i = 0; i < size; ++i) {
+      for (std::size_t i = 0; i < (std::size_t)size; ++i) {
         if (equal(
           s1[(size_t)segment.refStart + i], s2[(size_t)segment.queryStart + i])) {
           if (!inRun) {
