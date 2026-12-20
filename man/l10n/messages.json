@@ -4443,14 +4443,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "en_GB",
       "message": "The authoritative list of the 25 Unicode White_Space code points ignored by B<-B> is the White_Space property of the Unicode Character Database:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -6494,14 +6494,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "es",
       "message": "La lista autorizada de los 25 puntos de código White_Space de Unicode que ignora B<-B> es la propiedad White_Space de la base de datos de caracteres Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -60883,14 +60883,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "am",
       "message": "በ B<-B> የሚታለፉት 25ቱ የዩኒኮድ White_Space ኮድ ነጥቦች ሥልጣናዊ ዝርዝር የዩኒኮድ የቁምፊ ዳታቤዝ White_Space ባሕርይ ነው፦",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -60921,14 +60921,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ar",
       "message": "القائمة المرجعية لنقاط ترميز Unicode White_Space الخمس والعشرين التي يتجاهلها B<-B> هي خاصية White_Space في قاعدة بيانات رموز يونيكود:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -60959,14 +60959,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "bn",
       "message": "B<-B> দ্বারা উপেক্ষিত ২৫টি ইউনিকোড White_Space কোড পয়েন্টের প্রামাণিক তালিকা হলো ইউনিকোড ক্যারেক্টার ডেটাবেসের White_Space বৈশিষ্ট্য:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -60997,14 +60997,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "cs",
       "message": "Závazným seznamem 25 kódových bodů Unicode White_Space ignorovaných volbou B<-B> je vlastnost White_Space v databázi znaků Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61035,14 +61035,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "de",
       "message": "Die maßgebliche Liste der 25 von B<-B> ignorierten Unicode White_Space-Codepunkte ist die White_Space-Eigenschaft der Unicode-Zeichendatenbank:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61073,14 +61073,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "el",
       "message": "Η αυθεντική λίστα των 25 σημείων κώδικα Unicode White_Space που αγνοούνται από το B<-B> είναι η ιδιότητα White_Space της Βάσης Δεδομένων Χαρακτήρων Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61111,14 +61111,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "fa",
       "message": "فهرست معتبر نقاط کد ۲۵گانهٔ Unicode White_Space که توسط B<-B> نادیده گرفته می‌شوند، ویژگی White_Space در پایگاه دادهٔ نویسه‌های Unicode است:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61149,14 +61149,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "fr",
       "message": "La liste de référence des 25 points de code Unicode White_Space ignorés par B<-B> est la propriété White_Space de la base de données de caractères Unicode :",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61187,14 +61187,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "hi",
       "message": "B<-B> द्वारा उपेक्षित 25 यूनिकोड White_Space कोड बिंदुओं की प्रामाणिक सूची यूनिकोड कैरेक्टर डेटाबेस की White_Space प्रॉपर्टी है:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61225,14 +61225,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "id",
       "message": "Daftar otoritatif dari 25 titik kode Unicode White_Space yang diabaikan oleh B<-B> adalah properti White_Space pada Basis Data Karakter Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61263,14 +61263,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "it",
       "message": "L'elenco autorevole dei 25 punti di codice Unicode White_Space ignorati da B<-B> è la proprietà White_Space del database dei caratteri Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61301,14 +61301,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ja",
       "message": "B<-B> によって無視される 25 個の Unicode White_Space コードポイントの正式な一覧は、Unicode 文字データベースの White_Space プロパティです:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61339,14 +61339,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ko",
       "message": "B<-B>가 무시하는 25개 Unicode White_Space 코드 포인트의 공식 목록은 유니코드 문자 데이터베이스(Unicode Character Database)의 White_Space 속성입니다:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61377,14 +61377,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "mr",
       "message": "B<-B> द्वारे दुर्लक्षित केलेल्या 25 युनिकोड White_Space कोड बिंदूंची अधिकृत यादी म्हणजे युनिकोड वर्ण डेटाबेसचा White_Space गुणधर्म:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61415,14 +61415,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "nl",
       "message": "De gezaghebbende lijst van de 25 Unicode White_Space-codepunten die door B<-B> worden genegeerd, is de White_Space-eigenschap van de Unicode Character Database:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61453,14 +61453,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "pl",
       "message": "Miarodajna lista 25 punktów kodowych Unicode White_Space ignorowanych przez B<-B> to właściwość White_Space bazy danych znaków Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61491,14 +61491,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "pt",
       "message": "A lista autoritativa dos 25 pontos de código Unicode White_Space ignorados por B<-B> é a propriedade White_Space do Banco de Dados de Caracteres Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61529,14 +61529,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ro",
       "message": "Lista autoritară a celor 25 de puncte de cod Unicode White_Space ignorate de B<-B> este proprietatea White_Space din Baza de date de caractere Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61567,14 +61567,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ru",
       "message": "Авторитетным списком 25 кодовых точек Unicode White_Space, игнорируемых опцией B<-B>, является свойство White_Space из Базы данных символов Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61605,14 +61605,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ta",
       "message": "B<-B> புறக்கணிக்கும் 25 யூனிகோட் White_Space குறியீட்டுப் புள்ளிகளின் அதிகாரப்பூர்வ பட்டியல் யூனிகோட் எழுத்துத் தரவுத்தளத்தின் White_Space பண்பாகும்:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61643,14 +61643,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "th",
       "message": "รายการอย่างเป็นทางการของโค้ดพอยต์ Unicode White_Space ทั้ง 25 ตัวที่ B<-B> ละเว้น คือพร็อพเพอร์ตี้ White_Space ในฐานข้อมูลอักขระยูนิโคด:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61681,14 +61681,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "tr",
       "message": "B<-B> tarafından yok sayılan 25 Unicode White_Space kod noktasının yetkin listesi, Unicode Karakter Veritabanı'nın White_Space özelliğidir:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61719,14 +61719,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "uk",
       "message": "Авторитетним списком 25 кодових точок Unicode White_Space, які ігнорує B<-B>, є властивість White_Space Бази даних символів Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61757,14 +61757,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "ur",
       "message": "B<-B> کے ذریعے نظر انداز کیے جانے والے 25 یونیکوڈ White_Space کوڈ پوائنٹس کی مستند فہرست یونیکوڈ کریکٹر ڈیٹابیس کی White_Space خصوصیت ہے:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61795,14 +61795,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "vi",
       "message": "Danh sách chính thức của 25 điểm mã Unicode White_Space bị B<-B> bỏ qua là thuộc tính White_Space của Cơ sở dữ liệu ký tự Unicode:",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61833,14 +61833,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "zh_CN",
       "message": "被 B<-B> 忽略的 25 个 Unicode White_Space 码点的权威列表，是 Unicode 字符数据库（Unicode Character Database）中的 White_Space 属性：",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61871,14 +61871,14 @@
           },
           {
             "type": "paragraph",
-            "name": "3"
+            "name": "5"
           }
         ]
       },
       "isLiteral": false,
       "locale": "zh_TW",
       "message": "B<-B> 所忽略之 25 個 Unicode White_Space 碼位的權威清單，即 Unicode 字元資料庫的 White_Space 屬性：",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61890,14 +61890,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "am",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61909,14 +61909,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ar",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61928,14 +61928,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "bn",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61947,14 +61947,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "cs",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61966,14 +61966,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "de",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -61985,14 +61985,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "el",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62004,14 +62004,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "en_GB",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62023,14 +62023,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "es",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62042,14 +62042,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "fa",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62061,14 +62061,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "fr",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62080,14 +62080,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "hi",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62099,14 +62099,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "id",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62118,14 +62118,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "it",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62137,14 +62137,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ja",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62156,14 +62156,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ko",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62175,14 +62175,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "mr",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62194,14 +62194,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "nl",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62213,14 +62213,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "pl",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62232,14 +62232,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "pt",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62251,14 +62251,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ro",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62270,14 +62270,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ru",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62289,14 +62289,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ta",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62308,14 +62308,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "th",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62327,14 +62327,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "tr",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62346,14 +62346,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "uk",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62365,14 +62365,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "ur",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62384,14 +62384,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "vi",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62403,14 +62403,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "zh_CN",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -62422,14 +62422,14 @@
           },
           {
             "type": "paragraph",
-            "name": "4"
+            "name": "6"
           }
         ]
       },
       "isLiteral": true,
       "locale": "zh_TW",
       "message": "E<.UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt> E<.UE>",
-      "updated": "2026-12-12T16:29:10.672635+00:00",
+      "updated": "2026-12-20T00:05:38.205976+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68172,6 +68172,2877 @@
       "locale": "zh_TW",
       "message": "nabla -F -G ecoli_mg1655_400K.seq ecoli_mg1655.seq\n",
       "updated": "2026-12-16T18:29:27.357879+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "am",
+      "message": "በI<chainfile> ውስጥ ባለው የUCSC chain-ፎርማት አሰላለፍ አጽም ላይ ንጽጽሩን አስተካክል፦ ብሎኮች እንደ ትክክለኛ ተዛማጅ ይወሰዳሉ፣ ክፍተቶች በተመረጠው ስልተ-ቀመር ይነጻጸራሉ፣ ምንም ሰንሰለት ያልሸፈናቸው ክልሎች ደግሞ ተመሳሳይ-አልባ ተደርገው ይወሰዳሉ። FASTA ሁነታ ያስፈልጋል (B<-F>፣ ወይም B<-q> / B<-r> ማለት B<-F>ን ያመለክታሉ)። የሰንሰለቱ ዒላማ ከI<file1> (ማጣቀሻው) እና ጥያቄው ከI<file2> (ጥያቄው) ጋር በስም እና በመጠን መዛመድ አለበት። ከB<-b>፣ B<-B> እና B<-R> ጋር አይጣመርም።",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "am",
+      "message": "የአንድ ዝርያ-አቋራጭ ንጽጽርን በUCSC chain ፋይል ላይ አስተካክለው CIGARን ማውጣት፦",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "am",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "am",
+      "message": "በB<-c> የሚጠቀመው የUCSC chain ፎርማት በሚከተለው ተመዝግቧል፦",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "am",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ar",
+      "message": "اربط المقارنة بهيكل المحاذاة بصيغة chain من UCSC في I<chainfile>: تُعامل الكتل كمطابقات تامة، وتُقارن الفجوات بالخوارزمية المختارة، وتُعامل المناطق التي لا يغطيها أي chain على أنها غير متجانسة. يتطلب وضع FASTA (B<-F>، أو B<-q> / B<-r> اللذان يعنيان B<-F>). يجب أن يطابق هدف chain الملف I<file1> (المرجع) ويطابق استعلامه I<file2> (الاستعلام) بالاسم والحجم. غير متوافق مع B<-b> وB<-B> وB<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ar",
+      "message": "اربط مقارنة بين الأنواع بملف chain من UCSC، مع إخراج CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ar",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ar",
+      "message": "يُوثَّق تنسيق chain الخاص بـUCSC الذي يستخدمه B<-c> في:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ar",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "bn",
+      "message": "I<chainfile>-এ থাকা UCSC chain-ফরম্যাট অ্যালাইনমেন্ট কঙ্কালের উপর তুলনাটি নোঙর করুন: ব্লকগুলিকে সঠিক মিল হিসেবে গণ্য করা হয়, ফাঁকগুলি নির্বাচিত অ্যালগরিদম দিয়ে তুলনা করা হয়, এবং কোনো chain যে অঞ্চলগুলিকে আবৃত করে না সেগুলিকে অ-সমস্থানিক হিসেবে গণ্য করা হয়। FASTA মোড প্রয়োজন (B<-F>, অথবা B<-q> / B<-r> যা B<-F>-কে বোঝায়)। chain-এর লক্ষ্য অবশ্যই I<file1> (রেফারেন্স) এবং এর ক্যোয়ারি I<file2> (ক্যোয়ারি)-এর সাথে নাম ও আকারে মিলতে হবে। B<-b>, B<-B> এবং B<-R>-এর সাথে বেমানান।",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "bn",
+      "message": "একটি UCSC chain ফাইলের উপর একটি ক্রস-প্রজাতি তুলনা নোঙর করুন, CIGAR নির্গত করুন:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "bn",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "bn",
+      "message": "B<-c> দ্বারা ব্যবহৃত UCSC chain ফরম্যাটটি নথিভুক্ত করা হয়েছে:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "bn",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "cs",
+      "message": "Ukotví porovnání na kostře zarovnání formátu chain UCSC v I<chainfile>: bloky se berou jako přesné shody, mezery se porovnávají zvoleným algoritmem a oblasti, které žádný chain nepokrývá, se berou jako nehomologické. Vyžaduje režim FASTA (B<-F>, nebo B<-q> / B<-r>, které znamenají B<-F>). Cíl chainu se musí shodovat s I<file1> (referencí) a jeho dotaz s I<file2> (dotazem) jménem i velikostí. Nekompatibilní s B<-b>, B<-B> a B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "cs",
+      "message": "Ukotvěte mezidruhové porovnání na soubor chain UCSC a vydejte CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "cs",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "cs",
+      "message": "Formát chain UCSC používaný volbou B<-c> je popsán na:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "cs",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "de",
+      "message": "Verankere den Vergleich am UCSC-chain-Alignment-Skelett in I<chainfile>: Blöcke werden als exakte Übereinstimmungen behandelt, Lücken werden mit dem gewählten Algorithmus verglichen, und Bereiche, die kein chain abdeckt, werden als nicht-homolog behandelt. Erfordert den FASTA-Modus (B<-F> oder B<-q> / B<-r>, die B<-F> implizieren). Das Ziel des chain muss mit I<file1> (der Referenz) und seine Abfrage mit I<file2> (der Abfrage) in Name und Größe übereinstimmen. Unvereinbar mit B<-b>, B<-B> und B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "de",
+      "message": "Verankere einen artenübergreifenden Vergleich an einer UCSC-chain-Datei und gib den CIGAR aus:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "de",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "de",
+      "message": "Das von B<-c> verwendete UCSC-chain-Format ist dokumentiert unter:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "de",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "el",
+      "message": "Αγκύρωσε τη σύγκριση στον σκελετό στοίχισης μορφής chain του UCSC στο I<chainfile>: τα μπλοκ αντιμετωπίζονται ως ακριβείς αντιστοιχίες, τα κενά συγκρίνονται με τον επιλεγμένο αλγόριθμο και οι περιοχές που δεν καλύπτει κανένα chain αντιμετωπίζονται ως μη ομόλογες. Απαιτεί λειτουργία FASTA (B<-F>, ή B<-q> / B<-r> που υπονοούν B<-F>). Ο στόχος του chain πρέπει να ταιριάζει με το I<file1> (την αναφορά) και το ερώτημά του με το I<file2> (το ερώτημα) κατά όνομα και μέγεθος. Ασύμβατο με B<-b>, B<-B> και B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "el",
+      "message": "Αγκύρωσε μια διαειδική σύγκριση σε ένα αρχείο chain του UCSC, εκπέμποντας το CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "el",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "el",
+      "message": "Η μορφή chain του UCSC που χρησιμοποιεί το B<-c> τεκμηριώνεται στη διεύθυνση:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "el",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_GB",
+      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are treated as exact matches, gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_GB",
+      "message": "Anchor a cross-species comparison on a UCSC chain file, emitting the CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "en_GB",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "en_GB",
+      "message": "The UCSC chain format used by B<-c> is documented at:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "en_GB",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "es",
+      "message": "Ancla la comparación en el esqueleto de alineación de formato chain de UCSC en I<chainfile>: los bloques se tratan como coincidencias exactas, los huecos se comparan con el algoritmo seleccionado y las regiones que ninguna chain cubre se tratan como no homólogas. Requiere el modo FASTA (B<-F>, o B<-q> / B<-r>, que implican B<-F>). El objetivo de la chain debe coincidir con I<file1> (la referencia) y su consulta con I<file2> (la consulta), por nombre y tamaño. Incompatible con B<-b>, B<-B> y B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "es",
+      "message": "Ancla una comparación entre especies en un archivo chain de UCSC, emitiendo el CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "es",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "es",
+      "message": "El formato chain de UCSC que utiliza B<-c> está documentado en:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "es",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fa",
+      "message": "مقایسه را بر اسکلت همترازی قالب chain یوسیاسسی در I<chainfile> لنگر کنید: بلوکها تطابق دقیق شمرده میشوند، شکافها با الگوریتم برگزیده مقایسه میشوند و ناحیههایی که هیچ chain پوشش نمیدهد ناهمولوگ شمرده میشوند. به حالت FASTA نیاز دارد (B<-F>، یا B<-q> / B<-r> که B<-F> را میرسانند). هدف chain باید با I<file1> (مرجع) و پرسوجوی آن با I<file2> (پرسوجو) از نظر نام و اندازه مطابقت داشته باشد. با B<-b>، B<-B> و B<-R> ناسازگار است.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fa",
+      "message": "یک مقایسه میانگونهای را روی یک فایل chain یوسیاسسی لنگر کنید و CIGAR را صادر کنید:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fa",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fa",
+      "message": "قالب chain یوسیاسسی که B<-c> به کار میگیرد در این نشانی مستند شده است:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fa",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fr",
+      "message": "Ancre la comparaison sur le squelette d'alignement au format chain d'UCSC dans I<chainfile> : les blocs sont traités comme des correspondances exactes, les trous sont comparés avec l'algorithme choisi et les régions qu'aucun chain ne couvre sont traitées comme non homologues. Nécessite le mode FASTA (B<-F>, ou B<-q> / B<-r> qui impliquent B<-F>). La cible du chain doit correspondre à I<file1> (la référence) et sa requête à I<file2> (la requête), par nom et par taille. Incompatible avec B<-b>, B<-B> et B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fr",
+      "message": "Ancre une comparaison inter-espèces sur un fichier chain d'UCSC, en émettant le CIGAR :",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fr",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "fr",
+      "message": "Le format chain d'UCSC utilisé par B<-c> est documenté à l'adresse :",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "fr",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "hi",
+      "message": "I<chainfile> में UCSC chain-प्रारूप संरेखण ढांचे पर तुलना को स्थिर करें: ब्लॉक को सटीक मिलान माना जाता है, अंतराल की तुलना चुने गए एल्गोरिदम से की जाती है, और जिन क्षेत्रों को कोई chain कवर नहीं करता उन्हें अ-समजात माना जाता है। FASTA मोड आवश्यक है (B<-F>, या B<-q> / B<-r> जो B<-F> का संकेत देते हैं)। chain का लक्ष्य I<file1> (संदर्भ) से और उसकी क्वेरी I<file2> (क्वेरी) से नाम और आकार में मेल खाना चाहिए। B<-b>, B<-B> और B<-R> के साथ असंगत।",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "hi",
+      "message": "एक UCSC chain फ़ाइल पर एक अंतर-प्रजाति तुलना को स्थिर करें, CIGAR उत्सर्जित करते हुए:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "hi",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "hi",
+      "message": "B<-c> द्वारा प्रयुक्त UCSC chain प्रारूप यहाँ प्रलेखित है:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "hi",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "id",
+      "message": "Jangkarkan perbandingan pada kerangka penyejajaran format chain UCSC di I<chainfile>: blok diperlakukan sebagai kecocokan persis, celah dibandingkan dengan algoritma terpilih, dan wilayah yang tidak dicakup chain mana pun diperlakukan sebagai non-homolog. Memerlukan mode FASTA (B<-F>, atau B<-q> / B<-r> yang menyiratkan B<-F>). Target chain harus cocok dengan I<file1> (referensi) dan kuerinya dengan I<file2> (kueri), berdasarkan nama dan ukuran. Tidak kompatibel dengan B<-b>, B<-B>, dan B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "id",
+      "message": "Jangkarkan perbandingan lintas spesies pada berkas chain UCSC, mengeluarkan CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "id",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "id",
+      "message": "Format chain UCSC yang digunakan oleh B<-c> didokumentasikan di:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "id",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "it",
+      "message": "Ancora il confronto allo scheletro di allineamento in formato chain di UCSC in I<chainfile>: i blocchi sono trattati come corrispondenze esatte, gli intervalli sono confrontati con l'algoritmo selezionato e le regioni che nessun chain copre sono trattate come non omologhe. Richiede la modalità FASTA (B<-F>, oppure B<-q> / B<-r> che implicano B<-F>). Il target del chain deve corrispondere a I<file1> (il riferimento) e la sua query a I<file2> (la query), per nome e dimensione. Incompatibile con B<-b>, B<-B> e B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "it",
+      "message": "Ancora un confronto tra specie a un file chain di UCSC, emettendo il CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "it",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "it",
+      "message": "Il formato chain di UCSC usato da B<-c> è documentato all'indirizzo:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "it",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ja",
+      "message": "I<chainfile> 内のUCSC chain形式アラインメント骨格に比較を固定する。ブロックは完全一致として扱われ、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（B<-F>、またはB<-F>を意味するB<-q> / B<-r>）。chainのターゲットはI<file1>（リファレンス）と、そのクエリはI<file2>（クエリ）と名前とサイズで一致しなければならない。B<-b>、B<-B>、B<-R>とは併用できない。",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ja",
+      "message": "UCSC chainファイルに種間比較を固定し、CIGARを出力する：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ja",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ja",
+      "message": "B<-c> が使用するUCSC chain形式は次の場所で文書化されている：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ja",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ko",
+      "message": "I<chainfile>의 UCSC chain 형식 정렬 골격에 비교를 고정합니다. 블록은 정확한 일치로 취급되고, 간격은 선택된 알고리즘으로 비교되며, 어떤 chain도 덮지 않는 영역은 비상동으로 취급됩니다. FASTA 모드가 필요합니다 (B<-F>, 또는 B<-F>를 의미하는 B<-q> / B<-r>). chain의 대상은 I<file1>(참조)과, 그 쿼리는 I<file2>(쿼리)와 이름과 크기로 일치해야 합니다. B<-b>, B<-B>, B<-R>과 호환되지 않습니다.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ko",
+      "message": "UCSC chain 파일에 종 간 비교를 고정하고 CIGAR를 출력합니다:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ko",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ko",
+      "message": "B<-c>에서 사용하는 UCSC chain 형식은 다음 위치에 문서화되어 있습니다:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ko",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "mr",
+      "message": "I<chainfile> मधील UCSC chain-स्वरूप संरेखन सांगाड्यावर तुलना नांगरा: ब्लॉक अचूक जुळणी मानले जातात, अंतराची तुलना निवडलेल्या अल्गोरिदमने केली जाते, आणि कोणताही chain व्यापत नाही असे क्षेत्र अ-समरूप मानले जातात. FASTA मोड आवश्यक आहे (B<-F>, किंवा B<-F> सूचित करणारे B<-q> / B<-r>). chain चे लक्ष्य I<file1> (संदर्भ) आणि त्याची क्वेरी I<file2> (क्वेरी) यांच्याशी नावाने आणि आकाराने जुळले पाहिजे. B<-b>, B<-B> आणि B<-R> शी विसंगत.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "mr",
+      "message": "UCSC chain फाईलवर क्रॉस-प्रजाती तुलना नांगरा, CIGAR उत्सर्जित करत:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "mr",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "mr",
+      "message": "B<-c> वापरत असलेले UCSC chain स्वरूप येथे दस्तऐवजीकृत आहे:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "mr",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "nl",
+      "message": "Veranker de vergelijking op het UCSC chain-formaat aligneringsskelet in I<chainfile>: blokken worden als exacte overeenkomsten behandeld, gaten worden met het gekozen algoritme vergeleken en de gebieden die geen chain dekt worden als niet-homoloog behandeld. Vereist de FASTA-modus (B<-F>, of B<-q> / B<-r> die B<-F> impliceren). Het doel van de chain moet overeenkomen met I<file1> (de referentie) en zijn query met I<file2> (de query), op naam en grootte. Onverenigbaar met B<-b>, B<-B> en B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "nl",
+      "message": "Veranker een vergelijking tussen soorten op een UCSC chain-bestand en geef de CIGAR uit:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "nl",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "nl",
+      "message": "Het UCSC chain-formaat dat door B<-c> wordt gebruikt, is gedocumenteerd op:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "nl",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pl",
+      "message": "Zakotwicz porównanie na szkielecie dopasowania formatu chain UCSC w I<chainfile>: bloki są traktowane jako dokładne dopasowania, przerwy porównuje się wybranym algorytmem, a obszary, których żaden chain nie pokrywa, traktuje się jako niehomologiczne. Wymaga trybu FASTA (B<-F> lub B<-q> / B<-r>, które oznaczają B<-F>). Cel chain musi odpowiadać I<file1> (odniesieniu), a jego zapytanie I<file2> (zapytaniu) pod względem nazwy i rozmiaru. Niezgodne z B<-b>, B<-B> i B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pl",
+      "message": "Zakotwicz porównanie międzygatunkowe na pliku chain UCSC, emitując CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pl",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pl",
+      "message": "Format chain UCSC używany przez B<-c> jest udokumentowany pod adresem:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pl",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pt",
+      "message": "Ancora a comparação no esqueleto de alinhamento em formato chain do UCSC em I<chainfile>: os blocos são tratados como correspondências exatas, os vãos são comparados com o algoritmo selecionado e as regiões que nenhum chain cobre são tratadas como não homólogas. Requer o modo FASTA (B<-F>, ou B<-q> / B<-r>, que implicam B<-F>). O alvo do chain deve corresponder a I<file1> (a referência) e sua consulta a I<file2> (a consulta), por nome e tamanho. Incompatível com B<-b>, B<-B> e B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pt",
+      "message": "Ancora uma comparação entre espécies num ficheiro chain do UCSC, emitindo o CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pt",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "pt",
+      "message": "O formato chain do UCSC usado por B<-c> está documentado em:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "pt",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ro",
+      "message": "Ancorează comparația pe scheletul de aliniere în format chain UCSC din I<chainfile>: blocurile sunt tratate ca potriviri exacte, golurile sunt comparate cu algoritmul ales, iar regiunile pe care niciun chain nu le acoperă sunt tratate ca neomoloage. Necesită modul FASTA (B<-F>, sau B<-q> / B<-r> care implică B<-F>). Ținta chain trebuie să corespundă cu I<file1> (referința) și interogarea sa cu I<file2> (interogarea), după nume și dimensiune. Incompatibil cu B<-b>, B<-B> și B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ro",
+      "message": "Ancorează o comparație între specii pe un fișier chain UCSC, emițând CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ro",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ro",
+      "message": "Formatul chain UCSC folosit de B<-c> este documentat la:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ro",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ru",
+      "message": "Привяжите сравнение к каркасу выравнивания формата chain UCSC в I<chainfile>: блоки считаются точными совпадениями, промежутки сравниваются выбранным алгоритмом, а области, не покрытые ни одним chain, считаются негомологичными. Требуется режим FASTA (B<-F> или B<-q> / B<-r>, которые подразумевают B<-F>). Цель chain должна совпадать с I<file1> (эталоном), а её запрос — с I<file2> (запросом) по имени и размеру. Несовместимо с B<-b>, B<-B> и B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ru",
+      "message": "Привяжите межвидовое сравнение к файлу chain UCSC, выводя CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ru",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ru",
+      "message": "Формат chain UCSC, используемый опцией B<-c>, описан по адресу:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ru",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ta",
+      "message": "I<chainfile> இல் உள்ள UCSC chain வடிவ சீரமைப்பு எலும்புக்கூட்டில் ஒப்பீட்டை நங்கூரமிடு: தொகுதிகள் சரியான பொருத்தங்களாகக் கருதப்படுகின்றன, இடைவெளிகள் தேர்ந்தெடுக்கப்பட்ட படிமுறையுடன் ஒப்பிடப்படுகின்றன, எந்த chain-ம் மூடாத பகுதிகள் ஒப்பற்றவையாகக் கருதப்படுகின்றன. FASTA பயன்முறை தேவை (B<-F>, அல்லது B<-F>-ஐக் குறிக்கும் B<-q> / B<-r>). chain-இன் இலக்கு I<file1> (மேற்கோள்) உடனும் அதன் வினவல் I<file2> (வினவல்) உடனும் பெயராலும் அளவாலும் பொருந்த வேண்டும். B<-b>, B<-B>, B<-R> உடன் பொருந்தாது.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ta",
+      "message": "ஒரு UCSC chain கோப்பில் குறுக்கு-இன ஒப்பீட்டை நங்கூரமிட்டு, CIGAR-ஐ வெளியிடு:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ta",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ta",
+      "message": "B<-c> பயன்படுத்தும் UCSC chain வடிவம் இங்கு ஆவணப்படுத்தப்பட்டுள்ளது:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ta",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "th",
+      "message": "ยึดการเปรียบเทียบไว้กับโครงร่างการจัดแนวรูปแบบ chain ของ UCSC ใน I<chainfile>: บล็อกถือเป็นการจับคู่แบบตรงทั้งหมด ช่องว่างถูกเปรียบเทียบด้วยอัลกอริทึมที่เลือก และบริเวณที่ไม่มี chain ใดครอบคลุมถือว่าไม่คล้ายคลึงกัน ต้องใช้โหมด FASTA (B<-F> หรือ B<-q> / B<-r> ซึ่งหมายถึง B<-F>) เป้าหมายของ chain ต้องตรงกับ I<file1> (ข้อมูลอ้างอิง) และคิวรีต้องตรงกับ I<file2> (คิวรี) ทั้งชื่อและขนาด ไม่เข้ากันกับ B<-b>, B<-B> และ B<-R>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "th",
+      "message": "ยึดการเปรียบเทียบข้ามสปีชีส์ไว้กับไฟล์ chain ของ UCSC โดยแสดง CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "th",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "th",
+      "message": "รูปแบบ chain ของ UCSC ที่ B<-c> ใช้ มีเอกสารอธิบายอยู่ที่:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "th",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "tr",
+      "message": "Karşılaştırmayı I<chainfile> içindeki UCSC chain-biçimli hizalama iskeletine sabitleyin: bloklar tam eşleşme olarak ele alınır, boşluklar seçilen algoritmayla karşılaştırılır ve hiçbir chain'in kapsamadığı bölgeler homolog-olmayan olarak ele alınır. FASTA modunu gerektirir (B<-F> veya B<-F> anlamına gelen B<-q> / B<-r>). chain'in hedefi I<file1> (referans) ile ve sorgusu I<file2> (sorgu) ile ad ve boyutça eşleşmelidir. B<-b>, B<-B> ve B<-R> ile uyumsuzdur.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "tr",
+      "message": "Bir UCSC chain dosyasına türler arası karşılaştırmayı sabitleyin ve CIGAR yayınlayın:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "tr",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "tr",
+      "message": "B<-c> tarafından kullanılan UCSC chain biçimi şu adreste belgelenmiştir:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "tr",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "uk",
+      "message": "Прив'яжіть порівняння до каркаса вирівнювання формату chain UCSC у I<chainfile>: блоки вважаються точними збігами, проміжки порівнюються вибраним алгоритмом, а області, не покриті жодним chain, вважаються негомологічними. Потребує режиму FASTA (B<-F> або B<-q> / B<-r>, які означають B<-F>). Мета chain повинна збігатися з I<file1> (еталоном), а її запит — з I<file2> (запитом) за назвою та розміром. Несумісне з B<-b>, B<-B> та B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "uk",
+      "message": "Прив'яжіть міжвидове порівняння до файлу chain UCSC, виводячи CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "uk",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "uk",
+      "message": "Формат chain UCSC, який використовує B<-c>, описано за адресою:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "uk",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ur",
+      "message": "I<chainfile> میں UCSC chain-فارمیٹ سیدھ کے ڈھانچے پر موازنہ لنگر انداز کریں: بلاکس کو درست مماثلت سمجھا جاتا ہے، خلا کا موازنہ منتخب الگورتھم سے کیا جاتا ہے، اور جن علاقوں کو کوئی chain محیط نہیں کرتا انہیں غیر-ہمولوگ سمجھا جاتا ہے۔ FASTA موڈ درکار ہے (B<-F>، یا B<-q> / B<-r> جو B<-F> کا مفہوم دیتے ہیں)۔ chain کا ہدف I<file1> (حوالہ) اور اس کی استفسار I<file2> (استفسار) سے نام اور سائز میں مماثل ہونا چاہیے۔ B<-b>، B<-B> اور B<-R> سے غیر مطابقت رکھتا ہے۔",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ur",
+      "message": "ایک UCSC chain فائل پر ایک بین-انواعی موازنہ لنگر کریں، CIGAR جاری کرتے ہوئے:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ur",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "ur",
+      "message": "B<-c> کے زیر استعمال UCSC chain فارمیٹ اس مقام پر دستاویزی ہے:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "ur",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "vi",
+      "message": "Neo so sánh vào khung căn chỉnh định dạng chain của UCSC trong I<chainfile>: các khối được coi là khớp chính xác, các khoảng trống được so sánh bằng thuật toán đã chọn, và các vùng không có chain nào phủ được coi là không tương đồng. Cần chế độ FASTA (B<-F>, hoặc B<-q> / B<-r> ngụ ý B<-F>). Đích của chain phải khớp với I<file1> (tham chiếu) và truy vấn của nó với I<file2> (truy vấn) theo tên và kích thước. Không tương thích với B<-b>, B<-B> và B<-R>.",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "vi",
+      "message": "Neo một so sánh liên loài vào tệp chain của UCSC, xuất CIGAR:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "vi",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "vi",
+      "message": "Định dạng chain của UCSC mà B<-c> sử dụng được ghi lại tại:",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "vi",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_CN",
+      "message": "将比较锚定在 I<chainfile> 中的 UCSC chain 格式比对骨架上：区块视为完全匹配，间隙用所选算法比较，任何 chain 都未覆盖的区域视为非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目标必须与 I<file1>（参考序列）匹配，其查询必须与 I<file2>（查询序列）按名称和大小匹配。与 B<-b>、B<-B> 和 B<-R> 不兼容。",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_CN",
+      "message": "将跨物种比较锚定在 UCSC chain 文件上，输出 CIGAR：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_CN",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_CN",
+      "message": "B<-c> 使用的 UCSC chain 格式文档见：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_CN",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "options"
+          },
+          {
+            "type": "entry",
+            "name": "c"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_TW",
+      "message": "將比較錨定在 I<chainfile> 中的 UCSC chain 格式比對骨架上：區塊視為完全匹配，間隙用所選演算法比較，任何 chain 都未覆蓋的區域視為非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目標必須與 I<file1>（參考序列）匹配，其查詢必須與 I<file2>（查詢序列）按名稱和大小匹配。與 B<-b>、B<-B> 和 B<-R> 不相容。",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          },
+          {
+            "type": "tag",
+            "name": "text"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_TW",
+      "message": "將跨物種比較錨定在 UCSC chain 檔案上，輸出 CIGAR：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "examples"
+          },
+          {
+            "type": "entry",
+            "name": "anchor-a-cross-species-comparison-on-a-ucsc-chain-file-emitting-the-cigar"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_TW",
+      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "3"
+          }
+        ]
+      },
+      "isLiteral": false,
+      "locale": "zh_TW",
+      "message": "B<-c> 使用的 UCSC chain 格式文件說明見：",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "updatedBy": "agent"
+    },
+    {
+      "id": {
+        "path": [
+          {
+            "type": "section",
+            "name": "see_also"
+          },
+          {
+            "type": "paragraph",
+            "name": "4"
+          }
+        ]
+      },
+      "isLiteral": true,
+      "locale": "zh_TW",
+      "message": "E<.UR https://genome.ucsc.edu/goldenPath/help/chain.html> E<.UE>",
+      "updated": "2026-12-19T23:59:16.660782+00:00",
       "updatedBy": "agent"
     }
   ]

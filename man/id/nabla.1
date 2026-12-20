@@ -112,13 +112,13 @@ tunggal seperti \fB\-b\fP, yang tersirat oleh opsi ini. Memerlukan mode teks
 (\-T, \-F, atau \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+Jangkarkan perbandingan pada kerangka penyejajaran format chain UCSC di
+\fIchainfile\fP: blok diperlakukan sebagai kecocokan persis, celah dibandingkan
+dengan algoritma terpilih, dan wilayah yang tidak dicakup chain mana pun
+diperlakukan sebagai non\-homolog. Memerlukan mode FASTA (\fB\-F\fP, atau \fB\-q\fP /
+\fB\-r\fP yang menyiratkan \fB\-F\fP). Target chain harus cocok dengan \fIfile1\fP
+(referensi) dan kuerinya dengan \fIfile2\fP (kueri), berdasarkan nama dan
+ukuran. Tidak kompatibel dengan \fB\-b\fP, \fB\-B\fP, dan \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Cetak korespondensi (rekaman umum, yang cocok) alih\-alih perbedaan.
@@ -396,7 +396,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+Jangkarkan perbandingan lintas spesies pada berkas chain UCSC, mengeluarkan CIGAR:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -443,14 +443,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 Algoritma LCS dan batas kinerjanya dijelaskan di \fILCS Algorithms.md\fP dan
 \fILCS Performance.md\fP dalam dokumentasi proyek.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+Format chain UCSC yang digunakan oleh \fB\-c\fP didokumentasikan di:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Daftar otoritatif dari 25 titik kode Unicode White_Space yang diabaikan oleh
+\fB\-B\fP adalah properti White_Space pada Basis Data Karakter Unicode:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

@@ -120,13 +120,13 @@ la un singur spațiu, la fel ca \fB\-b\fP, pe care această opțiune o
 implică. Necesită modul text (\-T, \-F sau \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+Ancorează comparația pe scheletul de aliniere în format chain UCSC din
+\fIchainfile\fP: blocurile sunt tratate ca potriviri exacte, golurile sunt
+comparate cu algoritmul ales, iar regiunile pe care niciun chain nu le
+acoperă sunt tratate ca neomoloage. Necesită modul FASTA (\fB\-F\fP, sau \fB\-q\fP /
+\fB\-r\fP care implică \fB\-F\fP). Ținta chain trebuie să corespundă cu \fIfile1\fP
+(referința) și interogarea sa cu \fIfile2\fP (interogarea), după nume și
+dimensiune. Incompatibil cu \fB\-b\fP, \fB\-B\fP și \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Afișează corespondența (înregistrările comune, potrivite) în locul
@@ -412,7 +412,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+Ancorează o comparație între specii pe un fișier chain UCSC, emițând CIGAR:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -457,14 +457,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 Algoritmii LCS și limitele lor de performanță sunt descriși în \fILCS Algorithms.md\fP și \fILCS Performance.md\fP din documentația proiectului.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+Formatul chain UCSC folosit de \fB\-c\fP este documentat la:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Lista autoritară a celor 25 de puncte de cod Unicode White_Space ignorate de
+\fB\-B\fP este proprietatea White_Space din Baza de date de caractere Unicode:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

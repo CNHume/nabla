@@ -113,13 +113,12 @@ LCS एल्गोरिदम निर्दिष्ट करें: \fBa\f
 अंतर्निहित रूप से लागू करता है। इसके लिए पाठ मोड (\-T, \-F, या \-Q) आवश्यक है।
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+\fIchainfile\fP में UCSC chain\-प्रारूप संरेखण ढांचे पर तुलना को स्थिर करें:
+ब्लॉक को सटीक मिलान माना जाता है, अंतराल की तुलना चुने गए एल्गोरिदम से की
+जाती है, और जिन क्षेत्रों को कोई chain कवर नहीं करता उन्हें अ\-समजात माना
+जाता है। FASTA मोड आवश्यक है (\fB\-F\fP, या \fB\-q\fP / \fB\-r\fP जो \fB\-F\fP का संकेत देते
+हैं)। chain का लक्ष्य \fIfile1\fP (संदर्भ) से और उसकी क्वेरी \fIfile2\fP (क्वेरी)
+से नाम और आकार में मेल खाना चाहिए। \fB\-b\fP, \fB\-B\fP और \fB\-R\fP के साथ असंगत।
 .TP 
 \fB\-C\fP
 अंतरों के बजाय (सामान्य, मिलान वाले रिकॉर्ड की) संगति प्रिंट करें।
@@ -390,7 +389,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+एक UCSC chain फ़ाइल पर एक अंतर\-प्रजाति तुलना को स्थिर करें, CIGAR उत्सर्जित करते हुए:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -435,14 +434,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS एल्गोरिदम और उनकी प्रदर्शन सीमाएँ परियोजना दस्तावेज़ीकरण में \fILCS Algorithms.md\fP और \fILCS Performance.md\fP में वर्णित हैं।
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+\fB\-c\fP द्वारा प्रयुक्त UCSC chain प्रारूप यहाँ प्रलेखित है:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP द्वारा उपेक्षित 25 यूनिकोड White_Space कोड बिंदुओं की प्रामाणिक सूची
+यूनिकोड कैरेक्टर डेटाबेस की White_Space प्रॉपर्टी है:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

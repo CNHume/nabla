@@ -93,13 +93,10 @@ LCS アルゴリズムを指定します: \fBa\fP 自動(デフォルト)、\fBd
 (このオプションは \fB\-b\fP を包含します)。テキストモード (\-T、\-F、または \-Q) が必要です。
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+\fIchainfile\fP 内のUCSC
+chain形式アラインメント骨格に比較を固定する。ブロックは完全一致として扱われ、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（\fB\-F\fP、または\fB\-F\fPを意味する\fB\-q\fP
+/
+\fB\-r\fP）。chainのターゲットは\fIfile1\fP（リファレンス）と、そのクエリは\fIfile2\fP（クエリ）と名前とサイズで一致しなければならない。\fB\-b\fP、\fB\-B\fP、\fB\-R\fPとは併用できない。
 .TP 
 \fB\-C\fP
 差分の代わりに、(共通する、一致するレコードの)対応関係を出力します。
@@ -320,7 +317,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+UCSC chainファイルに種間比較を固定し、CIGARを出力する：
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -364,14 +361,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS アルゴリズムとその性能限界については、プロジェクト文書の \fILCS Algorithms.md\fP と \fILCS Performance.md\fP に説明があります。
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+\fB\-c\fP が使用するUCSC chain形式は次の場所で文書化されている：
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP によって無視される 25 個の Unicode White_Space コードポイントの正式な一覧は、Unicode 文字データベースの
+White_Space プロパティです:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

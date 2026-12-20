@@ -116,13 +116,13 @@ RickTime (1995).  Можно указать \fB\-Ad\fP или \fB\-A d\fP.
 \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+Привяжите сравнение к каркасу выравнивания формата chain UCSC в
+\fIchainfile\fP: блоки считаются точными совпадениями, промежутки сравниваются
+выбранным алгоритмом, а области, не покрытые ни одним chain, считаются
+негомологичными. Требуется режим FASTA (\fB\-F\fP или \fB\-q\fP / \fB\-r\fP, которые
+подразумевают \fB\-F\fP). Цель chain должна совпадать с \fIfile1\fP (эталоном), а
+её запрос — с \fIfile2\fP (запросом) по имени и размеру. Несовместимо с \fB\-b\fP,
+\fB\-B\fP и \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Выводить соответствие (общие, совпадающие записи) вместо различий.
@@ -403,7 +403,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+Привяжите межвидовое сравнение к файлу chain UCSC, выводя CIGAR:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -449,14 +449,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 Алгоритмы LCS и их границы производительности описаны в \fILCS Algorithms.md\fP
 и \fILCS Performance.md\fP в документации проекта.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+Формат chain UCSC, используемый опцией \fB\-c\fP, описан по адресу:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Авторитетным списком 25 кодовых точек Unicode White_Space, игнорируемых
+опцией \fB\-B\fP, является свойство White_Space из Базы данных символов Unicode:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

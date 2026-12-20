@@ -108,13 +108,12 @@ Hunt\-Szymanski (1977)، \fBs\fP RickSpace (2000) یا \fBt\fP RickTime (1995).
 متنی نیاز دارد (\-T، \-F، یا \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+مقایسه را بر اسکلت همترازی قالب chain یوسیاسسی در \fIchainfile\fP لنگر کنید:
+بلوکها تطابق دقیق شمرده میشوند، شکافها با الگوریتم برگزیده مقایسه میشوند و
+ناحیههایی که هیچ chain پوشش نمیدهد ناهمولوگ شمرده میشوند. به حالت FASTA نیاز
+دارد (\fB\-F\fP، یا \fB\-q\fP / \fB\-r\fP که \fB\-F\fP را میرسانند). هدف chain باید با
+\fIfile1\fP (مرجع) و پرسوجوی آن با \fIfile2\fP (پرسوجو) از نظر نام و اندازه مطابقت
+داشته باشد. با \fB\-b\fP، \fB\-B\fP و \fB\-R\fP ناسازگار است.
 .TP 
 \fB\-C\fP
 به‌جای تفاوت‌ها، تناظر (رکورد مشترک و مطابق) را چاپ می‌کند.
@@ -383,7 +382,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+یک مقایسه میانگونهای را روی یک فایل chain یوسیاسسی لنگر کنید و CIGAR را صادر کنید:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -428,14 +427,14 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 الگوریتم‌های LCS و کران‌های کارایی آن‌ها در \fILCS Algorithms.md\fP و \fILCS Performance.md\fP در مستندات پروژه شرح داده شده‌اند.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+قالب chain یوسیاسسی که \fB\-c\fP به کار میگیرد در این نشانی مستند شده است:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+فهرست معتبر نقاط کد ۲۵گانهٔ Unicode White_Space که توسط \fB\-B\fP نادیده گرفته
+می‌شوند، ویژگی White_Space در پایگاه دادهٔ نویسه‌های Unicode است:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

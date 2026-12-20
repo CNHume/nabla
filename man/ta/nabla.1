@@ -120,13 +120,13 @@ RickTime (1995).  \fB\-Ad\fP அல்லது \fB\-A d\fP இரண்டி�
 அதைக் குறிக்கிறது. உரை முறை தேவை (\-T, \-F, அல்லது \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+\fIchainfile\fP இல் உள்ள UCSC chain வடிவ சீரமைப்பு எலும்புக்கூட்டில் ஒப்பீட்டை
+நங்கூரமிடு: தொகுதிகள் சரியான பொருத்தங்களாகக் கருதப்படுகின்றன, இடைவெளிகள்
+தேர்ந்தெடுக்கப்பட்ட படிமுறையுடன் ஒப்பிடப்படுகின்றன, எந்த chain\-ம் மூடாத
+பகுதிகள் ஒப்பற்றவையாகக் கருதப்படுகின்றன. FASTA பயன்முறை தேவை (\fB\-F\fP, அல்லது
+\fB\-F\fP\-ஐக் குறிக்கும் \fB\-q\fP / \fB\-r\fP). chain\-இன் இலக்கு \fIfile1\fP (மேற்கோள்)
+உடனும் அதன் வினவல் \fIfile2\fP (வினவல்) உடனும் பெயராலும் அளவாலும் பொருந்த
+வேண்டும். \fB\-b\fP, \fB\-B\fP, \fB\-R\fP உடன் பொருந்தாது.
 .TP 
 \fB\-C\fP
 வேறுபாடுகளுக்குப் பதிலாக (பொதுவான, பொருந்தும் பதிவின்) ஒத்திசைவை அச்சிடவும்.
@@ -418,7 +418,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+ஒரு UCSC chain கோப்பில் குறுக்கு\-இன ஒப்பீட்டை நங்கூரமிட்டு, CIGAR\-ஐ வெளியிடு:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -463,14 +463,15 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS வழிமுறைகளும் அவற்றின் செயல்திறன் வரம்புகளும் திட்ட ஆவணத்தில் உள்ள \fILCS Algorithms.md\fP மற்றும் \fILCS Performance.md\fP இல் விவரிக்கப்பட்டுள்ளன.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+\fB\-c\fP பயன்படுத்தும் UCSC chain வடிவம் இங்கு ஆவணப்படுத்தப்பட்டுள்ளது:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP புறக்கணிக்கும் 25 யூனிகோட் White_Space குறியீட்டுப் புள்ளிகளின்
+அதிகாரப்பூர்வ பட்டியல் யூனிகோட் எழுத்துத் தரவுத்தளத்தின் White_Space
+பண்பாகும்:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

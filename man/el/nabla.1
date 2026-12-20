@@ -118,13 +118,13 @@ RickSpace διαφορετικά.
 επιλογή. Απαιτεί λειτουργία κειμένου (\-T, \-F ή \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+Αγκύρωσε τη σύγκριση στον σκελετό στοίχισης μορφής chain του UCSC στο
+\fIchainfile\fP: τα μπλοκ αντιμετωπίζονται ως ακριβείς αντιστοιχίες, τα κενά
+συγκρίνονται με τον επιλεγμένο αλγόριθμο και οι περιοχές που δεν καλύπτει
+κανένα chain αντιμετωπίζονται ως μη ομόλογες. Απαιτεί λειτουργία FASTA
+(\fB\-F\fP, ή \fB\-q\fP / \fB\-r\fP που υπονοούν \fB\-F\fP). Ο στόχος του chain πρέπει να
+ταιριάζει με το \fIfile1\fP (την αναφορά) και το ερώτημά του με το \fIfile2\fP (το
+ερώτημα) κατά όνομα και μέγεθος. Ασύμβατο με \fB\-b\fP, \fB\-B\fP και \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Εκτυπώνει την αντιστοιχία (τις κοινές, αντιστοιχισμένες εγγραφές) αντί των
@@ -414,7 +414,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+Αγκύρωσε μια διαειδική σύγκριση σε ένα αρχείο chain του UCSC, εκπέμποντας το CIGAR:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -460,14 +460,16 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 Οι αλγόριθμοι LCS και τα όρια απόδοσής τους περιγράφονται στα \fILCS Algorithms.md\fP και \fILCS Performance.md\fP στην τεκμηρίωση του έργου.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+Η μορφή chain του UCSC που χρησιμοποιεί το \fB\-c\fP τεκμηριώνεται στη
+διεύθυνση:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+Η αυθεντική λίστα των 25 σημείων κώδικα Unicode White_Space που αγνοούνται
+από το \fB\-B\fP είναι η ιδιότητα White_Space της Βάσης Δεδομένων Χαρακτήρων
+Unicode:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

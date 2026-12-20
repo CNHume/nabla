@@ -119,13 +119,13 @@ espaços simples, como em \fB\-b\fP, o que esta opção implica. Requer o modo d
 texto (\-T, \-F ou \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+Ancora a comparação no esqueleto de alinhamento em formato chain do UCSC em
+\fIchainfile\fP: os blocos são tratados como correspondências exatas, os vãos
+são comparados com o algoritmo selecionado e as regiões que nenhum chain
+cobre são tratadas como não homólogas. Requer o modo FASTA (\fB\-F\fP, ou \fB\-q\fP
+/ \fB\-r\fP, que implicam \fB\-F\fP). O alvo do chain deve corresponder a \fIfile1\fP
+(a referência) e sua consulta a \fIfile2\fP (a consulta), por nome e
+tamanho. Incompatível com \fB\-b\fP, \fB\-B\fP e \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Imprime a correspondência (os registros comuns, coincidentes) em vez das
@@ -410,7 +410,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+Ancora uma comparação entre espécies num ficheiro chain do UCSC, emitindo o CIGAR:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -455,14 +455,15 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 Os algoritmos de LCS e seus limites de desempenho são descritos em \fILCS Algorithms.md\fP e \fILCS Performance.md\fP na documentação do projeto.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+O formato chain do UCSC usado por \fB\-c\fP está documentado em:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+A lista autoritativa dos 25 pontos de código Unicode White_Space ignorados
+por \fB\-B\fP é a propriedade White_Space do Banco de Dados de Caracteres
+Unicode:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

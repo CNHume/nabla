@@ -112,13 +112,12 @@ LCS अल्गोरिदम निर्दिष्ट करा: \fBa\fP �
 \-F, किंवा \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+\fIchainfile\fP मधील UCSC chain\-स्वरूप संरेखन सांगाड्यावर तुलना नांगरा: ब्लॉक
+अचूक जुळणी मानले जातात, अंतराची तुलना निवडलेल्या अल्गोरिदमने केली जाते, आणि
+कोणताही chain व्यापत नाही असे क्षेत्र अ\-समरूप मानले जातात. FASTA मोड आवश्यक
+आहे (\fB\-F\fP, किंवा \fB\-F\fP सूचित करणारे \fB\-q\fP / \fB\-r\fP). chain चे लक्ष्य
+\fIfile1\fP (संदर्भ) आणि त्याची क्वेरी \fIfile2\fP (क्वेरी) यांच्याशी नावाने आणि
+आकाराने जुळले पाहिजे. \fB\-b\fP, \fB\-B\fP आणि \fB\-R\fP शी विसंगत.
 .TP 
 \fB\-C\fP
 फरकांऐवजी (सामाईक, जुळणाऱ्या नोंदीची) साम्यता छापा.
@@ -383,7 +382,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+UCSC chain फाईलवर क्रॉस\-प्रजाती तुलना नांगरा, CIGAR उत्सर्जित करत:
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -430,14 +429,14 @@ LCS अल्गोरिदम आणि त्यांच्या कार�
 दस्तऐवजीकरणातील \fILCS Algorithms.md\fP आणि \fILCS Performance.md\fP मध्ये केले
 आहे.
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+\fB\-c\fP वापरत असलेले UCSC chain स्वरूप येथे दस्तऐवजीकृत आहे:
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP द्वारे दुर्लक्षित केलेल्या 25 युनिकोड White_Space कोड बिंदूंची अधिकृत
+यादी म्हणजे युनिकोड वर्ण डेटाबेसचा White_Space गुणधर्म:
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE

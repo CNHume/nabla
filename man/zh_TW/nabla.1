@@ -89,13 +89,9 @@ RickSpace (2000) 或 \fBt\fP RickTime (1995)。可指定 \fB\-Ad\fP 或 \fB\-A d
 的行為。需要文字模式（\-T、\-F 或 \-Q）。
 .TP 
 \fB\-c\fP\fI chainfile\fP
-Anchor the comparison on the UCSC chain\-format alignment skeleton in
-\fIchainfile\fP: blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are treated as
-non\-homologous.  Requires FASTA mode (\fB\-F\fP, or \fB\-q\fP / \fB\-r\fP which imply
-\fB\-F\fP).  The chain's target must match \fIfile1\fP (the reference) and its
-query must match \fIfile2\fP (the query), by name and size.  Incompatible with
-\fB\-b\fP, \fB\-B\fP, and \fB\-R\fP.
+將比較錨定在 \fIchainfile\fP 中的 UCSC chain 格式比對骨架上：區塊視為完全匹配，間隙用所選演算法比較，任何 chain
+都未覆蓋的區域視為非同源。需要 FASTA 模式（\fB\-F\fP，或表示 \fB\-F\fP 的 \fB\-q\fP / \fB\-r\fP）。chain 的目標必須與
+\fIfile1\fP（參考序列）匹配，其查詢必須與 \fIfile2\fP（查詢序列）按名稱和大小匹配。與 \fB\-b\fP、\fB\-B\fP 和 \fB\-R\fP 不相容。
 .TP 
 \fB\-C\fP
 列印（共同、匹配之記錄的）對應關係，而非差異。
@@ -302,7 +298,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 .RE
 .fi
 .TP 
-Anchor a cross\-species comparison on a UCSC chain file, emitting the CIGAR:
+將跨物種比較錨定在 UCSC chain 檔案上，輸出 CIGAR：
 .nf
 .RS
 nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
@@ -345,14 +341,13 @@ nabla \-Q "the quick sly fox jumped" "over the lazy brown dog"
 .PP
 LCS 演算法及其效能界限，說明於專案文件中的 \fILCS Algorithms.md\fP 與 \fILCS Performance.md\fP。
 .PP
-The UCSC chain format used by \fB\-c\fP is documented at:
+\fB\-c\fP 使用的 UCSC chain 格式文件說明見：
 .nh
 .UR https://genome.ucsc.edu/goldenPath/help/chain.html
 .UE
 .hy
 .PP
-The authoritative list of the 25 Unicode White_Space code points ignored by
-\fB\-B\fP is the White_Space property of the Unicode Character Database:
+\fB\-B\fP 所忽略之 25 個 Unicode White_Space 碼位的權威清單，即 Unicode 字元資料庫的 White_Space 屬性：
 .nh
 .UR https://www.unicode.org/Public/UCD/latest/ucd/PropList.txt
 .UE
