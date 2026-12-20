@@ -152,8 +152,9 @@ which this option implies.  Requires text mode (-T, -F, or -Q).
 .BI \-c " chainfile"
 Anchor the comparison on the UCSC chain-format alignment skeleton in
 .IR chainfile :
-blocks are treated as exact matches, gaps are compared with the selected
-algorithm, and the regions no chain covers are treated as non-homologous.
+blocks are compared position-by-position (an ungapped chain block may still
+contain substitutions), gaps are compared with the selected algorithm, and
+the regions no chain covers are treated as non-homologous.
 Requires FASTA mode
 .RB ( -F ,
 or
@@ -568,7 +569,7 @@ nabla -F -l -R N gap5n.fna gap2n.fna
 Anchor a cross-species comparison on a UCSC chain file, emitting the CIGAR:
 .nf
 .RS
-nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP
