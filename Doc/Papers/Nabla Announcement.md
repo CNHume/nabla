@@ -34,7 +34,7 @@ A **chain** is a subset of `M` any two of whose elements are comparable; an
 subsequence of length `q` is a chain of `q` matches, so an LCS is a maximum
 chain, of cardinality `p`.  A chain can be visualized as a strictly increasing
 curve that passes through its matches `(i, j)` in the `m·n` coordinate space of
-`M[i, j]`.  By Mirsky's theorem, the dual of Dilworth's theorem, `p` is also
+`M[i, j]`.  By the dual of Dilworth's theorem (Mirsky's theorem), `p` is also
 the minimum number of antichains into which `M` can be decomposed.
 
 Matches are classified by **rank** — the length of the longest chain ending at
