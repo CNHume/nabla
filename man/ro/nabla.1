@@ -121,11 +121,12 @@ implică. Necesită modul text (\-T, \-F sau \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Ancorează comparația pe scheletul de aliniere în format chain UCSC din
-\fIchainfile\fP: blocurile sunt tratate ca potriviri exacte, golurile sunt
-comparate cu algoritmul ales, iar regiunile pe care niciun chain nu le
-acoperă sunt tratate ca neomoloage. Necesită modul FASTA (\fB\-F\fP, sau \fB\-q\fP /
-\fB\-r\fP care implică \fB\-F\fP). Ținta chain trebuie să corespundă cu \fIfile1\fP
-(referința) și interogarea sa cu \fIfile2\fP (interogarea), după nume și
+\fIchainfile\fP: blocurile sunt comparate poziție cu poziție (un bloc chain
+fără goluri poate conține încă substituții), golurile sunt comparate cu
+algoritmul ales, iar regiunile pe care niciun chain nu le acoperă sunt
+tratate ca neomoloage. Necesită modul FASTA (\fB\-F\fP, sau \fB\-q\fP / \fB\-r\fP care
+implică \fB\-F\fP). Ținta chain trebuie să corespundă cu \fIfile1\fP (referința) și
+interogarea sa cu \fIfile2\fP (interogarea), după nume și
 dimensiune. Incompatibil cu \fB\-b\fP, \fB\-B\fP și \fB\-R\fP.
 .TP 
 \fB\-C\fP
@@ -415,7 +416,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Ancorează o comparație între specii pe un fișier chain UCSC, emițând CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

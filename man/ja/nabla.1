@@ -94,7 +94,7 @@ LCS アルゴリズムを指定します: \fBa\fP 自動(デフォルト)、\fBd
 .TP 
 \fB\-c\fP\fI chainfile\fP
 \fIchainfile\fP 内のUCSC
-chain形式アラインメント骨格に比較を固定する。ブロックは完全一致として扱われ、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（\fB\-F\fP、または\fB\-F\fPを意味する\fB\-q\fP
+chain形式アラインメント骨格に比較を固定する。ブロックは位置ごとに比較され（ギャップのないchainブロックにも置換が含まれ得る）、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（\fB\-F\fP、または\fB\-F\fPを意味する\fB\-q\fP
 /
 \fB\-r\fP）。chainのターゲットは\fIfile1\fP（リファレンス）と、そのクエリは\fIfile2\fP（クエリ）と名前とサイズで一致しなければならない。\fB\-b\fP、\fB\-B\fP、\fB\-R\fPとは併用できない。
 .TP 
@@ -320,7 +320,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 UCSC chainファイルに種間比較を固定し、CIGARを出力する：
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

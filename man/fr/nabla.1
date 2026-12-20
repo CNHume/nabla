@@ -122,12 +122,13 @@ implique. Nécessite le mode texte (\-T, \-F ou \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Ancre la comparaison sur le squelette d'alignement au format chain d'UCSC
-dans \fIchainfile\fP : les blocs sont traités comme des correspondances
-exactes, les trous sont comparés avec l'algorithme choisi et les régions
-qu'aucun chain ne couvre sont traitées comme non homologues. Nécessite le
-mode FASTA (\fB\-F\fP, ou \fB\-q\fP / \fB\-r\fP qui impliquent \fB\-F\fP). La cible du chain
-doit correspondre à \fIfile1\fP (la référence) et sa requête à \fIfile2\fP (la
-requête), par nom et par taille. Incompatible avec \fB\-b\fP, \fB\-B\fP et \fB\-R\fP.
+dans \fIchainfile\fP : les blocs sont comparés position par position (un bloc
+chain sans trou peut encore contenir des substitutions), les trous sont
+comparés avec l'algorithme choisi et les régions qu'aucun chain ne couvre
+sont traitées comme non homologues. Nécessite le mode FASTA (\fB\-F\fP, ou \fB\-q\fP
+/ \fB\-r\fP qui impliquent \fB\-F\fP). La cible du chain doit correspondre à
+\fIfile1\fP (la référence) et sa requête à \fIfile2\fP (la requête), par nom et
+par taille. Incompatible avec \fB\-b\fP, \fB\-B\fP et \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Affiche la correspondance (les enregistrements communs, qui concordent) au
@@ -424,7 +425,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Ancre une comparaison inter\-espèces sur un fichier chain d'UCSC, en émettant le CIGAR :
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

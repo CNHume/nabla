@@ -113,12 +113,12 @@ dấu cách đơn giống như với \fB\-b\fP, điều mà tùy chọn này bao
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Neo so sánh vào khung căn chỉnh định dạng chain của UCSC trong \fIchainfile\fP:
-các khối được coi là khớp chính xác, các khoảng trống được so sánh bằng
-thuật toán đã chọn, và các vùng không có chain nào phủ được coi là không
-tương đồng. Cần chế độ FASTA (\fB\-F\fP, hoặc \fB\-q\fP / \fB\-r\fP ngụ ý \fB\-F\fP). Đích
-của chain phải khớp với \fIfile1\fP (tham chiếu) và truy vấn của nó với
-\fIfile2\fP (truy vấn) theo tên và kích thước. Không tương thích với \fB\-b\fP,
-\fB\-B\fP và \fB\-R\fP.
+các khối được so sánh theo từng vị trí (một khối chain không có khoảng trống
+vẫn có thể chứa thay thế), các khoảng trống được so sánh bằng thuật toán đã
+chọn, và các vùng không có chain nào phủ được coi là không tương đồng. Cần
+chế độ FASTA (\fB\-F\fP, hoặc \fB\-q\fP / \fB\-r\fP ngụ ý \fB\-F\fP). Đích của chain phải
+khớp với \fIfile1\fP (tham chiếu) và truy vấn của nó với \fIfile2\fP (truy vấn)
+theo tên và kích thước. Không tương thích với \fB\-b\fP, \fB\-B\fP và \fB\-R\fP.
 .TP 
 \fB\-C\fP
 In phần tương ứng (bản ghi chung, trùng khớp) thay vì các khác biệt.
@@ -391,7 +391,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Neo một so sánh liên loài vào tệp chain của UCSC, xuất CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

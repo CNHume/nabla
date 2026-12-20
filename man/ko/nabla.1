@@ -93,10 +93,10 @@ LCS 알고리즘을 지정한다: \fBa\fP 자동(기본값), \fBd\fP Myers (1986
 이 옵션은 \fB\-b\fP를 내포합니다. 텍스트 모드(\-T, \-F, 또는 \-Q)가 필요합니다.
 .TP 
 \fB\-c\fP\fI chainfile\fP
-\fIchainfile\fP의 UCSC chain 형식 정렬 골격에 비교를 고정합니다. 블록은 정확한 일치로 취급되고, 간격은 선택된
-알고리즘으로 비교되며, 어떤 chain도 덮지 않는 영역은 비상동으로 취급됩니다. FASTA 모드가 필요합니다 (\fB\-F\fP, 또는
-\fB\-F\fP를 의미하는 \fB\-q\fP / \fB\-r\fP). chain의 대상은 \fIfile1\fP(참조)과, 그 쿼리는 \fIfile2\fP(쿼리)와
-이름과 크기로 일치해야 합니다. \fB\-b\fP, \fB\-B\fP, \fB\-R\fP과 호환되지 않습니다.
+\fIchainfile\fP의 UCSC chain 형식 정렬 골격에 비교를 고정합니다. 블록은 위치별로 비교되며(갭이 없는 chain 블록에도
+치환이 포함될 수 있음), 간격은 선택된 알고리즘으로 비교되며, 어떤 chain도 덮지 않는 영역은 비상동으로 취급됩니다. FASTA
+모드가 필요합니다 (\fB\-F\fP, 또는 \fB\-F\fP를 의미하는 \fB\-q\fP / \fB\-r\fP). chain의 대상은 \fIfile1\fP(참조)과, 그
+쿼리는 \fIfile2\fP(쿼리)와 이름과 크기로 일치해야 합니다. \fB\-b\fP, \fB\-B\fP, \fB\-R\fP과 호환되지 않습니다.
 .TP 
 \fB\-C\fP
 차이 대신 (공통된, 일치하는 레코드의) 대응 관계를 출력한다.
@@ -317,7 +317,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 UCSC chain 파일에 종 간 비교를 고정하고 CIGAR를 출력합니다:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

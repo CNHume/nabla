@@ -660,8 +660,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are treated as exact matches, gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
-      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are compared position-by-position (an ungapped chain block may still contain substitutions), gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
+      "updated": "2026-12-20T01:45:10.559564+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -2044,8 +2044,8 @@
       },
       "isLiteral": false,
       "locale": "en_US",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:28:18.415184+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T01:45:10.559564+00:00",
       "updatedBy": "cnhume"
     },
     {
@@ -68189,8 +68189,8 @@
       },
       "isLiteral": false,
       "locale": "am",
-      "message": "በI<chainfile> ውስጥ ባለው የUCSC chain-ፎርማት አሰላለፍ አጽም ላይ ንጽጽሩን አስተካክል፦ ብሎኮች እንደ ትክክለኛ ተዛማጅ ይወሰዳሉ፣ ክፍተቶች በተመረጠው ስልተ-ቀመር ይነጻጸራሉ፣ ምንም ሰንሰለት ያልሸፈናቸው ክልሎች ደግሞ ተመሳሳይ-አልባ ተደርገው ይወሰዳሉ። FASTA ሁነታ ያስፈልጋል (B<-F>፣ ወይም B<-q> / B<-r> ማለት B<-F>ን ያመለክታሉ)። የሰንሰለቱ ዒላማ ከI<file1> (ማጣቀሻው) እና ጥያቄው ከI<file2> (ጥያቄው) ጋር በስም እና በመጠን መዛመድ አለበት። ከB<-b>፣ B<-B> እና B<-R> ጋር አይጣመርም።",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "በI<chainfile> ውስጥ ባለው የUCSC chain-ፎርማት አሰላለፍ አጽም ላይ ንጽጽሩን አስተካክል፦ ብሎኮች በአንድ-በአንድ አቀማመጥ ይነጻጸራሉ (ክፍተት የሌለው የchain ብሎክ አሁንም ምትኮችን ሊይዝ ይችላል)፣ ክፍተቶች በተመረጠው ስልተ-ቀመር ይነጻጸራሉ፣ ምንም ሰንሰለት ያልሸፈናቸው ክልሎች ደግሞ ተመሳሳይ-አልባ ተደርገው ይወሰዳሉ። FASTA ሁነታ ያስፈልጋል (B<-F>፣ ወይም B<-q> / B<-r> ማለት B<-F>ን ያመለክታሉ)። የሰንሰለቱ ዒላማ ከI<file1> (ማጣቀሻው) እና ጥያቄው ከI<file2> (ጥያቄው) ጋር በስም እና በመጠን መዛመድ አለበት። ከB<-b>፣ B<-B> እና B<-R> ጋር አይጣመርም።",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68231,8 +68231,8 @@
       },
       "isLiteral": true,
       "locale": "am",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68288,8 +68288,8 @@
       },
       "isLiteral": false,
       "locale": "ar",
-      "message": "اربط المقارنة بهيكل المحاذاة بصيغة chain من UCSC في I<chainfile>: تُعامل الكتل كمطابقات تامة، وتُقارن الفجوات بالخوارزمية المختارة، وتُعامل المناطق التي لا يغطيها أي chain على أنها غير متجانسة. يتطلب وضع FASTA (B<-F>، أو B<-q> / B<-r> اللذان يعنيان B<-F>). يجب أن يطابق هدف chain الملف I<file1> (المرجع) ويطابق استعلامه I<file2> (الاستعلام) بالاسم والحجم. غير متوافق مع B<-b> وB<-B> وB<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "اربط المقارنة بهيكل المحاذاة بصيغة chain من UCSC في I<chainfile>: تُقارن الكتل موضعًا بموضع (قد تحتوي كتلة chain غير المقطوعة على استبدالات)، وتُقارن الفجوات بالخوارزمية المختارة، وتُعامل المناطق التي لا يغطيها أي chain على أنها غير متجانسة. يتطلب وضع FASTA (B<-F>، أو B<-q> / B<-r> اللذان يعنيان B<-F>). يجب أن يطابق هدف chain الملف I<file1> (المرجع) ويطابق استعلامه I<file2> (الاستعلام) بالاسم والحجم. غير متوافق مع B<-b> وB<-B> وB<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68330,8 +68330,8 @@
       },
       "isLiteral": true,
       "locale": "ar",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68387,8 +68387,8 @@
       },
       "isLiteral": false,
       "locale": "bn",
-      "message": "I<chainfile>-এ থাকা UCSC chain-ফরম্যাট অ্যালাইনমেন্ট কঙ্কালের উপর তুলনাটি নোঙর করুন: ব্লকগুলিকে সঠিক মিল হিসেবে গণ্য করা হয়, ফাঁকগুলি নির্বাচিত অ্যালগরিদম দিয়ে তুলনা করা হয়, এবং কোনো chain যে অঞ্চলগুলিকে আবৃত করে না সেগুলিকে অ-সমস্থানিক হিসেবে গণ্য করা হয়। FASTA মোড প্রয়োজন (B<-F>, অথবা B<-q> / B<-r> যা B<-F>-কে বোঝায়)। chain-এর লক্ষ্য অবশ্যই I<file1> (রেফারেন্স) এবং এর ক্যোয়ারি I<file2> (ক্যোয়ারি)-এর সাথে নাম ও আকারে মিলতে হবে। B<-b>, B<-B> এবং B<-R>-এর সাথে বেমানান।",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile>-এ থাকা UCSC chain-ফরম্যাট অ্যালাইনমেন্ট কঙ্কালের উপর তুলনাটি নোঙর করুন: ব্লকগুলিকে অবস্থান-অনুযায়ী তুলনা করা হয় (একটি ফাঁকবিহীন chain ব্লকে এখনও প্রতিস্থাপন থাকতে পারে), ফাঁকগুলি নির্বাচিত অ্যালগরিদম দিয়ে তুলনা করা হয়, এবং কোনো chain যে অঞ্চলগুলিকে আবৃত করে না সেগুলিকে অ-সমস্থানিক হিসেবে গণ্য করা হয়। FASTA মোড প্রয়োজন (B<-F>, অথবা B<-q> / B<-r> যা B<-F>-কে বোঝায়)। chain-এর লক্ষ্য অবশ্যই I<file1> (রেফারেন্স) এবং এর ক্যোয়ারি I<file2> (ক্যোয়ারি)-এর সাথে নাম ও আকারে মিলতে হবে। B<-b>, B<-B> এবং B<-R>-এর সাথে বেমানান।",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68429,8 +68429,8 @@
       },
       "isLiteral": true,
       "locale": "bn",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68486,8 +68486,8 @@
       },
       "isLiteral": false,
       "locale": "cs",
-      "message": "Ukotví porovnání na kostře zarovnání formátu chain UCSC v I<chainfile>: bloky se berou jako přesné shody, mezery se porovnávají zvoleným algoritmem a oblasti, které žádný chain nepokrývá, se berou jako nehomologické. Vyžaduje režim FASTA (B<-F>, nebo B<-q> / B<-r>, které znamenají B<-F>). Cíl chainu se musí shodovat s I<file1> (referencí) a jeho dotaz s I<file2> (dotazem) jménem i velikostí. Nekompatibilní s B<-b>, B<-B> a B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ukotví porovnání na kostře zarovnání formátu chain UCSC v I<chainfile>: bloky se porovnávají pozici po pozici (nepřerušovaný chain blok může stále obsahovat substituce), mezery se porovnávají zvoleným algoritmem a oblasti, které žádný chain nepokrývá, se berou jako nehomologické. Vyžaduje režim FASTA (B<-F>, nebo B<-q> / B<-r>, které znamenají B<-F>). Cíl chainu se musí shodovat s I<file1> (referencí) a jeho dotaz s I<file2> (dotazem) jménem i velikostí. Nekompatibilní s B<-b>, B<-B> a B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68528,8 +68528,8 @@
       },
       "isLiteral": true,
       "locale": "cs",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68585,8 +68585,8 @@
       },
       "isLiteral": false,
       "locale": "de",
-      "message": "Verankere den Vergleich am UCSC-chain-Alignment-Skelett in I<chainfile>: Blöcke werden als exakte Übereinstimmungen behandelt, Lücken werden mit dem gewählten Algorithmus verglichen, und Bereiche, die kein chain abdeckt, werden als nicht-homolog behandelt. Erfordert den FASTA-Modus (B<-F> oder B<-q> / B<-r>, die B<-F> implizieren). Das Ziel des chain muss mit I<file1> (der Referenz) und seine Abfrage mit I<file2> (der Abfrage) in Name und Größe übereinstimmen. Unvereinbar mit B<-b>, B<-B> und B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Verankere den Vergleich am UCSC-chain-Alignment-Skelett in I<chainfile>: Blöcke werden Position für Position verglichen (ein lückenloser chain-Block kann trotzdem Substitutionen enthalten), Lücken werden mit dem gewählten Algorithmus verglichen, und Bereiche, die kein chain abdeckt, werden als nicht-homolog behandelt. Erfordert den FASTA-Modus (B<-F> oder B<-q> / B<-r>, die B<-F> implizieren). Das Ziel des chain muss mit I<file1> (der Referenz) und seine Abfrage mit I<file2> (der Abfrage) in Name und Größe übereinstimmen. Unvereinbar mit B<-b>, B<-B> und B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68627,8 +68627,8 @@
       },
       "isLiteral": true,
       "locale": "de",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68684,8 +68684,8 @@
       },
       "isLiteral": false,
       "locale": "el",
-      "message": "Αγκύρωσε τη σύγκριση στον σκελετό στοίχισης μορφής chain του UCSC στο I<chainfile>: τα μπλοκ αντιμετωπίζονται ως ακριβείς αντιστοιχίες, τα κενά συγκρίνονται με τον επιλεγμένο αλγόριθμο και οι περιοχές που δεν καλύπτει κανένα chain αντιμετωπίζονται ως μη ομόλογες. Απαιτεί λειτουργία FASTA (B<-F>, ή B<-q> / B<-r> που υπονοούν B<-F>). Ο στόχος του chain πρέπει να ταιριάζει με το I<file1> (την αναφορά) και το ερώτημά του με το I<file2> (το ερώτημα) κατά όνομα και μέγεθος. Ασύμβατο με B<-b>, B<-B> και B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Αγκύρωσε τη σύγκριση στον σκελετό στοίχισης μορφής chain του UCSC στο I<chainfile>: τα μπλοκ συγκρίνονται θέση προς θέση (ένα αδιάκοπο chain μπλοκ μπορεί ακόμα να περιέχει αντικαταστάσεις), τα κενά συγκρίνονται με τον επιλεγμένο αλγόριθμο και οι περιοχές που δεν καλύπτει κανένα chain αντιμετωπίζονται ως μη ομόλογες. Απαιτεί λειτουργία FASTA (B<-F>, ή B<-q> / B<-r> που υπονοούν B<-F>). Ο στόχος του chain πρέπει να ταιριάζει με το I<file1> (την αναφορά) και το ερώτημά του με το I<file2> (το ερώτημα) κατά όνομα και μέγεθος. Ασύμβατο με B<-b>, B<-B> και B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68726,8 +68726,8 @@
       },
       "isLiteral": true,
       "locale": "el",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68783,8 +68783,8 @@
       },
       "isLiteral": false,
       "locale": "en_GB",
-      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are treated as exact matches, gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Anchor the comparison on the UCSC chain-format alignment skeleton in I<chainfile>: blocks are compared position-by-position (an ungapped chain block may still contain substitutions), gaps are compared with the selected algorithm, and the regions no chain covers are treated as non-homologous.  Requires FASTA mode (B<-F>, or B<-q> / B<-r> which imply B<-F>).  The chain's target must match I<file1> (the reference) and its query must match I<file2> (the query), by name and size.  Incompatible with B<-b>, B<-B>, and B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68825,8 +68825,8 @@
       },
       "isLiteral": true,
       "locale": "en_GB",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68882,8 +68882,8 @@
       },
       "isLiteral": false,
       "locale": "es",
-      "message": "Ancla la comparación en el esqueleto de alineación de formato chain de UCSC en I<chainfile>: los bloques se tratan como coincidencias exactas, los huecos se comparan con el algoritmo seleccionado y las regiones que ninguna chain cubre se tratan como no homólogas. Requiere el modo FASTA (B<-F>, o B<-q> / B<-r>, que implican B<-F>). El objetivo de la chain debe coincidir con I<file1> (la referencia) y su consulta con I<file2> (la consulta), por nombre y tamaño. Incompatible con B<-b>, B<-B> y B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ancla la comparación en el esqueleto de alineación de formato chain de UCSC en I<chainfile>: los bloques se comparan posición por posición (un bloque chain sin huecos aún puede contener sustituciones), los huecos se comparan con el algoritmo seleccionado y las regiones que ninguna chain cubre se tratan como no homólogas. Requiere el modo FASTA (B<-F>, o B<-q> / B<-r>, que implican B<-F>). El objetivo de la chain debe coincidir con I<file1> (la referencia) y su consulta con I<file2> (la consulta), por nombre y tamaño. Incompatible con B<-b>, B<-B> y B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68924,8 +68924,8 @@
       },
       "isLiteral": true,
       "locale": "es",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -68981,8 +68981,8 @@
       },
       "isLiteral": false,
       "locale": "fa",
-      "message": "مقایسه را بر اسکلت همترازی قالب chain یوسیاسسی در I<chainfile> لنگر کنید: بلوکها تطابق دقیق شمرده میشوند، شکافها با الگوریتم برگزیده مقایسه میشوند و ناحیههایی که هیچ chain پوشش نمیدهد ناهمولوگ شمرده میشوند. به حالت FASTA نیاز دارد (B<-F>، یا B<-q> / B<-r> که B<-F> را میرسانند). هدف chain باید با I<file1> (مرجع) و پرسوجوی آن با I<file2> (پرسوجو) از نظر نام و اندازه مطابقت داشته باشد. با B<-b>، B<-B> و B<-R> ناسازگار است.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "مقایسه را بر اسکلت همترازی قالب chain یوسیاسسی در I<chainfile> لنگر کنید: بلوکها موقعیتبهموقعیت مقایسه میشوند (یک بلوک chain بدون شکاف همچنان میتواند جایگزینی داشته باشد)، شکافها با الگوریتم برگزیده مقایسه میشوند و ناحیههایی که هیچ chain پوشش نمیدهد ناهمولوگ شمرده میشوند. به حالت FASTA نیاز دارد (B<-F>، یا B<-q> / B<-r> که B<-F> را میرسانند). هدف chain باید با I<file1> (مرجع) و پرسوجوی آن با I<file2> (پرسوجو) از نظر نام و اندازه مطابقت داشته باشد. با B<-b>، B<-B> و B<-R> ناسازگار است.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69023,8 +69023,8 @@
       },
       "isLiteral": true,
       "locale": "fa",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69080,8 +69080,8 @@
       },
       "isLiteral": false,
       "locale": "fr",
-      "message": "Ancre la comparaison sur le squelette d'alignement au format chain d'UCSC dans I<chainfile> : les blocs sont traités comme des correspondances exactes, les trous sont comparés avec l'algorithme choisi et les régions qu'aucun chain ne couvre sont traitées comme non homologues. Nécessite le mode FASTA (B<-F>, ou B<-q> / B<-r> qui impliquent B<-F>). La cible du chain doit correspondre à I<file1> (la référence) et sa requête à I<file2> (la requête), par nom et par taille. Incompatible avec B<-b>, B<-B> et B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ancre la comparaison sur le squelette d'alignement au format chain d'UCSC dans I<chainfile> : les blocs sont comparés position par position (un bloc chain sans trou peut encore contenir des substitutions), les trous sont comparés avec l'algorithme choisi et les régions qu'aucun chain ne couvre sont traitées comme non homologues. Nécessite le mode FASTA (B<-F>, ou B<-q> / B<-r> qui impliquent B<-F>). La cible du chain doit correspondre à I<file1> (la référence) et sa requête à I<file2> (la requête), par nom et par taille. Incompatible avec B<-b>, B<-B> et B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69122,8 +69122,8 @@
       },
       "isLiteral": true,
       "locale": "fr",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69179,8 +69179,8 @@
       },
       "isLiteral": false,
       "locale": "hi",
-      "message": "I<chainfile> में UCSC chain-प्रारूप संरेखण ढांचे पर तुलना को स्थिर करें: ब्लॉक को सटीक मिलान माना जाता है, अंतराल की तुलना चुने गए एल्गोरिदम से की जाती है, और जिन क्षेत्रों को कोई chain कवर नहीं करता उन्हें अ-समजात माना जाता है। FASTA मोड आवश्यक है (B<-F>, या B<-q> / B<-r> जो B<-F> का संकेत देते हैं)। chain का लक्ष्य I<file1> (संदर्भ) से और उसकी क्वेरी I<file2> (क्वेरी) से नाम और आकार में मेल खाना चाहिए। B<-b>, B<-B> और B<-R> के साथ असंगत।",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile> में UCSC chain-प्रारूप संरेखण ढांचे पर तुलना को स्थिर करें: ब्लॉक की तुलना स्थिति-दर-स्थिति की जाती है (एक अखंड chain ब्लॉक में अभी भी प्रतिस्थापन हो सकते हैं), अंतराल की तुलना चुने गए एल्गोरिदम से की जाती है, और जिन क्षेत्रों को कोई chain कवर नहीं करता उन्हें अ-समजात माना जाता है। FASTA मोड आवश्यक है (B<-F>, या B<-q> / B<-r> जो B<-F> का संकेत देते हैं)। chain का लक्ष्य I<file1> (संदर्भ) से और उसकी क्वेरी I<file2> (क्वेरी) से नाम और आकार में मेल खाना चाहिए। B<-b>, B<-B> और B<-R> के साथ असंगत।",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69221,8 +69221,8 @@
       },
       "isLiteral": true,
       "locale": "hi",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69278,8 +69278,8 @@
       },
       "isLiteral": false,
       "locale": "id",
-      "message": "Jangkarkan perbandingan pada kerangka penyejajaran format chain UCSC di I<chainfile>: blok diperlakukan sebagai kecocokan persis, celah dibandingkan dengan algoritma terpilih, dan wilayah yang tidak dicakup chain mana pun diperlakukan sebagai non-homolog. Memerlukan mode FASTA (B<-F>, atau B<-q> / B<-r> yang menyiratkan B<-F>). Target chain harus cocok dengan I<file1> (referensi) dan kuerinya dengan I<file2> (kueri), berdasarkan nama dan ukuran. Tidak kompatibel dengan B<-b>, B<-B>, dan B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Jangkarkan perbandingan pada kerangka penyejajaran format chain UCSC di I<chainfile>: blok dibandingkan posisi demi posisi (blok chain tanpa celah masih dapat memuat substitusi), celah dibandingkan dengan algoritma terpilih, dan wilayah yang tidak dicakup chain mana pun diperlakukan sebagai non-homolog. Memerlukan mode FASTA (B<-F>, atau B<-q> / B<-r> yang menyiratkan B<-F>). Target chain harus cocok dengan I<file1> (referensi) dan kuerinya dengan I<file2> (kueri), berdasarkan nama dan ukuran. Tidak kompatibel dengan B<-b>, B<-B>, dan B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69320,8 +69320,8 @@
       },
       "isLiteral": true,
       "locale": "id",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69377,8 +69377,8 @@
       },
       "isLiteral": false,
       "locale": "it",
-      "message": "Ancora il confronto allo scheletro di allineamento in formato chain di UCSC in I<chainfile>: i blocchi sono trattati come corrispondenze esatte, gli intervalli sono confrontati con l'algoritmo selezionato e le regioni che nessun chain copre sono trattate come non omologhe. Richiede la modalità FASTA (B<-F>, oppure B<-q> / B<-r> che implicano B<-F>). Il target del chain deve corrispondere a I<file1> (il riferimento) e la sua query a I<file2> (la query), per nome e dimensione. Incompatibile con B<-b>, B<-B> e B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ancora il confronto allo scheletro di allineamento in formato chain di UCSC in I<chainfile>: i blocchi sono confrontati posizione per posizione (un blocco chain senza gap può ancora contenere sostituzioni), gli intervalli sono confrontati con l'algoritmo selezionato e le regioni che nessun chain copre sono trattate come non omologhe. Richiede la modalità FASTA (B<-F>, oppure B<-q> / B<-r> che implicano B<-F>). Il target del chain deve corrispondere a I<file1> (il riferimento) e la sua query a I<file2> (la query), per nome e dimensione. Incompatibile con B<-b>, B<-B> e B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69419,8 +69419,8 @@
       },
       "isLiteral": true,
       "locale": "it",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69476,8 +69476,8 @@
       },
       "isLiteral": false,
       "locale": "ja",
-      "message": "I<chainfile> 内のUCSC chain形式アラインメント骨格に比較を固定する。ブロックは完全一致として扱われ、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（B<-F>、またはB<-F>を意味するB<-q> / B<-r>）。chainのターゲットはI<file1>（リファレンス）と、そのクエリはI<file2>（クエリ）と名前とサイズで一致しなければならない。B<-b>、B<-B>、B<-R>とは併用できない。",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile> 内のUCSC chain形式アラインメント骨格に比較を固定する。ブロックは位置ごとに比較され（ギャップのないchainブロックにも置換が含まれ得る）、ギャップは選択されたアルゴリズムで比較され、どのchainも覆わない領域は非相同として扱われる。FASTAモードが必要（B<-F>、またはB<-F>を意味するB<-q> / B<-r>）。chainのターゲットはI<file1>（リファレンス）と、そのクエリはI<file2>（クエリ）と名前とサイズで一致しなければならない。B<-b>、B<-B>、B<-R>とは併用できない。",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69518,8 +69518,8 @@
       },
       "isLiteral": true,
       "locale": "ja",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69575,8 +69575,8 @@
       },
       "isLiteral": false,
       "locale": "ko",
-      "message": "I<chainfile>의 UCSC chain 형식 정렬 골격에 비교를 고정합니다. 블록은 정확한 일치로 취급되고, 간격은 선택된 알고리즘으로 비교되며, 어떤 chain도 덮지 않는 영역은 비상동으로 취급됩니다. FASTA 모드가 필요합니다 (B<-F>, 또는 B<-F>를 의미하는 B<-q> / B<-r>). chain의 대상은 I<file1>(참조)과, 그 쿼리는 I<file2>(쿼리)와 이름과 크기로 일치해야 합니다. B<-b>, B<-B>, B<-R>과 호환되지 않습니다.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile>의 UCSC chain 형식 정렬 골격에 비교를 고정합니다. 블록은 위치별로 비교되며(갭이 없는 chain 블록에도 치환이 포함될 수 있음), 간격은 선택된 알고리즘으로 비교되며, 어떤 chain도 덮지 않는 영역은 비상동으로 취급됩니다. FASTA 모드가 필요합니다 (B<-F>, 또는 B<-F>를 의미하는 B<-q> / B<-r>). chain의 대상은 I<file1>(참조)과, 그 쿼리는 I<file2>(쿼리)와 이름과 크기로 일치해야 합니다. B<-b>, B<-B>, B<-R>과 호환되지 않습니다.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69617,8 +69617,8 @@
       },
       "isLiteral": true,
       "locale": "ko",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69674,8 +69674,8 @@
       },
       "isLiteral": false,
       "locale": "mr",
-      "message": "I<chainfile> मधील UCSC chain-स्वरूप संरेखन सांगाड्यावर तुलना नांगरा: ब्लॉक अचूक जुळणी मानले जातात, अंतराची तुलना निवडलेल्या अल्गोरिदमने केली जाते, आणि कोणताही chain व्यापत नाही असे क्षेत्र अ-समरूप मानले जातात. FASTA मोड आवश्यक आहे (B<-F>, किंवा B<-F> सूचित करणारे B<-q> / B<-r>). chain चे लक्ष्य I<file1> (संदर्भ) आणि त्याची क्वेरी I<file2> (क्वेरी) यांच्याशी नावाने आणि आकाराने जुळले पाहिजे. B<-b>, B<-B> आणि B<-R> शी विसंगत.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile> मधील UCSC chain-स्वरूप संरेखन सांगाड्यावर तुलना नांगरा: ब्लॉकची स्थान-दर-स्थान तुलना केली जाते (अंतररहित chain ब्लॉकमध्ये अजूनही प्रतिस्थापने असू शकतात), अंतराची तुलना निवडलेल्या अल्गोरिदमने केली जाते, आणि कोणताही chain व्यापत नाही असे क्षेत्र अ-समरूप मानले जातात. FASTA मोड आवश्यक आहे (B<-F>, किंवा B<-F> सूचित करणारे B<-q> / B<-r>). chain चे लक्ष्य I<file1> (संदर्भ) आणि त्याची क्वेरी I<file2> (क्वेरी) यांच्याशी नावाने आणि आकाराने जुळले पाहिजे. B<-b>, B<-B> आणि B<-R> शी विसंगत.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69716,8 +69716,8 @@
       },
       "isLiteral": true,
       "locale": "mr",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69773,8 +69773,8 @@
       },
       "isLiteral": false,
       "locale": "nl",
-      "message": "Veranker de vergelijking op het UCSC chain-formaat aligneringsskelet in I<chainfile>: blokken worden als exacte overeenkomsten behandeld, gaten worden met het gekozen algoritme vergeleken en de gebieden die geen chain dekt worden als niet-homoloog behandeld. Vereist de FASTA-modus (B<-F>, of B<-q> / B<-r> die B<-F> impliceren). Het doel van de chain moet overeenkomen met I<file1> (de referentie) en zijn query met I<file2> (de query), op naam en grootte. Onverenigbaar met B<-b>, B<-B> en B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Veranker de vergelijking op het UCSC chain-formaat aligneringsskelet in I<chainfile>: blokken worden positie voor positie vergeleken (een ononderbroken chain-blok kan nog steeds substituties bevatten), gaten worden met het gekozen algoritme vergeleken en de gebieden die geen chain dekt worden als niet-homoloog behandeld. Vereist de FASTA-modus (B<-F>, of B<-q> / B<-r> die B<-F> impliceren). Het doel van de chain moet overeenkomen met I<file1> (de referentie) en zijn query met I<file2> (de query), op naam en grootte. Onverenigbaar met B<-b>, B<-B> en B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69815,8 +69815,8 @@
       },
       "isLiteral": true,
       "locale": "nl",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69872,8 +69872,8 @@
       },
       "isLiteral": false,
       "locale": "pl",
-      "message": "Zakotwicz porównanie na szkielecie dopasowania formatu chain UCSC w I<chainfile>: bloki są traktowane jako dokładne dopasowania, przerwy porównuje się wybranym algorytmem, a obszary, których żaden chain nie pokrywa, traktuje się jako niehomologiczne. Wymaga trybu FASTA (B<-F> lub B<-q> / B<-r>, które oznaczają B<-F>). Cel chain musi odpowiadać I<file1> (odniesieniu), a jego zapytanie I<file2> (zapytaniu) pod względem nazwy i rozmiaru. Niezgodne z B<-b>, B<-B> i B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Zakotwicz porównanie na szkielecie dopasowania formatu chain UCSC w I<chainfile>: bloki są porównywane pozycja po pozycji (ciągły blok chain może nadal zawierać substytucje), przerwy porównuje się wybranym algorytmem, a obszary, których żaden chain nie pokrywa, traktuje się jako niehomologiczne. Wymaga trybu FASTA (B<-F> lub B<-q> / B<-r>, które oznaczają B<-F>). Cel chain musi odpowiadać I<file1> (odniesieniu), a jego zapytanie I<file2> (zapytaniu) pod względem nazwy i rozmiaru. Niezgodne z B<-b>, B<-B> i B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69914,8 +69914,8 @@
       },
       "isLiteral": true,
       "locale": "pl",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -69971,8 +69971,8 @@
       },
       "isLiteral": false,
       "locale": "pt",
-      "message": "Ancora a comparação no esqueleto de alinhamento em formato chain do UCSC em I<chainfile>: os blocos são tratados como correspondências exatas, os vãos são comparados com o algoritmo selecionado e as regiões que nenhum chain cobre são tratadas como não homólogas. Requer o modo FASTA (B<-F>, ou B<-q> / B<-r>, que implicam B<-F>). O alvo do chain deve corresponder a I<file1> (a referência) e sua consulta a I<file2> (a consulta), por nome e tamanho. Incompatível com B<-b>, B<-B> e B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ancora a comparação no esqueleto de alinhamento em formato chain do UCSC em I<chainfile>: os blocos são comparados posição a posição (um bloco chain sem vãos ainda pode conter substituições), os vãos são comparados com o algoritmo selecionado e as regiões que nenhum chain cobre são tratadas como não homólogas. Requer o modo FASTA (B<-F>, ou B<-q> / B<-r>, que implicam B<-F>). O alvo do chain deve corresponder a I<file1> (a referência) e sua consulta a I<file2> (a consulta), por nome e tamanho. Incompatível com B<-b>, B<-B> e B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70013,8 +70013,8 @@
       },
       "isLiteral": true,
       "locale": "pt",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70070,8 +70070,8 @@
       },
       "isLiteral": false,
       "locale": "ro",
-      "message": "Ancorează comparația pe scheletul de aliniere în format chain UCSC din I<chainfile>: blocurile sunt tratate ca potriviri exacte, golurile sunt comparate cu algoritmul ales, iar regiunile pe care niciun chain nu le acoperă sunt tratate ca neomoloage. Necesită modul FASTA (B<-F>, sau B<-q> / B<-r> care implică B<-F>). Ținta chain trebuie să corespundă cu I<file1> (referința) și interogarea sa cu I<file2> (interogarea), după nume și dimensiune. Incompatibil cu B<-b>, B<-B> și B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Ancorează comparația pe scheletul de aliniere în format chain UCSC din I<chainfile>: blocurile sunt comparate poziție cu poziție (un bloc chain fără goluri poate conține încă substituții), golurile sunt comparate cu algoritmul ales, iar regiunile pe care niciun chain nu le acoperă sunt tratate ca neomoloage. Necesită modul FASTA (B<-F>, sau B<-q> / B<-r> care implică B<-F>). Ținta chain trebuie să corespundă cu I<file1> (referința) și interogarea sa cu I<file2> (interogarea), după nume și dimensiune. Incompatibil cu B<-b>, B<-B> și B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70112,8 +70112,8 @@
       },
       "isLiteral": true,
       "locale": "ro",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70169,8 +70169,8 @@
       },
       "isLiteral": false,
       "locale": "ru",
-      "message": "Привяжите сравнение к каркасу выравнивания формата chain UCSC в I<chainfile>: блоки считаются точными совпадениями, промежутки сравниваются выбранным алгоритмом, а области, не покрытые ни одним chain, считаются негомологичными. Требуется режим FASTA (B<-F> или B<-q> / B<-r>, которые подразумевают B<-F>). Цель chain должна совпадать с I<file1> (эталоном), а её запрос — с I<file2> (запросом) по имени и размеру. Несовместимо с B<-b>, B<-B> и B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Привяжите сравнение к каркасу выравнивания формата chain UCSC в I<chainfile>: блоки сравниваются позиция за позицией (безразрывный chain-блок всё ещё может содержать замены), промежутки сравниваются выбранным алгоритмом, а области, не покрытые ни одним chain, считаются негомологичными. Требуется режим FASTA (B<-F> или B<-q> / B<-r>, которые подразумевают B<-F>). Цель chain должна совпадать с I<file1> (эталоном), а её запрос — с I<file2> (запросом) по имени и размеру. Несовместимо с B<-b>, B<-B> и B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70211,8 +70211,8 @@
       },
       "isLiteral": true,
       "locale": "ru",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70268,8 +70268,8 @@
       },
       "isLiteral": false,
       "locale": "ta",
-      "message": "I<chainfile> இல் உள்ள UCSC chain வடிவ சீரமைப்பு எலும்புக்கூட்டில் ஒப்பீட்டை நங்கூரமிடு: தொகுதிகள் சரியான பொருத்தங்களாகக் கருதப்படுகின்றன, இடைவெளிகள் தேர்ந்தெடுக்கப்பட்ட படிமுறையுடன் ஒப்பிடப்படுகின்றன, எந்த chain-ம் மூடாத பகுதிகள் ஒப்பற்றவையாகக் கருதப்படுகின்றன. FASTA பயன்முறை தேவை (B<-F>, அல்லது B<-F>-ஐக் குறிக்கும் B<-q> / B<-r>). chain-இன் இலக்கு I<file1> (மேற்கோள்) உடனும் அதன் வினவல் I<file2> (வினவல்) உடனும் பெயராலும் அளவாலும் பொருந்த வேண்டும். B<-b>, B<-B>, B<-R> உடன் பொருந்தாது.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile> இல் உள்ள UCSC chain வடிவ சீரமைப்பு எலும்புக்கூட்டில் ஒப்பீட்டை நங்கூரமிடு: தொகுதிகள் நிலை-வாரியாக ஒப்பிடப்படுகின்றன (இடைவெளியற்ற chain தொகுதியில் இன்னும் பதிலீடுகள் இருக்கலாம்), இடைவெளிகள் தேர்ந்தெடுக்கப்பட்ட படிமுறையுடன் ஒப்பிடப்படுகின்றன, எந்த chain-ம் மூடாத பகுதிகள் ஒப்பற்றவையாகக் கருதப்படுகின்றன. FASTA பயன்முறை தேவை (B<-F>, அல்லது B<-F>-ஐக் குறிக்கும் B<-q> / B<-r>). chain-இன் இலக்கு I<file1> (மேற்கோள்) உடனும் அதன் வினவல் I<file2> (வினவல்) உடனும் பெயராலும் அளவாலும் பொருந்த வேண்டும். B<-b>, B<-B>, B<-R> உடன் பொருந்தாது.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70310,8 +70310,8 @@
       },
       "isLiteral": true,
       "locale": "ta",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70367,8 +70367,8 @@
       },
       "isLiteral": false,
       "locale": "th",
-      "message": "ยึดการเปรียบเทียบไว้กับโครงร่างการจัดแนวรูปแบบ chain ของ UCSC ใน I<chainfile>: บล็อกถือเป็นการจับคู่แบบตรงทั้งหมด ช่องว่างถูกเปรียบเทียบด้วยอัลกอริทึมที่เลือก และบริเวณที่ไม่มี chain ใดครอบคลุมถือว่าไม่คล้ายคลึงกัน ต้องใช้โหมด FASTA (B<-F> หรือ B<-q> / B<-r> ซึ่งหมายถึง B<-F>) เป้าหมายของ chain ต้องตรงกับ I<file1> (ข้อมูลอ้างอิง) และคิวรีต้องตรงกับ I<file2> (คิวรี) ทั้งชื่อและขนาด ไม่เข้ากันกับ B<-b>, B<-B> และ B<-R>",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "ยึดการเปรียบเทียบไว้กับโครงร่างการจัดแนวรูปแบบ chain ของ UCSC ใน I<chainfile>: บล็อกถูกเปรียบเทียบทีละตำแหน่ง (บล็อก chain ที่ไม่มีช่องว่างยังอาจมีการแทนที่ได้) ช่องว่างถูกเปรียบเทียบด้วยอัลกอริทึมที่เลือก และบริเวณที่ไม่มี chain ใดครอบคลุมถือว่าไม่คล้ายคลึงกัน ต้องใช้โหมด FASTA (B<-F> หรือ B<-q> / B<-r> ซึ่งหมายถึง B<-F>) เป้าหมายของ chain ต้องตรงกับ I<file1> (ข้อมูลอ้างอิง) และคิวรีต้องตรงกับ I<file2> (คิวรี) ทั้งชื่อและขนาด ไม่เข้ากันกับ B<-b>, B<-B> และ B<-R>",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70409,8 +70409,8 @@
       },
       "isLiteral": true,
       "locale": "th",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70466,8 +70466,8 @@
       },
       "isLiteral": false,
       "locale": "tr",
-      "message": "Karşılaştırmayı I<chainfile> içindeki UCSC chain-biçimli hizalama iskeletine sabitleyin: bloklar tam eşleşme olarak ele alınır, boşluklar seçilen algoritmayla karşılaştırılır ve hiçbir chain'in kapsamadığı bölgeler homolog-olmayan olarak ele alınır. FASTA modunu gerektirir (B<-F> veya B<-F> anlamına gelen B<-q> / B<-r>). chain'in hedefi I<file1> (referans) ile ve sorgusu I<file2> (sorgu) ile ad ve boyutça eşleşmelidir. B<-b>, B<-B> ve B<-R> ile uyumsuzdur.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Karşılaştırmayı I<chainfile> içindeki UCSC chain-biçimli hizalama iskeletine sabitleyin: bloklar konum konum karşılaştırılır (boşluksuz bir chain bloğu yine de ikame içerebilir), boşluklar seçilen algoritmayla karşılaştırılır ve hiçbir chain'in kapsamadığı bölgeler homolog-olmayan olarak ele alınır. FASTA modunu gerektirir (B<-F> veya B<-F> anlamına gelen B<-q> / B<-r>). chain'in hedefi I<file1> (referans) ile ve sorgusu I<file2> (sorgu) ile ad ve boyutça eşleşmelidir. B<-b>, B<-B> ve B<-R> ile uyumsuzdur.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70508,8 +70508,8 @@
       },
       "isLiteral": true,
       "locale": "tr",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70565,8 +70565,8 @@
       },
       "isLiteral": false,
       "locale": "uk",
-      "message": "Прив'яжіть порівняння до каркаса вирівнювання формату chain UCSC у I<chainfile>: блоки вважаються точними збігами, проміжки порівнюються вибраним алгоритмом, а області, не покриті жодним chain, вважаються негомологічними. Потребує режиму FASTA (B<-F> або B<-q> / B<-r>, які означають B<-F>). Мета chain повинна збігатися з I<file1> (еталоном), а її запит — з I<file2> (запитом) за назвою та розміром. Несумісне з B<-b>, B<-B> та B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Прив'яжіть порівняння до каркаса вирівнювання формату chain UCSC у I<chainfile>: блоки порівнюються позиція за позицією (безперервний chain-блок усе ще може містити заміни), проміжки порівнюються вибраним алгоритмом, а області, не покриті жодним chain, вважаються негомологічними. Потребує режиму FASTA (B<-F> або B<-q> / B<-r>, які означають B<-F>). Мета chain повинна збігатися з I<file1> (еталоном), а її запит — з I<file2> (запитом) за назвою та розміром. Несумісне з B<-b>, B<-B> та B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70607,8 +70607,8 @@
       },
       "isLiteral": true,
       "locale": "uk",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70664,8 +70664,8 @@
       },
       "isLiteral": false,
       "locale": "ur",
-      "message": "I<chainfile> میں UCSC chain-فارمیٹ سیدھ کے ڈھانچے پر موازنہ لنگر انداز کریں: بلاکس کو درست مماثلت سمجھا جاتا ہے، خلا کا موازنہ منتخب الگورتھم سے کیا جاتا ہے، اور جن علاقوں کو کوئی chain محیط نہیں کرتا انہیں غیر-ہمولوگ سمجھا جاتا ہے۔ FASTA موڈ درکار ہے (B<-F>، یا B<-q> / B<-r> جو B<-F> کا مفہوم دیتے ہیں)۔ chain کا ہدف I<file1> (حوالہ) اور اس کی استفسار I<file2> (استفسار) سے نام اور سائز میں مماثل ہونا چاہیے۔ B<-b>، B<-B> اور B<-R> سے غیر مطابقت رکھتا ہے۔",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "I<chainfile> میں UCSC chain-فارمیٹ سیدھ کے ڈھانچے پر موازنہ لنگر انداز کریں: بلاکس کا موازنہ مقام-بہ-مقام کیا جاتا ہے (ایک بلا-خلا chain بلاک میں پھر بھی تبدیلیاں ہو سکتی ہیں)، خلا کا موازنہ منتخب الگورتھم سے کیا جاتا ہے، اور جن علاقوں کو کوئی chain محیط نہیں کرتا انہیں غیر-ہمولوگ سمجھا جاتا ہے۔ FASTA موڈ درکار ہے (B<-F>، یا B<-q> / B<-r> جو B<-F> کا مفہوم دیتے ہیں)۔ chain کا ہدف I<file1> (حوالہ) اور اس کی استفسار I<file2> (استفسار) سے نام اور سائز میں مماثل ہونا چاہیے۔ B<-b>، B<-B> اور B<-R> سے غیر مطابقت رکھتا ہے۔",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70706,8 +70706,8 @@
       },
       "isLiteral": true,
       "locale": "ur",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70763,8 +70763,8 @@
       },
       "isLiteral": false,
       "locale": "vi",
-      "message": "Neo so sánh vào khung căn chỉnh định dạng chain của UCSC trong I<chainfile>: các khối được coi là khớp chính xác, các khoảng trống được so sánh bằng thuật toán đã chọn, và các vùng không có chain nào phủ được coi là không tương đồng. Cần chế độ FASTA (B<-F>, hoặc B<-q> / B<-r> ngụ ý B<-F>). Đích của chain phải khớp với I<file1> (tham chiếu) và truy vấn của nó với I<file2> (truy vấn) theo tên và kích thước. Không tương thích với B<-b>, B<-B> và B<-R>.",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "Neo so sánh vào khung căn chỉnh định dạng chain của UCSC trong I<chainfile>: các khối được so sánh theo từng vị trí (một khối chain không có khoảng trống vẫn có thể chứa thay thế), các khoảng trống được so sánh bằng thuật toán đã chọn, và các vùng không có chain nào phủ được coi là không tương đồng. Cần chế độ FASTA (B<-F>, hoặc B<-q> / B<-r> ngụ ý B<-F>). Đích của chain phải khớp với I<file1> (tham chiếu) và truy vấn của nó với I<file2> (truy vấn) theo tên và kích thước. Không tương thích với B<-b>, B<-B> và B<-R>.",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70805,8 +70805,8 @@
       },
       "isLiteral": true,
       "locale": "vi",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70862,8 +70862,8 @@
       },
       "isLiteral": false,
       "locale": "zh_CN",
-      "message": "将比较锚定在 I<chainfile> 中的 UCSC chain 格式比对骨架上：区块视为完全匹配，间隙用所选算法比较，任何 chain 都未覆盖的区域视为非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目标必须与 I<file1>（参考序列）匹配，其查询必须与 I<file2>（查询序列）按名称和大小匹配。与 B<-b>、B<-B> 和 B<-R> 不兼容。",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "将比较锚定在 I<chainfile> 中的 UCSC chain 格式比对骨架上：区块逐位置比较（无间隙的 chain 区块仍可能含有替换），间隙用所选算法比较，任何 chain 都未覆盖的区域视为非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目标必须与 I<file1>（参考序列）匹配，其查询必须与 I<file2>（查询序列）按名称和大小匹配。与 B<-b>、B<-B> 和 B<-R> 不兼容。",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70904,8 +70904,8 @@
       },
       "isLiteral": true,
       "locale": "zh_CN",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -70961,8 +70961,8 @@
       },
       "isLiteral": false,
       "locale": "zh_TW",
-      "message": "將比較錨定在 I<chainfile> 中的 UCSC chain 格式比對骨架上：區塊視為完全匹配，間隙用所選演算法比較，任何 chain 都未覆蓋的區域視為非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目標必須與 I<file1>（參考序列）匹配，其查詢必須與 I<file2>（查詢序列）按名稱和大小匹配。與 B<-b>、B<-B> 和 B<-R> 不相容。",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "將比較錨定在 I<chainfile> 中的 UCSC chain 格式比對骨架上：區塊逐位置比較（無間隙的 chain 區塊仍可能含有替換），間隙用所選演算法比較，任何 chain 都未覆蓋的區域視為非同源。需要 FASTA 模式（B<-F>，或表示 B<-F> 的 B<-q> / B<-r>）。chain 的目標必須與 I<file1>（參考序列）匹配，其查詢必須與 I<file2>（查詢序列）按名稱和大小匹配。與 B<-b>、B<-B> 和 B<-R> 不相容。",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {
@@ -71003,8 +71003,8 @@
       },
       "isLiteral": true,
       "locale": "zh_TW",
-      "message": "nabla -F -G -c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa\n",
-      "updated": "2026-12-19T23:59:16.660782+00:00",
+      "message": "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n",
+      "updated": "2026-12-20T02:08:24.149030+00:00",
       "updatedBy": "agent"
     },
     {

@@ -115,12 +115,13 @@ implikuje. Wymaga trybu tekstowego (\-T, \-F lub \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Zakotwicz porównanie na szkielecie dopasowania formatu chain UCSC w
-\fIchainfile\fP: bloki są traktowane jako dokładne dopasowania, przerwy
-porównuje się wybranym algorytmem, a obszary, których żaden chain nie
-pokrywa, traktuje się jako niehomologiczne. Wymaga trybu FASTA (\fB\-F\fP lub
-\fB\-q\fP / \fB\-r\fP, które oznaczają \fB\-F\fP). Cel chain musi odpowiadać \fIfile1\fP
-(odniesieniu), a jego zapytanie \fIfile2\fP (zapytaniu) pod względem nazwy i
-rozmiaru. Niezgodne z \fB\-b\fP, \fB\-B\fP i \fB\-R\fP.
+\fIchainfile\fP: bloki są porównywane pozycja po pozycji (ciągły blok chain
+może nadal zawierać substytucje), przerwy porównuje się wybranym algorytmem,
+a obszary, których żaden chain nie pokrywa, traktuje się jako
+niehomologiczne. Wymaga trybu FASTA (\fB\-F\fP lub \fB\-q\fP / \fB\-r\fP, które
+oznaczają \fB\-F\fP). Cel chain musi odpowiadać \fIfile1\fP (odniesieniu), a jego
+zapytanie \fIfile2\fP (zapytaniu) pod względem nazwy i rozmiaru. Niezgodne z
+\fB\-b\fP, \fB\-B\fP i \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Wypisuje korespondencję (wspólne, dopasowane rekordy) zamiast różnic.
@@ -405,7 +406,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Zakotwicz porównanie międzygatunkowe na pliku chain UCSC, emitując CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

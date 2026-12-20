@@ -110,12 +110,12 @@ zımnen kapsar.  Metin modu gerektirir (\-T, \-F veya \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Karşılaştırmayı \fIchainfile\fP içindeki UCSC chain\-biçimli hizalama iskeletine
-sabitleyin: bloklar tam eşleşme olarak ele alınır, boşluklar seçilen
-algoritmayla karşılaştırılır ve hiçbir chain'in kapsamadığı bölgeler
-homolog\-olmayan olarak ele alınır. FASTA modunu gerektirir (\fB\-F\fP veya \fB\-F\fP
-anlamına gelen \fB\-q\fP / \fB\-r\fP). chain'in hedefi \fIfile1\fP (referans) ile ve
-sorgusu \fIfile2\fP (sorgu) ile ad ve boyutça eşleşmelidir. \fB\-b\fP, \fB\-B\fP ve
-\fB\-R\fP ile uyumsuzdur.
+sabitleyin: bloklar konum konum karşılaştırılır (boşluksuz bir chain bloğu
+yine de ikame içerebilir), boşluklar seçilen algoritmayla karşılaştırılır ve
+hiçbir chain'in kapsamadığı bölgeler homolog\-olmayan olarak ele
+alınır. FASTA modunu gerektirir (\fB\-F\fP veya \fB\-F\fP anlamına gelen \fB\-q\fP /
+\fB\-r\fP). chain'in hedefi \fIfile1\fP (referans) ile ve sorgusu \fIfile2\fP (sorgu)
+ile ad ve boyutça eşleşmelidir. \fB\-b\fP, \fB\-B\fP ve \fB\-R\fP ile uyumsuzdur.
 .TP 
 \fB\-C\fP
 Farklar yerine (ortak, eşleşen kayıt) karşılıklarını yazdır.
@@ -393,7 +393,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Bir UCSC chain dosyasına türler arası karşılaştırmayı sabitleyin ve CIGAR yayınlayın:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

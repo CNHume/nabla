@@ -108,12 +108,12 @@ Hunt\-Szymanski (1977)، أو \fBs\fP RickSpace (2000)، أو \fBt\fP RickTime (
 (\-T أو \-F أو \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
-اربط المقارنة بهيكل المحاذاة بصيغة chain من UCSC في \fIchainfile\fP: تُعامل
-الكتل كمطابقات تامة، وتُقارن الفجوات بالخوارزمية المختارة، وتُعامل المناطق
-التي لا يغطيها أي chain على أنها غير متجانسة. يتطلب وضع FASTA (\fB\-F\fP، أو
-\fB\-q\fP / \fB\-r\fP اللذان يعنيان \fB\-F\fP). يجب أن يطابق هدف chain الملف \fIfile1\fP
-(المرجع) ويطابق استعلامه \fIfile2\fP (الاستعلام) بالاسم والحجم. غير متوافق مع
-\fB\-b\fP و\fB\-B\fP و\fB\-R\fP.
+اربط المقارنة بهيكل المحاذاة بصيغة chain من UCSC في \fIchainfile\fP: تُقارن
+الكتل موضعًا بموضع (قد تحتوي كتلة chain غير المقطوعة على استبدالات)، وتُقارن
+الفجوات بالخوارزمية المختارة، وتُعامل المناطق التي لا يغطيها أي chain على
+أنها غير متجانسة. يتطلب وضع FASTA (\fB\-F\fP، أو \fB\-q\fP / \fB\-r\fP اللذان يعنيان
+\fB\-F\fP). يجب أن يطابق هدف chain الملف \fIfile1\fP (المرجع) ويطابق استعلامه
+\fIfile2\fP (الاستعلام) بالاسم والحجم. غير متوافق مع \fB\-b\fP و\fB\-B\fP و\fB\-R\fP.
 .TP 
 \fB\-C\fP
 اطبع التناظر (السجل المشترك المتطابق) بدلًا من الاختلافات.
@@ -370,7 +370,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 اربط مقارنة بين الأنواع بملف chain من UCSC، مع إخراج CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

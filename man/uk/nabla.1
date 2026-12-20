@@ -113,8 +113,9 @@ Hunt\-Szymanski — коли збіги розріджені, RickTime — ко�
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Прив'яжіть порівняння до каркаса вирівнювання формату chain UCSC у
-\fIchainfile\fP: блоки вважаються точними збігами, проміжки порівнюються
-вибраним алгоритмом, а області, не покриті жодним chain, вважаються
+\fIchainfile\fP: блоки порівнюються позиція за позицією (безперервний
+chain\-блок усе ще може містити заміни), проміжки порівнюються вибраним
+алгоритмом, а області, не покриті жодним chain, вважаються
 негомологічними. Потребує режиму FASTA (\fB\-F\fP або \fB\-q\fP / \fB\-r\fP, які
 означають \fB\-F\fP). Мета chain повинна збігатися з \fIfile1\fP (еталоном), а її
 запит — з \fIfile2\fP (запитом) за назвою та розміром. Несумісне з \fB\-b\fP, \fB\-B\fP
@@ -393,7 +394,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Прив'яжіть міжвидове порівняння до файлу chain UCSC, виводячи CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

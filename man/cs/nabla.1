@@ -112,12 +112,12 @@ zahrnuje. Vyžaduje textový režim (\-T, \-F nebo \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Ukotví porovnání na kostře zarovnání formátu chain UCSC v \fIchainfile\fP:
-bloky se berou jako přesné shody, mezery se porovnávají zvoleným algoritmem
-a oblasti, které žádný chain nepokrývá, se berou jako
-nehomologické. Vyžaduje režim FASTA (\fB\-F\fP, nebo \fB\-q\fP / \fB\-r\fP, které
-znamenají \fB\-F\fP). Cíl chainu se musí shodovat s \fIfile1\fP (referencí) a jeho
-dotaz s \fIfile2\fP (dotazem) jménem i velikostí. Nekompatibilní s \fB\-b\fP, \fB\-B\fP
-a \fB\-R\fP.
+bloky se porovnávají pozici po pozici (nepřerušovaný chain blok může stále
+obsahovat substituce), mezery se porovnávají zvoleným algoritmem a oblasti,
+které žádný chain nepokrývá, se berou jako nehomologické. Vyžaduje režim
+FASTA (\fB\-F\fP, nebo \fB\-q\fP / \fB\-r\fP, které znamenají \fB\-F\fP). Cíl chainu se musí
+shodovat s \fIfile1\fP (referencí) a jeho dotaz s \fIfile2\fP (dotazem) jménem i
+velikostí. Nekompatibilní s \fB\-b\fP, \fB\-B\fP a \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Místo rozdílů vypíše korespondenci (společné, shodující se záznamy).
@@ -390,7 +390,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Ukotvěte mezidruhové porovnání na soubor chain UCSC a vydejte CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

@@ -113,12 +113,13 @@ tunggal seperti \fB\-b\fP, yang tersirat oleh opsi ini. Memerlukan mode teks
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Jangkarkan perbandingan pada kerangka penyejajaran format chain UCSC di
-\fIchainfile\fP: blok diperlakukan sebagai kecocokan persis, celah dibandingkan
-dengan algoritma terpilih, dan wilayah yang tidak dicakup chain mana pun
-diperlakukan sebagai non\-homolog. Memerlukan mode FASTA (\fB\-F\fP, atau \fB\-q\fP /
-\fB\-r\fP yang menyiratkan \fB\-F\fP). Target chain harus cocok dengan \fIfile1\fP
-(referensi) dan kuerinya dengan \fIfile2\fP (kueri), berdasarkan nama dan
-ukuran. Tidak kompatibel dengan \fB\-b\fP, \fB\-B\fP, dan \fB\-R\fP.
+\fIchainfile\fP: blok dibandingkan posisi demi posisi (blok chain tanpa celah
+masih dapat memuat substitusi), celah dibandingkan dengan algoritma
+terpilih, dan wilayah yang tidak dicakup chain mana pun diperlakukan sebagai
+non\-homolog. Memerlukan mode FASTA (\fB\-F\fP, atau \fB\-q\fP / \fB\-r\fP yang
+menyiratkan \fB\-F\fP). Target chain harus cocok dengan \fIfile1\fP (referensi) dan
+kuerinya dengan \fIfile2\fP (kueri), berdasarkan nama dan ukuran. Tidak
+kompatibel dengan \fB\-b\fP, \fB\-B\fP, dan \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Cetak korespondensi (rekaman umum, yang cocok) alih\-alih perbedaan.
@@ -399,7 +400,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Jangkarkan perbandingan lintas spesies pada berkas chain UCSC, mengeluarkan CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

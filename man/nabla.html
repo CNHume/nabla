@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.23.0 -->
-<!-- CreationDate: Wed Dec 16 18:31:08 2026 -->
+<!-- CreationDate: Sat Dec 19 23:30:33 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -304,14 +304,15 @@ implies. Requires text mode (-T, -F, or -Q).</p></td></tr>
 
 <p style="margin-left:18%;">Anchor the comparison on the
 UCSC chain-format alignment skeleton in <i>chainfile</i>:
-blocks are treated as exact matches, gaps are compared with
-the selected algorithm, and the regions no chain covers are
-treated as non-homologous. Requires FASTA mode (<b>-F</b>,
-or <b>-q</b> / <b>-r</b> which imply <b>-F</b>). The
-chain&rsquo;s target must match <i>file1</i> (the reference)
-and its query must match <i>file2</i> (the query), by name
-and size. Incompatible with <b>-b</b>, <b>-B</b>, and
-<b>-R</b>.</p>
+blocks are compared position-by-position (an ungapped chain
+block may still contain substitutions), gaps are compared
+with the selected algorithm, and the regions no chain covers
+are treated as non-homologous. Requires FASTA mode
+(<b>-F</b>, or <b>-q</b> / <b>-r</b> which imply <b>-F</b>).
+The chain&rsquo;s target must match <i>file1</i> (the
+reference) and its query must match <i>file2</i> (the
+query), by name and size. Incompatible with <b>-b</b>,
+<b>-B</b>, and <b>-R</b>.</p>
 
 <table width="100%" border="0" rules="none" frame="void"
        cellspacing="0" cellpadding="0">
@@ -913,7 +914,7 @@ comparison on a UCSC chain file, emitting the <br>
 CIGAR:</p>
 
 <p style="margin-left:18%;">nabla -F -G -c
-panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa</p>
+panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa</p>
 
 <p style="margin-left:9%;">Compare one record from the
 variants .fna archive: the &quot;100&quot; reference <br>

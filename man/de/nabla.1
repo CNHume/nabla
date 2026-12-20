@@ -118,12 +118,13 @@ den Textmodus (\-T, \-F oder \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Verankere den Vergleich am UCSC\-chain\-Alignment\-Skelett in \fIchainfile\fP:
-Blöcke werden als exakte Übereinstimmungen behandelt, Lücken werden mit dem
-gewählten Algorithmus verglichen, und Bereiche, die kein chain abdeckt,
-werden als nicht\-homolog behandelt. Erfordert den FASTA\-Modus (\fB\-F\fP oder
-\fB\-q\fP / \fB\-r\fP, die \fB\-F\fP implizieren). Das Ziel des chain muss mit \fIfile1\fP
-(der Referenz) und seine Abfrage mit \fIfile2\fP (der Abfrage) in Name und
-Größe übereinstimmen. Unvereinbar mit \fB\-b\fP, \fB\-B\fP und \fB\-R\fP.
+Blöcke werden Position für Position verglichen (ein lückenloser chain\-Block
+kann trotzdem Substitutionen enthalten), Lücken werden mit dem gewählten
+Algorithmus verglichen, und Bereiche, die kein chain abdeckt, werden als
+nicht\-homolog behandelt. Erfordert den FASTA\-Modus (\fB\-F\fP oder \fB\-q\fP /
+\fB\-r\fP, die \fB\-F\fP implizieren). Das Ziel des chain muss mit \fIfile1\fP (der
+Referenz) und seine Abfrage mit \fIfile2\fP (der Abfrage) in Name und Größe
+übereinstimmen. Unvereinbar mit \fB\-b\fP, \fB\-B\fP und \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Gibt die Übereinstimmung (die gemeinsamen, übereinstimmenden Datensätze)
@@ -419,7 +420,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Verankere einen artenübergreifenden Vergleich an einer UCSC\-chain\-Datei und gib den CIGAR aus:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

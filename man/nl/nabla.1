@@ -116,12 +116,13 @@ tekstmodus (\-T, \-F of \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Veranker de vergelijking op het UCSC chain\-formaat aligneringsskelet in
-\fIchainfile\fP: blokken worden als exacte overeenkomsten behandeld, gaten
-worden met het gekozen algoritme vergeleken en de gebieden die geen chain
-dekt worden als niet\-homoloog behandeld. Vereist de FASTA\-modus (\fB\-F\fP, of
-\fB\-q\fP / \fB\-r\fP die \fB\-F\fP impliceren). Het doel van de chain moet overeenkomen
-met \fIfile1\fP (de referentie) en zijn query met \fIfile2\fP (de query), op naam
-en grootte. Onverenigbaar met \fB\-b\fP, \fB\-B\fP en \fB\-R\fP.
+\fIchainfile\fP: blokken worden positie voor positie vergeleken (een
+ononderbroken chain\-blok kan nog steeds substituties bevatten), gaten worden
+met het gekozen algoritme vergeleken en de gebieden die geen chain dekt
+worden als niet\-homoloog behandeld. Vereist de FASTA\-modus (\fB\-F\fP, of \fB\-q\fP
+/ \fB\-r\fP die \fB\-F\fP impliceren). Het doel van de chain moet overeenkomen met
+\fIfile1\fP (de referentie) en zijn query met \fIfile2\fP (de query), op naam en
+grootte. Onverenigbaar met \fB\-b\fP, \fB\-B\fP en \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Druk de correspondentie (de gemeenschappelijke, overeenkomende records) af
@@ -416,7 +417,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Veranker een vergelijking tussen soorten op een UCSC chain\-bestand en geef de CIGAR uit:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

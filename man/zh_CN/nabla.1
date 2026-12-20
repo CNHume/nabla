@@ -89,9 +89,10 @@ RickSpace（2000 年）或 \fBt\fP RickTime（1995 年）。可以指定 \fB\-Ad
 一样，将连续的空白压缩为单个空格，本选项隐含该选项。需要文本模式（\-T、\-F 或 \-Q）。
 .TP 
 \fB\-c\fP\fI chainfile\fP
-将比较锚定在 \fIchainfile\fP 中的 UCSC chain 格式比对骨架上：区块视为完全匹配，间隙用所选算法比较，任何 chain
-都未覆盖的区域视为非同源。需要 FASTA 模式（\fB\-F\fP，或表示 \fB\-F\fP 的 \fB\-q\fP / \fB\-r\fP）。chain 的目标必须与
-\fIfile1\fP（参考序列）匹配，其查询必须与 \fIfile2\fP（查询序列）按名称和大小匹配。与 \fB\-b\fP、\fB\-B\fP 和 \fB\-R\fP 不兼容。
+将比较锚定在 \fIchainfile\fP 中的 UCSC chain 格式比对骨架上：区块逐位置比较（无间隙的 chain
+区块仍可能含有替换），间隙用所选算法比较，任何 chain 都未覆盖的区域视为非同源。需要 FASTA 模式（\fB\-F\fP，或表示 \fB\-F\fP 的
+\fB\-q\fP / \fB\-r\fP）。chain 的目标必须与 \fIfile1\fP（参考序列）匹配，其查询必须与 \fIfile2\fP（查询序列）按名称和大小匹配。与
+\fB\-b\fP、\fB\-B\fP 和 \fB\-R\fP 不兼容。
 .TP 
 \fB\-C\fP
 打印（公共的、匹配的记录的）对应关系，而不是差异。
@@ -302,7 +303,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 将跨物种比较锚定在 UCSC chain 文件上，输出 CIGAR：
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

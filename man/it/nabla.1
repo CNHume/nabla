@@ -121,11 +121,12 @@ modalità testo (\-T, \-F o \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Ancora il confronto allo scheletro di allineamento in formato chain di UCSC
-in \fIchainfile\fP: i blocchi sono trattati come corrispondenze esatte, gli
-intervalli sono confrontati con l'algoritmo selezionato e le regioni che
-nessun chain copre sono trattate come non omologhe. Richiede la modalità
-FASTA (\fB\-F\fP, oppure \fB\-q\fP / \fB\-r\fP che implicano \fB\-F\fP). Il target del chain
-deve corrispondere a \fIfile1\fP (il riferimento) e la sua query a \fIfile2\fP (la
+in \fIchainfile\fP: i blocchi sono confrontati posizione per posizione (un
+blocco chain senza gap può ancora contenere sostituzioni), gli intervalli
+sono confrontati con l'algoritmo selezionato e le regioni che nessun chain
+copre sono trattate come non omologhe. Richiede la modalità FASTA (\fB\-F\fP,
+oppure \fB\-q\fP / \fB\-r\fP che implicano \fB\-F\fP). Il target del chain deve
+corrispondere a \fIfile1\fP (il riferimento) e la sua query a \fIfile2\fP (la
 query), per nome e dimensione. Incompatibile con \fB\-b\fP, \fB\-B\fP e \fB\-R\fP.
 .TP 
 \fB\-C\fP
@@ -419,7 +420,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Ancora un confronto tra specie a un file chain di UCSC, emettendo il CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

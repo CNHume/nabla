@@ -120,12 +120,13 @@ texto (\-T, \-F ou \-Q).
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Ancora a comparação no esqueleto de alinhamento em formato chain do UCSC em
-\fIchainfile\fP: os blocos são tratados como correspondências exatas, os vãos
-são comparados com o algoritmo selecionado e as regiões que nenhum chain
-cobre são tratadas como não homólogas. Requer o modo FASTA (\fB\-F\fP, ou \fB\-q\fP
-/ \fB\-r\fP, que implicam \fB\-F\fP). O alvo do chain deve corresponder a \fIfile1\fP
-(a referência) e sua consulta a \fIfile2\fP (a consulta), por nome e
-tamanho. Incompatível com \fB\-b\fP, \fB\-B\fP e \fB\-R\fP.
+\fIchainfile\fP: os blocos são comparados posição a posição (um bloco chain sem
+vãos ainda pode conter substituições), os vãos são comparados com o
+algoritmo selecionado e as regiões que nenhum chain cobre são tratadas como
+não homólogas. Requer o modo FASTA (\fB\-F\fP, ou \fB\-q\fP / \fB\-r\fP, que implicam
+\fB\-F\fP). O alvo do chain deve corresponder a \fIfile1\fP (a referência) e sua
+consulta a \fIfile2\fP (a consulta), por nome e tamanho. Incompatível com
+\fB\-b\fP, \fB\-B\fP e \fB\-R\fP.
 .TP 
 \fB\-C\fP
 Imprime a correspondência (os registros comuns, coincidentes) em vez das
@@ -413,7 +414,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Ancora uma comparação entre espécies num ficheiro chain do UCSC, emitindo o CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

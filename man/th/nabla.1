@@ -114,7 +114,8 @@ Hunt\-Szymanski (1977), \fBs\fP RickSpace (2000) หรือ \fBt\fP RickTime (
 .TP 
 \fB\-c\fP\fI chainfile\fP
 ยึดการเปรียบเทียบไว้กับโครงร่างการจัดแนวรูปแบบ chain ของ UCSC ใน
-\fIchainfile\fP: บล็อกถือเป็นการจับคู่แบบตรงทั้งหมด
+\fIchainfile\fP: บล็อกถูกเปรียบเทียบทีละตำแหน่ง (บล็อก chain
+ที่ไม่มีช่องว่างยังอาจมีการแทนที่ได้)
 ช่องว่างถูกเปรียบเทียบด้วยอัลกอริทึมที่เลือก และบริเวณที่ไม่มี chain
 ใดครอบคลุมถือว่าไม่คล้ายคลึงกัน ต้องใช้โหมด FASTA (\fB\-F\fP หรือ \fB\-q\fP / \fB\-r\fP
 ซึ่งหมายถึง \fB\-F\fP) เป้าหมายของ chain ต้องตรงกับ \fIfile1\fP (ข้อมูลอ้างอิง)
@@ -389,7 +390,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 ยึดการเปรียบเทียบข้ามสปีชีส์ไว้กับไฟล์ chain ของ UCSC โดยแสดง CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 

@@ -117,7 +117,8 @@ RickTime (1995).  Можно указать \fB\-Ad\fP или \fB\-A d\fP.
 .TP 
 \fB\-c\fP\fI chainfile\fP
 Привяжите сравнение к каркасу выравнивания формата chain UCSC в
-\fIchainfile\fP: блоки считаются точными совпадениями, промежутки сравниваются
+\fIchainfile\fP: блоки сравниваются позиция за позицией (безразрывный
+chain\-блок всё ещё может содержать замены), промежутки сравниваются
 выбранным алгоритмом, а области, не покрытые ни одним chain, считаются
 негомологичными. Требуется режим FASTA (\fB\-F\fP или \fB\-q\fP / \fB\-r\fP, которые
 подразумевают \fB\-F\fP). Цель chain должна совпадать с \fIfile1\fP (эталоном), а
@@ -406,7 +407,7 @@ nabla \-F \-l \-R N gap5n.fna gap2n.fna
 Привяжите межвидовое сравнение к файлу chain UCSC, выводя CIGAR:
 .nf
 .RS
-nabla \-F \-G \-c panTro6ToHg38.over.chain chr21_hg38.fa chr21_panTro6.fa
+nabla \-F \-G \-c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa
 .RE
 .fi
 .TP 
