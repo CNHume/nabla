@@ -10,13 +10,16 @@
 \maketitle
 
 \begin{abstract}
-\emph{Placeholder.}  nabla is a C++20 command-line tool that solves the longest
-common subsequence (LCS) problem, dispatching at run time among four engines
+\emph{Placeholder.}  nabla is a C++20 command-line tool that solves the Longest
+Common Subsequence (LCS) problem, dispatching at run time among four engines
 (Myers, Hunt--Szymanski, RickTime, RickSpace) so that no input ever runs a
 pathological algorithm.  This manuscript documents the partial-order (Dilworth)
 formulation that unifies the four engines, the difficulty metric $(D, r, s)$ that
 drives the dispatch, and the measured crossover behavior on synthetic and
-genomic-scale data.
+genomic-scale data.  The headline result is feasibility at genomic scale:
+anchoring on a UCSC liftOver chain brings an exact human--vs.--chimp
+chromosome-21 LCS (33 vs.\ 47\,Mbp) from an estimated $\sim$22 days down to
+$\sim$3 minutes --- a $\sim$10{,}000$\times$ reduction in a single in-tool run.
 \end{abstract}
 
 \section{Introduction}
