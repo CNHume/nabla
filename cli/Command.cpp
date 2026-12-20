@@ -213,7 +213,7 @@ namespace cli {
           }
           break;
 
-        case 'G':                       // the gapped (CIGAR alignment) switch
+        case 'G':                       // the gapped alignment (CIGAR) switch
           if (len > 2)                  // superfluous value specified
             usage = true;
           else {
@@ -453,16 +453,17 @@ namespace cli {
 
     if (iscorrespondence && isgapped)
       throw invalid_argument(
-        "-C (correspondence) cannot be combined with -G (gapped)");
+        "-C (correspondence) cannot be combined with -G (gapped alignment)");
 
     if (isgapped && (ignoreSpaceStandard || !runSymbols.empty()))
       throw invalid_argument(
-        "-G (CIGAR) cannot be combined with -b, -B, or -R, "
+        "-G (gapped alignment) cannot be combined with -b, -B, or -R, "
         "which condense input symbols, altering their spans");
 
     if (isquote && isfasta)
       throw invalid_argument(
-        "-Q (quote) cannot be combined with -q <record_id>, -r <record_id>, or -F");
+        "-Q (quote) cannot be combined with -q <record_id>, -r <record_id>, "
+        "or -F");
 
     if (ignoreSpaceUnicode && !istext)
       throw invalid_argument(
@@ -470,14 +471,15 @@ namespace cli {
 
     if (!chainFilename.empty() && !isfasta)
       throw invalid_argument(
-        "-c (chain) requires FASTA mode (-F, or -q/-r which imply -F)");
+        "-c (chainfile) requires -F (FASTA), or -q/-r (which imply FASTA)");
 
     // The output-format switches are mutually exclusive.
     if ((isgapped && isparallel) ||
         (isgapped && isunified) ||
         (isparallel && isunified))
       throw invalid_argument(
-        "-G (gapped), -u (unified), and -y (parallel) are mutually exclusive");
+        "-G (gapped alignment), -u (unified), and -y (parallel) "
+        "are mutually exclusive");
 
     if (isunified) {
       if (iscorrespondence)
@@ -488,10 +490,11 @@ namespace cli {
           "-u (unified) cannot be combined with -l (length only)");
       if (istext)
         throw invalid_argument(
-          "-u (unified) cannot be combined with -F (FASTA), -Q (quote), or -T (text mode)");
+          "-u (unified) cannot be combined with -F (FASTA), -Q (quote), "
+          "or -T (text mode)");
       if (isword)
         throw invalid_argument(
-          "-u (unified) with -w (word mode) is not yet implemented");
+          "-u (unified) with -w (word mode) is not implemented");
 
       if (!isprefix)
         prefix = edit_context_affix;
