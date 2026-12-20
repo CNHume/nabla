@@ -1,4 +1,4 @@
-# nabla: automatic algorithm selection for the longest common subsequence problem at genomic scale
+# nabla: Automatic Algorithm Selection for the Longest Common Subsequence Problem at Genomic Scale
 
 *Working title — draft manuscript.  Christopher N. Hume.*
 
