@@ -339,10 +339,13 @@ concrete case of the recording-budget fallback that `-Aa` performs
 automatically.
 
 At full chromosome the pair is out of RickSpace's reach (~22 days), but the
-liftOver chain already localizes the 13.5 Mbp length difference; anchoring on
-its 54,207 blocks and running the engines only on the inter-block gaps computes
-`D ≈ 16 M` in ~4 minutes — an ~8,000× reduction (the ~2.8% over-count vs. a
-direct window measure is the chain's block-boundary granularity).
+liftOver chain already localizes the 13.5 Mbp length difference.  Anchoring
+(`-c`) on its 713 chains (55,748 blocks), comparing each block position-by-position
+(so the 1.47% within-block substitutions still count as differences), and
+running the engines only on the inter-block gaps computes `D = 15,513,832` in
+3:08 (204 MB) — a ~10,000× reduction.  (Anchoring only the single dominant
+chain over-counts `D` to ~16.2 M by treating the 712 segmental-duplication
+chains as non-homologous.)
 
 ## 5. Discussion
 
