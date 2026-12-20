@@ -76,9 +76,9 @@ namespace lcs::modes {
       const files::CodePoints& runSet = {});
 
     //
-    // Anchored decomposition: sum the block lengths and run Compare() on the
-    // inter-block gaps of each chain.  Length-only for now; reconstruction
-    // across anchors is not yet implemented.
+    // Anchored decomposition: count each chain block's matching positions
+    // (a gapless block may still hold substitutions) and run Compare() on the
+    // inter-block gaps, restored to global coordinates.
     //
     Length ChainAndCompare(
       std::shared_ptr<Delta>* intervals, metrics::Statistics* statistics, metrics::Progress* progress,

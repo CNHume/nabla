@@ -227,72 +227,90 @@ namespace lcs::modes {
     const auto savedVerbose = isverbose_;
     isverbose_ = false;                 // suppress per-gap Started/Finished lines
 
-    if (intervals != nullptr) {
-      //
-      // Reconstruction: concatenate the block matches and the restored
-      // per-gap matches into one global Delta of matched intervals.
-      //
-      shared_ptr<Delta> head = nullptr;
-      shared_ptr<Delta> tail = nullptr;
-      const auto append = [&](shared_ptr<Delta> delta) {
-        if (delta == nullptr)
-          return;
-        if (head == nullptr)
-          head = delta;
-        else
-          tail->next = delta;
-        tail = delta;
-        while (tail->next != nullptr)
-          tail = dynamic_pointer_cast<Delta>(tail->next);
-      };
+    //
+    // Matched intervals accumulate into one global Delta when reconstructing.
+    //
+    shared_ptr<Delta> head = nullptr;
+    shared_ptr<Delta> tail = nullptr;
+    const auto append = [&](shared_ptr<Delta> delta) {
+      if (delta == nullptr)
+        return;
+      if (head == nullptr)
+        head = delta;
+      else
+        tail->next = delta;
+      tail = delta;
+      while (tail->next != nullptr)
+        tail = dynamic_pointer_cast<Delta>(tail->next);
+    };
 
-      for (const auto& chain : chains) {
-        for (const auto& segment : chain.Segments()) {
-          if (segment.isBlock) {
-            total += segment.refEnd - segment.refStart;
+    //
+    // A chain block is a gapless alignment, not an identity: it may still
+    // contain substitutions.  Its LCS contribution is therefore the number of
+    // matching positions.  When reconstructing, a Match node is emitted per
+    // run of consecutive matches; the mismatching positions fall out as
+    // differences.
+    //
+    const auto compareBlock = [&](const files::Chain::Segment& segment) -> Length {
+      const auto size = segment.refEnd - segment.refStart;
+      Length matches = 0;
+      Index runStart = 0;
+      auto inRun = false;
+      const Normal::Equal equal(ignoreCase);
+      const auto flushRun = [&](std::uint64_t end) {
+        if (inRun) {
+          if (intervals != nullptr) {
             auto node = make_shared<Delta>(
-              (Index)segment.refStart, (Index)segment.queryStart,
-              (Index)segment.refEnd, (Index)segment.queryEnd);
+              (Index)segment.refStart + runStart, (Index)segment.queryStart + runStart,
+              (Index)segment.refStart + (Index)end, (Index)segment.queryStart + (Index)end);
             node->kind = EditKind::Match;
             append(node);
           }
-          else {
-            auto gap1 = s1.substr(
-              (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
-            auto gap2 = s2.substr(
-              (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
-            shared_ptr<Delta> gapDeltas = nullptr;
-            total += Compare(
-              &gapDeltas, statistics, progress, gap1, gap2, algorithm,
-              ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
-            if (gapDeltas != nullptr) {
-              chain.Restore(segment, gapDeltas);
-              append(gapDeltas);
-            }
+          inRun = false;
+        }
+      };
+      for (std::uint64_t i = 0; i < size; ++i) {
+        if (equal(
+          s1[(size_t)segment.refStart + i], s2[(size_t)segment.queryStart + i])) {
+          if (!inRun) {
+            runStart = (Index)i;
+            inRun = true;
           }
+          ++matches;
+        }
+        else {
+          flushRun(i);
         }
       }
-      *intervals = head;
-    }
-    else {
-      for (const auto& chain : chains) {
-        for (const auto& segment : chain.Segments()) {
-          if (segment.isBlock) {
-            total += segment.refEnd - segment.refStart;
-          }
-          else {
-            auto gap1 = s1.substr(
-              (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
-            auto gap2 = s2.substr(
-              (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
-            total += Compare(
-              nullptr, statistics, progress, gap1, gap2, algorithm,
-              ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+      flushRun(size);
+      return matches;
+    };
+
+    for (const auto& chain : chains) {
+      for (const auto& segment : chain.Segments()) {
+        if (segment.isBlock) {
+          total += compareBlock(segment);
+        }
+        else {
+          auto gap1 = s1.substr(
+            (size_t)segment.refStart, (size_t)(segment.refEnd - segment.refStart));
+          auto gap2 = s2.substr(
+            (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
+          shared_ptr<Delta> gapDeltas = nullptr;
+          total += Compare(
+            intervals != nullptr ? &gapDeltas : nullptr,
+            statistics, progress, gap1, gap2, algorithm,
+            ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
+          if (gapDeltas != nullptr) {
+            chain.Restore(segment, gapDeltas);
+            append(gapDeltas);
           }
         }
       }
     }
 
+    if (intervals != nullptr)
+      *intervals = head;
     isverbose_ = savedVerbose;
     return total;
   }

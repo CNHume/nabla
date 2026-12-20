@@ -22,6 +22,7 @@
 #include "doctest/doctest.h"
 #include "lcs/Delta.h"
 #include "lcs/files/Chain.h"
+#include "lcs/modes/Text.h"
 
 #include <memory>                       // for make_shared
 #include <stdexcept>                    // for runtime_error
@@ -34,6 +35,8 @@ using namespace std;
 using files::Chain;
 using files::ChainBlock;
 using files::ChainFile;
+using files::CodePoints;
+using modes::Text;
 
 namespace {
   //
@@ -47,6 +50,10 @@ namespace {
       "20 5 5",
       "25",
     };
+  }
+
+  u32string toU32(const string& s) {
+    return u32string(s.begin(), s.end());
   }
 } // namespace
 
@@ -243,4 +250,65 @@ TEST_CASE("chain uncovered regions merge overlapping chains") {
   REQUIRE(uncovered.reference.size() == 1);
   CHECK(uncovered.reference[0].start == 50);   // [0,30) U [20,50) = [0,50)
   CHECK(uncovered.reference[0].end == 100);
+}
+
+TEST_CASE("chain block counts matching positions, not its length") {
+  // ACGT vs AGGT: positions 0, 2, 3 match; position 1 is a substitution.
+  // The chain block is ungapped, so its LCS contribution is 3, not 4.
+  const auto chains = ChainFile::Parse({
+    "chain 0 t 4 + 0 4 q 4 + 0 4 1",
+    "4",
+  });
+  const CodePoints s1 = toU32("ACGT");
+  const CodePoints s2 = toU32("AGGT");
+  Text text;
+  const auto length = text.ChainAndCompare(nullptr, nullptr, nullptr, s1, s2, chains);
+  CHECK(length == 3);
+}
+
+TEST_CASE("chain block reconstruction emits matching runs") {
+  // The substitution at position 1 splits the block into two match runs,
+  // [0,1) and [2,4); the mismatch falls out as a difference.
+  const auto chains = ChainFile::Parse({
+    "chain 0 t 4 + 0 4 q 4 + 0 4 1",
+    "4",
+  });
+  const CodePoints s1 = toU32("ACGT");
+  const CodePoints s2 = toU32("AGGT");
+  Text text;
+  shared_ptr<Delta> deltas;
+  const auto length = text.ChainAndCompare(&deltas, nullptr, nullptr, s1, s2, chains);
+  CHECK(length == 3);
+  REQUIRE(deltas != nullptr);
+  CHECK(deltas->begin1 == 0);
+  CHECK(deltas->end1 == 1);
+  CHECK(deltas->begin2 == 0);
+  CHECK(deltas->end2 == 1);
+  auto second = dynamic_pointer_cast<Delta>(deltas->next);
+  REQUIRE(second != nullptr);
+  CHECK(second->begin1 == 2);
+  CHECK(second->end1 == 4);
+  CHECK(second->begin2 == 2);
+  CHECK(second->end2 == 4);
+  CHECK(second->next == nullptr);
+}
+
+TEST_CASE("chain block folds case when ignoreCase is set") {
+  // acgt vs ACGT: case-sensitive sees 0 matches; case-folded sees 4.
+  // Soft-masked FASTA (lowercase repeats) relies on -i to fold this.
+  const auto chains = ChainFile::Parse({
+    "chain 0 t 4 + 0 4 q 4 + 0 4 1",
+    "4",
+  });
+  const CodePoints s1 = toU32("acgt");
+  const CodePoints s2 = toU32("ACGT");
+  Text text;
+  const auto sensitive = text.ChainAndCompare(
+    nullptr, nullptr, nullptr, s1, s2, chains,
+    Algorithm::Automatic, false, false, false, {});
+  CHECK(sensitive == 0);
+  const auto folded = text.ChainAndCompare(
+    nullptr, nullptr, nullptr, s1, s2, chains,
+    Algorithm::Automatic, true, false, false, {});
+  CHECK(folded == 4);
 }
