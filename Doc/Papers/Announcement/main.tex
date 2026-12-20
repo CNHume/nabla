@@ -50,8 +50,9 @@ A \emph{chain} is a subset of $M$ any two of whose elements are comparable; an
 common subsequence of length $q$ is a chain of $q$ matches, so an LCS is a
 maximum chain, of cardinality $p$.  A chain can be visualized as a strictly
 increasing curve that passes through its matches $(i,j)$ in the $m \cdot n$
-coordinate space of $M[i,j]$.  By Dilworth's theorem~\cite{Dilworth1950}, $p$ is
-also the minimum number of antichains into which $M$ can be decomposed.
+coordinate space of $M[i,j]$.  By Mirsky's theorem~\cite{Mirsky1971}, the dual
+of Dilworth's theorem~\cite{Dilworth1950}, $p$ is also the minimum number of
+antichains into which $M$ can be decomposed.
 
 Matches are classified by \emph{rank} --- the length of the longest chain ending
 at them.  The forward \emph{contour} $FC[k]$ is the antichain of rank-$k$ matches
