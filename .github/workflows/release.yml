@@ -10,8 +10,17 @@ permissions:
   contents: write
 
 jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the test suite (32-bit and 64-bit)
+        run: make test
+
   build:
     name: build ${{ matrix.os }}
+    needs: test
     strategy:
       matrix:
         include:
