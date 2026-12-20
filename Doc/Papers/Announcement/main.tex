@@ -301,10 +301,13 @@ CIGAR (\texttt{-G}) report:
     human vs.\ human (near-identical) & 46.7\,Mbp & 1 & Myers & 6.89\,s $\cdot$ 3.57\,GB \\
     human vs.\ chimp, 100\,Kbp & 100\,Kbp & 3{,}188 & RickSpace & 1.19\,s $\cdot$ 25.2\,MB \\
     human vs.\ chimp, 5\,Mbp & 5\,Mbp & 235{,}524 & RickSpace & 2:32:35 $\cdot$ 1.13\,GB \\
-    human vs.\ chimp, full chr21 & 33 / 47\,Mbp & $\sim$15\,M & RickSpace & infeasible ($\sim$22\,d) \\
+    human vs.\ chimp, full chr21 & 33 / 47\,Mbp & $15{,}513{,}832$\footnotemark & RickSpace & infeasible ($\sim$22\,d) \\
     \bottomrule
   \end{tabular}
 \end{table}
+
+\footnotetext{Measured by \texttt{-c} chain anchoring
+(Section~\ref{sec:fullpotential}); direct RickSpace is infeasible.}
 
 The \emph{scale} axis is the point: Myers reaches full-chromosome
 \emph{near-identical}; the Rick engines reach \emph{divergent} but only at

@@ -299,7 +299,9 @@ CIGAR (`-G`) report:
 | human vs. human (near-identical) | 46.7 Mbp | 1 | Myers | **6.89 s · 3.57 GB** |
 | human vs. chimp, 100 Kbp window | 100 Kbp | 3,188 | **RickSpace** | **1.19 s · 25.2 MB** |
 | human vs. chimp, 5 Mbp window | 5 Mbp | 235,524 | RickSpace | **2:32:35 · 1.13 GB** |
-| human vs. chimp, full chr21 | 33 / 47 Mbp | ~15 M | RickSpace | **infeasible (~22 days)** |
+| human vs. chimp, full chr21 | 33 / 47 Mbp | 15,513,832¹ | RickSpace | **infeasible (~22 days)** |
+
+¹ Measured by `-c` chain anchoring (§4.5); direct RickSpace is infeasible.
 
 The *scale* axis is the point: Myers reaches full-chromosome *near-identical*;
 the Rick engines reach *divergent* but only at sub-chromosome scale — which is
