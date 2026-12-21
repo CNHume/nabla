@@ -288,6 +288,53 @@ hand to keep its 5 Mbp leading run from skewing the numbers.
 
 ---
 
+## Chain-anchored comparison
+
+The dispatch and the memory narrowings get a *single* comparison to genome
+scale; the cross-species case does not.  Human chr21 vs. chimp chr21 (33 Mbp vs.
+47 Mbp, ~1.5% point divergence) sits far past the `D = 500,000` findLength
+threshold, so the Rick engines face `O(p(n−p))` ≈ 4.6 × 10¹⁴ — the ~22-day
+regime in the dispatch table.  The liftOver chain solves it by *localizing* the
+comparison, and `-c` consumes that skeleton directly.
+
+### The chain, and where it comes from
+
+A UCSC chain file is a run of **blocks** separated by **gaps**.  The liftOver
+pipeline produces it: **LASTZ**, a seed-and-extend aligner, finds short seed
+matches and extends each into a maximal *gapless* local alignment — a
+**high-scoring segment pair (HSP)** — and **axtChain** then stitches a colinear,
+non-overlapping run of HSPs into a chain, recording the coordinate deltas between
+consecutive blocks as the gaps.  A block is therefore **gapless but not
+identical**: an HSP tolerates substitutions, so a block may still hold point
+differences even though it admits no indels.
+
+### The `-c` decomposition
+
+`-c chainfile` anchors the comparison on that skeleton and splits it three ways:
+
+- **Blocks** are compared position-by-position — their LCS contribution is their
+  *matching* positions, not their length, so the within-block substitutions
+  (1.47% on chr21) still count as differences.
+- **Gaps** run the automatic dispatch exactly as in the tables above.
+- **Uncovered** regions — sequence no chain reaches — are non-homologous and
+  contribute their full span to `D`.
+
+`-i` folds case so soft-masked (lowercase-repeat) FASTA anchors correctly, and
+`-G` reconstructs the full CIGAR from the stitched block and gap matches.
+
+### The result
+
+Anchoring the panTro6→hg38 chain (713 chains, 55,748 blocks, 32.4 Mbp aligned)
+turns one `O(p(n−p))` problem into ~55 K small subproblems.  The full
+human-vs-chimp chr21 comparison completes in **3:08 at 204 MB**, computing
+`D = 15,513,832` — a ~10,000× reduction from the ~22-day direct estimate.  The
+value is exact under the chain's gapless-block decomposition; a window comparison
+places the residual block-boundary granularity at ~2.8% of `D`.  (The run and
+its inputs are recorded under
+`data/results/2026-12-20_human-vs-chimp_anchored-full-chr21/`.)
+
+---
+
 ## Summary
 
 `-Aa` never runs a pathological algorithm.  Each boundary condition — divergence

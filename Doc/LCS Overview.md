@@ -23,7 +23,7 @@ A chain can be visualized as a strictly increasing curve that passes through mat
 
 Every Common Sequence of length *q* corresponds to a chain of cardinality *q*, over the set of matches **M**.  Thus, finding an LCS can be restated as the problem of finding a chain of maximum cardinality *p*.
 
-According to [Dilworth 1950][^1], this cardinality *p* is equal to the minimum number of disjoint antichains into which **M** can be decomposed.  Note that such a decomposition of **M** into the minimum number of disjoint antichains may not be unique.
+By the dual of [Dilworth 1950][^1] (Mirsky's theorem), this cardinality *p* is equal to the minimum number of disjoint antichains into which **M** can be decomposed.  Note that such a decomposition of **M** into the minimum number of disjoint antichains may not be unique.
 
 ## One decomposition, four encodings
 
@@ -51,6 +51,12 @@ to reconstruct in one forward pass, RickSpace retains only the two newest
 contours (`O(ns)`) and reconstructs by Hirschberg recursion.  The four
 algorithms in full are in `LCS Algorithms.md`; the sweep machinery is worked
 through in `LCS Contours.md`.
+
+That is the *inner* decomposition — four encodings of one antichain
+decomposition.  `-c` adds an *outer* decomposition over the same engines: a UCSC
+chain file anchors the comparison, so its blocks are compared position-by-position,
+the engines run only on the inter-block gaps, and uncovered regions count as
+non-homologous (`LCS Performance.md` → Chain-anchored comparison).
 
 ## Contours
 
