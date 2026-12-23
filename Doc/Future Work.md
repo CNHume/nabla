@@ -94,6 +94,38 @@ thread.
   outer shell loop amortizes the same preprocessing without a long-lived scorer
   process — trading a serialize/reload round-trip for in-memory reuse.
 
+## Chain-anchored comparison
+
+- **Overlapping chains: redundant vs. duplicated (crossing) matches.**  The 713
+  chr21 chains overlap (segmental duplications), so one chimp span can be matched
+  to more than one human span.  Two cases to keep apart, because they mean
+  different things:
+
+  - **Redundant** — two chains align the *same* chimp span to the *same* human
+    span (a re-alignment with a slightly different extent).  Noise: merging to
+    the union is correct and loses nothing.
+  - **Duplicated (crossing)** — two chains align the *same* chimp span to two
+    *different* human spans (the two copies of a duplication).  A real conflict:
+    an LCS maps each chimp position to at most one human position, so both
+    cannot stand in one alignment.
+
+  Length-only sums every chain, so a duplicated span is counted once per copy —
+  the ~1.4% "covered sum exceeds covered" over-count.  Reconstruction sorts and
+  coalesces: redundant overlaps merge (correct), but a duplicated span is left as
+  two matches (same chimp, different human).  Three resolutions, to be unpacked:
+
+  1. **Merge (current).**  Fold both copies into one monotone run.  A valid
+     alignment, but the CIGAR under-states the duplication (two homes collapse
+     into one run).
+  2. **Skip.**  Keep one copy, drop the other.  A valid alignment that renders
+     exactly one copy; the open question is *which* — first in chain order, best
+     chain score, longest span?
+  3. **Report.**  Keep both and have the formatter flag the overlap, so the
+     duplication is shown rather than resolved.  Needs a formatter that renders a
+     non-monotone match set, which the Delta/Complement pipeline cannot today.
+
+  Revisit once the reconstruction's meaning for duplicated regions is settled.
+
 ## Build
 
 - ~~Ship `nabla64` in the release workflow.~~  Done in v1.2.0: the release
