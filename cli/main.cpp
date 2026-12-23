@@ -69,6 +69,40 @@ namespace {
     }
     return std::locale::classic();
   }
+
+  //
+  // Print the chain-anchored coverage report: the two-line summary, or the
+  // per-side breakdown under -v.
+  //
+  void PrintChainReport(const Statistics& statistics, bool verbose) {
+    if (verbose) {
+      const auto refOverlap =
+        statistics.blockBases + statistics.referenceGapBases > statistics.referenceCoveredBases;
+      const auto qryOverlap =
+        statistics.blockBases + statistics.queryGapBases > statistics.queryCoveredBases;
+      cerr << format("anchored: {} chains, {} blocks\n",
+        statistics.chainCount, statistics.blockCount);
+      cerr << format("  reference: {:L} uncovered + {:L} covered bp; {:L} block + {:L} gap bp{}\n",
+        statistics.referenceUncoveredBases, statistics.referenceCoveredBases,
+        statistics.blockBases, statistics.referenceGapBases, refOverlap ? "*" : "");
+      cerr << format("  query:     {:L} uncovered + {:L} covered bp; {:L} block + {:L} gap bp{}\n",
+        statistics.queryUncoveredBases, statistics.queryCoveredBases,
+        statistics.blockBases, statistics.queryGapBases, qryOverlap ? "*" : "");
+      if (refOverlap || qryOverlap)
+        cerr << "\n* The covered sum = block bp + gap bp exceeds covered bp due to overlap.\n";
+    }
+    else {
+      const auto gapBases = statistics.referenceGapBases + statistics.queryGapBases;
+      const auto uncoveredBases =
+        statistics.referenceUncoveredBases + statistics.queryUncoveredBases;
+      cerr << format("Anchored: {} chains; {:L} uncovered bp\n",
+        statistics.chainCount, uncoveredBases);
+      cerr << format("  blocks: {} blocks, {:L} block bp\n",
+        statistics.blockCount, statistics.blockBases);
+      cerr << format("  gaps:   {} gaps, {:L} gap bp\n",
+        statistics.gapCount, gapBases);
+    }
+  }
 }  // namespace
 
 //
@@ -103,6 +137,8 @@ int main(int argc, char* argv[]) {
     if (command.isverbose || command.islength)
       cerr << format(
         std::locale(), "LCS Length = {:L}\n", length);
+    if (statistics.chainCount > 0)
+      PrintChainReport(statistics, command.isverbose);
     if (command.isverbose)
       cerr << statistics.DurationReport();
 

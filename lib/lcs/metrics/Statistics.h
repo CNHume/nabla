@@ -46,6 +46,19 @@ namespace lcs::metrics {
     std::string label1;                 // first input label, for -v reporting
     std::string label2;                 // second input label, for -v reporting
     std::string chainLabel;             // chainfile label, for -v reporting
+    //
+    // Chain-anchored (-c) coverage statistics.
+    //
+    std::uint64_t chainCount = 0;       // number of chains
+    std::uint64_t blockCount = 0;       // number of blocks
+    std::uint64_t gapCount = 0;         // number of gaps
+    std::uint64_t blockBases = 0;       // summed block size (both sides equal)
+    std::uint64_t referenceGapBases = 0;  // summed target (dt) gap size
+    std::uint64_t queryGapBases = 0;      // summed query (dq) gap size
+    std::uint64_t referenceCoveredBases = 0;  // exact union extent
+    std::uint64_t queryCoveredBases = 0;      // exact union extent
+    std::uint64_t referenceUncoveredBases = 0;
+    std::uint64_t queryUncoveredBases = 0;
     std::uint64_t edits = 0;            // D: Myers edit distance (insertions + deletions)
     std::uint64_t elapsedMicroseconds = 0;  // Compare() elapsed time
 

@@ -45,6 +45,37 @@ using formatters::TextDriver;
 using metrics::Progress;
 using metrics::Statistics;
 
+namespace {
+  //
+  // Accumulate the chain-anchored coverage statistics.
+  //
+  void SummarizeChains(
+    const vector<Chain>& chains,
+    uint64_t referenceSize, uint64_t querySize,
+    Statistics* statistics) {
+    if (statistics == nullptr)
+      return;
+    statistics->chainCount = chains.size();
+    for (const auto& chain : chains)
+      for (const auto& block : chain.blocks) {
+        statistics->blockBases += block.size;
+        ++statistics->blockCount;
+        if (block.dt > 0 || block.dq > 0) {
+          statistics->referenceGapBases += block.dt;
+          statistics->queryGapBases += block.dq;
+          ++statistics->gapCount;
+        }
+      }
+    auto uncovered = Chain::UncoveredRegions(chains, referenceSize, querySize);
+    for (const auto& span : uncovered.reference)
+      statistics->referenceUncoveredBases += span.end - span.start;
+    for (const auto& span : uncovered.query)
+      statistics->queryUncoveredBases += span.end - span.start;
+    statistics->referenceCoveredBases = referenceSize - statistics->referenceUncoveredBases;
+    statistics->queryCoveredBases = querySize - statistics->queryUncoveredBases;
+  }
+} // namespace
+
 Length File::Correspondence(
   shared_ptr<Delta>* intervals, Statistics* statistics,
   Progress* progress,
@@ -105,18 +136,7 @@ Length File::Correspondence(
               "chain: query size {} does not match query length {}",
               chain.qSize, fasta2.Size()));
         }
-        auto uncovered = Chain::UncoveredRegions(chains, fasta1.Size(), fasta2.Size());
-        if (options.isverbose) {
-          std::uint64_t referenceUncovered = 0;
-          std::uint64_t queryUncovered = 0;
-          for (const auto& span : uncovered.reference)
-            referenceUncovered += span.end - span.start;
-          for (const auto& span : uncovered.query)
-            queryUncovered += span.end - span.start;
-          cerr << std::format(
-            "anchored: {} chains; {} reference / {} query base pairs uncovered\n",
-            chains.size(), referenceUncovered, queryUncovered);
-        }
+        SummarizeChains(chains, fasta1.Size(), fasta2.Size(), statistics);
         if (statistics)
           statistics->chainLabel = options.chainFilename;
       }
@@ -217,18 +237,7 @@ Length File::Difference(
               "chain: query size {} does not match query length {}",
               chain.qSize, fasta2.Size()));
         }
-        auto uncovered = Chain::UncoveredRegions(chains, fasta1.Size(), fasta2.Size());
-        if (options.isverbose) {
-          std::uint64_t referenceUncovered = 0;
-          std::uint64_t queryUncovered = 0;
-          for (const auto& span : uncovered.reference)
-            referenceUncovered += span.end - span.start;
-          for (const auto& span : uncovered.query)
-            queryUncovered += span.end - span.start;
-          cerr << std::format(
-            "anchored: {} chains; {} reference / {} query base pairs uncovered\n",
-            chains.size(), referenceUncovered, queryUncovered);
-        }
+        SummarizeChains(chains, fasta1.Size(), fasta2.Size(), statistics);
         if (statistics)
           statistics->chainLabel = options.chainFilename;
       }
