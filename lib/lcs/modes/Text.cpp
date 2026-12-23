@@ -286,6 +286,17 @@ namespace lcs::modes {
       return matches;
     };
 
+    //
+    // Count the gaps up front so the progress bar reports the chain workload
+    // (the LCS work) rather than the per-gap progress of the selected engine.
+    //
+    std::uint64_t totalGaps = 0;
+    for (const auto& chain : chains)
+      for (const auto& block : chain.blocks)
+        if (block.dt > 0 || block.dq > 0)
+          ++totalGaps;
+
+    std::uint64_t processedGaps = 0;
     for (const auto& chain : chains) {
       for (const auto& segment : chain.Segments()) {
         if (segment.isBlock) {
@@ -297,13 +308,21 @@ namespace lcs::modes {
           auto gap2 = s2.substr(
             (size_t)segment.queryStart, (size_t)(segment.queryEnd - segment.queryStart));
           shared_ptr<Delta> gapDeltas = nullptr;
+          //
+          // Suppress the per-gap bar and advance the chain-level bar after each
+          // gap, so -P reports the overall workload.
+          //
           total += Compare(
             intervals != nullptr ? &gapDeltas : nullptr,
-            statistics, progress, gap1, gap2, algorithm,
+            statistics, nullptr, gap1, gap2, algorithm,
             ignoreCase, ignoreSpaceStandard, ignoreSpaceUnicode, runSet);
           if (gapDeltas != nullptr) {
             chain.Restore(segment, gapDeltas);
             append(gapDeltas);
+          }
+          if (progress && totalGaps > 0) {
+            ++processedGaps;
+            progress->Update((double)processedGaps / (double)totalGaps);
           }
         }
       }
@@ -311,6 +330,8 @@ namespace lcs::modes {
 
     if (intervals != nullptr)
       *intervals = head;
+    if (progress)
+      progress->Finish();
     isverbose_ = savedVerbose;
     return total;
   }
