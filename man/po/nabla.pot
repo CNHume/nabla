@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: nabla 1.6.7\n"
 "Report-Msgid-Bugs-To: https://github.com/CNHume/nabla/issues\n"
-"POT-Creation-Date: 2026-12-19 17:45-0800\n"
+"POT-Creation-Date: 2026-12-23 00:55-0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1059,7 +1059,7 @@ msgstr ""
 #. type: Plain text
 #: nabla.1:573
 #, no-wrap
-msgid "nabla -F -G -c panTro6ToHg38.chr21.chain chr21_panTro6.fa chr21_hg38.fa\n"
+msgid "nabla -F -G -c chr21_panTro6ToHg38.chain ptr21_chr21.fa chr21_hg38.fa\n"
 msgstr ""
 
 #. type: TP
