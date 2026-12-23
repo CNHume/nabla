@@ -485,13 +485,16 @@ namespace cli {
     if (islength) {
       if (isgapped)
         throw invalid_argument(
-          "-G (gapped alignment) cannot be combined with -l (length only)");
+          "-l (length only) reports only the LCS length, so -G (gapped "
+          "alignment) cannot be combined");
       if (isparallel)
         throw invalid_argument(
-          "-y (parallel) cannot be combined with -l (length only)");
+          "-l (length only) reports only the LCS length, so -y (parallel) "
+          "cannot be combined");
       if (isunified)
         throw invalid_argument(
-          "-u (unified) cannot be combined with -l (length only)");
+          "-l (length only) reports only the LCS length, so -u (unified) "
+          "cannot be combined");
     }
 
     if (isunified) {
