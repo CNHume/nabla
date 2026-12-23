@@ -71,8 +71,8 @@ namespace {
   }
 
   //
-  // Print the chain-anchored coverage report: the two-line summary, or the
-  // per-side breakdown under -v.
+  // Print the chain-anchored coverage report: the two-line summary,
+  // or the per-side breakdown under -v.
   //
   void PrintChainReport(const Statistics& statistics, bool verbose) {
     if (verbose) {

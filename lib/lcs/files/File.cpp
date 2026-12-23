@@ -71,8 +71,10 @@ namespace {
       statistics->referenceUncoveredBases += span.end - span.start;
     for (const auto& span : uncovered.query)
       statistics->queryUncoveredBases += span.end - span.start;
-    statistics->referenceCoveredBases = referenceSize - statistics->referenceUncoveredBases;
-    statistics->queryCoveredBases = querySize - statistics->queryUncoveredBases;
+    statistics->referenceCoveredBases =
+      referenceSize - statistics->referenceUncoveredBases;
+    statistics->queryCoveredBases =
+      querySize - statistics->queryUncoveredBases;
   }
 } // namespace
 
