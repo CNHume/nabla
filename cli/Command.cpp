@@ -481,13 +481,23 @@ namespace cli {
         "-G (gapped alignment), -u (unified), and -y (parallel) "
         "are mutually exclusive");
 
+    // -l reports only the LCS length, so no output format applies.
+    if (islength) {
+      if (isgapped)
+        throw invalid_argument(
+          "-G (gapped alignment) cannot be combined with -l (length only)");
+      if (isparallel)
+        throw invalid_argument(
+          "-y (parallel) cannot be combined with -l (length only)");
+      if (isunified)
+        throw invalid_argument(
+          "-u (unified) cannot be combined with -l (length only)");
+    }
+
     if (isunified) {
       if (iscorrespondence)
         throw invalid_argument(
           "-u (unified) cannot be combined with -C (correspondence)");
-      if (islength)
-        throw invalid_argument(
-          "-u (unified) cannot be combined with -l (length only)");
       if (istext)
         throw invalid_argument(
           "-u (unified) cannot be combined with -F (FASTA), -Q (quote), "
