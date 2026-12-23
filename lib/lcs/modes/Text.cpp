@@ -328,8 +328,31 @@ namespace lcs::modes {
       }
     }
 
-    if (intervals != nullptr)
+    if (intervals != nullptr) {
+      //
+      // The chains may overlap (segmental duplications), so the matches built
+      // in chain order can conflict — the same reference span matched to two
+      // query spans.  Sort by coordinates and coalesce the overlapping matches
+      // (like -j) so the reconstruction sees a valid, monotone match set.
+      //
+      if (head != nullptr) {
+        vector<shared_ptr<Delta>> matches;
+        for (auto next = head; next != nullptr;
+             next = dynamic_pointer_cast<Delta>(next->next))
+          matches.push_back(next);
+        sort(matches.begin(), matches.end(),
+          [](const shared_ptr<Delta>& a, const shared_ptr<Delta>& b) {
+            return a->begin1 < b->begin1 ||
+              (a->begin1 == b->begin1 && a->begin2 < b->begin2);
+          });
+        for (size_t i = 0; i + 1 < matches.size(); ++i)
+          matches[i]->next = matches[i + 1];
+        if (!matches.empty())
+          matches.back()->next = nullptr;
+        head = Delta::Coalesce(matches.empty() ? nullptr : matches.front(), 0);
+      }
       *intervals = head;
+    }
     if (progress)
       progress->Finish();
     isverbose_ = savedVerbose;
